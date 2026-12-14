@@ -1,0 +1,1001 @@
+{
+  "libraryId": "safepermit-hazard-library-candidate",
+  "libraryVersion": "0.1.0-candidate",
+  "status": "UNVERIFIED_PLACEHOLDER",
+  "entries": 65,
+  "byStatus": {
+    "DRAFT": 65
+  },
+  "byCategory": {
+    "hot-work": 6,
+    "confined-space": 6,
+    "electrical": 6,
+    "work-at-height": 6,
+    "excavation": 6,
+    "lifting": 6,
+    "energy-isolation": 6,
+    "simultaneous-operations": 5,
+    "hazardous-substances": 6,
+    "machinery-safety": 6,
+    "general-maintenance": 6
+  },
+  "approvedByPermitType": {},
+  "approvedBilingual": 0,
+  "validationErrors": [],
+  "gaps": [
+    {
+      "entryId": "HZ-PROP-HOT-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HOT-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HOT-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HOT-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HOT-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HOT-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-CON-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-CON-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-CON-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-CON-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-CON-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-CON-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one control",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ELE-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ELE-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ELE-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ELE-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ELE-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ELE-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-WOR-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-WOR-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-WOR-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-WOR-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-WOR-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-WOR-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-EXC-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-EXC-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-EXC-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-EXC-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-EXC-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-EXC-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-LIF-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-LIF-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-LIF-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-LIF-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one control",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-LIF-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-LIF-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ENE-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ENE-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ENE-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ENE-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ENE-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-ENE-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-SIM-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-SIM-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-SIM-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-SIM-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-SIM-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "applicable permit types (or confirm it applies to all)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HAZ-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HAZ-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HAZ-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HAZ-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HAZ-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-HAZ-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-MAC-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-MAC-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-MAC-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-MAC-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-MAC-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-MAC-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "a verified section reference and verification note on every source",
+        "verification of the engineering-drafted text against every cited page",
+        "Arabic text for every control",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-GEN-P01",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-GEN-P02",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-GEN-P03",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-GEN-P04",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-GEN-P05",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    },
+    {
+      "entryId": "HZ-PROP-GEN-P06",
+      "stage": "to IN_REVIEW/APPROVED",
+      "missing": [
+        "English description",
+        "Arabic description",
+        "at least one potential consequence",
+        "at least one control",
+        "a source citation for the hazard, each consequence and each control",
+        "verification of the engineering-drafted text against every cited page",
+        "reference source(s)",
+        "remove the unverified marker once an expert has checked the content",
+        "independent review (reviewedBy, reviewedAt)",
+        "approval by a different person (approvedBy, approvedAt)"
+      ]
+    }
+  ],
+  "usableByAi": false,
+  "withConsequences": 43,
+  "withControls": 45,
+  "withSources": 47,
+  "candidateOrigin": 65,
+  "withArabicName": 65,
+  "withoutAnyContent": 18
+}

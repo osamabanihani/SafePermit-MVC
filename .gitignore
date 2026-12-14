@@ -1,0 +1,35 @@
+# Reproducible browser QA output; the source inventory is a required fixture.
+/docs/qa/*
+!/docs/qa/phase4/
+/docs/qa/phase4/*
+!/docs/qa/phase4/source-inventory.json
+/docs/BROWSER-SMOKE-V11-RESULTS.json
+
+# Local caches and operating-system files are not part of the prototype.
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Optional tooling dependencies are not part of the frontend delivery.
+node_modules/
+
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
+.mvc-run/
+
+# Test screenshots must never land in the published folder
+/src/SafePermit.Web/wwwroot/docs/
+
+# Deployment secrets (templates live in deploy/ and end in .template)
+appsettings.Production.json
+deploy/*.env
+*.bak
+
+# Approver private keys for signing the AI activation record: never commit
+*.private.pem
+*.private.key

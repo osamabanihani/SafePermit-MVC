@@ -1,0 +1,42 @@
+/* Report pages (company Admin and platform owner). Uses the existing design tokens; logical properties make the same rules work in English (LTR) and Arabic (RTL). */
+.sp-report { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sp-report__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sp-report__nav button { inline-size: 100%; text-align: start; padding: 10px 12px; border: 1px solid var(--sp-border, #d9d2c3); border-radius: var(--radius-card, 12px); background: var(--sp-surface, #fff); color: var(--sp-text-soft, #44505c); font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; }
+.sp-report__nav button:hover { border-color: var(--sp-primary-500, #6b8fb3); }
+.sp-report__nav button[aria-current="page"] { background: var(--sp-primary-900, #12324f); border-color: var(--sp-primary-900, #12324f); color: #fff; }
+.sp-report__nav button:focus-visible, .sp-report__filters :is(input, select, button):focus-visible, .sp-report__table-wrap:focus-visible, .sp-report__pager :is(select, button):focus-visible { outline: 3px solid var(--sp-primary-500, #6b8fb3); outline-offset: 2px; }
+.sp-report__main { min-inline-size: 0; background: var(--sp-surface, #fff); border: 1px solid var(--sp-border, #d9d2c3); border-radius: var(--radius-card, 12px); padding: 18px; }
+.sp-report__head h2 { margin: 0 0 4px; font-size: 1.15rem; color: var(--sp-primary-900, #12324f); }
+.sp-report__head h2:focus { outline: none; }
+.sp-report__desc { margin: 0 0 14px; color: var(--sp-muted, #6a7480); font-size: .82rem; }
+.sp-report__filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; align-items: end; margin-block-end: 14px; }
+.sp-report__field { display: grid; gap: 4px; }
+.sp-report__field label { font-size: .7rem; font-weight: 750; color: var(--sp-muted, #6a7480); }
+.sp-report__field :is(input, select) { min-block-size: 40px; padding-inline: 10px; border: 1px solid var(--sp-border-strong, #c3bba9); border-radius: var(--radius-card, 12px); background: var(--sp-field-bg, #faf7f0); color: var(--sp-text, #1d2833); font: inherit; font-size: .8rem; }
+.sp-report__actions { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+.sp-report__state { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--radius-card, 12px); background: var(--sp-mint-100, #eef5f1); color: var(--sp-text-soft, #44505c); font-size: .8rem; }
+.sp-report__state:empty { display: none; }
+.sp-report__state[data-state="error"] { background: var(--sp-warning-bg, #fdf1e3); color: var(--sp-warning, #8a4b08); }
+.sp-report__state[data-state="empty"] { background: transparent; border: 1px dashed var(--sp-border, #d9d2c3); }
+.sp-report__table-wrap { overflow-x: auto; border: 1px solid var(--sp-border, #d9d2c3); border-radius: var(--radius-card, 12px); }
+.sp-report__table { inline-size: 100%; border-collapse: collapse; min-inline-size: 560px; }
+.sp-report__table th, .sp-report__table td { padding: 10px 12px; text-align: start; vertical-align: top; border-block-end: 1px solid var(--sp-border, #e9e1d4); font-size: .76rem; color: var(--sp-text-soft, #44505c); overflow-wrap: anywhere; }
+.sp-report__table th { position: sticky; inset-block-start: 0; background: var(--sp-surface, #fff); color: var(--sp-muted, #6a7480); font-size: .68rem; font-weight: 800; white-space: nowrap; }
+.sp-report__table tbody tr:last-child td { border-block-end: 0; }
+.sp-report__table .is-number { text-align: end; font-variant-numeric: tabular-nums; }
+.sp-report__pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block-start: 12px; font-size: .78rem; color: var(--sp-text-soft, #44505c); }
+.sp-report__pager > span { margin-inline-end: auto; }
+.sp-report__pager select { min-block-size: 36px; padding-inline: 8px; border: 1px solid var(--sp-border-strong, #c3bba9); border-radius: var(--radius-card, 12px); background: var(--sp-field-bg, #faf7f0); font: inherit; }
+.sp-sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 820px) {
+  .sp-report { grid-template-columns: minmax(0, 1fr); }
+  .sp-report__nav { min-inline-size: 0; max-inline-size: 100%; }
+  .sp-report__nav ul { display: flex; overflow-x: auto; gap: 6px; padding-block-end: 4px; }
+  .sp-report__nav li { flex: 0 0 auto; }
+  .sp-report__nav button { white-space: nowrap; inline-size: auto; }
+  .sp-report__main { padding: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) { .sp-report__nav button { transition: background .15s, border-color .15s; } }
+
+/* Keep bilingual lifecycle labels readable inside the horizontally scrollable report. */
+.sp-report__table .sp-report__permit-status { min-inline-size: 12rem; }

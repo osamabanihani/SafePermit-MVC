@@ -1,0 +1,48 @@
+/* Commercial surfaces inherit the site's navy/orange tokens. */
+.sp-commercial {max-width:1200px;margin:auto;padding:clamp(28px,5vw,72px) 24px 80px;color:var(--color-text)}
+.sp-commercial h1 {font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.08;max-width:20ch;margin:0 0 24px;font-family:var(--font-display)}
+html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
+.sp-commercial h2 {font-size:clamp(1.35rem,2vw,1.9rem);margin:0 0 16px}
+.sp-commercial p {line-height:1.75;max-width:68ch}
+.sp-commercial a {text-underline-offset:4px}
+.sp-commercial :focus-visible {outline:2px solid var(--color-focus);outline-offset:4px}
+.sp-commercial__intro {max-width:760px;margin-bottom:44px}
+.sp-commercial__intro>p {font-size:1.1rem;color:var(--color-text-soft)}
+.sp-commercial__offer {display:grid;grid-template-columns:1.15fr 1fr;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-card);margin:32px 0 48px}
+.sp-commercial__offer>div {padding:clamp(24px,4vw,48px)}
+.sp-commercial__offer>div+div {border-inline-start:1px solid var(--color-line);background:var(--color-surface-raised)}
+.sp-commercial__offer ul {padding-inline-start:22px;line-height:2.1;margin:18px 0 28px}
+.sp-commercial__price {font-size:2rem;font-weight:800;margin:12px 0}
+.sp-commercial__muted {color:var(--color-text-muted);font-size:.9rem}
+.sp-commercial__steps {display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:24px 0 40px;counter-reset:step}
+.sp-commercial__steps>div {border-top:1px solid var(--color-line);padding-top:20px}
+.sp-commercial__steps h3 {margin:0 0 8px}
+.sp-commercial details {border-top:1px solid var(--color-line);padding:20px 0}
+.sp-commercial summary {cursor:pointer;font-weight:700;padding:4px 0}
+.sp-commercial__layout {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:40px;align-items:start}
+.sp-commercial__form,.sp-commercial__panel {background:var(--color-surface);border:1px solid var(--color-line);padding:clamp(20px,3vw,32px);border-radius:var(--radius-card)}
+.sp-commercial__fields {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px}
+.sp-commercial__field {display:flex;flex-direction:column;gap:8px;min-width:0;font-weight:600}
+.sp-commercial__field--wide {grid-column:1/-1}
+.sp-commercial input:not([type=checkbox]),.sp-commercial select,.sp-commercial textarea {width:100%;min-height:48px;padding:12px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);background:var(--color-background);color:var(--color-text);font:inherit}
+.sp-commercial textarea {min-height:110px;resize:vertical}
+.sp-commercial__check {display:flex;gap:12px;align-items:start;line-height:1.65;margin:20px 0}
+.sp-commercial__check input {width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:var(--color-accent)}
+.sp-commercial__notice {padding:16px 20px;background:var(--color-info-bg);color:var(--color-info-text);border:1px solid var(--color-line);line-height:1.7;margin:20px 0}
+.sp-commercial__feedback {margin:20px 0;line-height:1.7;white-space:pre-line}
+.sp-commercial__feedback:empty {display:none}
+.sp-commercial__feedback[data-error=true] {color:var(--color-danger-text)}
+.sp-commercial__actions {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp-commercial .sp-btn {min-height:44px;white-space:normal;text-align:center}
+.sp-commercial__account {margin:32px 0;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--color-line)}
+.sp-commercial__account>div {padding:24px 16px}
+.sp-commercial__account dt {color:var(--color-text-muted);margin-bottom:12px}
+.sp-commercial__account dd {margin:0;font-size:1.1rem;font-weight:700}
+.sp-commercial__empty {padding:32px 0;border-block:1px solid var(--color-line);margin:20px 0 32px}
+.sp-commercial__table {overflow-x:auto;margin:24px 0}
+.sp-commercial table {width:100%;border-collapse:collapse;min-width:540px}
+.sp-commercial th,.sp-commercial td {text-align:start;padding:16px;border-bottom:1px solid var(--color-line)}
+.sp-commercial [hidden] {display:none!important}
+.sp-commercial--workspace {max-width:none;padding:24px 0 64px}
+.sp-commercial--workspace h1 {font-size:clamp(2rem,4vw,3.2rem)}
+@media(max-width:700px){.sp-commercial{padding-inline:18px}.sp-commercial__offer,.sp-commercial__layout,.sp-commercial__steps{grid-template-columns:1fr}.sp-commercial__offer>div+div{border-inline-start:0;border-top:1px solid var(--color-line)}.sp-commercial__fields{grid-template-columns:1fr}.sp-commercial__account{grid-template-columns:1fr}.sp-commercial__account>div{padding:16px 0}.sp-commercial--workspace{padding-inline:0}.sp-commercial__actions>.sp-btn{width:100%}}

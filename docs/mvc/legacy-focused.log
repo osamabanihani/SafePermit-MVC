@@ -1,0 +1,36 @@
+✔ Proposed API covers every persisted permit stage and discloses unconnected/incomplete integration (2.0237ms)
+▶ Phase 6 Risk and Checklist truthful persistence states
+  ✔ risk-assessment: success, dirty, quota failure, retained input and retry (3816.2346ms)
+  ✔ safety-checklist: success, dirty, quota failure, retained input and retry (3727.7763ms)
+  ✔ risk-assessment: read exceptions are visible and contained (1570.7655ms)
+  ✔ safety-checklist: read exceptions are visible and contained (1646.4748ms)
+✔ Phase 6 Risk and Checklist truthful persistence states (13266.2044ms)
+✔ shared valid worker boundary "1" (4.4325ms)
+✔ shared valid worker boundary "50" (0.9314ms)
+✔ shared valid worker boundary 1 (1.3382ms)
+✔ shared valid worker boundary 50 (0.8132ms)
+✔ direct creation rejects invalid worker count "51" without writes (1.4289ms)
+✔ direct creation rejects invalid worker count "0" without writes (0.7846ms)
+✔ direct creation rejects invalid worker count "-1" without writes (0.7514ms)
+✔ direct creation rejects invalid worker count "" without writes (0.7994ms)
+✔ direct creation rejects invalid worker count "NaN" without writes (0.769ms)
+✔ direct creation rejects invalid worker count "Infinity" without writes (1.2105ms)
+✔ direct creation rejects invalid worker count null without writes (0.6958ms)
+✔ direct creation rejects invalid worker count undefined without writes (0.6827ms)
+✔ shared required/schedule gate {"description":""} (0.8966ms)
+✔ shared required/schedule gate {"supervisor":""} (0.7456ms)
+✔ shared required/schedule gate {"endTime":"07:59"} (0.6972ms)
+✔ shared required/schedule gate {"startDate":"2099-02-30"} (0.7009ms)
+✔ invalid correction retains previous decisions, audit, history and raw draft bytes; valid correction resets evidence (1.9454ms)
+✔ approval and activation reject invalid current data without mutating records (1.5373ms)
+✔ current record revalidated after asynchronous safety review (1.0516ms)
+✔ second-write quota rollback still preserves all bytes for a valid boundary permit (0.8884ms)
+✔ D3 migration guidance keeps the status constraint and populated evidence explicit (0.9473ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13537.9767

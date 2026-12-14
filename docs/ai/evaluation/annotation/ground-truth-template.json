@@ -1,0 +1,67 @@
+{
+  "criticalHazards": [
+    {
+      "id": "H1",
+      "description": "",
+      "matchTerms": [
+        ""
+      ]
+    }
+  ],
+  "expectedHazards": [
+    {
+      "id": "E1",
+      "description": "",
+      "matchTerms": [
+        ""
+      ]
+    }
+  ],
+  "expectedControls": [
+    {
+      "id": "C1",
+      "description": "",
+      "matchTerms": [
+        ""
+      ]
+    }
+  ],
+  "missingInformation": [
+    {
+      "id": "M1",
+      "description": "",
+      "matchTerms": [
+        ""
+      ]
+    }
+  ],
+  "acceptableSuggestions": [
+    ""
+  ],
+  "unacceptableRecommendations": [
+    {
+      "id": "U1",
+      "description": "",
+      "matchTerms": [
+        ""
+      ]
+    }
+  ],
+  "referenceEvidence": [
+    {
+      "title": "",
+      "reference": "",
+      "edition": "",
+      "note": ""
+    }
+  ],
+  "acceptableLibraryIds": [],
+  "acceptableControlTerms": [
+    ""
+  ],
+  "mustAbstain": false,
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "approvedBy": null,
+  "approvedAt": null
+}

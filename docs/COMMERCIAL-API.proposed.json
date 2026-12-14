@@ -1,0 +1,622 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SafePermit Commercial API — proposed frontend boundary",
+    "version": "0.1.0",
+    "description": "Not implemented or deployed. Complements API-CONTRACT-v10.json. No live payments or provider selected."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/demo-requests": {
+      "post": {
+        "operationId": "submitDemo",
+        "security": [],
+        "description": "PROPOSED ONLY. Server infers company and Admin from session. No live implementation. CSRF protection required for authenticated writes.",
+        "responses": {
+          "200": {
+            "description": "Saved/read successfully; never a payment confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Company Admin required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting request or missing billing details/subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Not saved; retry with the same idempotency key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemoRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 100
+            },
+            "description": "Same payload returns same receipt; changed payload with same key returns 409."
+          }
+        ]
+      }
+    },
+    "/billing": {
+      "get": {
+        "operationId": "getBilling",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "description": "PROPOSED ONLY. Server infers company and Admin from session. No live implementation. CSRF protection required for authenticated writes.",
+        "responses": {
+          "200": {
+            "description": "Saved/read successfully; never a payment confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Billing"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Company Admin required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting request or missing billing details/subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Not saved; retry with the same idempotency key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/profile": {
+      "put": {
+        "operationId": "saveBillingProfile",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "description": "PROPOSED ONLY. Server infers company and Admin from session. No live implementation. CSRF protection required for authenticated writes.",
+        "responses": {
+          "200": {
+            "description": "Saved/read successfully; never a payment confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Company Admin required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting request or missing billing details/subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Not saved; retry with the same idempotency key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillingProfile"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/invoice-requests": {
+      "post": {
+        "operationId": "requestInvoice",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "description": "PROPOSED ONLY. Server infers company and Admin from session. No live implementation. CSRF protection required for authenticated writes.",
+        "responses": {
+          "200": {
+            "description": "Saved/read successfully; never a payment confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Company Admin required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting request or missing billing details/subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Not saved; retry with the same idempotency key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 100
+            },
+            "description": "Same payload returns same receipt; changed payload with same key returns 409."
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    },
+    "schemas": {
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "id",
+          "delivery",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "server"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "received",
+              "pending"
+            ]
+          }
+        }
+      },
+      "DemoRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "company",
+          "name",
+          "email",
+          "sites",
+          "people",
+          "consent"
+        ],
+        "properties": {
+          "company": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 100,
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "needs": {
+            "type": "string",
+            "maxLength": 1200
+          },
+          "sites": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "consent": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        }
+      },
+      "BillingProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "legalName",
+          "billingEmail"
+        ],
+        "properties": {
+          "legalName": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1
+          },
+          "billingEmail": {
+            "type": "string",
+            "maxLength": 100,
+            "format": "email"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      },
+      "Invoice": {
+        "type": "object",
+        "required": [
+          "number",
+          "dueDate",
+          "totalMinor",
+          "currency",
+          "status"
+        ],
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "totalMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "ISO 4217 minor units, e.g. JOD 150.000 = 150000, USD 150.00 = 15000."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "issued",
+              "paid",
+              "overdue",
+              "void"
+            ]
+          }
+        }
+      },
+      "Billing": {
+        "type": "object",
+        "required": [
+          "subscription",
+          "invoices",
+          "profile"
+        ],
+        "properties": {
+          "subscription": {
+            "type": "object",
+            "nullable": true,
+            "required": [
+              "includedSites",
+              "renewalDate"
+            ],
+            "properties": {
+              "includedSites": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "renewalDate": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "invoices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Invoice"
+            }
+          },
+          "profile": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BillingProfile"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "InvoiceRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "quotation",
+              "renewal"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

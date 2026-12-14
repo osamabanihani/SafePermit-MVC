@@ -1,0 +1,347 @@
+{
+  "run": "2026-11-25T10:06:33.989Z",
+  "pass": 68,
+  "fail": 0,
+  "results": [
+    {
+      "name": "[worker] synthetic/not-authorizing banner shown",
+      "ok": true,
+      "detail": "SYNTHETIC PROTOTYPE Not connected to any permit, route, database or workflow. Fixtures are invented. Nothing shown here authorizes, releases or approves any work."
+    },
+    {
+      "name": "[worker] no approval-like status label",
+      "ok": true,
+      "detail": "Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Applicability undecided"
+    },
+    {
+      "name": "[supervisor] synthetic/not-authorizing banner shown",
+      "ok": true,
+      "detail": "SYNTHETIC PROTOTYPE Not connected to any permit, route, database or workflow. Fixtures are invented. Nothing shown here authorizes, releases or approves any work."
+    },
+    {
+      "name": "[supervisor] no approval-like status label",
+      "ok": true,
+      "detail": "Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Applicability undecided"
+    },
+    {
+      "name": "[safety] synthetic/not-authorizing banner shown",
+      "ok": true,
+      "detail": "SYNTHETIC PROTOTYPE Not connected to any permit, route, database or workflow. Fixtures are invented. Nothing shown here authorizes, releases or approves any work."
+    },
+    {
+      "name": "[safety] no approval-like status label",
+      "ok": true,
+      "detail": "Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Applicability undecided"
+    },
+    {
+      "name": "[admin] synthetic/not-authorizing banner shown",
+      "ok": true,
+      "detail": "SYNTHETIC PROTOTYPE Not connected to any permit, route, database or workflow. Fixtures are invented. Nothing shown here authorizes, releases or approves any work."
+    },
+    {
+      "name": "[admin] no approval-like status label",
+      "ok": true,
+      "detail": "Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Verifier decision recorded|Recorded, awaiting verifier|Recorded, awaiting verifier|Applicability undecided|Verifier decision recorded|Recorded, awaiting verifier|Applicability undecided|Recorded, awaiting verifier|Missing|Applicability undecided|Recorded, awaiting verifier|Adverse result recorded|Missing|Applicability undecided|Context changed|Recorded, awaiting verifier|Missing|Applicability undecided|Recorded, awaiting verifier|Not applicable (recorded)|Revision changed|Recorded, awaiting verifier|Missing|Applicability undecided|Recorded, awaiting verifier|Missing|Applicability undecided|Recorded, awaiting verifier|Missing|Applicability undecided"
+    },
+    {
+      "name": "[c1] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"verified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"verified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"verified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"verified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"verified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"verified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"verified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"verified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c1] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"verified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"verified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[c2] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"unverified\",\"ZERO\":\"missing\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"unverified\",\"ZERO\":\"missing\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"unverified\",\"ZERO\":\"missing\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"unverified\",\"ZERO\":\"missing\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c2] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"unverified\",\"ZERO\":\"missing\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[c3] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"unverified\",\"ZERO\":\"adverse\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"unverified\",\"ZERO\":\"adverse\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"unverified\",\"ZERO\":\"adverse\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"unverified\",\"ZERO\":\"adverse\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c3] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"unverified\",\"ZERO\":\"adverse\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[c4] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"stale\",\"ZERO\":\"stale\",\"LOCK\":\"stale\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"stale\",\"ZERO\":\"stale\",\"LOCK\":\"stale\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"stale\",\"ZERO\":\"stale\",\"LOCK\":\"stale\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"stale\",\"ZERO\":\"stale\",\"LOCK\":\"stale\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c4] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"stale\",\"ZERO\":\"stale\",\"LOCK\":\"stale\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[c5] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"na\"},\"supervisor\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"na\"},\"safety\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"na\"},\"admin\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"na\"}}"
+    },
+    {
+      "name": "[c5] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"unverified\",\"RESC\":\"unverified\",\"GAS\":\"na\"}"
+    },
+    {
+      "name": "[c6] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"revision\",\"ZERO\":\"revision\",\"LOCK\":\"unverified\",\"COMP\":\"revision\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"revision\",\"ZERO\":\"revision\",\"LOCK\":\"unverified\",\"COMP\":\"revision\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"revision\",\"ZERO\":\"revision\",\"LOCK\":\"unverified\",\"COMP\":\"revision\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"revision\",\"ZERO\":\"revision\",\"LOCK\":\"unverified\",\"COMP\":\"revision\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c6] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"revision\",\"ZERO\":\"revision\",\"LOCK\":\"unverified\",\"COMP\":\"revision\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[c7] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c7] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"missing\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[c8] Worker/Supervisor/Safety/Admin agree on every requirement status",
+      "ok": true,
+      "detail": "{\"worker\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"supervisor\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"safety\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"},\"admin\":{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}}"
+    },
+    {
+      "name": "[c8] statuses match the expected scenario",
+      "ok": true,
+      "detail": "{\"ISO\":\"unverified\",\"ZERO\":\"unverified\",\"LOCK\":\"unverified\",\"COMP\":\"unverified\",\"PPE\":\"missing\",\"RESC\":\"missing\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[worker c2] missing list names the four missing requirements",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[worker] empty reference is refused with an alert",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[worker] recorded evidence moves ZERO to awaiting verifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[worker] missing list shrinks to three",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[worker] log shows a labelled prototype record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[worker] reporting a change marks recorded evidence stale (context changed)",
+      "ok": true,
+      "detail": "{\"ISO\":\"stale\",\"ZERO\":\"stale\",\"LOCK\":\"stale\",\"COMP\":\"stale\",\"PPE\":\"stale\",\"RESC\":\"stale\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[worker] verified decision on stale evidence no longer reads as verified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor c2] single work type, no mixed warning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor] ticking HOT on a task flags mixed work and refers composition to HSE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor] cannot remove the last ELEC task type (alert)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor c7] mixed work identified (ELEC + HOT) and other types are not assessed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor] not applicable without rationale is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor] not applicable with rationale is recorded as na and shows the rationale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[supervisor] permit revision change flags evidence recorded on R1 (not deleted)",
+      "ok": true,
+      "detail": "{\"ISO\":\"revision\",\"ZERO\":\"revision\",\"LOCK\":\"revision\",\"COMP\":\"revision\",\"PPE\":\"revision\",\"RESC\":\"revision\",\"GAS\":\"undecided\"}"
+    },
+    {
+      "name": "[safety] sees the same revision state; earlier decision is labelled as possibly no longer applying",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety S-1] verifier decision is recorded in the prototype",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety] rejection requires a note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety c8] simulated verifier is S-2 (no placeholder appointment)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety S-2] decision refused, status unchanged, nothing recorded as a decision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety S-2] refused attempt is logged as blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety] switching the simulated verifier to S-1 allows the same decision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[safety c3] adverse evidence is shown as adverse with no effect decided",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[admin] has no input controls (read-only)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[admin] lists the nine HSE decision topics, every value Unset",
+      "ok": true,
+      "detail": "{\"inputs\":0,\"rows\":9,\"unset\":[\"Unset\",\"Unset\",\"Unset\",\"Unset\",\"Unset\",\"Unset\",\"Unset\",\"Unset\",\"Unset\"]}"
+    },
+    {
+      "name": "[admin] not-applicable topic points at c5 GAS",
+      "ok": true,
+      "detail": "[\"c5:GAS\"]"
+    },
+    {
+      "name": "[admin] adverse topic points at c3 ZERO",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[admin] stale topic points at c4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[admin] revision carry-over topic points at c6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[admin] mixed-work composition topic points at c7",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[admin] undecided-applicability topic is populated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[admin] verifier-qualification topic reflects the refused S-2 attempt in c8",
+      "ok": true,
+      "detail": "[\"c1:ISO,COMP\",\"c4:ISO\",\"c6:ISO,ZERO\",\"c8:ZERO\"]"
+    },
+    {
+      "name": "English renders LTR, lang=en, tab order left-to-right",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Arabic renders RTL, lang=ar, tab order right-to-left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Arabic marks its text as unreviewed in every role view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Arabic banner states the prototype is synthetic and authorizes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 1280px in EN or AR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 390px in EN or AR (all roles)",
+      "ok": true,
+      "detail": "{\"enworker\":false,\"ensupervisor\":false,\"ensafety\":false,\"enadmin\":false,\"arworker\":false,\"arsupervisor\":false,\"arsafety\":false,\"aradmin\":false}"
+    },
+    {
+      "name": "language switch is in-place and keeps role and scenario",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark theme applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no request leaves the prototype origin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prototype writes no cookies or browser storage",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prototype source has no fetch/XHR/WebSocket/storage/cookie use",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prototype references no operational route",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

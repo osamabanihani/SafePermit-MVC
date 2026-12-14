@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SafePermit.Data/SafePermit.Data.csproj" />
+    <Project Path="src/SafePermit.Web/SafePermit.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SafePermit.Web.Tests/SafePermit.Web.Tests.csproj" />
+    <Project Path="tests/SafePermit.Recovery.Tests/SafePermit.Recovery.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SafePermit.Install/SafePermit.Install.csproj" />
+    <Project Path="tools/SafePermit.Recovery/SafePermit.Recovery.csproj" />
+  </Folder>
+</Solution>

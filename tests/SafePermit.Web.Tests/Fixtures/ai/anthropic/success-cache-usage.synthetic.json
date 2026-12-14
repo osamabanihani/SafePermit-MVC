@@ -1,0 +1,22 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE: shaped after the vendor's documented response format (read 2026-11-07) by hand. It is NOT a recording of a real response. Replace with recordings during the live evaluation.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "type": "message",
+    "model": "synthetic-model-1",
+    "content": [
+      {
+        "type": "text",
+        "text": "__ANSWER__"
+      }
+    ],
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 100,
+      "cache_creation_input_tokens": 300,
+      "cache_read_input_tokens": 500,
+      "output_tokens": 160
+    }
+  }
+}

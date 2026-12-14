@@ -1,0 +1,5 @@
+Test run for C:\Users\user\Desktop\SafePermit-MVC\tests\SafePermit.Web.Tests\bin\Release\net10.0\SafePermit.Web.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\user\Desktop\SafePermit-MVC\docs\qa\mvc-verified\mvc-integration.trx
+
+Passed!  - Failed:     0, Passed:    92, Skipped:     0, Total:    92, Duration: 15 s - SafePermit.Web.Tests.dll (net10.0)

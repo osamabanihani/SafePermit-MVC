@@ -1,0 +1,134 @@
+@section Head {
+
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit - Safety Officer Dashboard" name="description"/>
+<title data-i18n-text="safety.dashboard.safety_dashboard_safepermit">Safety Dashboard | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.7.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="dashboard.css?v=24" rel="stylesheet"/><link href="../../shared/css/permit-status.css" rel="stylesheet"/><link href="../../shared/css/role-dashboard.css" rel="stylesheet"/><link href="../../shared/css/cockpit.css?v=13.7.0" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/motion.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+
+}
+
+<main class="safety-dashboard-app">
+<div class="sp-container safety-dashboard-shell">
+<aside class="safety-sidebar" id="safetySidebar">
+<div class="safety-sidebar__top">
+<div class="safety-profile">
+<div class="safety-profile__avatar" data-i18n-text="safety.dashboard.sn">SN</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="safety.dashboard.safety_officer">Safety Officer</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="safety-sidebar__close" data-i18n-aria-label="safety.dashboard.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Safety Officer navigation" class="safety-nav" data-i18n-aria-label="safety.dashboard.safety_officer_navigation">
+<a class="safety-nav__item is-active" data-i18n-text="safety.dashboard.dashboard" href="./">
+            Dashboard
+          </a>
+<a class="safety-nav__item" data-i18n-text="safety.dashboard.safety_review_queue" href="../review-queue/">
+            Safety Review Queue
+            <span class="safety-nav__badge safety-nav__badge--warning" id="queueBadge"></span>
+</a>
+<a class="safety-nav__item" data-i18n-text="safety.dashboard.high_critical_risk" href="../risk-overview/">
+            High &amp; Critical Risk
+          </a>
+<a class="safety-nav__item" data-i18n-text="safety.dashboard.history" href="../history/">
+            History
+          </a>
+<a class="safety-nav__item" data-i18n-text="safety.dashboard.notifications" href="../notifications/">
+            Notifications
+            <span class="safety-nav__badge"></span>
+</a>
+<a class="safety-nav__item" data-i18n-text="safety.dashboard.profile" href="../profile/">
+            Profile
+          </a>
+<a class="safety-nav__item sp-ai-nav-link" data-i18n-text="safety.dashboard.ai_entry.nav" href="#ai-assistant-entry">Automated Check</a>
+</nav>
+<div class="safety-sidebar__tip">
+<span data-i18n-text="safety.dashboard.safety_review">Safety Review</span>
+<strong data-i18n-text="safety.dashboard.verify_controls_before_final_approval">Verify controls before final approval.</strong>
+<p data-i18n-text="safety.dashboard.safety_approval_moves_permit_admin_approval_it">
+            Safety approval moves a permit to Admin Approval. It does not activate work.
+          </p>
+</div>
+</aside>
+<section class="safety-dashboard-content" data-sp-dashboard-live="">
+<div class="safety-mobile-top">
+<button aria-label="Open Safety Officer navigation" class="safety-menu-button" data-i18n-aria-label="safety.dashboard.open_safety_officer_navigation" id="sidebarOpen" type="button">
+<span></span><span></span><span></span>
+</button>
+<span data-i18n-text="safety.dashboard.safety_workspace">Safety Workspace</span>
+</div>
+<header class="safety-dashboard-header" data-dash-header="">
+<div>
+<span class="safety-kicker" data-i18n-text="safety.dashboard.safety_workspace">Safety Workspace</span>
+<h1 data-i18n-text="cockpit.greeting_welcome">Welcome.</h1>
+<p data-i18n-text="safety.dashboard.review_safety_controls_residual_risk_checklist_readiness">
+              Review safety controls, residual risk, and checklist readiness before permits
+              move to Admin Approval.
+            </p>
+</div>
+<a class="sp-btn sp-btn--primary" data-i18n-text="safety.dashboard.open_safety_review_queue" href="../review-queue/">
+            Open Safety Review Queue
+          </a>
+</header>
+<section aria-label="Safety Officer dashboard" class="sp-rdash" data-role="safety" data-sp-role-dashboard="" data-state="loading"></section>
+<section aria-labelledby="ai-assistant-title" class="sp-ai-entry sp-ai-entry--safety" id="ai-assistant-entry">
+<div class="sp-ai-entry__main">
+<span class="sp-ai-entry__eyebrow" data-i18n-text="safety.dashboard.ai_entry.eyebrow">Automated safety checks</span>
+<h2 data-i18n-text="safety.dashboard.ai_entry.title" id="ai-assistant-title">Safety Review Check</h2>
+<p data-i18n-text="safety.dashboard.ai_entry.description">Select a permit from the Safety Review Queue. Fixed rules then check hazards, controls, PPE, checklist coverage, and residual-risk consistency while the Safety Officer keeps full decision authority.</p>
+<div class="sp-ai-entry__meta">
+<span class="sp-ai-entry__pill" data-i18n-text="safety.dashboard.ai_entry.availability">Available in Safety Review</span>
+<span class="sp-ai-entry__pill sp-ai-entry__pill--guard" data-i18n-text="safety.dashboard.ai_entry.guardrail">No automatic safety approval</span>
+</div>
+</div>
+<div class="sp-ai-entry__action">
+<a class="sp-btn sp-btn--primary" data-i18n-text="safety.dashboard.ai_entry.button" href="../review-queue/">Choose a Permit</a>
+<span class="sp-ai-entry__hint" data-i18n-text="safety.dashboard.ai_entry.hint">Supervisor approval is still required before a permit reaches this check.</span>
+</div>
+</section>
+</section>
+</div>
+<div class="safety-overlay" id="safetyOverlay"></div>
+</main>
+<div id="shared-footer"></div>
+
+@section Scripts {
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/safety-suite-store.js?v=13.10.0"></script>
+<script src="../../shared/js/safety-workflow.js?v=13.10.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/motion.js?v=13.10.0"></script>
+<script src="dashboard.js"></script>
+<script src="../../shared/js/permit-status.js?v=13.10.0"></script>
+<script src="../../shared/js/risk-engine.js"></script>
+<script src="../../shared/js/cockpit/cockpit-data.js?v=13.10.0"></script>
+<script src="../../shared/js/client-pager.js"></script>
+<script src="../../shared/js/cockpit/cockpit-core.js?v=13.7.0"></script>
+<script src="../../shared/js/cockpit/viz-risk-landscape.js?v=13.10.0"></script>
+<script src="../../shared/js/role-dashboard.js?v=13.10.0"></script>
+<script src="../../shared/js/ai-entry-nav.js"></script>
+}

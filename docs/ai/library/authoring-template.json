@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "safepermit-hazard-library",
+  "libraryVersion": "0.0.0-authoring",
+  "status": "UNVERIFIED_PLACEHOLDER",
+  "notes": "AUTHORING TEMPLATE. Copy this file, fill one entry per hazard, keep status UNVERIFIED_PLACEHOLDER and unverified true while drafting. Nothing here is verified. Follow docs/ai/HAZARD-LIBRARY-WORKFLOW.md; the person who writes an entry cannot be the person who approves it.",
+  "categories": [
+    {
+      "key": "hot-work",
+      "name": {
+        "en": "Hot work",
+        "ar": "الأعمال الساخنة"
+      }
+    },
+    {
+      "key": "confined-space",
+      "name": {
+        "en": "Confined space",
+        "ar": "الأماكن المحصورة"
+      }
+    },
+    {
+      "key": "electrical",
+      "name": {
+        "en": "Electrical work",
+        "ar": "الأعمال الكهربائية"
+      }
+    },
+    {
+      "key": "work-at-height",
+      "name": {
+        "en": "Work at height",
+        "ar": "العمل على المرتفعات"
+      }
+    },
+    {
+      "key": "excavation",
+      "name": {
+        "en": "Excavation",
+        "ar": "الحفر"
+      }
+    },
+    {
+      "key": "lifting",
+      "name": {
+        "en": "Lifting operations",
+        "ar": "عمليات الرفع"
+      }
+    },
+    {
+      "key": "energy-isolation",
+      "name": {
+        "en": "Stored or unexpected energy",
+        "ar": "الطاقة المخزنة أو غير المتوقعة"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "HZ-EXAMPLE-001",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[TO BE AUTHORED] hazard name",
+        "ar": "[يُكتب لاحقًا] اسم الخطر"
+      },
+      "description": {
+        "en": "[TO BE AUTHORED] what can go wrong, to whom, how",
+        "ar": "[يُكتب لاحقًا]"
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "text": {
+            "en": "[TO BE AUTHORED] one recommended control",
+            "ar": "[يُكتب لاحقًا]"
+          }
+        }
+      ],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "title": "[TO BE AUTHORED] source document title",
+          "reference": "[section / clause / page]",
+          "url": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    }
+  ]
+}

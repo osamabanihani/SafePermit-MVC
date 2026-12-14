@@ -1,0 +1,42 @@
+.sp-inbox-app {min-height:100vh;background:var(--color-background);color:var(--color-text);padding:28px 0 60px;}
+.sp-inbox-shell {display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;}
+.sp-inbox-shell .admin-sidebar {min-width:0;align-self:start;border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-surface);padding:16px;}
+.sp-inbox-shell .admin-profile {display:flex;gap:12px;align-items:center;}
+.sp-inbox-shell .admin-profile>div:last-child {display:grid;}
+.sp-inbox-shell .admin-profile__avatar {padding:8px;background:var(--color-surface-raised);}
+.sp-inbox-shell .admin-profile span {font-size:13px;color:var(--color-text-soft);}
+.sp-inbox-shell .admin-nav {display:grid;margin-top:20px;}
+.sp-inbox-shell .admin-nav a {padding:12px;color:var(--color-text);}
+.sp-inbox-shell .admin-sidebar__tip {display:none;}
+.sp-inbox-shell .admin-sidebar__close {display:none;}
+.sp-inbox-main {min-width:0;font:400 15px/1.7 var(--font-ui);}
+.sp-inbox-heading {display:flex;align-items:start;justify-content:space-between;gap:24px;}
+.sp-inbox-heading h1 {font:800 clamp(36px,4vw,54px)/1.1 var(--font-display);margin:0 0 16px;}
+.sp-inbox-heading p {color:var(--color-text-soft);max-width:65ch;margin:0;}
+.sp-inbox-disclosure {color:var(--color-text-soft);font-size:13px;margin:24px 0;}
+.sp-inbox-tools {display:flex;justify-content:space-between;align-items:center;gap:20px;margin:26px 0 16px;}
+.sp-inbox-tools p {margin:0;font-weight:700;}
+.sp-inbox-tools label {display:flex;gap:12px;align-items:center;font-size:13px;}
+.sp-inbox-tools select {min-height:44px;padding:10px 12px;border:1px solid var(--color-line-strong);background:var(--color-surface);color:var(--color-text);font:inherit;border-radius:var(--radius-control);}
+.sp-inbox-layout {display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-surface);min-height:360px;align-items:start;}
+.sp-inbox-list {padding:12px;min-width:0;max-height:65vh;overflow:auto;border-inline-end:1px solid var(--color-line);}
+.sp-inbox-list button {display:grid;gap:7px;text-align:start;width:100%;padding:16px;margin:0 0 8px;border:1px solid transparent;background:transparent;color:var(--color-text);font:inherit;cursor:pointer;border-radius:var(--radius-control);overflow-wrap:anywhere;}
+.sp-inbox-list button[aria-pressed=true] {background:var(--color-surface-raised);border-color:var(--color-accent-text);}
+.sp-inbox-list button:hover {background:var(--color-surface-raised);}
+.sp-inbox-list button span {color:var(--color-text-soft);font-size:13px;}
+.sp-inbox-list button em {font-size:12px;color:var(--color-accent-text);font-style:normal;font-weight:700;}
+.sp-inbox-list>p {padding:16px;color:var(--color-text-soft);}
+.sp-inbox-detail {min-height:360px;padding:clamp(22px,3vw,36px);min-width:0;overflow-wrap:anywhere;}
+.sp-inbox-detail h2 {font-size:24px;line-height:1.5;margin:0 0 22px;}
+.sp-inbox-detail dl {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:13px;margin-bottom:26px;}
+.sp-inbox-detail dt {color:var(--color-text-soft);}
+.sp-inbox-detail dd {margin:0;}
+.sp-inbox-detail .sp-inbox-message {white-space:pre-wrap;line-height:1.9;font-size:16px;}
+.sp-inbox-detail button {margin-top:24px;}
+.sp-inbox-feedback:empty {display:none;}
+.sp-inbox-feedback {padding:14px 16px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);}
+.sp-inbox-feedback[role=alert] {color:var(--color-danger-text);}
+.sp-inbox-main :is(button,select):focus-visible {outline:2px solid var(--color-accent-text);outline-offset:3px;}
+html[lang=ar] .sp-inbox-main,html[lang=ar] .sp-inbox-heading h1 {font-family:var(--font-arabic);}
+@media(max-width:1000px) {.sp-inbox-shell {grid-template-columns:210px minmax(0,1fr);gap:22px;}.sp-inbox-layout {grid-template-columns:1fr;}.sp-inbox-list {border-inline-end:0;border-bottom:1px solid var(--color-line);max-height:350px;overflow:auto;}}
+@media(max-width:760px) {.sp-inbox-shell {grid-template-columns:1fr;}.sp-inbox-heading {flex-wrap:wrap;}.sp-inbox-tools {align-items:start;flex-direction:column;}.sp-inbox-app {padding-top:20px;}}

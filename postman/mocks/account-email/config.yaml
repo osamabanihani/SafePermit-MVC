@@ -1,0 +1,11 @@
+version: 1
+id: 979ac4b0-77b7-4ea6-ac69-f0e2ca0670b6
+name: SafePermit-account-email
+slug: safepermit-account-email
+protocol: http
+interceptRequests: true
+port: 4500
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

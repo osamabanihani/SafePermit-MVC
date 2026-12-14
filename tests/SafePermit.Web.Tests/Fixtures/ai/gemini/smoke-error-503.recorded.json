@@ -1,0 +1,24 @@
+{
+  "_fixture": "RECORDED from a real provider request. Contains no credential and no request headers; only the response. Review before committing.",
+  "_recording": {
+    "recordedAt": "2026-11-07",
+    "provider": "gemini",
+    "configuredModel": "gemini-3.8-flash",
+    "host": "generativelanguage.googleapis.com",
+    "scenarioId": "SMOKE-FIRE-EXTINGUISHER-LABEL",
+    "promptVersion": "hazard-suggest-v1",
+    "promptSha256": "4e784b6501f110b883c16354ad51f23adb7663a6adb89972a498279e6480adfd",
+    "mode": "responseJsonSchema"
+  },
+  "status": 503,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8"
+  },
+  "body": {
+    "error": {
+      "code": 503,
+      "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "status": "UNAVAILABLE"
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "safepermit-hazard-library",
+  "libraryVersion": "0.0.0-placeholder",
+  "status": "UNVERIFIED_PLACEHOLDER",
+  "notes": "FORMAT EXAMPLE ONLY. These entries are placeholders to show the structure. No hazard, wording or control here has been written or checked by a qualified safety professional, no controls are listed on purpose, and nothing in this file may be used to plan, review or authorise real work. A real library replaces it after expert review (docs/ai/HAZARD-LIBRARY.md).",
+  "categories": [
+    {
+      "key": "hot-work",
+      "name": {
+        "en": "Hot work",
+        "ar": "الأعمال الساخنة"
+      }
+    },
+    {
+      "key": "confined-space",
+      "name": {
+        "en": "Confined space",
+        "ar": "الأماكن المحصورة"
+      }
+    },
+    {
+      "key": "electrical",
+      "name": {
+        "en": "Electrical work",
+        "ar": "الأعمال الكهربائية"
+      }
+    },
+    {
+      "key": "work-at-height",
+      "name": {
+        "en": "Work at height",
+        "ar": "العمل على المرتفعات"
+      }
+    },
+    {
+      "key": "excavation",
+      "name": {
+        "en": "Excavation",
+        "ar": "الحفر"
+      }
+    },
+    {
+      "key": "lifting",
+      "name": {
+        "en": "Lifting operations",
+        "ar": "عمليات الرفع"
+      }
+    },
+    {
+      "key": "energy-isolation",
+      "name": {
+        "en": "Stored or unexpected energy",
+        "ar": "الطاقة المخزنة أو غير المتوقعة"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "HZ-HOT-001",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[PLACEHOLDER] Hot work hazard",
+        "ar": "[نموذج] خطر الأعمال الساخنة"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "hot"
+      ],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    },
+    {
+      "id": "HZ-CSE-001",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[PLACEHOLDER] Confined space hazard",
+        "ar": "[نموذج] خطر الأماكن المحصورة"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "cse"
+      ],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    },
+    {
+      "id": "HZ-ELE-001",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[PLACEHOLDER] Electrical work hazard",
+        "ar": "[نموذج] خطر الأعمال الكهربائية"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "elec"
+      ],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    },
+    {
+      "id": "HZ-HGT-001",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[PLACEHOLDER] Work at height hazard",
+        "ar": "[نموذج] خطر العمل على المرتفعات"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "wah"
+      ],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    },
+    {
+      "id": "HZ-EXC-001",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[PLACEHOLDER] Excavation hazard",
+        "ar": "[نموذج] خطر الحفر"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "exc"
+      ],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    },
+    {
+      "id": "HZ-LFT-001",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[PLACEHOLDER] Lifting operation hazard",
+        "ar": "[نموذج] خطر عمليات الرفع"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    },
+    {
+      "id": "HZ-ISO-001",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[PLACEHOLDER] Stored or unexpected energy hazard",
+        "ar": "[نموذج] خطر الطاقة المخزنة أو غير المتوقعة"
+      },
+      "description": {
+        "en": "Placeholder - to be authored by a qualified reviewer.",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true
+    }
+  ]
+}

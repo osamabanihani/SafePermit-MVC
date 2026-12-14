@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit safety guidance inside your workspace" name="description"/>
+<title data-i18n-text="worker.guidance.page_title">Safety guidance | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.7.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="../dashboard/dashboard.css" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/motion.css?v=13.10.0" rel="stylesheet"/>
+
+<link rel="stylesheet" href="../../shared/css/worker-cycle-ui.css?v=13.10.0">
+<link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+<link rel="stylesheet" href="guidance.css?v=13.10.0">
+</head>
+<body class="worker-body sp-refined guidance-page sp-worker-cycle">
+<main class="worker-app">
+<div class="sp-container worker-shell">
+<aside class="worker-sidebar" id="workerSidebar">
+<div class="worker-sidebar__top">
+<div class="worker-profile">
+<div class="worker-profile__avatar" data-i18n-text="worker.dashboard.ow">OW</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="worker.dashboard.worker">Worker</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="worker-sidebar__close" data-i18n-aria-label="worker.dashboard.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Worker navigation" class="worker-nav" data-i18n-aria-label="worker.dashboard.worker_navigation">
+<a class="worker-nav__item" data-i18n-text="worker.dashboard.dashboard" href="../dashboard/">
+<span aria-hidden="true" class="worker-nav__icon">
+<svg viewbox="0 0 24 24">
+<rect height="7" rx="1.5" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="3" y="14"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="14"></rect>
+</svg>
+</span>
+            Dashboard
+          </a>
+<a class="worker-nav__item" data-i18n-text="worker.dashboard.my_permits" href="../permits/">
+<span aria-hidden="true" class="worker-nav__icon">
+<svg viewbox="0 0 24 24">
+<path d="M7 3h7l4 4v14H7z"></path>
+<path d="M14 3v5h5"></path>
+<path d="M10 12h5"></path>
+<path d="M10 16h5"></path>
+</svg>
+</span>
+            My Permits
+          </a>
+<a class="worker-nav__item" data-i18n-text="worker.dashboard.create_permit" href="../create-permit/basic-info/">
+<span aria-hidden="true" class="worker-nav__icon">
+<svg viewbox="0 0 24 24">
+<path d="M12 5v14"></path>
+<path d="M5 12h14"></path>
+</svg>
+</span>
+            Create Permit
+          </a>
+<a class="worker-nav__item" data-i18n-text="worker.dashboard.approval_tracking" href="../approval-tracking/">
+<span aria-hidden="true" class="worker-nav__icon">
+<svg viewbox="0 0 24 24">
+<circle cx="5" cy="12" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="19" cy="12" r="2"></circle>
+<path d="M7 12h3"></path>
+<path d="M14 12h3"></path>
+</svg>
+</span>
+            Approval Tracking
+          </a>
+<a class="worker-nav__item" data-i18n-text="worker.dashboard.notifications" href="../notifications/">
+<span aria-hidden="true" class="worker-nav__icon">
+<svg viewbox="0 0 24 24">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"></path>
+<path d="M10 19h4"></path>
+</svg>
+</span>
+            Notifications
+            <span class="worker-nav__badge"></span>
+</a>
+<a class="worker-nav__item" data-i18n-text="worker.dashboard.profile" href="../profile/">
+<span aria-hidden="true" class="worker-nav__icon">
+<svg viewbox="0 0 24 24">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M4 21a8 8 0 0 1 16 0"></path>
+</svg>
+</span>
+            Profile
+          </a>
+<a class="worker-nav__item sp-ai-nav-link" data-i18n-text="worker.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a>
+</nav>
+<div class="worker-sidebar__support">
+<span data-i18n-text="worker.dashboard.need_start_work">Need to start work?</span>
+<strong data-i18n-text="worker.dashboard.create_permit_first">Create a permit first.</strong>
+<a data-i18n-text="worker.dashboard.new_permit" href="../create-permit/basic-info/">New Permit →</a>
+</div>
+</aside>
+<section class="worker-content">
+<div class="worker-mobile-top">
+<button aria-label="Open worker navigation" class="worker-menu-button" data-i18n-aria-label="worker.dashboard.open_worker_navigation" id="sidebarOpen" type="button"><span></span><span></span><span></span></button>
+<span data-i18n-text="worker.dashboard.worker_workspace">Worker Workspace</span>
+</div>
+<header class="worker-header">
+<div><h1 data-i18n-text="worker.guidance.title">Safety guidance</h1>
+<p>A specialist review checks the quality of controls, PPE, checklist evidence, and residual risk before final approval.</p></div>
+<a class="sp-btn sp-btn--secondary" data-i18n-text="worker.guidance.back" href="../dashboard/">Back to workspace</a>
+</header>
+<div class="guidance-layout">
+<article class="guidance-document" aria-labelledby="guidance-process-title">
+<header class="guidance-document__header">
+<span class="guidance-symbol" data-sp-icon="helmet" aria-hidden="true"></span>
+<div><h2 id="guidance-process-title">Safety Review in SafePermit</h2>
+<p>Each stage adds evidence to the same permit record while preserving role responsibility.</p></div>
+</header>
+<ol class="guidance-steps" role="list">
+<li><span class="guidance-step-number" aria-hidden="true">01</span><div><h3>Review hazards and scoring</h3><p>Check whether important hazards are missing and whether likelihood, severity, and risk scores are credible.</p></div></li>
+<li><span class="guidance-step-number" aria-hidden="true">02</span><div><h3>Verify controls and PPE</h3><p>Confirm controls are suitable for the work, including isolation or LOTO where required.</p></div></li>
+<li><span class="guidance-step-number" aria-hidden="true">03</span><div><h3>Check mandatory evidence</h3><p>Review the checklist, required confirmations, attachments when enabled, and the Supervisor decision.</p></div></li>
+<li><span class="guidance-step-number" aria-hidden="true">04</span><div><h3>Make a human safety decision</h3><p>Approve, reject, or return the permit for correction with a clear comment. AI can flag issues, but never decides.</p></div></li>
+</ol>
+</article>
+<aside class="guidance-responsibility" aria-labelledby="guidance-responsibility-title">
+<span class="guidance-symbol guidance-symbol--responsibility" data-sp-icon="approval" aria-hidden="true"></span>
+<h2 id="guidance-responsibility-title">Human-in-the-loop by design</h2>
+<p>The Safety Officer remains responsible for the safety decision. AI is limited to suggestion, explanation, flagging, and summarization.</p>
+<div class="guidance-actions">
+<a class="sp-btn sp-btn--primary" href="../create-permit/basic-info/"><span data-sp-icon="create" aria-hidden="true"></span><span data-i18n-text="worker.dashboard.create_new_permit">Create New Permit</span></a>
+<a class="sp-btn sp-btn--secondary" href="../permits/"><span data-sp-icon="permits" aria-hidden="true"></span><span data-i18n-text="worker.dashboard.my_permits">My Permits</span></a>
+</div>
+</aside>
+</div>
+</section></div><div class="worker-overlay" id="workerOverlay"></div></main>
+<div id="shared-footer"></div>
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/worker-updates.js?v=13.10.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../dashboard/dashboard.js"></script>
+</body></html>

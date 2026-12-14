@@ -1,0 +1,6324 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "safepermit-hazard-library-candidate",
+  "libraryVersion": "0.1.0-candidate",
+  "status": "UNVERIFIED_PLACEHOLDER",
+  "notes": "ENGINEERING CANDIDATE CONTENT - UNVERIFIED AND NOT APPROVED. The 65 candidate hazard names of the review package, with consequences and controls where a public page the engineering team had read states them. Each claim cites its source page and section and says whether the page frames it as a requirement or as guidance. The text was extracted and paraphrased by an automated reader (second-hand), so a reviewer must read every cited page. Sources are mostly US OSHA and UK HSE guidance: their applicability to this installation is for the reviewer to decide. No entry is reviewed, no entry is approved, nothing here may be used to plan, review or authorise real work, and none of it can reach an AI model (only APPROVED entries of an EXPERT_REVIEWED library can). Arabic wording of consequences and controls is not written yet.",
+  "categories": [
+    {
+      "key": "hot-work",
+      "name": {
+        "en": "Hot work",
+        "ar": "الأعمال الساخنة"
+      }
+    },
+    {
+      "key": "confined-space",
+      "name": {
+        "en": "Confined space",
+        "ar": "الأماكن المحصورة"
+      }
+    },
+    {
+      "key": "electrical",
+      "name": {
+        "en": "Electrical work",
+        "ar": "الأعمال الكهربائية"
+      }
+    },
+    {
+      "key": "work-at-height",
+      "name": {
+        "en": "Work at height",
+        "ar": "العمل على المرتفعات"
+      }
+    },
+    {
+      "key": "excavation",
+      "name": {
+        "en": "Excavation",
+        "ar": "الحفر"
+      }
+    },
+    {
+      "key": "lifting",
+      "name": {
+        "en": "Lifting operations",
+        "ar": "عمليات الرفع"
+      }
+    },
+    {
+      "key": "energy-isolation",
+      "name": {
+        "en": "Stored or unexpected energy (isolation, LOTO)",
+        "ar": "الطاقة المخزنة أو غير المتوقعة (العزل والقفل والوسم)"
+      }
+    },
+    {
+      "key": "simultaneous-operations",
+      "name": {
+        "en": "Simultaneous operations (SIMOPS)",
+        "ar": "العمليات المتزامنة"
+      }
+    },
+    {
+      "key": "hazardous-substances",
+      "name": {
+        "en": "Hazardous substances",
+        "ar": "المواد الخطرة"
+      }
+    },
+    {
+      "key": "machinery-safety",
+      "name": {
+        "en": "Equipment and machinery safety",
+        "ar": "سلامة المعدات والآلات"
+      }
+    },
+    {
+      "key": "general-maintenance",
+      "name": {
+        "en": "General maintenance",
+        "ar": "الصيانة العامة"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "HZ-PROP-HOT-P01",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[CANDIDATE] Ignition of flammable or combustible materials near the work",
+        "ar": "[مرشح] اشتعال مواد قابلة للاشتعال أو الاحتراق قرب العمل"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "hot"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-HOT-P02",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[CANDIDATE] Fire spread to adjacent areas through sparks or hot slag",
+        "ar": "[مرشح] امتداد الحريق إلى المناطق المجاورة عبر الشرر أو الخبث الساخن"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "hot"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-HOT-P03",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[CANDIDATE] Burns from hot surfaces, sparks or metal",
+        "ar": "[مرشح] حروق من الأسطح الساخنة أو الشرر أو المعدن"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Many of these hazards can be controlled through proper work practices (the page does not say which).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "PPE",
+          "text": {
+            "en": "Many of these hazards can be controlled with personal protective equipment (the page does not say which).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "hot"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Welding, Cutting, and Brazing - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/welding-cutting-brazing/hazards-solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Burns.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Eye damage, listed alongside burns.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Hazards and Solutions (introduction)",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-HOT-P04",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[CANDIDATE] Fumes and gases from welding or cutting",
+        "ar": "[مرشح] أبخرة وغازات ناتجة عن اللحام أو القطع"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Control equipment can include general ventilation, extraction such as local exhaust ventilation, and enclosure.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Control equipment",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "PPE",
+          "text": {
+            "en": "Where the air cannot be cleaned, refuges and respiratory protective equipment are listed as control options.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Control equipment",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Work practices are listed as a control for welding-related hazards, including fume exposure.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "hot"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Welding, Cutting, and Brazing - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/welding-cutting-brazing/hazards-solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Control measures to prevent or limit exposure to hazardous substances",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/control.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-08-22",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Exposure to metal fumes is listed as a health hazard of welding.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Ill health from exposure to substances hazardous to health is the harm the control measures aim to prevent.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Hazards and Solutions (introduction)",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-HOT-P05",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[CANDIDATE] Explosion or fire from residues in vessels or lines",
+        "ar": "[مرشح] انفجار أو حريق بسبب بقايا داخل أوعية أو خطوط"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "hot"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-HOT-P06",
+      "categoryKey": "hot-work",
+      "name": {
+        "en": "[CANDIDATE] Eye and skin damage from radiation or arc",
+        "ar": "[مرشح] ضرر للعين والجلد من الإشعاع أو القوس"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "PPE",
+          "text": {
+            "en": "Many of these hazards can be controlled with personal protective equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Proper work practices are listed as a control for these welding hazards.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "hot"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Welding, Cutting, and Brazing - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/welding-cutting-brazing/hazards-solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Eye damage.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Exposure to ultraviolet radiation is listed as a health hazard.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Hazards and Solutions (introduction)",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-CON-P01",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[CANDIDATE] Oxygen deficiency or enrichment",
+        "ar": "[مرشح] نقص الأكسجين أو زيادته"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Ventilate, or provide breathing apparatus, before entry if the oxygen is insufficient.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Test the atmosphere before entry and monitor it continually.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Do not let others enter until the space is confirmed safe.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Do not",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "cse"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working in confined spaces",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2026-01-12",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Confined Spaces - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/confined-spaces/hazards-solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Low oxygen stops people breathing properly; asphyxiation is a listed confined-space risk.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Oxygen-deficient atmospheres often cause confined-space deaths.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-CON-P02",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[CANDIDATE] Toxic gases or vapours",
+        "ar": "[مرشح] غازات أو أبخرة سامة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Avoid confined-space work wherever possible.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Assess the risks of the specific space and plan how each will be controlled.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Consider ventilating the space or removing harmful fumes from it.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "cse"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working in confined spaces",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2026-01-12",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Harmful fumes can cause loss of consciousness.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Would-be rescuers can also be overcome.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "crane example",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "crane example",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-CON-P03",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[CANDIDATE] Flammable atmosphere",
+        "ar": "[مرشح] وسط قابل للاشتعال"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Test the atmosphere before entry and monitor it continually.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Classify spaces with a potential serious atmospheric hazard as permit-required.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Hazards and Solutions (introduction)",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Avoid entry wherever possible; enter only when essential.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "cse"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working in confined spaces",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2026-01-12",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Confined Spaces - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/confined-spaces/hazards-solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Fire and explosion are listed confined-space risks.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Combustible atmospheres are said to often cause confined-space deaths.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-CON-P04",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[CANDIDATE] Engulfment or entrapment",
+        "ar": "[مرشح] الغمر أو الاحتجاز"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Establish whether valves can be locked shut where liquids or gases could flow in.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What you have to do",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Assess the risks of the specific space and plan how to control them.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What you have to do",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "cse"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Confined Spaces - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/confined-spaces",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Introduction to working in confined spaces",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2026-01-12",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Material with the potential to engulf an entrant is a characteristic of a permit-required space.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Converging walls or a downward-sloping floor can trap an entrant.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-CON-P05",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[CANDIDATE] Difficulty of rescue",
+        "ar": "[مرشح] صعوبة الإنقاذ"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "EMERGENCY",
+          "text": {
+            "en": "Have emergency arrangements, including how to extract an overcome worker.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Consider how you will know a worker has not been overcome by fumes.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you have to do",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Ensure the worker is trained in the work and in the use of emergency equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Do",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "cse"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working in confined spaces",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2026-01-12",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Relying only on the emergency services is stated as not enough for extraction.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Overcome workers may need to be extracted.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-CON-P06",
+      "categoryKey": "confined-space",
+      "name": {
+        "en": "[CANDIDATE] Heat stress, restricted movement or restricted communication",
+        "ar": "[مرشح] الإجهاد الحراري أو تقييد الحركة أو التواصل"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "cse"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Confined Spaces - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/confined-spaces",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Introduction to working in confined spaces",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2026-01-12",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Heat stress is listed as a hazard in permit-required spaces.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Spaces may be small and restrictive for the worker.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ELE-P01",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[CANDIDATE] Electric shock from contact with live parts",
+        "ar": "[مرشح] صعقة كهربائية من ملامسة أجزاء حية"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Electrical equipment, cables, plugs and fittings must be robust and adequately protected for the working environment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Actions you must take",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Consider a residual current device between the supply and the equipment, especially outdoors or in wet or confined places.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Checklist of points to remember",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Examples of solutions include insulation, guarding, grounding and electrical protective devices.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Possible Solutions",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Stop using equipment that appears faulty and have it checked by a competent person.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Checklist of points to remember",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to electrical safety",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/electricity/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2025-04-16",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Electrical - Possible Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/electrical/solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Electricity can kill or seriously injure; contact with live parts causes shock and burns.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "The main electrical hazards",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A shock can cause a fall from ladders or scaffolds.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "The main electrical hazards",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "The main electrical hazards",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ELE-P02",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[CANDIDATE] Arc flash or arc blast",
+        "ar": "[مرشح] وميض أو انفجار القوس الكهربائي"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Work counts as de-energised only if every lockout/tagout step is completed; otherwise treat the parts as energised.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Did you know",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "PPE",
+          "text": {
+            "en": "Low voltage is not low risk; use appropriate arc-rated clothing and protective equipment even for low-voltage work.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Did you know",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "PPE",
+          "text": {
+            "en": "Meltable or flammable undergarments are prohibited; arc-rated outer layers must be worn correctly.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Did you know",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to electrical safety",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/electricity/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2025-04-16",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Electrical - Electric-Arc Flash Hazards",
+          "reference": null,
+          "url": "https://www.osha.gov/electrical/flash-hazards",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Burn injury from exposure to arcing.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "The main electrical hazards",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "An arc blast is an electrical explosion with extreme heat, pressure, deafening noise and superheated shrapnel.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "body text",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "The main electrical hazards",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "body text",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ELE-P03",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[CANDIDATE] Unexpected energisation or back-feed",
+        "ar": "[مرشح] إعادة التغذية غير المتوقعة أو التغذية العكسية"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Proper lockout/tagout practices and procedures safeguard workers from hazardous energy releases.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Switch off and unplug appliances before cleaning or adjusting them.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Checklist of points to remember",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "EMERGENCY",
+          "text": {
+            "en": "Machinery must have an accessible switch or isolator to cut off power quickly in an emergency.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Actions you must take",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Introduction to electrical safety",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/electricity/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2025-04-16",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Equipment being serviced can start or release energy unexpectedly, which can cause serious injury or death.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What is hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "An incorrectly refitted plug left a cabinet's metalwork at mains voltage and a worker was electrocuted.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "example",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What is hazardous energy?",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "example",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ELE-P04",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[CANDIDATE] Stored electrical energy",
+        "ar": "[مرشح] طاقة كهربائية مخزنة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-ELE-P05",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[CANDIDATE] Fire caused by an electrical fault",
+        "ar": "[مرشح] حريق ناتج عن عطل كهربائي"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Fuses, circuit-breakers and other devices must be correctly rated for the circuit they protect.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Actions you must take",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Isolators and fuse-box cases should be kept closed and, if possible, locked.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Actions you must take",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Do not overload socket outlets; unfused adaptors can cause fires.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Checklist of points to remember",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Remove equipment from use if it shows burn marks or stains, which suggest overheating.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to electrical safety",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/electricity/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2025-04-16",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Electrical - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/electrical",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Fire can start from faulty electrical equipment or installations.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "The main electrical hazards",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Fires are among the dangers the electrical safety standards are designed to protect against.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "The main electrical hazards",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "Overview",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ELE-P06",
+      "categoryKey": "electrical",
+      "name": {
+        "en": "[CANDIDATE] Damaged equipment or defective safety devices",
+        "ar": "[مرشح] معدات تالفة أو أجهزة أمان معطلة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Electrical equipment and installations must be maintained to prevent danger, so far as reasonably practicable.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Maintenance",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Users should check equipment each time they use it and remove it at once if the plug is damaged, the cable is taped or wires are visible.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Repairs should only be carried out by a competent person.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Consider formal inspection or testing by a competent person, and the intervals at which it should be done.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "elec"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to electrical safety",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/electricity/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2025-04-16",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Incorrectly wiring a plug can cause fatal accidents or fires.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "introduction",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A worker was electrocuted after a plug was wrongly refitted, leaving cabinet metalwork live at mains voltage.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "example",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "introduction",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "example",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-WOR-P01",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[CANDIDATE] Fall of a person from height",
+        "ar": "[مرشح] سقوط شخص من ارتفاع"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Avoid work at height where reasonably practicable; do as much work as possible from ground level.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Assessing and controlling the risks",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where avoidance is not possible, prevent falls with collective measures such as guardrails, scissor lifts or tower scaffolds.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Collective protection",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where a fall risk remains, minimise the fall distance and its consequences, for example with safety nets or soft-landing air bags near the work level.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Can you minimise the distance and/or consequences of a fall?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "PPE",
+          "text": {
+            "en": "Use personal protection, such as a correctly fitted harness with an energy-absorbing lanyard to a suitable anchor point.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Personal protection",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Ensure the work is properly planned, supervised and carried out by competent people with the right equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What you have to do",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "wah"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Fall Protection - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/fall-protection",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Introduction to working at height safely",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2021-03-01",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Work at height: step-by-step guide",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-10-29",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Falls are among the most common causes of serious work-related injuries and deaths.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Work at height is described as one of the biggest causes of fatalities and major injuries.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Introduction",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Overview",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "Introduction",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-WOR-P02",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[CANDIDATE] Fall through a fragile surface",
+        "ar": "[مرشح] السقوط عبر سطح هش"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Take precautions when working on or near fragile surfaces (the page does not specify which).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What to do and not do when working at height",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where possible, use an existing safe workplace, for example a non-fragile roof with a permanent perimeter guardrail.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Can you prevent a fall from occurring?",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Assess the risk first, considering the height, the duration and the condition of the surface being worked on.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Assessing and controlling the risks",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "wah"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working at height safely",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2021-03-01",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Work at height: step-by-step guide",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-10-29",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "A fall through a fragile surface is named as a common case of work-at-height injury.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Introduction",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A fall through a fragile roof is given as an example of a fall from height.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Introduction",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Introduction",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-WOR-P03",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[CANDIDATE] Falling objects",
+        "ar": "[مرشح] سقوط الأجسام"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Provide protection from falling objects when working at height (the page does not specify the method).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What to do and not do when working at height",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "wah"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working at height safely",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2021-03-01",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What to do and not do when working at height",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-WOR-P04",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[CANDIDATE] Failure of access equipment (ladder, platform, scaffold)",
+        "ar": "[مرشح] تعطل معدات الوصول (سلم أو منصة أو سقالة)"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Ensure equipment is suitable, stable and strong enough for the job, and is maintained and checked regularly.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What to do and not do when working at height",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Secure ladders (the example uses an eyebolt and ratchet strap) and attach a flexible safety line to the secured ladder.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Example: Preventing falls from ladders",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Do not overload or overreach on ladders; check the ladder's label for load information.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What to do and not do when working at height",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Use ladders only for light work of short duration, a maximum of 30 minutes at a time.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What to do and not do when working at height",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "wah"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Introduction to working at height safely",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2021-03-01",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "A fall from a ladder is named as a common case of work-at-height injury.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Introduction",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The page's ladder example implies that an unsecured ladder can slip in use.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Example",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Introduction",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "Example",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-WOR-P05",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[CANDIDATE] Weather effects such as wind and rain",
+        "ar": "[مرشح] تأثير الطقس مثل الرياح والمطر"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "wah"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-WOR-P06",
+      "categoryKey": "work-at-height",
+      "name": {
+        "en": "[CANDIDATE] Work close to edges or openings",
+        "ar": "[مرشح] العمل قرب الحواف أو الفتحات"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Guard every floor hole a worker could walk into, using a railing and toe-board or a floor-hole cover.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to reduce falls?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Provide a guard rail and toe-board around every elevated open-sided platform, floor or runway.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to reduce falls?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where possible, use an existing safe workplace, such as a flat roof with edge protection or a guarded mezzanine.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Can you prevent a fall from occurring?",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "PPE",
+          "text": {
+            "en": "Safety harness and line, safety nets, stair railings and hand rails are other fall protection that may be required on certain jobs.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to reduce falls?",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "wah"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Fall Protection - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/fall-protection",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Work at height: step-by-step guide",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-10-29",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Employers must prevent workers falling off overhead platforms, elevated work stations, or into floor and wall holes.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Overview",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-EXC-P01",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[CANDIDATE] Collapse of excavation sides",
+        "ar": "[مرشح] انهيار جوانب الحفر"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Slope, shore or shield trench walls to prevent cave-ins.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Overview",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "A competent person must inspect the supports at the start of each shift and at specified times.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What you need to do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "A competent person must evaluate the soil and select the protective systems.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Ensure trenches have cave-in protection",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Decide the temporary support before digging and have the equipment on site.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Collapse of excavations",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "exc"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Trenching and Excavation - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/trenching-excavation",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Excavations",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2022-02-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "eTool: Construction - Trenching and Excavation",
+          "reference": null,
+          "url": "https://www.osha.gov/etools/construction/trenching",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Trench collapses are described as posing the greatest risk to workers' lives.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A collapsing excavation can bury or injure the people working in it.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Overview",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-EXC-P02",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[CANDIDATE] Contact with buried services",
+        "ar": "[مرشح] ملامسة خدمات مدفونة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Identify and prevent the risks from underground services before excavation starts.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Underground and overhead services",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Obtain service plans; where none exist, work as though services are present.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Using cable plans",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Locate, identify and clearly mark underground cables before work, and use locators frequently.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Cable locating devices",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Excavate alongside, not directly above, the service, and use insulated tools near cables.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Safe digging practices",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "exc"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Electricity - underground cables",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/underground.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2024-10-30",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Excavations",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2022-02-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Damaged electrical cables can cause arcing, explosion and severe burns.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Ignited escaping gas can cause fire, explosion and serious injury.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-EXC-P03",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[CANDIDATE] Fall of people or vehicles into the excavation",
+        "ar": "[مرشح] سقوط أشخاص أو مركبات في الحفرة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Protect excavation edges with substantial barriers where people could fall in.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Falling into excavations",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Use guard rails and toe boards beside the supported side, or rail assemblies fixed to the trench box.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Falling into excavations",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Use trench-box extensions, or sheets longer than the trench depth.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Falling into excavations",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "exc"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Excavations",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2022-02-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "People or plant falling into excavations is listed as a risk.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-EXC-P04",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[CANDIDATE] Hazardous atmosphere in the excavation",
+        "ar": "[مرشح] وسط خطر داخل الحفرة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Test for low oxygen, hazardous fumes and toxic gases where these are likely.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Look for standing water and test for atmospheric hazards",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Ensure adequate ventilation or respiratory protection when necessary.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Look for standing water and test for atmospheric hazards",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Duct petrol or diesel engine fumes safely away, or provide forced ventilation.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Other aspects of excavation safety",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "exc"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "eTool: Construction - Trenching and Excavation",
+          "reference": null,
+          "url": "https://www.osha.gov/etools/construction/trenching",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Excavations",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2022-02-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Workers may suffocate, inhale toxic gas, or be burned or engulfed by fire.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Exhaust gases from engine-driven equipment can collect in an excavation.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-EXC-P05",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[CANDIDATE] Water ingress or flooding",
+        "ar": "[مرشح] تسرب المياه أو الفيضان"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Design the supports to control groundwater entry, including the extra water loading.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Inflow of ground and surface water",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Channel water to sumps and pump it out.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Inflow of ground and surface water",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Consider alternative dewatering, such as ground freezing or grout injection.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Inflow of ground and surface water",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "exc"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "eTool: Construction - Trenching and Excavation",
+          "reference": null,
+          "url": "https://www.osha.gov/etools/construction/trenching",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Excavations",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2022-02-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Workers may drown in standing water in an excavation.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Pumping from sumps can affect the stability of the excavation.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-EXC-P06",
+      "categoryKey": "excavation",
+      "name": {
+        "en": "[CANDIDATE] Vehicle or plant movement near the excavation",
+        "ar": "[مرشح] حركة مركبات أو معدات قرب الحفرة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Do not park plant and vehicles close to the sides of an excavation.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Falling or dislodging material",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Keep spoil and equipment at least two feet back from the edge, or haul the spoil away.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Keep materials away from the edge of the trench",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Use trench boxes that extend above the top of the trench to stop spoil and equipment falling in.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Keep materials away from the edge of the trench",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "exc"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Excavations",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "dated 2022-02-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "eTool: Construction - Trenching and Excavation",
+          "reference": null,
+          "url": "https://www.osha.gov/etools/construction/trenching",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Plant and vehicles parked near the sides make a collapse more likely.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Spoil or equipment can roll back onto workers.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-LIF-P01",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[CANDIDATE] Dropped or swinging load",
+        "ar": "[مرشح] سقوط الحمل أو تأرجحه"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-LIF-P02",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[CANDIDATE] Overload or failure of lifting equipment or accessories",
+        "ar": "[مرشح] تحميل زائد أو تعطل معدة الرفع أو ملحقاتها"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Inspect and maintain overhead cranes and hoists (a linked fact sheet covers this; its content was not read).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Crane, Hoist and Monorail Alliance",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Inspect hoist wire rope to decide whether it is damaged and should be replaced (a linked fact sheet description).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Crane, Hoist and Monorail Alliance",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Carry out a pre-operational equipment check of cranes and hoists (a linked tip sheet description).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Crane, Hoist and Monorail Alliance",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Crane, Derrick and Hoist Safety - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/cranes-derricks/hazards",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "A crane can become unbalanced while a load is being lifted.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A crane can collapse under the weight of an excessive load.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Hazards and Solutions",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-LIF-P03",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[CANDIDATE] Contact with overhead power lines or structures",
+        "ar": "[مرشح] التلامس مع خطوط كهرباء علوية أو منشآت"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Comply with the requirements for crane operation around power lines; a linked flowchart is offered (the requirements themselves were not read).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Altec Alliance",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Comply with the requirements for crane assembly and disassembly around power lines; a linked flowchart is offered (the requirements themselves were not read).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Altec Alliance",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Crane, Derrick and Hoist Safety - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/cranes-derricks/hazards",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "OSHA and the Altec Alliance",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-LIF-P04",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[CANDIDATE] Unstable ground or equipment instability",
+        "ar": "[مرشح] عدم ثبات الأرض أو المعدة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Crane, Derrick and Hoist Safety - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/cranes-derricks/hazards",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "A crane can become unbalanced while a load is lifted.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazards and Solutions",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Hazards and Solutions",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-LIF-P05",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[CANDIDATE] People in the lifting zone",
+        "ar": "[مرشح] وجود أشخاص في منطقة الرفع"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-LIF-P06",
+      "categoryKey": "lifting",
+      "name": {
+        "en": "[CANDIDATE] Poor communication between operator and signaller",
+        "ar": "[مرشح] ضعف التواصل بين المشغل والمشير"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Use standard hand signals between the cab operator and the floor person (a linked tip sheet describes nine signals).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Crane, Hoist and Monorail Alliance",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Consider radio controls, which a linked fact sheet says can improve safety and productivity with overhead cranes.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "OSHA and the Crane, Hoist and Monorail Alliance",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Crane, Derrick and Hoist Safety - Hazards and Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/cranes-derricks/hazards",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "OSHA and the Crane, Hoist and Monorail Alliance",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ENE-P01",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[CANDIDATE] Unexpected start-up of machinery",
+        "ar": "[مرشح] تشغيل مفاجئ للآلات"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Proper lockout/tagout practices and procedures safeguard workers from hazardous energy releases.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "The lockout/tagout standard sets the employer's responsibility to protect workers from hazardous energy.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Each worker must be trained in the energy control programme, and retrained to maintain proficiency.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Instruct all employees in the area not to restart or re-energise equipment that is locked or tagged out.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "During servicing, an unexpected start-up or a release of stored energy can cause serious injury or death.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What is hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Injuries listed include electrocution, burns, crushing, cutting, amputation and fractures.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What is hazardous energy?",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ENE-P02",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[CANDIDATE] Stored mechanical energy (springs, gravity, pressure)",
+        "ar": "[مرشح] طاقة ميكانيكية مخزنة (نوابض أو جاذبية أو ضغط)"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "The lockout/tagout standard outlines measures for controlling different types of hazardous energy.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Each worker must be trained in the energy control programme, and retrained to maintain proficiency.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "A jammed conveyor released suddenly and crushed a worker clearing the jam.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Injuries include crushing, cutting, amputating and fracturing body parts.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ENE-P03",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[CANDIDATE] Release of hydraulic or pneumatic energy",
+        "ar": "[مرشح] تحرر الطاقة الهيدروليكية أو الهوائية"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "The lockout/tagout standard outlines measures for controlling different types of hazardous energy.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Each worker must be trained in the energy control programme, and retrained to maintain proficiency.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Hydraulic and pneumatic energy in machines can be hazardous; an unexpected release of stored energy can cause serious injury or death.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What is hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Injuries include crushing and amputation.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What is hazardous energy?",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ENE-P04",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[CANDIDATE] Hazardous substances released from lines",
+        "ar": "[مرشح] تسرب مواد خطرة من الخطوط"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-ENE-P05",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[CANDIDATE] Thermal energy (hot or cold)",
+        "ar": "[مرشح] طاقة حرارية (ساخنة أو باردة)"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ELIMINATE",
+          "text": {
+            "en": "Proper lockout/tagout practices and procedures safeguard workers from hazardous energy releases.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Authorised employees must be trained to recognise hazardous energy sources and the means of isolating them.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Burns are among the injuries from uncontrolled hazardous energy.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A steam valve turned on automatically and burned workers repairing a downstream connection.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "example",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "example",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-ENE-P06",
+      "categoryKey": "energy-isolation",
+      "name": {
+        "en": "[CANDIDATE] Incomplete or defeated isolation",
+        "ar": "[مرشح] عزل ناقص أو متجاوَز"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "All lockout/tagout steps must be followed, or the work does not qualify as de-energised.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Did you know",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Instruct all employees in the area not to restart or re-energise equipment that is locked or tagged out.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "EMERGENCY",
+          "text": {
+            "en": "Machinery must have an accessible switch or isolator to cut off power quickly in an emergency.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Actions you must take",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Retrain all employees to maintain proficiency or to introduce new or changed control methods.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Electrical - Electric-Arc Flash Hazards",
+          "reference": null,
+          "url": "https://www.osha.gov/electrical/flash-hazards",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Introduction to electrical safety",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/electricity/introduction.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2025-04-16",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Failing to control hazardous energy during maintenance can be serious or fatal.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-SIM-P01",
+      "categoryKey": "simultaneous-operations",
+      "name": {
+        "en": "[CANDIDATE] Activities interfering in the same or an adjacent area",
+        "ar": "[مرشح] تداخل الأنشطة في المنطقة نفسها أو المجاورة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Consider others working nearby, not only the maintenance staff, and take precautions for them.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Safe working areas",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Set up signs and barriers and position people at key points to keep others out.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Safe working areas",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Schedule maintenance to minimise the risk to other workers and to the maintenance person.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Dos and don'ts of plant and equipment maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "SUBSTITUTE",
+          "text": {
+            "en": "Where possible, do maintenance before start-up or during shutdown to avoid coordinating with production.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Before you start maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "A controlling employer must exercise reasonable care to prevent and detect violations on site; how often depends on the scale and pace of the work and the other employer's record.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "The Controlling Employer",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Multi-Employer Citation Policy",
+          "reference": null,
+          "url": "https://www.osha.gov/enforcement/directives/cpl-02-00-124",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": "effective 1999-12-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance); an enforcement policy, not a statute. Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Maintenance can expose the people doing it, and others nearby, to a range of risks.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Maintenance of work equipment (introduction)",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Unsafe maintenance has caused many fatalities and serious injuries.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Why maintenance of plant and equipment is important",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Maintenance of work equipment (introduction)",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "Why maintenance of plant and equipment is important",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-SIM-P02",
+      "categoryKey": "simultaneous-operations",
+      "name": {
+        "en": "[CANDIDATE] Ignition sources near flammable work",
+        "ar": "[مرشح] مصادر اشتعال قرب عمل قابل للاشتعال"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Safely clean out vessels containing flammable materials and check them before any hot work; specialist help may be needed.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Other factors you need to consider",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Make sure flammable, explosive and toxic materials are dealt with properly during maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Dos and don'ts of plant and equipment maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "A formal system of work, such as a permit to work, is required in some cases for high-risk maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "High-risk equipment",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Explosions can follow if vessels that held flammable solids, liquids, gases or dusts are not cleaned and checked before hot work.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Other factors you need to consider",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Other factors you need to consider",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-SIM-P03",
+      "categoryKey": "simultaneous-operations",
+      "name": {
+        "en": "[CANDIDATE] Overhead work above people",
+        "ar": "[مرشح] عمل علوي فوق أشخاص"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-SIM-P04",
+      "categoryKey": "simultaneous-operations",
+      "name": {
+        "en": "[CANDIDATE] Communication gaps between crews or contractors",
+        "ar": "[مرشح] فجوات التواصل بين الفرق أو المقاولين"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Plan the work and communicate clear instructions and information before maintenance starts.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Actions you must take to reduce risk",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Produce a safe system of work before starting, ideally using the manufacturer's maintenance instructions.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Before you start maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "An employer exposed to a hazard it cannot fix should ask the employer who created or controls it to correct it, inform its own employees and take reasonable alternative protection.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "The Exposing Employer",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Multi-Employer Citation Policy",
+          "reference": null,
+          "url": "https://www.osha.gov/enforcement/directives/cpl-02-00-124",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": "effective 1999-12-10",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance); an enforcement policy, not a statute. Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Failing to plan and give clear instructions before maintenance can cause confusion and accidents.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Actions you must take to reduce risk",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "The problem is greater when maintenance runs alongside production or involves contractors unfamiliar with the site.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Actions you must take to reduce risk",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Actions you must take to reduce risk",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-SIM-P05",
+      "categoryKey": "simultaneous-operations",
+      "name": {
+        "en": "[CANDIDATE] Shared isolations or conflicting permits",
+        "ar": "[مرشح] عزل مشترك أو تصاريح متعارضة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-HAZ-P01",
+      "categoryKey": "hazardous-substances",
+      "name": {
+        "en": "[CANDIDATE] Inhalation of hazardous vapours, gases, dusts or fumes",
+        "ar": "[مرشح] استنشاق أبخرة أو غازات أو غبار أو دخان خطر"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Control equipment can include general ventilation, extraction such as local exhaust ventilation, and enclosure.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Control equipment",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "PPE",
+          "text": {
+            "en": "Where the air cannot be cleaned, refuges and respiratory protective equipment are listed as control options.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Control equipment",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Operating procedures, supervision and training are listed as ways of reducing exposure.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Ways of working",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Control measures should be tested regularly, with examination and test records kept for at least five years.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Ways of working",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control measures to prevent or limit exposure to hazardous substances",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/control.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-08-22",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Ill health from exposure to substances hazardous to health.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": null,
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": null,
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-HAZ-P02",
+      "categoryKey": "hazardous-substances",
+      "name": {
+        "en": "[CANDIDATE] Skin or eye contact with corrosive or toxic substances",
+        "ar": "[مرشح] ملامسة الجلد أو العين لمواد أكالة أو سامة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "PPE",
+          "text": {
+            "en": "Workers are told to wear any protective equipment that is necessary.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Worker behaviour",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "EMERGENCY",
+          "text": {
+            "en": "Spillage capture, decontamination and clean-up procedures are listed as control equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Control equipment",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Safety data sheets give handling, storage and emergency-measure information for chemicals.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Chemical safety data sheets",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control measures to prevent or limit exposure to hazardous substances",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/control.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-08-22",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Chemical safety data sheets",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/datasheets.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-08-22",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Worker behaviour",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S1",
+          "section": "Control equipment",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "Chemical safety data sheets",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-HAZ-P03",
+      "categoryKey": "hazardous-substances",
+      "name": {
+        "en": "[CANDIDATE] Fire or explosion from flammable substances",
+        "ar": "[مرشح] حريق أو انفجار من مواد قابلة للاشتعال"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-HAZ-P04",
+      "categoryKey": "hazardous-substances",
+      "name": {
+        "en": "[CANDIDATE] Incompatible substances reacting when mixed",
+        "ar": "[مرشح] تفاعل مواد غير متوافقة عند خلطها"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-HAZ-P05",
+      "categoryKey": "hazardous-substances",
+      "name": {
+        "en": "[CANDIDATE] Spills and uncontrolled release",
+        "ar": "[مرشح] انسكاب وتسرب غير مضبوط"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Spillage capture is listed as control equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Control equipment",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "EMERGENCY",
+          "text": {
+            "en": "Plan for emergencies with the right equipment, including protective equipment and decontamination products.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Emergencies - be prepared (introduction list)",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "EMERGENCY",
+          "text": {
+            "en": "Have the right people trained to take action in an emergency.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Emergencies - be prepared (introduction list)",
+              "statedAs": "not stated"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Emergency procedures are listed under ways of working.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Ways of working",
+              "statedAs": "not stated"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Emergencies - be prepared",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/emergencies.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-07-03",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Control measures to prevent or limit exposure to hazardous substances",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/control.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-08-22",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Accidents or emergencies such as a spill are the example the page gives.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Emergencies - be prepared (introduction)",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Emergencies - be prepared (introduction)",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-HAZ-P06",
+      "categoryKey": "hazardous-substances",
+      "name": {
+        "en": "[CANDIDATE] Unlabelled or unidentified substances, or missing safety information",
+        "ar": "[مرشح] مواد بلا ملصقات أو غير معروفة أو غياب معلومات السلامة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Employers with hazardous chemicals must have labels and safety data sheets for exposed workers.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazard Communication Standard",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Employers must train workers to handle hazardous chemicals appropriately.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazard Communication Standard",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Suppliers must provide an up-to-date safety data sheet for a substance dangerous for supply.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Chemical safety data sheets",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "A safety data sheet is not a risk assessment; users should use it to make their own assessment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Caution",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Hazard Communication - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/hazcom",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Chemical safety data sheets",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/coshh/basics/datasheets.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "page footer 2025-08-22",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Workers cannot understand the identity and hazards of the chemicals they handle (the stated reason for hazard communication).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Hazard Communication Standard",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Hazard Communication Standard",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-MAC-P01",
+      "categoryKey": "machinery-safety",
+      "name": {
+        "en": "[CANDIDATE] Entanglement or drawing-in by moving parts",
+        "ar": "[مرشح] التفاف أو سحب بواسطة الأجزاء المتحركة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Take effective measures to prevent access to the dangerous parts of machinery, normally by fixed guarding.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where routine access is needed, use interlocked guards, sometimes with guard locking, to stop dangerous movement before a person can reach the danger zone.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where a guard is not possible, protect the dangerous part as far as possible and use a safe system of work.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Machine Guarding - Possible Solutions",
+          "reference": null,
+          "url": "https://www.osha.gov/machine-guarding/solutions",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Machine Guarding - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/machine-guarding",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Provision and Use of Work Equipment Regulations 1998 - overview",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-21",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Hair entangled around inadequately guarded rotating shafts has caused scalping (a reference description).",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "reference description",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Moving machine parts cause severe injuries such as crushed fingers or hands and amputations.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "reference description",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "Overview",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-MAC-P02",
+      "categoryKey": "machinery-safety",
+      "name": {
+        "en": "[CANDIDATE] Crushing or trapping between moving and fixed parts",
+        "ar": "[مرشح] السحق أو الاحتجاز بين أجزاء متحركة وثابتة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Support parts of plant that could fall, such as the blades of down-stroking bale cutters and guillotines, with blocks.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Other factors you need to consider",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Use temporary guarding and slow-speed hold-to-run control devices where hazards cannot be avoided during maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Significant hazards during maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Release stored energy, such as compressed air or hydraulic pressure, that could make the machine move or cycle.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Other factors you need to consider",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Use a safe system of work with supervision and monitoring during maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Significant hazards during maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "PPE",
+          "text": {
+            "en": "Use protective equipment as one of the measures where significant maintenance hazards remain.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Significant hazards during maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Machine Guarding - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/machine-guarding",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Moving machine parts can crush fingers or hands.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A worker was crushed when a jammed conveyor suddenly released while he was clearing the jam.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Overview",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-MAC-P03",
+      "categoryKey": "machinery-safety",
+      "name": {
+        "en": "[CANDIDATE] Cutting, shearing or ejected parts",
+        "ar": "[مرشح] القطع أو القص أو قذف الأجزاء"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Take measures to prevent or control the risks from parts or substances falling or being ejected, and from equipment rupturing or disintegrating.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Support the blades of down-stroking bale cutters and guillotines with blocks during maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Other factors you need to consider",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "PPE",
+          "text": {
+            "en": "Use protective equipment as part of the protective measures during maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Significant hazards during maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Provision and Use of Work Equipment Regulations 1998 - overview",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-21",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Uncontrolled hazardous energy can cut, lacerate or amputate body parts.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "People are at risk from parts and substances falling or being ejected from work equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What you must do",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "What you must do",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-MAC-P04",
+      "categoryKey": "machinery-safety",
+      "name": {
+        "en": "[CANDIDATE] Missing, removed or defeated guards and interlocks",
+        "ar": "[مرشح] حواجز حماية أو أقفال أمان غائبة أو مزالة أو معطلة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Provide fixed guarding of dangerous parts; use interlocked guards where routine access is needed.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Any machine part, function or process that may cause injury must be safeguarded.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Overview (introduction)",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Keep guarding in place during maintenance, or use temporary guarding.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "How you can maintain equipment safely; Significant hazards during maintenance",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "For power presses working on cold metal, a competent person inspects and tests guards and protection devices at frequent intervals and keeps records.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "What you must do (power presses)",
+              "statedAs": "requirement"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Machine Guarding - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/machine-guarding",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Provision and Use of Work Equipment Regulations 1998 - overview",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-21",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "A hoist started unexpectedly and crushed a worker's head and neck; the isolation of the interlocked gates could be bypassed.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "Poor training and work practices",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Unguarded machine parts cause severe injuries, including crushed fingers and amputations.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Overview",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "Poor training and work practices",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "Overview",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-MAC-P05",
+      "categoryKey": "machinery-safety",
+      "name": {
+        "en": "[CANDIDATE] Unexpected movement or start-up during maintenance or clearing jams",
+        "ar": "[مرشح] حركة أو تشغيل مفاجئ أثناء الصيانة أو إزالة الانحشار"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Where appropriate, provide suitable means of isolating equipment from all power sources, including gravitational energy.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ENGINEERING",
+          "text": {
+            "en": "Lock off machines and isolating valves where power could be switched back on, and release stored energy first.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Safe isolation; Other factors you need to consider",
+              "statedAs": "guidance"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Use a lockout/tagout programme with energy control procedures, and train workers so they do not restart locked or tagged-out equipment.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Train the workers who service equipment to recognise energy sources and the methods of isolation and control.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What can be done to control hazardous energy?",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C5",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "For high-risk maintenance, use a formal system of work such as a permit to work where required; positive disconnection and locking off may be needed.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "High-risk equipment",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Provision and Use of Work Equipment Regulations 1998 - overview",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-21",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Serious injury or death can result during servicing when an unexpected start-up or a release of stored energy occurs.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What is hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A hoist started unexpectedly during maintenance and crushed a worker.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "Poor training and work practices",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What is hazardous energy?",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "Poor training and work practices",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-MAC-P06",
+      "categoryKey": "machinery-safety",
+      "name": {
+        "en": "[CANDIDATE] Noise, vibration or hot surfaces from equipment",
+        "ar": "[مرشح] ضوضاء أو اهتزاز أو أسطح ساخنة من المعدات"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [
+        {
+          "id": "C1",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Manage the risks from very hot or cold equipment or material so that they do not cause injury.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you must do",
+              "statedAs": "requirement"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "kind": "ADMINISTRATIVE",
+          "text": {
+            "en": "Allow components that operate at high temperatures time to cool before maintenance.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S3",
+              "section": "Other factors you need to consider",
+              "statedAs": "guidance"
+            }
+          ]
+        }
+      ],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Provision and Use of Work Equipment Regulations 1998 - overview",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-21",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S2",
+          "title": "Control of Hazardous Energy (Lockout/Tagout) - Overview",
+          "reference": null,
+          "url": "https://www.osha.gov/control-hazardous-energy",
+          "issuer": "OSHA (US Department of Labor)",
+          "edition": null,
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        },
+        {
+          "id": "S3",
+          "title": "Maintenance of work equipment",
+          "reference": null,
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm",
+          "issuer": "Health and Safety Executive (UK)",
+          "edition": "updated 2024-11-19",
+          "accessedAt": "2026-11-07T00:00:00Z",
+          "applicability": "United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.",
+          "verificationNote": null
+        }
+      ],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE",
+      "consequences": [
+        {
+          "text": {
+            "en": "Very hot or cold equipment, or the material it processes, can injure.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S1",
+              "section": "What you must do",
+              "statedAs": null
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A steam valve was turned on while a downstream connection was being repaired, burning workers.",
+            "ar": ""
+          },
+          "citations": [
+            {
+              "sourceId": "S2",
+              "section": "What are the harmful effects of hazardous energy?",
+              "statedAs": null
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "sourceId": "S1",
+          "section": "What you must do",
+          "statedAs": null
+        },
+        {
+          "sourceId": "S2",
+          "section": "What are the harmful effects of hazardous energy?",
+          "statedAs": null
+        }
+      ]
+    },
+    {
+      "id": "HZ-PROP-GEN-P01",
+      "categoryKey": "general-maintenance",
+      "name": {
+        "en": "[CANDIDATE] Manual handling injuries",
+        "ar": "[مرشح] إصابات المناولة اليدوية"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-GEN-P02",
+      "categoryKey": "general-maintenance",
+      "name": {
+        "en": "[CANDIDATE] Slips, trips and falls on the same level",
+        "ar": "[مرشح] الانزلاق والتعثر والسقوط على المستوى نفسه"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-GEN-P03",
+      "categoryKey": "general-maintenance",
+      "name": {
+        "en": "[CANDIDATE] Hazardous substances",
+        "ar": "[مرشح] مواد خطرة"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-GEN-P04",
+      "categoryKey": "general-maintenance",
+      "name": {
+        "en": "[CANDIDATE] Noise and vibration",
+        "ar": "[مرشح] الضوضاء والاهتزاز"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-GEN-P05",
+      "categoryKey": "general-maintenance",
+      "name": {
+        "en": "[CANDIDATE] Inadequate tools or competence",
+        "ar": "[مرشح] أدوات أو كفاءة غير كافية"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "id": "HZ-PROP-GEN-P06",
+      "categoryKey": "general-maintenance",
+      "name": {
+        "en": "[CANDIDATE] Emergency access and communication",
+        "ar": "[مرشح] الوصول للطوارئ والتواصل"
+      },
+      "description": {
+        "en": "",
+        "ar": ""
+      },
+      "controls": [],
+      "permitTypes": [
+        "gen"
+      ],
+      "workTags": [],
+      "sources": [],
+      "version": 1,
+      "reviewStatus": "DRAFT",
+      "active": true,
+      "unverified": true,
+      "origin": "ENGINEERING_CANDIDATE"
+    }
+  ]
+}

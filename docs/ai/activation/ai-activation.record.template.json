@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "recordId": null,
+  "decision": "TEMPLATE",
+  "provider": null,
+  "model": null,
+  "promptSha256": null,
+  "approvedBy": [],
+  "approvedAt": null,
+  "scope": null,
+  "signatures": [],
+  "evidence": {
+    "library": { "path": null, "sha256": null },
+    "gates": { "path": null, "sha256": null },
+    "holdoutDataset": { "path": null, "sha256": null },
+    "benchmarkReport": { "path": null, "sha256": null }
+  }
+}

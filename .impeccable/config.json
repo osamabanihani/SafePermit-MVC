@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/admin/ptw-readiness/index.html"
+        ],
+        "createdAt": "2026-11-08T19:48:31.481Z",
+        "reason": "Intentional inherited page loader requested by the user: dots indicate actual pending page resources and dismiss on readiness; not an operational live-status indicator."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/worker/permit-details/index.html"
+        ],
+        "createdAt": "2026-11-08T21:57:46.480Z",
+        "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/supervisor/permit-details/index.html"
+        ],
+        "createdAt": "2026-11-08T21:57:46.522Z",
+        "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/supervisor/review-permit/index.html"
+        ],
+        "createdAt": "2026-11-08T21:57:46.558Z",
+        "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/safety/permit-details/index.html"
+        ],
+        "createdAt": "2026-11-08T21:57:46.600Z",
+        "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/safety/review-permit/index.html"
+        ],
+        "createdAt": "2026-11-08T21:57:46.640Z",
+        "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/admin/review-permit/index.html"
+        ],
+        "createdAt": "2026-11-08T21:57:46.676Z",
+        "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+/* Shared by the static app and the optional React theme control. */
+html.sp-theme-transition::view-transition-old(root),
+html.sp-theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.sp-theme-transition::view-transition-old(root) { z-index: 1; }
+html.sp-theme-transition::view-transition-new(root) { z-index: 2; }
+[data-sp-theme-toggle], [data-sp-theme-choice] { touch-action: manipulation; }
+[data-sp-theme-toggle] [data-sp-theme-icon] { display: inline-grid; place-items: center; }
+[data-sp-theme-toggle] [data-sp-theme-icon] svg { width: 20px; height: 20px; }
+[data-sp-theme-toggle]:focus-visible { outline: 2px solid var(--color-focus, var(--sp-secondary, #ff9b51)); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html.sp-theme-transition::view-transition-group(root) { animation: none; }
+}

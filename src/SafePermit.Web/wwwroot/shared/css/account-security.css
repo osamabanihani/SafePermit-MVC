@@ -1,0 +1,65 @@
+/* Account security panel (shared/js/account-security.js). Same surface and field language as the password section. */
+.sp-account-security {
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  min-width: 0;
+  margin-block-start: 24px;
+}
+.sp-account-security[hidden] { display: none; }
+.sp-account-security[aria-busy="true"] { cursor: progress; }
+.sp-account-security__title { margin: 0 0 8px; }
+.sp-account-security__intro, .sp-account-security p { overflow-wrap: anywhere; line-height: 1.6; }
+.sp-account-security__intro { color: var(--color-text-soft); margin: 0 0 16px; }
+.sp-account-security__step-title { margin: 8px 0 8px; font-size: 1.1rem; }
+.sp-account-security__step-title:focus, .sp-account-security__message:focus { outline: none; }
+.sp-account-security__step-title:focus-visible, .sp-account-security__message:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.sp-account-security__facts { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 8px 20px; margin: 0 0 16px; }
+.sp-account-security__facts dt { color: var(--color-text-soft); }
+.sp-account-security__facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.sp-account-security__facts dd.is-on { color: var(--color-success-text); }
+.sp-account-security__facts dd.is-off, .sp-account-security__facts dd.is-low { color: var(--color-danger-text); }
+.sp-account-security__warn { padding: 10px 12px; border: 1px solid var(--color-line-strong); background: var(--color-surface-raised); border-radius: var(--radius-control); }
+
+.sp-account-security__tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.sp-account-security__field { display: grid; gap: 8px; margin: 16px 0; }
+.sp-account-security input[type="password"], .sp-account-security input[type="text"] {
+  width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-control);
+  background: var(--color-surface-raised); color: var(--color-text); font: inherit;
+}
+.sp-account-security__code { max-width: 12rem; letter-spacing: .2em; font-variant-numeric: tabular-nums; text-align: start; }
+.sp-account-security input:focus-visible, .sp-account-security button:focus-visible, .sp-account-security a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.sp-account-security button:disabled { cursor: not-allowed; opacity: .55; }
+.sp-account-security button.is-busy { cursor: progress; opacity: .8; }
+
+.sp-account-security__qr { inline-size: min(220px, 100%); padding: 12px; background: #fff; border-radius: var(--radius-control); border: 1px solid var(--color-line); margin: 8px 0 12px; }
+.sp-account-security__qr svg { display: block; inline-size: 100%; block-size: auto; }
+.sp-account-security__key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.sp-account-security__key-label { color: var(--color-text-soft); }
+.sp-account-security__key code, .sp-account-security__codes code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; unicode-bidi: isolate; }
+.sp-account-security__key code { font-size: 1rem; letter-spacing: .06em; }
+.sp-account-security__open { display: inline-block; margin: 4px 0 8px; color: var(--color-accent-text); text-underline-offset: 3px; }
+
+.sp-account-security__codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 12px 0; padding-inline-start: 1.6em; }
+.sp-account-security__codes code { font-size: 1rem; }
+.sp-account-security__ack { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; cursor: pointer; }
+.sp-account-security__ack input { inline-size: 20px; block-size: 20px; margin: 2px 0 0; flex: none; }
+
+.sp-account-security__message { margin: 12px 0 0; }
+.sp-account-security__message:empty { display: none; }
+.sp-account-security__message[data-state="error"] { color: var(--color-danger-text); }
+.sp-account-security__message[data-state="success"] { color: var(--color-success-text); }
+.sp-account-security__message[data-state="progress"] { color: var(--color-text-soft); }
+.sp-account-security__after:not(:empty) { margin-block-start: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 520px) {
+  .sp-account-security { padding: 18px; }
+  .sp-account-security__facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .sp-account-security__facts dd { margin-block-end: 8px; }
+  .sp-account-security__codes { grid-template-columns: minmax(0, 1fr); }
+  .sp-account-security__tools .sp-btn, .sp-account-security > .sp-account-security__body > .sp-btn, .sp-account-security__after .sp-btn { inline-size: 100%; }
+}

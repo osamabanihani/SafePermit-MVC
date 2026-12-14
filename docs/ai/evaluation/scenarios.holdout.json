@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "safepermit-hazard-suggestion-holdout",
+  "datasetVersion": "0.0.0-empty",
+  "purpose": "HOLDOUT",
+  "notes": "RESERVED HOLD-OUT SET. Empty on purpose: it receives only EXPERT_APPROVED scenarios (two named experts, ground truth) that were never used to tune prompts. It must not share scenario ids or work text with the development set (checked by --holdout-check). It is run once per frozen prompt, with --final-run, for the final provider comparison. Adding, editing or removing a scenario changes the dataset version and invalidates earlier hold-out results.",
+  "scenarios": []
+}

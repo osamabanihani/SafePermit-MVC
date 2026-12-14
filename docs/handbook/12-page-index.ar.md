@@ -1,0 +1,80 @@
+# فهرس صفحات الموقع
+
+مسارات مجلدات `index.html` الحالية تحت wwwroot، عدا archive والوثائق. وجود ملف لا يعني أن كل دور يستطيع فتحه؛ الحارس الخادمي وواجهات API يتحققان من الجلسة والدور. الملفات العامة الأخرى مثل صفحات redirect أو landing لا تختزل في هذا العد.
+
+عدد الصفحات المفهرسة: **72**.
+
+| المسار | ملف الصفحة |
+| --- | --- |
+| `/about/` | [index.html](../../src/SafePermit.Web/wwwroot/about/index.html) |
+| `/admin/active-permits/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/active-permits/index.html) |
+| `/admin/dashboard/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/dashboard/index.html) |
+| `/admin/messages/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/messages/index.html) |
+| `/admin/notifications/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/notifications/index.html) |
+| `/admin/pending-permits/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/pending-permits/index.html) |
+| `/admin/permit-types/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/permit-types/index.html) |
+| `/admin/profile/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/profile/index.html) |
+| `/admin/ptw-readiness/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/ptw-readiness/index.html) |
+| `/admin/reports/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/reports/index.html) |
+| `/admin/reports-audit/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/reports-audit/index.html) |
+| `/admin/resume-permit/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/resume-permit/index.html) |
+| `/admin/review-permit/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/review-permit/index.html) |
+| `/admin/settings/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/settings/index.html) |
+| `/admin/sites-areas/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/sites-areas/index.html) |
+| `/admin/subscription/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/subscription/index.html) |
+| `/admin/users/` | [index.html](../../src/SafePermit.Web/wwwroot/admin/users/index.html) |
+| `/auth/login/` | [index.html](../../src/SafePermit.Web/wwwroot/auth/login/index.html) |
+| `/auth/reset-password/` | [index.html](../../src/SafePermit.Web/wwwroot/auth/reset-password/index.html) |
+| `/contact/` | [index.html](../../src/SafePermit.Web/wwwroot/contact/index.html) |
+| `/errors/403/` | [index.html](../../src/SafePermit.Web/wwwroot/errors/403/index.html) |
+| `/errors/404/` | [index.html](../../src/SafePermit.Web/wwwroot/errors/404/index.html) |
+| `/` | [index.html](../../src/SafePermit.Web/wwwroot/index.html) |
+| `/permit-verify/` | [index.html](../../src/SafePermit.Web/wwwroot/permit-verify/index.html) |
+| `/platform-owner/audit/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/audit/index.html) |
+| `/platform-owner/companies/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/companies/index.html) |
+| `/platform-owner/dashboard/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/dashboard/index.html) |
+| `/platform-owner/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/index.html) |
+| `/platform-owner/invoices/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/invoices/index.html) |
+| `/platform-owner/login/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/login/index.html) |
+| `/platform-owner/profile/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/profile/index.html) |
+| `/platform-owner/quotes/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/quotes/index.html) |
+| `/platform-owner/reports/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/reports/index.html) |
+| `/platform-owner/requests/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/requests/index.html) |
+| `/platform-owner/subscriptions/` | [index.html](../../src/SafePermit.Web/wwwroot/platform-owner/subscriptions/index.html) |
+| `/pricing/` | [index.html](../../src/SafePermit.Web/wwwroot/pricing/index.html) |
+| `/request-demo/` | [index.html](../../src/SafePermit.Web/wwwroot/request-demo/index.html) |
+| `/resources/approval-tracking/` | [index.html](../../src/SafePermit.Web/wwwroot/resources/approval-tracking/index.html) |
+| `/resources/risk-assessment/` | [index.html](../../src/SafePermit.Web/wwwroot/resources/risk-assessment/index.html) |
+| `/resources/safety-review/` | [index.html](../../src/SafePermit.Web/wwwroot/resources/safety-review/index.html) |
+| `/roles/` | [index.html](../../src/SafePermit.Web/wwwroot/roles/index.html) |
+| `/safety/controlled-resume/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/controlled-resume/index.html) |
+| `/safety/dashboard/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/dashboard/index.html) |
+| `/safety/history/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/history/index.html) |
+| `/safety/notifications/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/notifications/index.html) |
+| `/safety/permit-details/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/permit-details/index.html) |
+| `/safety/profile/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/profile/index.html) |
+| `/safety/review-permit/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/review-permit/index.html) |
+| `/safety/review-queue/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/review-queue/index.html) |
+| `/safety/risk-command-center/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/risk-command-center/index.html) |
+| `/safety/risk-overview/` | [index.html](../../src/SafePermit.Web/wwwroot/safety/risk-overview/index.html) |
+| `/supervisor/active-supervision/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/active-supervision/index.html) |
+| `/supervisor/assignments/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/assignments/index.html) |
+| `/supervisor/dashboard/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/dashboard/index.html) |
+| `/supervisor/history/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/history/index.html) |
+| `/supervisor/notifications/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/notifications/index.html) |
+| `/supervisor/permit-details/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/permit-details/index.html) |
+| `/supervisor/profile/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/profile/index.html) |
+| `/supervisor/review-permit/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/review-permit/index.html) |
+| `/supervisor/review-queue/` | [index.html](../../src/SafePermit.Web/wwwroot/supervisor/review-queue/index.html) |
+| `/worker/approval-tracking/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/approval-tracking/index.html) |
+| `/worker/create-permit/basic-info/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/create-permit/basic-info/index.html) |
+| `/worker/create-permit/review-submit/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/create-permit/review-submit/index.html) |
+| `/worker/create-permit/risk-assessment/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/create-permit/risk-assessment/index.html) |
+| `/worker/create-permit/safety-checklist/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/create-permit/safety-checklist/index.html) |
+| `/worker/dashboard/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/dashboard/index.html) |
+| `/worker/notifications/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/notifications/index.html) |
+| `/worker/permit-details/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/permit-details/index.html) |
+| `/worker/permits/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/permits/index.html) |
+| `/worker/profile/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/profile/index.html) |
+| `/worker/safety-guidance/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/safety-guidance/index.html) |
+| `/worker/tasks/` | [index.html](../../src/SafePermit.Web/wwwroot/worker/tasks/index.html) |

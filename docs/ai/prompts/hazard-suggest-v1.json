@@ -1,0 +1,8 @@
+{
+  "version": "hazard-suggest-v1",
+  "status": "DEVELOPMENT",
+  "sha256": "4e784b6501f110b883c16354ad51f23adb7663a6adb89972a498279e6480adfd",
+  "frozenBy": null,
+  "frozenAt": null,
+  "notes": "DEVELOPMENT: the prompt may still change while it is tuned on the development scenarios. Changing the system prompt or the answer schema changes the hash; update this file in the same commit and, for any change that could affect behaviour, bump the version (AiPrompt.Version) so earlier results are not mixed with later ones. Before the hold-out run an authorised person sets status FROZEN with frozenBy and frozenAt, and nothing changes after that until a new version."
+}

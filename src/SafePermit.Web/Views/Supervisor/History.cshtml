@@ -1,0 +1,231 @@
+@section Head {
+
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit - Supervisor Review History" name="description"/>
+<title data-i18n-text="supervisor.history.history_safepermit">History | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="history.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/><link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+
+}
+
+<main class="history-app">
+<div class="sp-container history-shell">
+<aside class="history-sidebar" id="supervisorSidebar">
+<div class="history-sidebar__top">
+<div class="history-profile">
+<div class="history-profile__avatar" data-i18n-text="supervisor.history.ak">AK</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="supervisor.history.supervisor">Supervisor</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="history-sidebar__close" data-i18n-aria-label="supervisor.history.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Supervisor navigation" class="history-nav" data-i18n-aria-label="supervisor.history.supervisor_navigation">
+<a class="history-nav__item" data-i18n-text="supervisor.history.dashboard" href="../dashboard/">Dashboard</a>
+<a class="history-nav__item" data-i18n-text="supervisor.history.review_queue" href="../review-queue/">
+            Review Queue
+            <span class="history-nav__badge"></span>
+</a>
+<a class="history-nav__item" data-i18n-text="supervisor.history.active_supervision" href="../active-supervision/">
+            Active Supervision
+          </a>
+<a class="history-nav__item is-active" data-i18n-text="supervisor.history.history" href="./">
+            History
+          </a>
+<a class="history-nav__item" data-i18n-text="supervisor.history.notifications" href="../notifications/">
+            Notifications
+            <span class="history-nav__badge history-nav__badge--soft"></span>
+</a>
+<a class="history-nav__item" data-i18n-text="supervisor.history.profile" href="../profile/">Profile</a>
+<a class="history-nav__item sp-ai-nav-link" data-i18n-text="supervisor.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a></nav>
+<div class="history-sidebar__tip">
+<span data-i18n-text="supervisor.history.review_history">Review History</span>
+<strong data-i18n-text="supervisor.history.previous_decisions_stay_traceable">Your previous decisions stay traceable.</strong>
+<p data-i18n-text="supervisor.history.approval_return_rejection_decisions_recorded_audit_purposes">Approval, return, and rejection decisions are recorded for audit purposes.</p>
+</div>
+</aside>
+<section class="history-content">
+<div class="history-mobile-top">
+<button aria-label="Open supervisor navigation" class="history-menu-button" data-i18n-aria-label="supervisor.history.open_supervisor_navigation" id="sidebarOpen" type="button">
+<span></span><span></span><span></span>
+</button>
+<span data-i18n-text="supervisor.history.supervisor_workspace">Supervisor Workspace</span>
+</div>
+<header class="history-header">
+<div>
+<span class="history-kicker" data-i18n-text="supervisor.history.supervisor_workspace">Supervisor Workspace</span>
+<h1 data-i18n-text="supervisor.history.review_history">Review History</h1>
+<p data-i18n-text="supervisor.history.review_previous_permit_decisions_comments_operational_review">Review your previous permit decisions, comments, and operational review activity.</p>
+</div>
+<a class="history-back-link" data-i18n-text="supervisor.history.back_dashboard" href="../dashboard/">
+            ← Back to Dashboard
+          </a>
+</header>
+<section class="history-summary">
+<article class="history-stat">
+<span data-i18n-text="supervisor.history.total_reviews">Total Reviews</span>
+<strong id="totalReviews">12</strong>
+<small data-i18n-text="supervisor.history.recorded_decisions">Recorded decisions</small>
+</article>
+<article class="history-stat">
+<span data-i18n-text="supervisor.history.approved">Approved</span>
+<strong id="approvedCount">8</strong>
+<small data-i18n-text="supervisor.history.moved_safety_review">Moved to Safety Review</small>
+</article>
+<article class="history-stat">
+<span data-i18n-text="supervisor.history.returned">Returned</span>
+<strong id="returnedCount">3</strong>
+<small data-i18n-text="supervisor.history.correction_requested">Correction requested</small>
+</article>
+<article class="history-stat">
+<span data-i18n-text="supervisor.history.rejected">Rejected</span>
+<strong id="rejectedCount">1</strong>
+<small data-i18n-text="supervisor.history.closed_to_correction">Closed to correction</small>
+</article>
+</section>
+<section class="history-panel">
+<div class="history-toolbar">
+<div class="history-search">
+<span aria-hidden="true">
+<svg viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<path d="m16 16 5 5"></path>
+</svg>
+</span>
+<input aria-label="Search review history" data-i18n-aria-label="supervisor.history.search_review_history" data-i18n-placeholder="supervisor.history.search_permit_worker_comment" id="historySearch" placeholder="Search permit, worker, comment..." type="search"/>
+</div>
+<div class="history-filters">
+<select aria-label="Filter by decision" data-i18n-aria-label="supervisor.history.filter_by_decision" id="decisionFilter">
+<option data-i18n-text="supervisor.history.all_decisions" value="all">All Decisions</option>
+<option data-i18n-text="supervisor.history.approved" value="approve">Approved</option>
+<option data-i18n-text="supervisor.history.returned" value="return">Returned</option>
+<option data-i18n-text="supervisor.history.rejected" value="reject">Rejected</option>
+</select>
+<select aria-label="Filter by risk" data-i18n-aria-label="supervisor.history.filter_by_risk" id="riskFilter">
+<option data-i18n-text="supervisor.history.all_risk_levels" value="all">All Risk Levels</option>
+<option data-i18n-text="supervisor.history.critical" value="critical">Critical</option>
+<option data-i18n-text="supervisor.history.high" value="high">High</option>
+<option data-i18n-text="supervisor.history.medium" value="medium">Medium</option>
+<option data-i18n-text="supervisor.history.low" value="low">Low</option>
+</select>
+<select aria-label="Sort history" data-i18n-aria-label="supervisor.history.sort_history" id="sortFilter">
+<option data-i18n-text="supervisor.history.newest_first" value="newest">Newest First</option>
+<option data-i18n-text="supervisor.history.oldest_first" value="oldest">Oldest First</option>
+<option data-i18n-text="supervisor.history.highest_risk_first" value="risk">Highest Risk First</option>
+</select>
+</div>
+</div>
+<div class="history-table-wrap">
+<table class="history-table">
+<thead>
+<tr>
+<th data-i18n-text="supervisor.history.permit">Permit</th>
+<th data-i18n-text="supervisor.history.worker">Worker</th>
+<th data-i18n-text="supervisor.history.risk">Risk</th>
+<th data-i18n-text="supervisor.history.decision">Decision</th>
+<th data-i18n-text="supervisor.history.decision_date">Decision Date</th>
+<th data-i18n-text="supervisor.history.comment">Comment</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="historyTableBody">
+</tbody>
+</table>
+</div>
+<div class="history-mobile-list" id="historyMobileList"></div>
+<div class="history-empty" hidden="" id="historyEmpty">
+<div class="history-empty__icon">✓</div>
+<strong data-i18n-text="supervisor.history.no_review_records_found">No review records found</strong>
+<p data-i18n-text="supervisor.history.try_changing_decision_risk_filter_search_term">Try changing the decision, risk filter, or search term.</p>
+</div>
+<footer class="history-panel__footer">
+<span data-i18n-text="supervisor.history.7_records_shown" id="historyVisibleCount">7 records shown</span>
+<span data-i18n-text="supervisor.history.supervisor_review_audit_trail">Supervisor review audit trail</span>
+</footer>
+</section>
+</section>
+</div>
+<div class="history-overlay" id="supervisorOverlay"></div>
+</main>
+<div class="history-modal" hidden="" id="reviewModal">
+<div class="history-modal__backdrop" data-close-modal=""></div>
+<div aria-labelledby="reviewModalTitle" aria-modal="true" class="history-modal__dialog" role="dialog">
+<div class="history-modal__top">
+<div>
+<span class="history-modal__eyebrow" data-i18n-text="supervisor.history.supervisor_review_record">Supervisor Review Record</span>
+<h2 data-i18n-ignore="" id="reviewModalTitle">—</h2>
+</div>
+<button aria-label="Close review details" class="history-modal__close" data-close-modal="" data-i18n-aria-label="supervisor.history.close_review_details" type="button">
+          ×
+        </button>
+</div>
+<div class="history-modal__grid">
+<div>
+<span data-i18n-text="supervisor.history.worker">Worker</span>
+<strong data-i18n-ignore="" id="modalWorker">—</strong>
+</div>
+<div>
+<span data-i18n-text="supervisor.history.risk_level">Risk Level</span>
+<strong data-i18n-text="supervisor.history.high" id="modalRisk">High</strong>
+</div>
+<div>
+<span data-i18n-text="supervisor.history.decision">Decision</span>
+<strong data-i18n-text="supervisor.history.approved" id="modalDecision">Approved</strong>
+</div>
+<div>
+<span data-i18n-text="supervisor.history.new_permit_status">New Permit Status</span>
+<strong data-i18n-text="supervisor.history.pending_safety_review" id="modalStatus">Pending Safety Review</strong>
+</div>
+<div>
+<span data-i18n-text="supervisor.history.reviewed_by">Reviewed By</span>
+<strong data-i18n-ignore="">—</strong>
+</div>
+<div>
+<span data-i18n-text="supervisor.history.decision_date">Decision Date</span>
+<strong data-i18n-text="supervisor.history.oct_6_2026_5_42_pm" id="modalDate">Oct 6, 2026 · 5:42 PM</strong>
+</div>
+</div>
+<div class="history-modal__comment">
+<span data-i18n-text="supervisor.history.supervisor_comment">Supervisor Comment</span>
+<p id="modalComment"></p>
+</div>
+<div class="history-modal__note" data-i18n-text="supervisor.history.recorded_decision_it_cannot_be_changed_from">
+        This is a recorded decision. It cannot be changed from History.
+      </div>
+<div class="history-modal__actions">
+<button class="sp-btn sp-btn--primary" data-close-modal="" data-i18n-text="supervisor.history.close" type="button">
+          Close
+        </button>
+</div>
+</div>
+</div>
+<div id="shared-footer"></div>
+
+@section Scripts {
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/client-pager.js"></script>
+<script src="history.js?v=13.10.0"></script>
+<script src="../../shared/js/ai-entry-nav.js"></script>
+}

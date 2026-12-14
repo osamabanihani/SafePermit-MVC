@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SafePermit controlled permit resumption (HSE review)">
+<title>Controlled Resume | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link rel="stylesheet" href="../../shared/css/shared.css">
+<link rel="stylesheet" href="../../shared/css/theme.css?v=13.10.0">
+<link rel="stylesheet" href="../../shared/css/i18n.css">
+<link rel="stylesheet" href="../../shared/css/app-shell.css">
+<link rel="stylesheet" href="./resume.css?v=13.10.0">
+<link rel="stylesheet" href="../../shared/css/workflow-guidance.css">
+<link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+</head>
+<body class="sp-app-body sp-refined">
+<main class="sp-app">
+<div class="sp-container sp-app-shell">
+<aside class="sp-app-sidebar" id="safetySidebar">
+<div class="sp-app-sidebar__top">
+<div class="sp-app-profile">
+<div class="sp-app-profile__avatar">SN</div>
+<div><strong>—</strong><span>Safety Officer</span></div>
+</div>
+<button aria-label="Close sidebar" class="sp-app-sidebar__close" id="sidebarClose" type="button">×</button>
+</div>
+<nav aria-label="Safety Officer navigation" class="sp-app-nav"><a class="sp-app-nav__item" href="../dashboard/">Dashboard</a></nav>
+</aside>
+<section class="sp-app-content">
+<div class="sp-app-mobile-top">
+<button aria-label="Open Safety Officer navigation" class="sp-app-menu" id="sidebarOpen" type="button"><span></span><span></span><span></span></button>
+<span>Safety workspace</span>
+</div>
+<header class="sp-page-head">
+<div>
+<span class="sp-kicker">HSE resume review</span>
+<h1 class="sp-page-title">Controlled Resume</h1>
+<p class="sp-page-lede">Decide whether a stopped permit may go back into the review cycle. Closing the stop-work report is not enough on its own; this page records the HSE decision.</p>
+</div>
+</header>
+<section class="sp-card resume-status" data-i18n-ignore aria-labelledby="stoppedTitle">
+<h2 id="stoppedTitle"></h2>
+<p id="stoppedHelp"></p>
+<ul id="stoppedList" class="resume-queue"></ul>
+</section>
+<section class="sp-card resume-status" data-i18n-ignore aria-labelledby="resumeEvidenceTitle">
+<div class="resume-status__head"><h2 id="resumeEvidenceTitle">Permit state and safety evidence</h2><button class="sp-btn sp-btn--secondary" id="inspect" type="button">Refresh permit status</button></div>
+<p id="result" role="status" aria-live="polite" tabindex="-1"></p>
+<div id="resumeEvidence"></div>
+</section>
+<ol class="resume-steps">
+<li class="sp-card resume-step">
+<h2>Request resumption</h2>
+<div class="sp-field"><label for="permit">Stopped permit ID</label><input id="permit" placeholder="PTW number" autocomplete="off"></div>
+<div class="sp-field"><label for="reason">Mitigation evidence and reason for resumption</label><textarea required id="reason" placeholder="Describe verified corrective measures"></textarea></div>
+<button class="sp-btn sp-btn--primary" id="request" type="button">Submit resume request</button>
+</li>
+<li class="sp-card resume-step">
+<h2 id="resumeReviewHeading">HSE review</h2>
+<div class="sp-field"><label for="reviewer">Reviewer / HSE officer</label><input required id="reviewer" placeholder="HSE Officer" autocomplete="off"></div>
+<div class="sp-field"><label for="notes">Review evidence and decision rationale</label><textarea required id="notes"></textarea></div>
+<div class="sp-field"><label for="decision">Decision</label><select id="decision" required aria-describedby="decisionHelp"><option value="">Choose a decision</option><option value="approve">Approve return to previous review stage</option><option value="reject">Reject — remain Stopped</option></select></div>
+<p id="decisionHelp" data-i18n-ignore></p><button class="sp-btn sp-btn--primary" id="submit" type="button">Record HSE decision</button>
+</li>
+</ol>
+<section class="sp-card resume-status" data-i18n-ignore aria-labelledby="timelineTitle"><h2 id="timelineTitle">Recorded audit timeline</h2><ol id="resumeTimeline"></ol></section>
+
+</section>
+</div>
+<div class="sp-app-overlay" id="safetyOverlay"></div>
+</main>
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/safety-suite-store.js?v=13.10.0"></script>
+<script src="../../shared/js/safety-workflow.js?v=13.10.0"></script>
+<script src="../../shared/js/workflow-guidance.js"></script>
+<script src="./resume.js?v=13.10.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/app-shell.js"></script>
+</body>
+</html>

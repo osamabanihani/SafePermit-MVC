@@ -1,0 +1,15 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE: shaped after the vendor's documented response format (read 2026-11-07) by hand. It is NOT a recording of a real response. Replace with recordings during the live evaluation.",
+  "status": 401,
+  "headers": {
+    "x-request-id": "req_SYNTH123"
+  },
+  "body": {
+    "error": {
+      "message": "Incorrect API key provided: sk-SYNTHETIC-DO-NOT-ECHO",
+      "type": "invalid_request_error",
+      "code": "invalid_api_key",
+      "param": null
+    }
+  }
+}

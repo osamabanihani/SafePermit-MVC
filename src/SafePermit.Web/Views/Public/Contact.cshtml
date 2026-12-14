@@ -1,0 +1,56 @@
+@section Head {
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../shared/js/page-loader.js?v=13.10.0"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Talk to the SafePermit project about work permits, safety reviews, risk controls and implementation.">
+<title>Contact Us | SafePermit</title>
+<script src="../shared/js/theme-init.js"></script>
+<script src="../shared/js/language-init.js"></script>
+<link rel="stylesheet" href="../shared/css/shared.css">
+<link rel="stylesheet" href="../shared/css/theme.css?v=13.10.0">
+<link rel="stylesheet" href="../shared/css/i18n.css">
+<link rel="stylesheet" href="../shared/css/public-pages.css">
+<link rel="stylesheet" href="contact.css?v=13.10.0">
+<link rel="stylesheet" href="../shared/css/refinement.css?v=13.9.4">
+
+}
+
+<div id="shared-navbar" data-variant="home"></div>
+<main class="sp-contact" data-i18n-ignore>
+ <section class="sp-contact-desk" aria-labelledby="spContactTitle">
+  <div class="sp-contact-intro">
+   <h1 id="spContactTitle"><span data-sp-contact-text="title1">LET’S TALK</span><span data-sp-contact-text="title2">SAFETY.</span></h1>
+   <p class="sp-contact-lead" data-sp-contact-text="intro">A question about a permit, a safety review, or your next step? Let’s make it clearer.</p>
+   <figure class="sp-contact-radio" data-motion="idle"><div class="sp-contact-radio-stage"><img src="../assets/images/contact/worksite-radio-v1.png" width="1536" height="1024" alt="A rugged orange and charcoal worksite radio, displayed as a product illustration." data-sp-contact-alt="radioAlt" fetchpriority="high"></div><figcaption data-sp-contact-text="radioCaption">Clear communication. Safer work.</figcaption></figure>
+   <div class="sp-contact-help"><p data-sp-contact-text="helpTitle">Looking for a quick explanation?</p><a href="../index.html#workflow" data-sp-contact-text="helpWorkflow">Follow the permit workflow</a><a href="../resources/safety-review/" data-sp-contact-text="helpSafety">Read the safety review guide</a></div>
+  </div>
+  <div class="sp-contact-form-panel">
+   <header><h2 data-sp-contact-text="formTitle">Write your message.</h2><p data-sp-contact-text="formIntro">A little context helps: include your role, the page, or the permit stage.</p></header>
+   <form id="contactForm" class="sp-contact-form" novalidate>
+    <div class="sp-contact-pair">
+     <div class="sp-contact-field"><label for="contactName" data-sp-contact-text="name">Name</label><input id="contactName" name="name" required maxlength="80" autocomplete="name" placeholder="Your name" data-sp-contact-placeholder="namePlaceholder" aria-describedby="contactNameError"><span class="sp-contact-field-error" id="contactNameError"></span></div>
+     <div class="sp-contact-field"><label for="contactEmail" data-sp-contact-text="email">Work email</label><input id="contactEmail" name="email" required type="email" maxlength="100" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@@company.com" aria-describedby="contactEmailError"><span class="sp-contact-field-error" id="contactEmailError"></span></div>
+    </div>
+    <div class="sp-contact-field"><label for="contactTopic" data-sp-contact-text="topic">Topic</label><select id="contactTopic" name="topic" aria-describedby="contactTopicError"><option value="General question" data-sp-contact-text="general">General question</option><option value="Permit workflow" data-sp-contact-text="workflow">Permit workflow</option><option value="Safety and risk" data-sp-contact-text="risk">Safety &amp; risk</option><option value="Technical support" data-sp-contact-text="technical">Technical support</option></select><span class="sp-contact-field-error" id="contactTopicError"></span></div>
+    <div class="sp-contact-field"><div class="sp-contact-message-label"><label for="contactMessageInput" data-sp-contact-text="message">Your message</label><span id="contactCount" aria-hidden="true">0 / 800</span></div><textarea id="contactMessageInput" name="message" required minlength="10" maxlength="800" rows="5" dir="auto" placeholder="What would you like to make clearer?" data-sp-contact-placeholder="messagePlaceholder" aria-describedby="contactMessageHelp contactMessageInputError"></textarea><p id="contactMessageHelp" data-sp-contact-text="messageHelp">At least 10 characters. Please leave out passwords or sensitive worksite details.</p><span class="sp-contact-field-error" id="contactMessageInputError"></span></div>
+    <div class="sp-contact-submit-row"><button class="sp-btn sp-btn--primary" data-sp-contact-submit type="submit" disabled><span data-sp-contact-submit-label>Send to admin</span><span aria-hidden="true">↗</span></button><span data-sp-contact-text="required">Name, email and message are required.</span></div>
+    <div class="sp-contact-status" id="contactStatus" role="status" aria-live="polite" tabindex="-1"></div>
+    <p class="sp-contact-disclosure" data-sp-contact-text="disclosure">Prototype: messages appear in the admin inbox in this browser. Delivery between devices needs a backend.</p>
+    <noscript><p class="sp-contact-disclosure">Enable JavaScript to add a message to this browser’s admin inbox. You can still use the workflow and safety guide links.</p></noscript>
+   </form>
+  </div>
+ </section>
+</main>
+<div id="shared-footer"></div>
+
+@section Scripts {
+<script src="../shared/js/paths.js?v=13.10.0"></script>
+<script src="../shared/js/theme.js?v=13.10.0"></script>
+<script src="../shared/js/i18n.js"></script>
+<script src="../shared/js/shared.js?v=13.12.0"></script>
+<script src="../shared/js/contact-messages.js?v=13.10.0"></script>
+<script src="contact.js?v=13.10.0"></script>
+
+}

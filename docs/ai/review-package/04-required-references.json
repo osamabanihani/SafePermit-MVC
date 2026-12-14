@@ -1,0 +1,183 @@
+{
+  "status": "REQUIRED_NOT_SUPPLIED",
+  "notice": "Nothing in this list has been supplied. The engineering team has not cited, summarised or relied on any standard or regulation. The reviewer decides which documents apply and records them in the library entry's sources.",
+  "documents": [
+    {
+      "id": "company-ptw-procedure",
+      "documentType": "The organisation's permit-to-work procedure",
+      "whyNeeded": "Defines who may request, approve, activate, suspend and close permits; the reviewers need it to check that library content matches the procedure.",
+      "categories": [
+        "all"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "risk-assessment-procedure",
+      "documentType": "The organisation's risk assessment procedure and risk matrix",
+      "whyNeeded": "Defines how hazards, likelihood, severity and residual risk are rated; library content must not contradict it.",
+      "categories": [
+        "all"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "isolation-loto-procedure",
+      "documentType": "Energy isolation / lockout-tagout procedure",
+      "whyNeeded": "Source for isolation controls and for the hazards of stored and unexpected energy.",
+      "categories": [
+        "energy-isolation",
+        "electrical"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "hot-work-procedure",
+      "documentType": "Hot work procedure",
+      "whyNeeded": "Source for hot-work hazards and controls.",
+      "categories": [
+        "hot-work"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "confined-space-procedure",
+      "documentType": "Confined space entry procedure, including rescue arrangements",
+      "whyNeeded": "Source for confined-space hazards, atmosphere testing and rescue controls.",
+      "categories": [
+        "confined-space"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "electrical-safety-procedure",
+      "documentType": "Electrical safety procedure",
+      "whyNeeded": "Source for electrical hazards and controls.",
+      "categories": [
+        "electrical"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "work-at-height-procedure",
+      "documentType": "Work at height procedure",
+      "whyNeeded": "Source for fall and access-equipment hazards and controls.",
+      "categories": [
+        "work-at-height"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "excavation-procedure",
+      "documentType": "Excavation and ground disturbance procedure",
+      "whyNeeded": "Source for excavation hazards, buried-service checks and shoring controls.",
+      "categories": [
+        "excavation"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "lifting-procedure",
+      "documentType": "Lifting operations procedure",
+      "whyNeeded": "Source for lifting hazards and controls, including lifting-equipment inspection.",
+      "categories": [
+        "lifting"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "simops-procedure",
+      "documentType": "Simultaneous operations procedure",
+      "whyNeeded": "Source for the interaction hazards between concurrent activities.",
+      "categories": [
+        "simultaneous-operations"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "applicable-legislation",
+      "documentType": "The legislation and mandatory standards that apply in the installation's jurisdiction",
+      "whyNeeded": "To be identified and supplied by the qualified reviewer. The engineering team names none and claims none.",
+      "categories": [
+        "all"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "equipment-manuals",
+      "documentType": "Manufacturer manuals for the equipment the permits cover",
+      "whyNeeded": "Source for equipment-specific hazards and isolation points.",
+      "categories": [
+        "all"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "site-hazard-register",
+      "documentType": "The site's hazard register and past incident or near-miss reports",
+      "whyNeeded": "Context for which hazards matter locally; never a substitute for a cited source.",
+      "categories": [
+        "all"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "safety-data-sheets",
+      "documentType": "Safety data sheets for each substance in use",
+      "whyNeeded": "Source for hazardous-substance hazards, handling, storage and emergency measures.",
+      "categories": [
+        "hazardous-substances"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "machine-risk-assessments",
+      "documentType": "Machine risk assessments, guarding and interlock records",
+      "whyNeeded": "Source for machinery hazards and the state of guards.",
+      "categories": [
+        "machinery-safety"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    },
+    {
+      "id": "terminology-standard",
+      "documentType": "The organisation's approved Arabic safety terminology (if any)",
+      "whyNeeded": "So that Arabic wording in the library matches what workers already use.",
+      "categories": [
+        "all"
+      ],
+      "suppliedBy": null,
+      "edition": null,
+      "status": "REQUIRED_NOT_SUPPLIED"
+    }
+  ]
+}

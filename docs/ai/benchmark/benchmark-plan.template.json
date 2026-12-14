@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "planId": "safepermit-hazard-suggestion-benchmark",
+  "version": "0.0.0-template",
+  "status": "TEMPLATE",
+  "testDataOnly": null,
+  "gitCommit": null,
+  "providers": [
+    {
+      "vendor": "openai",
+      "modelId": null,
+      "apiMode": null,
+      "inputPerMillion": null,
+      "outputPerMillion": null,
+      "pricesCheckedOn": null,
+      "smokeFixture": null,
+      "smokePassedOn": null
+    },
+    {
+      "vendor": "anthropic",
+      "modelId": null,
+      "apiMode": null,
+      "inputPerMillion": null,
+      "outputPerMillion": null,
+      "pricesCheckedOn": null,
+      "smokeFixture": null,
+      "smokePassedOn": null
+    },
+    {
+      "vendor": "gemini",
+      "modelId": null,
+      "apiMode": null,
+      "inputPerMillion": null,
+      "outputPerMillion": null,
+      "pricesCheckedOn": null,
+      "smokeFixture": null,
+      "smokePassedOn": null
+    }
+  ],
+  "budgetUsd": null,
+  "repetitions": 0,
+  "developmentDatasetSha256": null,
+  "holdoutDatasetSha256": null,
+  "promptSha256": null,
+  "gatesSha256": null,
+  "approvedBy": [],
+  "approvedAt": null,
+  "notes": "TEMPLATE. Nothing is decided. Fill every field with the real, pinned values, tie it to a clean commit, then have the owner and the safety lead approve it (status APPROVED, two different names, a date) BEFORE any real benchmark run. A live benchmark refuses to run without an approved plan whose values match the configuration and the files it uses. See docs/ai/BENCHMARK-EXECUTION-PLAN.md."
+}

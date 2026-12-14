@@ -1,0 +1,177 @@
+.sp-task-editor,.sp-task-records{padding:clamp(16px,3vw,28px);margin-block:24px;background:var(--sp-surface);border:1px solid var(--sp-border)}
+.sp-task-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-block:20px}
+.sp-task-fields label{display:grid;gap:8px;min-width:0;font-weight:700}
+.sp-task-fields input,.sp-task-fields select,.sp-task-fields textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg);color:var(--sp-text);font:inherit}
+.sp-task-wide{grid-column:1/-1}.sp-task-editor fieldset{padding:16px;margin-block:20px;border:1px solid var(--sp-border)}
+.sp-task-workers{display:flex;flex-wrap:wrap;gap:12px}.sp-task-workers label{padding:10px;border:1px solid var(--sp-border)}
+.sp-task-record{padding-block:20px;border-bottom:1px solid var(--sp-border)}.sp-task-record:last-child{border-bottom:0}
+.sp-task-record h3{margin:0 0 8px}.sp-task-record p{max-width:72ch;overflow-wrap:anywhere}.sp-task-record a{margin-inline-end:12px}
+.sp-task-feedback:not(:empty){padding:16px;background:var(--sp-surface);border:1px solid var(--sp-border)}
+.sp-task-feedback[role=alert]{color:var(--sp-danger)}.sp-task-fields :focus-visible,.sp-task-workers input:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+@media(max-width:600px){.sp-task-fields{grid-template-columns:1fr}.sp-task-record .sp-btn{width:100%;margin-block:8px}}
+
+.sp-task-record{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:8px;align-items:start}
+.sp-task-record h3,.sp-task-record p{grid-column:1;margin:0;line-height:1.6}
+.sp-task-record .sp-btn{grid-column:2;grid-row:1/4;align-self:center}
+@media(max-width:600px){.sp-task-record{grid-template-columns:minmax(0,1fr)}.sp-task-record .sp-btn{grid-column:1;grid-row:auto}}
+
+/* Worker assignments keep readable details together and actions in a fixed rail. */
+.sp-task-records:has(.sp-worker-task){padding:0;background:var(--sp-surface)}
+.sp-task-records:has(.sp-worker-task)>h2{margin:0;padding:18px 24px;border-bottom:1px solid var(--sp-border);font-size:1.0625rem}
+.sp-worker-task.sp-task-record{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 28px;padding:24px;border-bottom:1px solid var(--sp-border)}
+.sp-worker-task__header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.sp-worker-task__header h3{font-size:1.1875rem;line-height:1.4;overflow-wrap:anywhere;margin:0;min-width:0}
+.sp-worker-task__status{flex-shrink:0;max-width:46%;padding:6px 10px;border:1px solid var(--sp-border);border-radius:var(--radius-control);font-size:.8125rem;line-height:1.5;font-weight:600;color:var(--sp-text);background:var(--sp-bg)}
+.sp-worker-task__status[data-stage^="Pending"]{background:color-mix(in srgb,var(--color-accent) 10%,var(--sp-surface));border-color:color-mix(in srgb,var(--color-accent) 35%,var(--sp-border))}
+.sp-worker-task.sp-task-record .sp-worker-task__description{grid-column:1;grid-row:2;justify-self:stretch;text-align:left;margin:0 0 20px;color:var(--sp-text-soft);font-weight:400;max-width:none;line-height:1.65;overflow-wrap:anywhere}
+html[dir="rtl"] .sp-worker-task.sp-task-record .sp-worker-task__description{text-align:right}
+.sp-worker-task__details{grid-column:1;grid-row:3;display:grid;grid-template-columns:minmax(140px,1fr) minmax(140px,1fr) minmax(250px,1.4fr);gap:24px;max-width:1000px;margin:0}
+.sp-worker-task__details>div{min-width:0}
+.sp-worker-task__details dt{font-size:.8125rem;color:var(--sp-text-soft);margin-bottom:6px}
+.sp-worker-task__details dd{margin:0;font-size:.9375rem;line-height:1.6;overflow-wrap:anywhere;color:var(--sp-text)}
+.sp-worker-task__details dd>span{display:flex;gap:16px;justify-content:space-between;max-width:280px}
+.sp-worker-task__details time{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.sp-worker-task__details dd>span>span{color:var(--sp-text-soft);font-size:.8125rem}
+.sp-worker-task__footer{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;padding-inline-start:20px;border-inline-start:1px solid var(--sp-border)}
+.sp-worker-task__reference{color:var(--sp-text-soft);font-size:.8125rem;overflow-wrap:anywhere;text-align:center}
+.sp-worker-task__actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.sp-worker-task.sp-task-record .sp-worker-task__actions :is(a,button){display:flex;align-items:center;justify-content:center;grid-column:1;grid-row:auto;margin:0;min-height:42px;width:100%;white-space:normal;text-align:center}
+@media(max-width:1200px){
+ .sp-worker-task.sp-task-record{grid-template-columns:minmax(0,1fr)}
+ .sp-worker-task__footer{grid-column:1;grid-row:4;flex-direction:row;align-items:center;justify-content:space-between;margin-top:20px;padding:16px 0 0;border-inline-start:0;border-top:1px solid var(--sp-border)}
+ .sp-worker-task__actions{display:flex;flex-wrap:wrap;gap:8px}
+ .sp-worker-task.sp-task-record .sp-worker-task__actions :is(a,button){width:auto}
+ .sp-worker-task__reference{text-align:start}
+}
+@media(max-width:1000px){.sp-worker-task__details{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-worker-task__details>div:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+ .sp-task-records:has(.sp-worker-task)>h2{padding:16px 18px}
+ .sp-worker-task.sp-task-record{padding:20px 18px}
+ .sp-worker-task__header{display:grid;gap:8px;margin-bottom:12px}
+ .sp-worker-task__status{max-width:100%;justify-self:start}
+ .sp-worker-task__details{grid-template-columns:minmax(0,1fr);gap:14px}
+ .sp-worker-task__footer{align-items:stretch;flex-direction:column;gap:12px}
+ .sp-worker-task__actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .sp-worker-task.sp-task-record .sp-worker-task__actions :is(a,button){width:100%}
+}
+
+/* Supervisor view of an assignment: header, details, then one divided row per named worker. */
+.sp-task-records:has(.sp-supervisor-task){padding:0}
+.sp-task-records:has(.sp-supervisor-task)>h2{margin:0;padding:18px 24px;border-bottom:1px solid var(--sp-border);font-size:1.0625rem}
+.sp-supervisor-task.sp-task-record{display:block;padding:24px;border-bottom:1px solid var(--sp-border)}
+.sp-supervisor-task .sp-worker-task__header h3{margin:0;font-size:1.1875rem;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.sp-supervisor-task__badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.sp-supervisor-task .sp-worker-task__status{max-width:none}
+.sp-supervisor-task .sp-worker-task__description{margin:0 0 20px;max-width:none;color:var(--sp-text-soft);font-weight:400;line-height:1.65;overflow-wrap:anywhere}
+.sp-assignees{margin-top:22px}
+.sp-assignees__title{margin:0 0 6px;font-size:.875rem;font-weight:700;color:var(--sp-text)}
+.sp-assignees__list{list-style:none;margin:0;padding:0}
+/* Flex, not grid: other scripts add controls (the QR reference button) to a row, and they must wrap with it, not onto a row of their own. */
+.sp-assignee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-top:1px solid var(--sp-border)}
+.sp-assignee__who{display:grid;gap:2px;min-width:0;flex:1 1 150px}
+.sp-assignee__side{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px;margin-inline-start:auto}
+/* Names may be Latin or Arabic: isolate the text but always align it to the start of the row, in either direction. */
+.sp-assignee__who :is(strong,small){unicode-bidi:isolate;text-align:start}
+.sp-assignee__who strong{font-weight:650;overflow-wrap:anywhere}
+.sp-assignee__who small{color:var(--sp-text-soft);font-size:.8125rem}
+.sp-assignee__status[data-stage="Approved"],.sp-assignee__status[data-stage="Active"]{background:var(--sp-success-bg);border-color:color-mix(in srgb,var(--sp-success) 35%,var(--sp-border));color:var(--sp-success)}
+.sp-assignee__status:is([data-stage="Rejected"],[data-stage="Cancelled"],[data-stage="Stopped"]){background:var(--sp-danger-bg);border-color:color-mix(in srgb,var(--sp-danger) 35%,var(--sp-border));color:var(--sp-danger)}
+.sp-assignee__status[data-stage="Returned for Correction"]{background:var(--sp-warning-bg);border-color:color-mix(in srgb,var(--sp-warning) 35%,var(--sp-border));color:var(--sp-warning)}
+.sp-assignee__status[data-stage="None"]{background:transparent;border-style:dashed;color:var(--sp-text-soft)}
+.sp-supervisor-task .sp-assignee :is(.sp-btn,.sp-qr-entry){grid-column:auto;grid-row:auto;align-self:center;margin:0;min-height:38px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding-inline:14px}
+@media(max-width:600px){
+ .sp-task-records:has(.sp-supervisor-task)>h2{padding:16px 18px}
+ .sp-supervisor-task.sp-task-record{padding:20px 18px}
+ .sp-supervisor-task .sp-worker-task__header{display:grid;gap:8px;margin-bottom:12px}
+ .sp-supervisor-task__badges{justify-content:flex-start}
+ .sp-assignee__who{flex-basis:100%}
+ .sp-assignee__side{flex:1 1 100%;justify-content:flex-start}
+ .sp-supervisor-task .sp-assignee :is(.sp-btn,.sp-qr-entry){flex:1 1 140px;justify-content:center}
+}
+
+/* Edit mode: Save changes and Cancel edit sit side by side. */
+.sp-task-editor [type=submit]+.sp-btn{margin-inline-start:10px}
+.sp-supervisor-task__badges .sp-btn{min-height:34px;padding-inline:12px}
+
+/* Supervisor list: a toolbar to find a task, groups in the order they need attention, long teams collapsed. */
+.sp-task-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 24px;border-bottom:1px solid var(--sp-border)}
+.sp-task-toolbar input[type=search]{flex:1 1 260px;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg);color:var(--sp-text);font:inherit}
+.sp-task-filters{display:flex;flex-wrap:wrap;gap:8px}
+.sp-task-filter{min-height:44px;padding:8px 14px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-surface);color:var(--sp-text);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.sp-task-filter[aria-pressed=true]{background:var(--sp-text);border-color:var(--sp-text);color:var(--sp-surface)}
+.sp-task-filter:focus-visible,.sp-task-toolbar input:focus-visible,.sp-assignees__more:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.sp-task-group__title{margin:0;padding:14px 24px;background:var(--sp-bg);border-bottom:1px solid var(--sp-border);font-size:.875rem;font-weight:700;letter-spacing:.02em;color:var(--sp-text-soft)}
+.sp-task-group[data-group=review] .sp-task-group__title{color:var(--sp-text);box-shadow:inset 3px 0 0 var(--color-accent)}
+html[dir=rtl] .sp-task-group[data-group=review] .sp-task-group__title{box-shadow:inset -3px 0 0 var(--color-accent)}
+.sp-assignees__more{margin-top:10px;min-height:40px}
+.sp-assignee[hidden]{display:none}
+#taskList>p{margin:0;padding:24px}
+@media(max-width:600px){.sp-task-toolbar{padding:14px 18px}.sp-task-filters{width:100%}.sp-task-filter{flex:1 1 auto}.sp-task-group__title{padding:12px 18px}}
+
+/* Worker card, wide layout: the status badge sits in the same column as the reference and action button below it, and matches their width. */
+@media(min-width:1201px){
+ .sp-worker-task.sp-task-record>.sp-worker-task__header{display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:28px;align-items:center}
+ .sp-worker-task.sp-task-record>.sp-worker-task__header .sp-worker-task__status{grid-column:2;max-width:none;justify-self:stretch;margin-inline-start:21px;text-align:center}
+}
+
+/* Comfortable reading: calmer spacing, clearer labels, values that stand out, schedule as an aligned list. */
+.sp-worker-task.sp-task-record,.sp-supervisor-task.sp-task-record{padding:28px}
+.sp-worker-task__header{margin-bottom:14px}
+.sp-worker-task__header h3,.sp-supervisor-task .sp-worker-task__header h3{font-size:1.25rem;font-weight:700}
+.sp-worker-task.sp-task-record .sp-worker-task__description,.sp-supervisor-task .sp-worker-task__description{max-width:68ch;margin-bottom:24px;font-size:1rem;line-height:1.7;color:color-mix(in srgb,var(--sp-text) 80%,var(--sp-surface))}
+.sp-worker-task__details{grid-template-columns:minmax(150px,1fr) minmax(130px,1fr) minmax(300px,1.6fr);gap:28px 32px}
+.sp-worker-task__details dt{margin-bottom:8px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sp-text-soft)}
+.sp-worker-task__details dd{font-size:1rem;font-weight:500;line-height:1.55}
+.sp-worker-task__details dd>span{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;gap:12px;max-width:none;padding-block:3px;justify-content:start}
+.sp-worker-task__details dd>span>span{font-size:.8125rem;font-weight:600;color:var(--sp-text-soft)}
+.sp-worker-task__details dd>span>time{font-weight:600}
+.sp-worker-task__details dd>.sp-worker-task__duration{margin-top:6px;padding-top:9px;border-top:1px dashed var(--sp-border)}
+.sp-worker-task__details dd>.sp-worker-task__duration>span:last-child{font-size:.9375rem;font-weight:500;color:var(--sp-text)}
+@media(max-width:1000px){.sp-worker-task__details{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(max-width:600px){
+ .sp-worker-task.sp-task-record,.sp-supervisor-task.sp-task-record{padding:22px 18px}
+ .sp-worker-task__details{gap:20px}
+ .sp-worker-task__details dd>span{grid-template-columns:76px minmax(0,1fr)}
+}
+
+/* Worker picker: a searchable list with select-all, not a row of loose chips. */
+.sp-task-workers.sp-worker-list{display:block}
+.sp-worker-list__bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:10px}
+.sp-worker-list__bar input[type=search]{flex:1 1 220px;min-width:0;min-height:42px;padding:8px 12px;border:1px solid var(--sp-border-strong,var(--sp-border));border-radius:var(--radius-control);background:var(--sp-bg);color:var(--sp-text);font:inherit}
+.sp-worker-list__all{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.sp-worker-list__count{margin-inline-start:auto;color:var(--sp-text-soft);font-size:.8125rem;font-weight:600}
+.sp-worker-list__rows{max-height:260px;overflow:auto;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface)}
+.sp-task-workers .sp-worker-list__rows label{display:flex;align-items:center;gap:12px;padding:11px 14px;border:0;border-bottom:1px solid var(--sp-border);cursor:pointer}
+.sp-task-workers .sp-worker-list__rows label:last-of-type{border-bottom:0}
+.sp-task-workers .sp-worker-list__rows label:hover{background:var(--sp-bg)}
+.sp-worker-list__rows input[type=checkbox],.sp-worker-list__all input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--color-accent)}
+.sp-worker-list__empty{margin:0;padding:14px;color:var(--sp-text-soft)}
+.sp-worker-list__rows label[hidden]{display:none}
+
+/* Supervisor task cards: one compact meta row, a short scope, and the team as a tidy grid. */
+.sp-supervisor-task.sp-task-record{padding:20px 24px}
+.sp-supervisor-task .sp-worker-task__header{margin-bottom:6px;align-items:flex-start}
+.sp-supervisor-task .sp-worker-task__description{margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-supervisor-task .sp-worker-task__details{display:flex;flex-wrap:wrap;gap:8px 36px;max-width:none;margin:0 0 4px}
+.sp-supervisor-task .sp-worker-task__details dt{margin:0 0 2px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sp-text-soft)}
+.sp-supervisor-task .sp-worker-task__details dd{margin:0}
+.sp-supervisor-task .sp-worker-task__details dd:has(time){display:flex;flex-wrap:wrap;gap:4px 18px}
+.sp-supervisor-task .sp-worker-task__details dd>span{display:inline-flex;gap:6px}
+.sp-supervisor-task .sp-task-baseline,.sp-supervisor-task .sp-assignees{margin-top:14px;padding-top:14px;border-top:1px solid var(--sp-border)}
+.sp-supervisor-task .sp-task-baseline h4,.sp-supervisor-task .sp-assignees__title{margin:0 0 8px;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sp-text-soft)}
+.sp-assignees__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.sp-supervisor-task .sp-assignee{padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-bg)}
+.sp-assignee__side{margin-inline-start:0;flex:1 1 100%;justify-content:space-between}
+/* Video meeting block under a task (server mode): a labelled grid that reads the same in LTR and RTL, with one clear primary action. */
+.sp-task-meeting{display:grid;gap:10px;justify-items:start;margin-top:14px;padding-top:14px;border-top:1px solid var(--sp-border)}
+.sp-task-meeting:empty{display:none}
+.sp-task-meeting h4{margin:0;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sp-text-soft)}
+.sp-task-meeting p{margin:0;overflow-wrap:anywhere}
+.sp-task-meeting [role=status][data-error=true]{color:var(--sp-danger)}
+.sp-task-meeting__form{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,7rem) minmax(12rem,1fr);gap:12px 14px;align-items:end;width:100%}
+.sp-task-meeting__form label{display:grid;gap:6px;font-size:.8125rem;font-weight:650;color:var(--sp-text-soft)}
+.sp-task-meeting__form input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg);color:var(--sp-text);font:inherit}
+.sp-task-meeting__form input:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.sp-task-meeting__form label{grid-row:1}
+.sp-task-meeting__form .sp-btn{grid-column:1/-1;grid-row:2;justify-self:start;min-height:44px;padding-inline:20px}
+@media (max-width:760px){.sp-task-meeting__form{grid-template-columns:1fr}.sp-task-meeting__form label,.sp-task-meeting__form .sp-btn{grid-row:auto}.sp-task-meeting__form .sp-btn{justify-self:stretch}}

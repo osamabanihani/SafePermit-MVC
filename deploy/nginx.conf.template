@@ -1,0 +1,32 @@
+# TEMPLATE reverse proxy for SafePermit (nginx). Terminates HTTPS and forwards to Kestrel on 127.0.0.1:5000.
+# Set Security__TrustedProxies to the address nginx connects from (127.0.0.1 when on the same machine).
+# The application sets its own security headers and Content Security Policy; do not add conflicting ones here.
+
+server {
+    listen 80;
+    server_name permits.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name permits.example.com;
+
+    ssl_certificate     /etc/ssl/permits/fullchain.pem;
+    ssl_certificate_key /etc/ssl/permits/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    client_max_body_size 2m;               # the webhook and API bodies are small
+
+    location / {
+        proxy_pass         http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Forwarded-For   $remote_addr;   # replace, do not append: the app trusts exactly one hop
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # Keep the application health endpoints off the public internet if you prefer (monitor from inside).
+    # location /healthz { allow 10.0.0.0/8; deny all; proxy_pass http://127.0.0.1:5000; }
+}

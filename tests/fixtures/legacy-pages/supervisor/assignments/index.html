@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit - Work assignments" name="description"/>
+<title>Work assignments | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="../active-supervision/active-supervision.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/><link rel="stylesheet" href="../../shared/css/work-assignments.css?v=13.10.0">
+<link rel="stylesheet" href="../../shared/css/task-hazards.css?v=13.10.0">
+<link rel="stylesheet" href="../../shared/css/workflow-guidance.css">
+<link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+</head>
+<body class="active-body sp-refined">
+<main class="active-app">
+<div class="sp-container active-shell">
+<aside class="active-sidebar" id="supervisorSidebar">
+<div class="active-sidebar__top">
+<div class="active-profile">
+<div class="active-profile__avatar">—</div>
+<div>
+<strong>Your account</strong>
+<span>Supervisor</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="active-sidebar__close" data-i18n-aria-label="supervisor.active_supervision.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Supervisor navigation" class="active-nav" data-i18n-aria-label="supervisor.active_supervision.supervisor_navigation">
+<a class="active-nav__item" data-i18n-text="supervisor.active_supervision.dashboard" href="../dashboard/">Dashboard</a>
+<a class="active-nav__item" data-i18n-text="supervisor.active_supervision.review_queue" href="../review-queue/">
+            Review Queue
+            <span class="active-nav__badge"></span>
+</a>
+<a class="active-nav__item is-active" data-i18n-ignore href="./">
+            Work assignments
+          </a>
+<a class="active-nav__item" data-i18n-text="supervisor.active_supervision.history" href="../history/">History</a>
+<a class="active-nav__item" data-i18n-text="supervisor.active_supervision.notifications" href="../notifications/">
+            Notifications
+            <span class="active-nav__badge active-nav__badge--soft"></span>
+</a>
+<a class="active-nav__item" data-i18n-text="supervisor.active_supervision.profile" href="../profile/">Profile</a>
+<a class="active-nav__item sp-ai-nav-link" data-i18n-text="supervisor.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a></nav>
+<div class="active-sidebar__tip">
+<span data-i18n-ignore>Work assignments</span>
+<strong data-i18n-text="supervisor.active_supervision.monitor_approved_work_progress">Monitor approved work in progress.</strong>
+<p data-i18n-text="supervisor.active_supervision.keep_risk_level_separate_from_permit_status">Keep Risk Level separate from Permit Status while supervising work.</p>
+</div>
+</aside>
+<section class="active-content">
+<div class="active-mobile-top">
+<button aria-label="Open supervisor navigation" class="active-menu-button" data-i18n-aria-label="supervisor.active_supervision.open_supervisor_navigation" id="sidebarOpen" type="button">
+<span></span><span></span><span></span>
+</button>
+<span data-i18n-text="supervisor.active_supervision.supervisor_workspace">Supervisor Workspace</span>
+</div>
+<header class="active-header"><div><h1 id="taskPageTitle">Work assignments</h1><p id="taskPageDescription">Assign named workers to a task. Each worker prepares a separate permit before work can begin.</p></div></header>
+<div class="sp-task-feedback" id="taskFeedback" role="status" aria-live="polite"></div>
+<section class="sp-task-editor" id="taskEditor" aria-labelledby="taskEditorTitle"><h2 id="taskEditorTitle">Assign work</h2>
+<form id="taskForm"><div class="sp-task-fields">
+<label>Task title<input name="title" required maxlength="80" autocomplete="off"></label>
+<label>Work type<select name="permitType" required><option value="">Select work type</option><option value="electrical">Electrical Work</option><option value="hot-work">Hot Work</option><option value="height">Work at Height</option><option value="confined">Confined Space Entry</option><option value="excavation">Excavation</option><option value="general">General Maintenance</option></select></label>
+<label>Site<select name="siteId" required><option value="">Select site</option></select></label>
+<label>Work area<select name="areaId" required disabled><option value="">Select site first</option></select></label>
+<label>Start date<input name="startDate" type="date" required></label><label>Start time<input name="startTime" type="time" required></label>
+<label>End date<input name="endDate" type="date" required></label><label>End time<input name="endTime" type="time" required></label>
+<label class="sp-task-wide">Work scope<textarea name="description" required maxlength="500" rows="3"></textarea></label></div>
+<fieldset><legend>Assign named workers</legend><p>Each selected worker receives the task and submits their own permit. Assignment does not authorize work.</p><div id="taskWorkers" class="sp-task-workers"></div></fieldset>
+<button class="sp-btn sp-btn--primary" type="submit">Send assignment</button></form></section>
+<section class="sp-task-records" aria-labelledby="taskListTitle"><h2 id="taskListTitle">Assignments</h2><div id="taskList"></div></section>
+</section>
+</div>
+<div class="active-overlay" id="supervisorOverlay"></div>
+</main>
+<div id="shared-footer"></div>
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/task-hazards.js?v=13.10.0"></script>
+<script src="../../shared/js/workflow-guidance.js"></script>
+<script src="../../shared/js/client-pager.js"></script>
+<script src="../../shared/js/work-assignments-ui.js?v=13.10.0"></script>
+<script src="../../shared/js/ai-entry-nav.js"></script></body>
+</html>

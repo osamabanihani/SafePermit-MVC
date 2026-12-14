@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read-only company PTW lifecycle and policy infrastructure readiness.">
+<title>PTW readiness | SafePermit</title>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link rel="stylesheet" href="../../shared/css/shared.css">
+<link rel="stylesheet" href="../settings/settings.css">
+<link rel="stylesheet" href="../../shared/css/theme.css?v=13.10.0">
+<link rel="stylesheet" href="../../shared/css/i18n.css">
+<link rel="stylesheet" href="readiness.css">
+<link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+</head>
+<body class="admin-settings-body sp-refined sp-ptw-ready">
+<main class="admin-settings-app">
+<div class="sp-container admin-settings-shell">
+<aside class="admin-sidebar" id="adminSidebar">
+<div class="admin-sidebar__top">
+<div class="admin-profile">
+<div class="admin-profile__avatar" data-i18n-text="admin.settings.rh">RH</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="admin.settings.system_admin">System Admin</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="admin-sidebar__close" data-i18n-aria-label="admin.settings.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Admin navigation" class="admin-nav" data-i18n-aria-label="admin.dashboard.admin_navigation"><a class="admin-nav__item" data-admin-nav="dashboard" data-i18n-text="admin.dashboard.dashboard" href="../dashboard/">Dashboard</a><a class="admin-nav__item" data-admin-nav="pending-permits" data-i18n-text="admin.dashboard.pending_permits" href="../pending-permits/">Pending Permits</a><a class="admin-nav__item" data-admin-nav="active-permits" data-i18n-text="admin.dashboard.active_permits" href="../active-permits/">Active Permits</a><a class="admin-nav__item" data-admin-nav="notifications" data-i18n-text="admin.settings.notifications" href="../notifications/">Notifications</a><a class="admin-nav__item" data-admin-nav="users" data-i18n-text="admin.dashboard.users" href="../users/">Users</a><a class="admin-nav__item" data-admin-nav="sites-areas" data-i18n-text="admin.dashboard.sites_areas" href="../sites-areas/">Sites &amp; Areas</a><a class="admin-nav__item" data-admin-nav="permit-types" data-i18n-text="admin.dashboard.permit_types" href="../permit-types/">Permit Types</a><a class="admin-nav__item" data-admin-nav="reports-audit" data-i18n-text="admin.dashboard.reports_audit" href="../reports-audit/">Reports &amp; Audit</a><a  class="admin-nav__item" data-admin-nav="settings" data-i18n-text="admin.dashboard.settings" href="./">Settings</a><a class="admin-nav__item" data-admin-nav="profile" data-i18n-text="admin.dashboard.profile" href="../profile/">Profile</a><a class="admin-nav__item sp-ai-nav-link" data-admin-nav="ai-assistant" data-i18n-text="admin.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a><a class="admin-nav__item is-active" aria-current="page" href="./">PTW readiness</a></nav>
+<div class="admin-sidebar__tip">
+<span data-i18n-text="admin.settings.system_configuration">System Configuration</span>
+<strong data-i18n-text="admin.settings.keep_safepermit_rules_consistent">Keep SafePermit rules consistent.</strong>
+<p data-i18n-text="admin.settings.settings_affect_default_system_behavior_but_do">
+            Settings affect default system behavior but do not replace human approval decisions.
+          </p>
+</div>
+</aside>
+<section class="admin-settings-content" data-i18n-ignore>
+<div class="admin-mobile-top"><button type="button" id="sidebarOpen" class="admin-menu-button" aria-label="Open Admin navigation"><span></span><span></span><span></span></button><span data-ready-text="workspace">Admin workspace</span></div>
+<header class="admin-settings-header">
+<div><h1 id="readyHeading" data-ready-text="title">PTW readiness</h1><p data-ready-text="intro">Check the company's lifecycle configuration and the prerequisites for staged PTW. This page cannot change the workflow.</p></div>
+<button type="button" id="refreshReadiness" class="sp-btn sp-btn--secondary" aria-controls="readinessReport" data-ready-text="refresh">Refresh readiness</button>
+</header>
+<p class="sp-ptw-ready__notice" data-ready-text="readOnly">Read-only review. Existing permits continue under LEGACY. No staged activation control is available in this release.</p>
+<p id="readinessStatus" role="status" aria-live="polite" data-ready-text="loading">Checking backend readiness…</p>
+<div id="readinessError" class="sp-ptw-ready__error" role="alert" hidden></div>
+<noscript><p>JavaScript is required to check the backend. No readiness result has been verified on this page.</p><p lang="ar" dir="rtl">يلزم تفعيل JavaScript للتحقق من الباك إند. لم يتم تأكيد أي نتيجة جاهزية في هذه الصفحة.</p></noscript>
+<div id="readinessReport" hidden>
+<section class="sp-ptw-ready__mode" aria-labelledby="modeHeading">
+<div><h2 id="modeHeading" data-ready-text="modeTitle">Current lifecycle</h2><p data-ready-text="modeExplanation">LEGACY is the only operational model implemented in this release.</p></div><bdi id="effectiveMode" class="sp-ptw-ready__mode-value" dir="ltr"></bdi>
+<dl class="sp-ptw-ready__facts"><div><dt data-ready-text="storedMode">Stored setting</dt><dd id="configuredMode"></dd></div><div><dt data-ready-text="modeSource">Configuration source</dt><dd id="configurationSource"></dd></div><div><dt data-ready-text="checkedAt">Last checked</dt><dd><time id="readinessCheckedAt"></time></dd></div></dl>
+</section>
+<div class="sp-ptw-ready__grid">
+<section class="sp-ptw-ready__panel" aria-labelledby="blockerHeading"><h2 id="blockerHeading" data-ready-text="blockersTitle">Why staged PTW remains unavailable</h2><p data-ready-text="blockersIntro">Installing tables or recording signatures does not authorize a new workflow.</p><ul id="readinessBlockers" class="sp-ptw-ready__requirements"></ul></section>
+<section class="sp-ptw-ready__panel" aria-labelledby="storageHeading"><h2 id="storageHeading" data-ready-text="storageTitle">Policy and configuration storage</h2><dl class="sp-ptw-ready__facts sp-ptw-ready__facts--stacked"><div><dt data-ready-text="policyStorage">Policy infrastructure</dt><dd id="policyInfrastructure"></dd></div><div><dt data-ready-text="modeStorage">Lifecycle configuration</dt><dd id="configurationInfrastructure"></dd></div><div><dt data-ready-text="policyInventory">Recorded policy documents / versions</dt><dd id="policyInventory"></dd></div></dl><p data-ready-text="storageNote">Infrastructure availability is a technical check, not an HSE approval or a statement of compliance.</p><details><summary data-ready-text="migrationDetails">Migrations and schema checks</summary><h3 data-ready-text="missingMigrations">Missing migrations</h3><ul id="missingMigrations"></ul><h3 data-ready-text="missingObjects">Missing or disabled schema protections</h3><ul id="missingSchemaObjects"></ul></details></section>
+</div>
+<section class="sp-ptw-ready__panel" aria-labelledby="authorityHeading"><h2 id="authorityHeading" data-ready-text="authorityTitle">HSE decisions and issuer authority</h2><p data-ready-text="authorityIntro">Professional approval and issuer competence cannot be inferred from a role, a typed name or a policy signature.</p><dl class="sp-ptw-ready__facts"><div><dt data-ready-text="hseReview">Professional HSE verification</dt><dd data-ready-text="notImplemented">Not verified by this release</dd></div><div><dt data-ready-text="issuerRegister">Issuer appointment register</dt><dd data-ready-text="notImplemented">Not verified by this release</dd></div><div><dt data-ready-text="issuerCompetence">Issuer competence verification</dt><dd data-ready-text="notImplemented">Not verified by this release</dd></div></dl><details><summary data-ready-text="hseDetails">Unresolved HSE decisions</summary><ul id="hseDecisions" class="sp-ptw-ready__decisions"></ul></details></section>
+<section class="sp-ptw-ready__panel" aria-labelledby="permissionsHeading"><h2 id="permissionsHeading" data-ready-text="permissionsTitle">Reserved permission references</h2><p data-ready-text="permissionsIntro">These keys are reference data only. The default is zero role grants, and this release implements none of their operational actions.</p><table class="sp-ptw-ready__table" aria-labelledby="permissionsHeading"><thead><tr><th scope="col" data-ready-text="permissionKey">Permission key</th><th scope="col" data-ready-text="registration">Registered</th><th scope="col" data-ready-text="roleGrants">Role grants</th></tr></thead><tbody id="readinessPermissions"></tbody></table></section>
+</div>
+</section>
+</div><div class="admin-overlay" id="adminOverlay"></div>
+</main><div id="shared-footer"></div>
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="readiness.js"></script>
+</body></html>

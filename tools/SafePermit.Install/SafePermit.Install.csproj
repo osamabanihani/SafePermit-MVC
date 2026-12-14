@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Slice S (document 77): installs the unmodified migration chain up to #11 on one explicitly named, approved database. It has no rollback, force, clean-up or activation command. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SafePermit.Web.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SafePermit.Data\SafePermit.Data.csproj" />
+  </ItemGroup>
+</Project>

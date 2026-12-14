@@ -1,0 +1,332 @@
+[
+  {
+    "model": "Organization",
+    "table": "organizations",
+    "columns": 18,
+    "relationships": 0
+  },
+  {
+    "model": "User",
+    "table": "users",
+    "columns": 17,
+    "relationships": 0
+  },
+  {
+    "model": "Role",
+    "table": "roles",
+    "columns": 7,
+    "relationships": 0
+  },
+  {
+    "model": "Permission",
+    "table": "permissions",
+    "columns": 4,
+    "relationships": 0
+  },
+  {
+    "model": "RolePermission",
+    "table": "role_permissions",
+    "columns": 2,
+    "relationships": 2
+  },
+  {
+    "model": "UserRole",
+    "table": "user_roles",
+    "columns": 4,
+    "relationships": 3
+  },
+  {
+    "model": "OrganizationMembership",
+    "table": "organization_memberships",
+    "columns": 8,
+    "relationships": 3
+  },
+  {
+    "model": "MembershipRole",
+    "table": "membership_roles",
+    "columns": 6,
+    "relationships": 4
+  },
+  {
+    "model": "Session",
+    "table": "sessions",
+    "columns": 8,
+    "relationships": 1
+  },
+  {
+    "model": "Site",
+    "table": "sites",
+    "columns": 11,
+    "relationships": 1
+  },
+  {
+    "model": "Zone",
+    "table": "zones",
+    "columns": 9,
+    "relationships": 2
+  },
+  {
+    "model": "WorkArea",
+    "table": "work_areas",
+    "columns": 10,
+    "relationships": 3
+  },
+  {
+    "model": "Contractor",
+    "table": "contractors",
+    "columns": 20,
+    "relationships": 2
+  },
+  {
+    "model": "PermitType",
+    "table": "permit_types",
+    "columns": 14,
+    "relationships": 2
+  },
+  {
+    "model": "PermitTypeApprovalStep",
+    "table": "permit_type_approval_steps",
+    "columns": 8,
+    "relationships": 2
+  },
+  {
+    "model": "ChecklistTemplate",
+    "table": "checklist_templates",
+    "columns": 9,
+    "relationships": 2
+  },
+  {
+    "model": "ChecklistTemplateItem",
+    "table": "checklist_template_items",
+    "columns": 13,
+    "relationships": 1
+  },
+  {
+    "model": "HazardCategory",
+    "table": "hazard_categories",
+    "columns": 8,
+    "relationships": 1
+  },
+  {
+    "model": "Hazard",
+    "table": "hazards",
+    "columns": 9,
+    "relationships": 2
+  },
+  {
+    "model": "RiskMatrix",
+    "table": "risk_matrices",
+    "columns": 10,
+    "relationships": 1
+  },
+  {
+    "model": "RiskMatrixBand",
+    "table": "risk_matrix_bands",
+    "columns": 5,
+    "relationships": 1
+  },
+  {
+    "model": "PermitStatusTransition",
+    "table": "permit_status_transitions",
+    "columns": 2,
+    "relationships": 0
+  },
+  {
+    "model": "PermitNumberSequence",
+    "table": "permit_number_sequences",
+    "columns": 3,
+    "relationships": 1
+  },
+  {
+    "model": "Permit",
+    "table": "permits",
+    "columns": 42,
+    "relationships": 10
+  },
+  {
+    "model": "PermitWorker",
+    "table": "permit_workers",
+    "columns": 10,
+    "relationships": 3
+  },
+  {
+    "model": "PermitApproval",
+    "table": "permit_approvals",
+    "columns": 15,
+    "relationships": 5
+  },
+  {
+    "model": "PermitChecklistResponse",
+    "table": "permit_checklist_responses",
+    "columns": 11,
+    "relationships": 3
+  },
+  {
+    "model": "RiskAssessment",
+    "table": "risk_assessments",
+    "columns": 24,
+    "relationships": 6
+  },
+  {
+    "model": "PermitRevision",
+    "table": "permit_revisions",
+    "columns": 9,
+    "relationships": 3
+  },
+  {
+    "model": "PermitExtension",
+    "table": "permit_extensions",
+    "columns": 11,
+    "relationships": 3
+  },
+  {
+    "model": "PermitSuspension",
+    "table": "permit_suspensions",
+    "columns": 10,
+    "relationships": 4
+  },
+  {
+    "model": "Inspection",
+    "table": "inspections",
+    "columns": 14,
+    "relationships": 5
+  },
+  {
+    "model": "InspectionFinding",
+    "table": "inspection_findings",
+    "columns": 5,
+    "relationships": 1
+  },
+  {
+    "model": "CorrectiveAction",
+    "table": "corrective_actions",
+    "columns": 22,
+    "relationships": 6
+  },
+  {
+    "model": "Incident",
+    "table": "incidents",
+    "columns": 21,
+    "relationships": 7
+  },
+  {
+    "model": "Attachment",
+    "table": "attachments",
+    "columns": 26,
+    "relationships": 16
+  },
+  {
+    "model": "Notification",
+    "table": "notifications",
+    "columns": 11,
+    "relationships": 5
+  },
+  {
+    "model": "AuditLog",
+    "table": "audit_logs",
+    "columns": 12,
+    "relationships": 2
+  },
+  {
+    "model": "PermitReviewCycle",
+    "table": "permit_review_cycles",
+    "columns": 12,
+    "relationships": 3
+  },
+  {
+    "model": "ContactMessage",
+    "table": "contact_messages",
+    "columns": 12,
+    "relationships": 3
+  },
+  {
+    "model": "EmailChangeRequest",
+    "table": "email_change_requests",
+    "columns": 9,
+    "relationships": 1
+  },
+  {
+    "model": "EmailChangeVerification",
+    "table": "email_change_verifications",
+    "columns": 7,
+    "relationships": 1
+  },
+  {
+    "model": "IdempotencyRequest",
+    "table": "idempotency_requests",
+    "columns": 12,
+    "relationships": 2
+  },
+  {
+    "model": "EmailChangeDelivery",
+    "table": "email_change_deliveries",
+    "columns": 14,
+    "relationships": 1
+  },
+  {
+    "model": "PermitSafetyGate",
+    "table": "permit_safety_gates",
+    "columns": 13,
+    "relationships": 4
+  },
+  {
+    "model": "PermitIsolation",
+    "table": "permit_isolations",
+    "columns": 14,
+    "relationships": 4
+  },
+  {
+    "model": "SafetyPassport",
+    "table": "safety_passports",
+    "columns": 14,
+    "relationships": 4
+  },
+  {
+    "model": "PermitPassport",
+    "table": "permit_passports",
+    "columns": 7,
+    "relationships": 5
+  },
+  {
+    "model": "SimopsConflict",
+    "table": "simops_conflicts",
+    "columns": 17,
+    "relationships": 7
+  },
+  {
+    "model": "StopWorkCase",
+    "table": "stop_work_cases",
+    "columns": 17,
+    "relationships": 6
+  },
+  {
+    "model": "PermitResumeRequest",
+    "table": "permit_resume_requests",
+    "columns": 15,
+    "relationships": 5
+  },
+  {
+    "model": "RiskRegisterEntry",
+    "table": "risk_register_entries",
+    "columns": 16,
+    "relationships": 6
+  },
+  {
+    "model": "ZoneRiskObservation",
+    "table": "zone_risk_observations",
+    "columns": 14,
+    "relationships": 4
+  },
+  {
+    "model": "RiskIndicator",
+    "table": "risk_indicators",
+    "columns": 11,
+    "relationships": 3
+  },
+  {
+    "model": "CorrectiveActionVerification",
+    "table": "corrective_action_verifications",
+    "columns": 10,
+    "relationships": 3
+  }
+]

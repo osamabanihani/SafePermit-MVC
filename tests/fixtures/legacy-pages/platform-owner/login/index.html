@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Platform owner access | SafePermit</title>
+  <link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+  <script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+  <script src="../../shared/js/theme-init.js"></script>
+  <script src="../../shared/js/language-init.js"></script>
+  <link rel="stylesheet" href="../../shared/css/shared.css">
+  <link rel="stylesheet" href="../../auth/auth.css?v=13.9.0">
+  <link rel="stylesheet" href="../../auth/worksite/worksite.css?v=13.9.0">
+  <link rel="stylesheet" href="../../auth/login/login.css?v=13.9.0">
+  <link rel="stylesheet" href="../../shared/css/theme.css?v=13.10.0">
+  <link rel="stylesheet" href="../../shared/css/i18n.css">
+  <link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="../../shared/css/mfa-step.css?v=13.11.0">
+</head>
+<body class="auth-body spg-body spw-body sp-refined" data-owner-view="login">
+  <div id="shared-navbar" data-variant="home"></div>
+  <main id="ownerMain" class="auth-main spg spw">
+    <div class="spg-studio" aria-hidden="true"><i class="spg-studio__key"></i><i class="spg-studio__floor"></i></div>
+    <div class="spw-layout">
+      <div class="spw-stage" aria-hidden="true">
+        <div class="spw-scene is-fallback">
+          <img class="spw-fallback" src="../../assets/images/auth/worksite-static.webp" alt="" width="1685" height="1211" decoding="async">
+        </div>
+      </div>
+      <section class="spw-form-wrap" aria-labelledby="ownerLoginTitle">
+        <div class="spg-permit auth-card spw-card">
+          <header class="auth-card__header">
+            <span class="auth-card__eyebrow" data-owner-en="SafePermit Access" data-owner-ar="دخول SafePermit">SafePermit Access</span>
+            <h1 id="ownerLoginTitle" data-owner-en="Platform owner access" data-owner-ar="دخول مالك المنصة">Platform owner access</h1>
+            <p data-owner-en="Review the commercial workspace for managing company agreements and billing." data-owner-ar="عاين مساحة الإدارة التجارية لاتفاقات الشركات وفوترتها.">Review the commercial workspace for managing company agreements and billing.</p>
+          </header>
+          <div class="auth-form spg-form">
+            <p id="ownerPreviewNotice" class="spg-demo-note">
+              <span data-owner-en="This local preview lasts 30 minutes and is separate from company sign-in. Use sample financial and customer data only." data-owner-ar="تستمر المعاينة المحلية 30 دقيقة وهي منفصلة عن دخول الشركة. استخدم بيانات مالية وبيانات عملاء تجريبية فقط.">This local preview lasts 30 minutes and is separate from company sign-in. Use sample financial and customer data only.</span>
+            </p>
+            <div class="auth-options">
+              <label class="auth-checkbox">
+                <input type="checkbox" id="ownerPreviewConsent" aria-describedby="ownerPreviewNotice">
+                <span class="auth-checkbox__box" aria-hidden="true"></span>
+                <span data-owner-en="I understand this is a local preview." data-owner-ar="أفهم أن هذه معاينة محلية.">I understand this is a local preview.</span>
+              </label>
+            </div>
+            <button type="button" id="ownerEnter" class="sp-btn sp-btn--primary auth-submit" disabled>
+              <span data-owner-en="Open local owner preview" data-owner-ar="افتح معاينة المالك المحلية">Open local owner preview</span>
+              <span class="auth-submit__arrow" aria-hidden="true">→</span>
+            </button>
+            <p id="ownerFeedback" class="auth-message is-error" role="status" tabindex="-1"></p>
+            <a class="auth-link" href="../../auth/login/" data-owner-en="Company staff sign in here" data-owner-ar="دخول موظفي الشركة من هنا">Company staff sign in here</a>
+          </div>
+          <noscript>JavaScript is required to open the owner preview.</noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../../shared/js/paths.js?v=13.10.0"></script>
+  <script src="../../shared/js/theme.js?v=13.10.0"></script>
+  <script src="../../shared/js/i18n.js"></script>
+  <script src="../../shared/js/shared.js?v=13.12.0"></script>
+  <script src="../../shared/js/mfa-step.js?v=13.11.0"></script>
+  <script src="../owner-access.js?v=13.12.0"></script>
+  <script src="../owner.js?v=13.12.0"></script>
+</body>
+</html>

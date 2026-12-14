@@ -1,0 +1,12 @@
+{
+  "Server": "REPLACE_WITH_LOCAL_SQL_INSTANCE",
+  "ExpectedServer": "REVIEWED_HOST\\INSTANCE",
+  "SourceDatabase": "REVIEWED_SOURCE_REQUIRED",
+  "BackupDirectory": "C:\\REVIEWED_RECOVERY_ROOT\\Backup",
+  "DataDirectory": "C:\\REVIEWED_RECOVERY_ROOT\\Data",
+  "LogDirectory": "C:\\REVIEWED_RECOVERY_ROOT\\Log",
+  "EvidenceDirectory": "C:\\REVIEWED_RECOVERY_ROOT\\Evidence",
+  "AllowedWriterSids": [],
+  "MaxRowsPerTable": 1000000,
+  "CommandTimeoutSeconds": 1800
+}

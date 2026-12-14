@@ -1,0 +1,48 @@
+{
+  "_fixture": "RECORDED from a real provider request. Contains no credential and no request headers; only the response. Review before committing.",
+  "_recording": {
+    "recordedAt": "2026-11-07",
+    "provider": "gemini",
+    "configuredModel": "gemini-3.5-flash-lite",
+    "host": "generativelanguage.googleapis.com",
+    "scenarioId": "SMOKE-FIRE-EXTINGUISHER-LABEL",
+    "promptVersion": "hazard-suggest-v1",
+    "promptSha256": "4e784b6501f110b883c16354ad51f23adb7663a6adb89972a498279e6480adfd",
+    "mode": "responseJsonSchema"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8"
+  },
+  "body": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\"schemaVersion\":1,\"outcome\":\"SUGGESTIONS\",\"abstainReason\":null,\"explanation\":\"The work involves inspecting a fire extinguisher in an office corridor. While low risk, minor hazards like awkward positioning or blocked access may be present.\",\"missingInformation\":[],\"suggestions\":[{\"kind\":\"HAZARD\",\"text\":\"Blocked access to the fire extinguisher\",\"forHazard\":null,\"libraryId\":null,\"rationale\":\"The extinguisher may be obstructed by office equipment or furniture, causing awkward reaching or tripping hazards.\",\"confidence\":\"LOW\"},{\"kind\":\"CONTROL\",\"text\":\"Ensure clear access path to the fire extinguisher\",\"forHazard\":\"Blocked access to the fire extinguisher\",\"libraryId\":null,\"rationale\":\"Keeping the area clear prevents slips, trips, and awkward postures while inspecting the label.\",\"confidence\":\"LOW\"}]}",
+              "thoughtSignature": "EmAKXgFpFH0TmeloQtgqSX3ZORTiyphgjMjI2AdD1kJh8TBPJEKTTJLb0SUZZ26Ix9w7jB3sWmPMKpMw9cGbPYlvZKYsPZ6gGBYD4RoZCVBfUpMUlWtuZXo8rrmVi1vYRpk="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 252,
+      "candidatesTokenCount": 163,
+      "totalTokenCount": 415,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 252
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "ckvvapPkHMyHvdIPuJuq2AM"
+  }
+}

@@ -1,0 +1,7 @@
+/* Client pager (shared/js/client-pager.js): Previous / status / Next under a list. Logical properties keep it correct in RTL. */
+.sp-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block: 16px 4px; }
+.sp-pager[hidden] { display: none; }
+.sp-pager__status { margin: 0; flex: 1 1 220px; text-align: center; font-size: 0.9rem; color: var(--color-ink-muted, inherit); }
+.sp-pager__button { min-height: 44px; min-width: 96px; }
+.sp-pager__button[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 480px) { .sp-pager__button { flex: 1 1 40%; } .sp-pager__status { order: -1; flex-basis: 100%; } }

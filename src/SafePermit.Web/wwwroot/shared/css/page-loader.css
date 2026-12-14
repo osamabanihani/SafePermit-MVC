@@ -1,0 +1,36 @@
+/* Opt-in before first paint; without the boot script these rules hide nothing. */
+html[data-sp-loader="active"]::before {
+  content: ""; position: fixed; inset: 0; z-index: 2147482999; background: #101d26;
+  pointer-events: none; animation: sp-loader-safety-release 6s step-end forwards;
+}
+.sp-loader {
+  position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center;
+  padding: max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  background: #101d26; color: #f3f5ef; opacity: 1;
+  animation: sp-loader-safety-release 6s step-end forwards;
+  transition: opacity 220ms ease; text-align: center; isolation: isolate;
+}
+.sp-loader__content { display: grid; justify-items: center; gap: 20px; }
+.sp-loader__mark { position: relative; width: clamp(88px,17vw,140px); aspect-ratio: 92/93; }
+.sp-loader .sp-loader__logo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.sp-loader__logo--base { opacity: .12; }
+.sp-loader__logo--fill { clip-path: inset(100% 0 0 0); }
+.sp-loader__shine { position: absolute; inset: 0; overflow: hidden; mask-image: var(--sp-loader-logo); mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-image: var(--sp-loader-logo); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; pointer-events: none; }
+.sp-loader__shine-light { position: absolute; inset: -20% -50%; background: linear-gradient(110deg,transparent 38%,#ffffff55 49%,transparent 60%); transform: translateX(-85%); }
+.sp-loader .sp-loader__name { margin: 0; font: 700 clamp(20px,3vw,28px)/1.3 "SP Manrope","SC Manrope",sans-serif; letter-spacing: -.025em; color: #f3f5ef; }
+.sp-loader__dots { display: flex; gap: 8px; height: 8px; align-items: center; }
+.sp-loader__dots span { width: 5px; height: 5px; border-radius: 50%; background: #b5902b; animation: sp-loader-dot 1.1s ease-in-out infinite alternate; }
+.sp-loader__dots span:nth-child(2) { animation-delay: 140ms; }
+.sp-loader__dots span:nth-child(3) { animation-delay: 280ms; }
+.sp-loader[data-sp-loader-exiting] { opacity: 0; pointer-events: none; }
+html[data-sp-loader="exiting"] body > main { animation: sp-loader-page-enter 200ms ease-out both; }
+@keyframes sp-loader-dot { from { opacity: .25; } to { opacity: 1; } }
+@keyframes sp-loader-page-enter { from { opacity: .8; } to { opacity: 1; } }
+/* A CSS-only escape also releases the screen if JavaScript stops after boot. */
+@keyframes sp-loader-safety-release { 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion:reduce) {
+ .sp-loader__logo--fill { clip-path: none; }
+ .sp-loader__dots span { animation: none; opacity: .8; }
+ html[data-sp-loader="exiting"] body > main { animation: none; }
+ .sp-loader { transition-duration: 100ms; }
+}

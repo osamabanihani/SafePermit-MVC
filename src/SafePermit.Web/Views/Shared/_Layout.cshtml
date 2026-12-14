@@ -1,0 +1,22 @@
+@inject IConfiguration Configuration
+@{
+    var disclosure = DemoDisclosureSettings.From(Configuration);
+}
+<!DOCTYPE html>
+<html @Model.HtmlAttributes>
+<head>
+@await RenderSectionAsync("Head", required: true)
+@if (disclosure.Enabled)
+{
+    <link rel="stylesheet" href="/shared/css/demo-disclosure.css">
+}
+</head>
+<!body @Model.BodyAttributes>
+@if (disclosure.Enabled)
+{
+    @Html.Raw(DemoDisclosure.Fragment(Model.Page.Route.StartsWith("/permit-verify/", StringComparison.Ordinal)))
+}
+@RenderBody()
+@await RenderSectionAsync("Scripts", required: false)
+</!body>
+</html>

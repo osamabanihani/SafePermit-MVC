@@ -1,0 +1,246 @@
+{
+  "status": "PROPOSED_UNVERIFIED",
+  "notice": "PROPOSED - UNVERIFIED. Written by the engineering team to give qualified safety professionals something to correct. Not reviewed, not approved, not a safety standard, and not to be used to plan, review or authorise real work. The Arabic terms are drafts; terms marked \"Used in the application\" are those the product already shows. A native-speaking safety professional records the decision in arApproved and, where they differ from usage on site, the reason.",
+  "terms": [
+    {
+      "key": "permit-to-work",
+      "en": "Permit to work",
+      "arProposed": "تصريح العمل",
+      "arApproved": null,
+      "notes": "Used in the application.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "hazard",
+      "en": "Hazard",
+      "arProposed": "خطر",
+      "arApproved": null,
+      "notes": "Reviewer to confirm the hazard / risk distinction in Arabic.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "risk",
+      "en": "Risk",
+      "arProposed": "المخاطر",
+      "arApproved": null,
+      "notes": "The application uses \"الخطر المتبقي\" for residual risk.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "risk-assessment",
+      "en": "Risk assessment",
+      "arProposed": "تقييم المخاطر",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "control-measure",
+      "en": "Control measure",
+      "arProposed": "إجراء تحكم",
+      "arApproved": null,
+      "notes": "The application says \"إجراءات التحكم\".",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "residual-risk",
+      "en": "Residual risk",
+      "arProposed": "الخطر المتبقي",
+      "arApproved": null,
+      "notes": "Used in the application.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "isolation",
+      "en": "Isolation",
+      "arProposed": "العزل",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "loto",
+      "en": "Lockout-tagout (LOTO)",
+      "arProposed": "العزل والقفل والوسم",
+      "arApproved": null,
+      "notes": "Reviewer to confirm local usage.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "confined-space",
+      "en": "Confined space",
+      "arProposed": "مكان محصور",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "hot-work",
+      "en": "Hot work",
+      "arProposed": "أعمال ساخنة",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "work-at-height",
+      "en": "Work at height",
+      "arProposed": "العمل على المرتفعات",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "excavation",
+      "en": "Excavation",
+      "arProposed": "حفر",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "lifting-operation",
+      "en": "Lifting operation",
+      "arProposed": "عملية رفع",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "simops",
+      "en": "Simultaneous operations (SIMOPS)",
+      "arProposed": "العمليات المتزامنة",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "stop-work",
+      "en": "Stop work",
+      "arProposed": "إيقاف العمل",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "gas-test",
+      "en": "Gas test",
+      "arProposed": "اختبار الغاز",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "ppe",
+      "en": "Personal protective equipment (PPE)",
+      "arProposed": "معدات الوقاية الشخصية",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "toolbox-talk",
+      "en": "Toolbox talk",
+      "arProposed": "اجتماع قبل العمل",
+      "arApproved": null,
+      "notes": "Reviewer to confirm what workers call it.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "safety-officer",
+      "en": "Safety Officer",
+      "arProposed": "مسؤول السلامة",
+      "arApproved": null,
+      "notes": "Used in the application.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "supervisor",
+      "en": "Supervisor",
+      "arProposed": "المشرف",
+      "arApproved": null,
+      "notes": "Used in the application.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "worker",
+      "en": "Worker",
+      "arProposed": "العامل",
+      "arApproved": null,
+      "notes": "Used in the application.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "near-miss",
+      "en": "Near miss",
+      "arProposed": "حادث وشيك",
+      "arApproved": null,
+      "notes": "Reviewer to confirm.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "incident",
+      "en": "Incident",
+      "arProposed": "حادثة",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "corrective-action",
+      "en": "Corrective action",
+      "arProposed": "إجراء تصحيحي",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "emergency-response",
+      "en": "Emergency response",
+      "arProposed": "الاستجابة للطوارئ",
+      "arApproved": null,
+      "notes": "",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "hazardous-substance",
+      "en": "Hazardous substance",
+      "arProposed": "مادة خطرة",
+      "arApproved": null,
+      "notes": "Reviewer to confirm.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "safety-data-sheet",
+      "en": "Safety data sheet (SDS)",
+      "arProposed": "صحيفة بيانات السلامة",
+      "arApproved": null,
+      "notes": "Reviewer to confirm local usage.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "machine-guard",
+      "en": "Machine guard",
+      "arProposed": "واقي الآلة",
+      "arApproved": null,
+      "notes": "Reviewer to confirm.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "interlock",
+      "en": "Interlock",
+      "arProposed": "قفل أمان",
+      "arApproved": null,
+      "notes": "Reviewer to confirm.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "key": "fire-watch",
+      "en": "Fire watch",
+      "arProposed": "مراقبة الحريق",
+      "arApproved": null,
+      "notes": "Reviewer to confirm.",
+      "status": "UNVERIFIED"
+    }
+  ]
+}

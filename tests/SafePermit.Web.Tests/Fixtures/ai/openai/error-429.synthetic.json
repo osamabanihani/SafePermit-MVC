@@ -1,0 +1,14 @@
+{
+  "_fixture": "SYNTHETIC FIXTURE: shaped after the vendor's documented response format (read 2026-11-07) by hand. It is NOT a recording of a real response. Replace with recordings during the live evaluation.",
+  "status": 429,
+  "headers": {
+    "Retry-After": "1"
+  },
+  "body": {
+    "error": {
+      "message": "Rate limit reached",
+      "type": "rate_limit_error",
+      "code": "rate_limit_exceeded"
+    }
+  }
+}

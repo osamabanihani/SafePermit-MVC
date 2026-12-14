@@ -1,0 +1,49 @@
+/* Only the new Worker cycle surfaces; the other role interfaces retain their styles. */
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-worker-navigation{grid-template-columns:minmax(0,1fr);gap:8px}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-worker-nav-section{display:grid;gap:2px;padding:0 0 10px;border-bottom:1px solid var(--sp-session-border)}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-worker-nav-section:last-child{border-bottom:0;padding-bottom:2px}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-session-nav-heading{padding:8px 10px 6px;font-size:.75rem;letter-spacing:0;line-height:1.5}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-session-link{min-height:40px;font-size:.8125rem;line-height:1.5}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-worker-support{margin-top:2px}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-worker-support .sp-session-group-toggle{min-height:42px;font-size:.8125rem}
+.sp-session-sidebar[data-sp-worker-nav="true"] .sp-session-memory{display:none}
+.sp-session-sidebar[data-sp-worker-nav="true"]:not(.is-expanded) .sp-worker-nav-section{padding-block:2px;border:0}
+
+.sp-worker-cycle.sp-refined :is(.sp-worker-task__actions,.sp-worker-next-step,.sp-worker-stop) :is(.sp-btn,.sp-qr-entry),
+.sp-worker-cycle.sp-refined .permits-panel :is(.permit-open,.sp-context-track,.sp-qr-entry){
+ box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+ padding:10px 14px;font-size:.875rem;font-weight:650;line-height:1.5;text-align:center;white-space:normal;
+ border:1px solid var(--sp-border);border-radius:var(--radius-control);text-decoration:none;
+}
+.sp-worker-cycle.sp-refined .sp-worker-task__actions .sp-qr-entry,
+.sp-worker-cycle.sp-refined .permits-panel :is(.sp-context-track,.sp-qr-entry){background:var(--sp-surface);color:var(--sp-text)}
+/* The row's main action is the site's primary button (orange); QR and tracking stay outlined beside it. */
+.sp-worker-cycle.sp-refined .permits-panel .permit-open{background:linear-gradient(135deg,#FF9B51,#E8823A);border-color:transparent;color:var(--color-on-accent);box-shadow:0 10px 22px rgba(37,52,63,.14);font-weight:750}
+.sp-worker-cycle.sp-refined .permits-panel .permit-open:hover{background:#D87431;border-color:transparent;color:var(--color-on-accent)}
+.sp-worker-cycle.sp-refined .permits-panel :is(.sp-context-track,.sp-qr-entry){font-weight:750}
+.sp-worker-cycle.sp-refined .permits-panel :is(.sp-context-track,.sp-qr-entry):hover{border-color:var(--sp-primary-700);background:var(--sp-bg)}
+/* Mobile cards: the actions wrap instead of running past the card edge. */
+.sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card{min-width:0}
+.sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card__bottom{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card__bottom .status-badge{flex:0 0 auto;margin-inline-end:100%}
+.sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card__bottom :is(.permit-open,.sp-qr-entry,.sp-context-track){flex:1 1 140px;margin:0}
+/* Actions end flush with the table edge, so they sit in the same place on every filtered view. */
+.sp-worker-cycle.sp-refined .permits-panel .permits-table :is(th,td):last-child{text-align:end}
+/* In the table the three actions stack at one width, flush with the edge. */
+.sp-worker-cycle.sp-refined .permits-panel .permits-table td:last-child :is(.permit-open,.sp-context-track,.sp-qr-entry){display:flex;width:100%;min-width:200px;max-width:240px;margin:0 0 8px;margin-inline-start:auto}
+.sp-worker-cycle.sp-refined .permits-panel .permits-table td:last-child>:last-child{margin-bottom:0}
+.sp-worker-cycle.sp-refined :is(.sp-worker-task__actions,.sp-worker-next-step,.sp-worker-stop,.permits-panel) :is(a,button):focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.sp-worker-cycle.sp-refined .sp-worker-stop form{display:grid;gap:12px}
+.sp-worker-cycle.sp-refined .sp-worker-stop label{display:grid;gap:8px;font-size:.9375rem;font-weight:600}
+.sp-worker-cycle.sp-refined .sp-worker-stop textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--sp-border);background:var(--sp-bg);color:var(--sp-text);font:inherit;line-height:1.6}
+.sp-worker-cycle.sp-refined .sp-worker-stop form>.sp-btn{justify-self:end}
+.sp-worker-cycle.sp-refined .sp-worker-next-step blockquote{font-size:.9375rem;line-height:1.7}
+@media(max-width:820px){
+ .sp-session-sidebar[data-sp-worker-nav="true"] .sp-worker-navigation{grid-template-columns:minmax(0,1fr)}
+ .sp-session-sidebar[data-sp-worker-nav="true"] .sp-session-link{min-height:44px}
+}
+@media(max-width:600px){
+ .sp-worker-cycle.sp-refined .sp-worker-next-step>.sp-btn,.sp-worker-cycle.sp-refined .sp-worker-stop form>.sp-btn{width:100%}
+ .sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card>.sp-qr-entry,
+ .sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card>.sp-context-track{margin-top:10px;margin-inline-end:6px}
+}

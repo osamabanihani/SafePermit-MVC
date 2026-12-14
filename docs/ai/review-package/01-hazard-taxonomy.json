@@ -1,0 +1,883 @@
+{
+  "status": "PROPOSED_UNVERIFIED",
+  "version": "0.1.0-proposed",
+  "notice": "PROPOSED - UNVERIFIED. Written by the engineering team to give qualified safety professionals something to correct. Not reviewed, not approved, not a safety standard, and not to be used to plan, review or authorise real work.",
+  "howToUse": "Reviewers add, rename, merge or remove categories and hazard types, and mark each decision in reviewerDecision. A hazard type here is only a NAME to prompt the experts; it carries no description, no control and no claim. Arabic wording is a draft that a native-speaking safety professional must correct.",
+  "categories": [
+    {
+      "key": "hot-work",
+      "name": {
+        "en": "Hot work",
+        "ar": "الأعمال الساخنة"
+      },
+      "permitTypeCodes": [
+        "hot"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-HOT-P01",
+          "name": {
+            "en": "Ignition of flammable or combustible materials near the work",
+            "ar": "اشتعال مواد قابلة للاشتعال أو الاحتراق قرب العمل"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HOT-P02",
+          "name": {
+            "en": "Fire spread to adjacent areas through sparks or hot slag",
+            "ar": "امتداد الحريق إلى المناطق المجاورة عبر الشرر أو الخبث الساخن"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HOT-P03",
+          "name": {
+            "en": "Burns from hot surfaces, sparks or metal",
+            "ar": "حروق من الأسطح الساخنة أو الشرر أو المعدن"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HOT-P04",
+          "name": {
+            "en": "Fumes and gases from welding or cutting",
+            "ar": "أبخرة وغازات ناتجة عن اللحام أو القطع"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HOT-P05",
+          "name": {
+            "en": "Explosion or fire from residues in vessels or lines",
+            "ar": "انفجار أو حريق بسبب بقايا داخل أوعية أو خطوط"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HOT-P06",
+          "name": {
+            "en": "Eye and skin damage from radiation or arc",
+            "ar": "ضرر للعين والجلد من الإشعاع أو القوس"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "confined-space",
+      "name": {
+        "en": "Confined space",
+        "ar": "الأماكن المحصورة"
+      },
+      "permitTypeCodes": [
+        "cse"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-CON-P01",
+          "name": {
+            "en": "Oxygen deficiency or enrichment",
+            "ar": "نقص الأكسجين أو زيادته"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-CON-P02",
+          "name": {
+            "en": "Toxic gases or vapours",
+            "ar": "غازات أو أبخرة سامة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-CON-P03",
+          "name": {
+            "en": "Flammable atmosphere",
+            "ar": "وسط قابل للاشتعال"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-CON-P04",
+          "name": {
+            "en": "Engulfment or entrapment",
+            "ar": "الغمر أو الاحتجاز"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-CON-P05",
+          "name": {
+            "en": "Difficulty of rescue",
+            "ar": "صعوبة الإنقاذ"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-CON-P06",
+          "name": {
+            "en": "Heat stress, restricted movement or restricted communication",
+            "ar": "الإجهاد الحراري أو تقييد الحركة أو التواصل"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "electrical",
+      "name": {
+        "en": "Electrical work",
+        "ar": "الأعمال الكهربائية"
+      },
+      "permitTypeCodes": [
+        "elec"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-ELE-P01",
+          "name": {
+            "en": "Electric shock from contact with live parts",
+            "ar": "صعقة كهربائية من ملامسة أجزاء حية"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ELE-P02",
+          "name": {
+            "en": "Arc flash or arc blast",
+            "ar": "وميض أو انفجار القوس الكهربائي"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ELE-P03",
+          "name": {
+            "en": "Unexpected energisation or back-feed",
+            "ar": "إعادة التغذية غير المتوقعة أو التغذية العكسية"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ELE-P04",
+          "name": {
+            "en": "Stored electrical energy",
+            "ar": "طاقة كهربائية مخزنة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ELE-P05",
+          "name": {
+            "en": "Fire caused by an electrical fault",
+            "ar": "حريق ناتج عن عطل كهربائي"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ELE-P06",
+          "name": {
+            "en": "Damaged equipment or defective safety devices",
+            "ar": "معدات تالفة أو أجهزة أمان معطلة"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "work-at-height",
+      "name": {
+        "en": "Work at height",
+        "ar": "العمل على المرتفعات"
+      },
+      "permitTypeCodes": [
+        "wah"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-WOR-P01",
+          "name": {
+            "en": "Fall of a person from height",
+            "ar": "سقوط شخص من ارتفاع"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-WOR-P02",
+          "name": {
+            "en": "Fall through a fragile surface",
+            "ar": "السقوط عبر سطح هش"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-WOR-P03",
+          "name": {
+            "en": "Falling objects",
+            "ar": "سقوط الأجسام"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-WOR-P04",
+          "name": {
+            "en": "Failure of access equipment (ladder, platform, scaffold)",
+            "ar": "تعطل معدات الوصول (سلم أو منصة أو سقالة)"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-WOR-P05",
+          "name": {
+            "en": "Weather effects such as wind and rain",
+            "ar": "تأثير الطقس مثل الرياح والمطر"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-WOR-P06",
+          "name": {
+            "en": "Work close to edges or openings",
+            "ar": "العمل قرب الحواف أو الفتحات"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "excavation",
+      "name": {
+        "en": "Excavation",
+        "ar": "الحفر"
+      },
+      "permitTypeCodes": [
+        "exc"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-EXC-P01",
+          "name": {
+            "en": "Collapse of excavation sides",
+            "ar": "انهيار جوانب الحفر"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-EXC-P02",
+          "name": {
+            "en": "Contact with buried services",
+            "ar": "ملامسة خدمات مدفونة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-EXC-P03",
+          "name": {
+            "en": "Fall of people or vehicles into the excavation",
+            "ar": "سقوط أشخاص أو مركبات في الحفرة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-EXC-P04",
+          "name": {
+            "en": "Hazardous atmosphere in the excavation",
+            "ar": "وسط خطر داخل الحفرة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-EXC-P05",
+          "name": {
+            "en": "Water ingress or flooding",
+            "ar": "تسرب المياه أو الفيضان"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-EXC-P06",
+          "name": {
+            "en": "Vehicle or plant movement near the excavation",
+            "ar": "حركة مركبات أو معدات قرب الحفرة"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "lifting",
+      "name": {
+        "en": "Lifting operations",
+        "ar": "عمليات الرفع"
+      },
+      "permitTypeCodes": [],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-LIF-P01",
+          "name": {
+            "en": "Dropped or swinging load",
+            "ar": "سقوط الحمل أو تأرجحه"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-LIF-P02",
+          "name": {
+            "en": "Overload or failure of lifting equipment or accessories",
+            "ar": "تحميل زائد أو تعطل معدة الرفع أو ملحقاتها"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-LIF-P03",
+          "name": {
+            "en": "Contact with overhead power lines or structures",
+            "ar": "التلامس مع خطوط كهرباء علوية أو منشآت"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-LIF-P04",
+          "name": {
+            "en": "Unstable ground or equipment instability",
+            "ar": "عدم ثبات الأرض أو المعدة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-LIF-P05",
+          "name": {
+            "en": "People in the lifting zone",
+            "ar": "وجود أشخاص في منطقة الرفع"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-LIF-P06",
+          "name": {
+            "en": "Poor communication between operator and signaller",
+            "ar": "ضعف التواصل بين المشغل والمشير"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "energy-isolation",
+      "name": {
+        "en": "Stored or unexpected energy (isolation, LOTO)",
+        "ar": "الطاقة المخزنة أو غير المتوقعة (العزل والقفل والوسم)"
+      },
+      "permitTypeCodes": [],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-ENE-P01",
+          "name": {
+            "en": "Unexpected start-up of machinery",
+            "ar": "تشغيل مفاجئ للآلات"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ENE-P02",
+          "name": {
+            "en": "Stored mechanical energy (springs, gravity, pressure)",
+            "ar": "طاقة ميكانيكية مخزنة (نوابض أو جاذبية أو ضغط)"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ENE-P03",
+          "name": {
+            "en": "Release of hydraulic or pneumatic energy",
+            "ar": "تحرر الطاقة الهيدروليكية أو الهوائية"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ENE-P04",
+          "name": {
+            "en": "Hazardous substances released from lines",
+            "ar": "تسرب مواد خطرة من الخطوط"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ENE-P05",
+          "name": {
+            "en": "Thermal energy (hot or cold)",
+            "ar": "طاقة حرارية (ساخنة أو باردة)"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-ENE-P06",
+          "name": {
+            "en": "Incomplete or defeated isolation",
+            "ar": "عزل ناقص أو متجاوَز"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "simultaneous-operations",
+      "name": {
+        "en": "Simultaneous operations (SIMOPS)",
+        "ar": "العمليات المتزامنة"
+      },
+      "permitTypeCodes": [],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-SIM-P01",
+          "name": {
+            "en": "Activities interfering in the same or an adjacent area",
+            "ar": "تداخل الأنشطة في المنطقة نفسها أو المجاورة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-SIM-P02",
+          "name": {
+            "en": "Ignition sources near flammable work",
+            "ar": "مصادر اشتعال قرب عمل قابل للاشتعال"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-SIM-P03",
+          "name": {
+            "en": "Overhead work above people",
+            "ar": "عمل علوي فوق أشخاص"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-SIM-P04",
+          "name": {
+            "en": "Communication gaps between crews or contractors",
+            "ar": "فجوات التواصل بين الفرق أو المقاولين"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-SIM-P05",
+          "name": {
+            "en": "Shared isolations or conflicting permits",
+            "ar": "عزل مشترك أو تصاريح متعارضة"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "hazardous-substances",
+      "name": {
+        "en": "Hazardous substances",
+        "ar": "المواد الخطرة"
+      },
+      "permitTypeCodes": [
+        "gen"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-HAZ-P01",
+          "name": {
+            "en": "Inhalation of hazardous vapours, gases, dusts or fumes",
+            "ar": "استنشاق أبخرة أو غازات أو غبار أو دخان خطر"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HAZ-P02",
+          "name": {
+            "en": "Skin or eye contact with corrosive or toxic substances",
+            "ar": "ملامسة الجلد أو العين لمواد أكالة أو سامة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HAZ-P03",
+          "name": {
+            "en": "Fire or explosion from flammable substances",
+            "ar": "حريق أو انفجار من مواد قابلة للاشتعال"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HAZ-P04",
+          "name": {
+            "en": "Incompatible substances reacting when mixed",
+            "ar": "تفاعل مواد غير متوافقة عند خلطها"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HAZ-P05",
+          "name": {
+            "en": "Spills and uncontrolled release",
+            "ar": "انسكاب وتسرب غير مضبوط"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-HAZ-P06",
+          "name": {
+            "en": "Unlabelled or unidentified substances, or missing safety information",
+            "ar": "مواد بلا ملصقات أو غير معروفة أو غياب معلومات السلامة"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "machinery-safety",
+      "name": {
+        "en": "Equipment and machinery safety",
+        "ar": "سلامة المعدات والآلات"
+      },
+      "permitTypeCodes": [
+        "gen"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-MAC-P01",
+          "name": {
+            "en": "Entanglement or drawing-in by moving parts",
+            "ar": "التفاف أو سحب بواسطة الأجزاء المتحركة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-MAC-P02",
+          "name": {
+            "en": "Crushing or trapping between moving and fixed parts",
+            "ar": "السحق أو الاحتجاز بين أجزاء متحركة وثابتة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-MAC-P03",
+          "name": {
+            "en": "Cutting, shearing or ejected parts",
+            "ar": "القطع أو القص أو قذف الأجزاء"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-MAC-P04",
+          "name": {
+            "en": "Missing, removed or defeated guards and interlocks",
+            "ar": "حواجز حماية أو أقفال أمان غائبة أو مزالة أو معطلة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-MAC-P05",
+          "name": {
+            "en": "Unexpected movement or start-up during maintenance or clearing jams",
+            "ar": "حركة أو تشغيل مفاجئ أثناء الصيانة أو إزالة الانحشار"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-MAC-P06",
+          "name": {
+            "en": "Noise, vibration or hot surfaces from equipment",
+            "ar": "ضوضاء أو اهتزاز أو أسطح ساخنة من المعدات"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    },
+    {
+      "key": "general-maintenance",
+      "name": {
+        "en": "General maintenance",
+        "ar": "الصيانة العامة"
+      },
+      "permitTypeCodes": [
+        "gen"
+      ],
+      "candidateHazards": [
+        {
+          "id": "HZ-PROP-GEN-P01",
+          "name": {
+            "en": "Manual handling injuries",
+            "ar": "إصابات المناولة اليدوية"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-GEN-P02",
+          "name": {
+            "en": "Slips, trips and falls on the same level",
+            "ar": "الانزلاق والتعثر والسقوط على المستوى نفسه"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-GEN-P03",
+          "name": {
+            "en": "Hazardous substances",
+            "ar": "مواد خطرة"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-GEN-P04",
+          "name": {
+            "en": "Noise and vibration",
+            "ar": "الضوضاء والاهتزاز"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-GEN-P05",
+          "name": {
+            "en": "Inadequate tools or competence",
+            "ar": "أدوات أو كفاءة غير كافية"
+          },
+          "reviewerDecision": null
+        },
+        {
+          "id": "HZ-PROP-GEN-P06",
+          "name": {
+            "en": "Emergency access and communication",
+            "ar": "الوصول للطوارئ والتواصل"
+          },
+          "reviewerDecision": null
+        }
+      ],
+      "reviewerDecision": null
+    }
+  ],
+  "permitTypes": [
+    {
+      "code": "ELEC",
+      "standardName": {
+        "en": "Electrical Work",
+        "ar": "الأعمال الكهربائية"
+      },
+      "libraryKey": "elec",
+      "note": "Codes come from the standard permit types shipped with SafePermit; an installation may define its own types."
+    },
+    {
+      "code": "HOT",
+      "standardName": {
+        "en": "Hot Work",
+        "ar": "الأعمال الساخنة"
+      },
+      "libraryKey": "hot",
+      "note": "Codes come from the standard permit types shipped with SafePermit; an installation may define its own types."
+    },
+    {
+      "code": "WAH",
+      "standardName": {
+        "en": "Work at Height",
+        "ar": "العمل على المرتفعات"
+      },
+      "libraryKey": "wah",
+      "note": "Codes come from the standard permit types shipped with SafePermit; an installation may define its own types."
+    },
+    {
+      "code": "CSE",
+      "standardName": {
+        "en": "Confined Space Entry",
+        "ar": "دخول الأماكن المحصورة"
+      },
+      "libraryKey": "cse",
+      "note": "Codes come from the standard permit types shipped with SafePermit; an installation may define its own types."
+    },
+    {
+      "code": "EXC",
+      "standardName": {
+        "en": "Excavation",
+        "ar": "الحفر"
+      },
+      "libraryKey": "exc",
+      "note": "Codes come from the standard permit types shipped with SafePermit; an installation may define its own types."
+    },
+    {
+      "code": "GEN",
+      "standardName": {
+        "en": "General Maintenance",
+        "ar": "الصيانة العامة"
+      },
+      "libraryKey": "gen",
+      "note": "Codes come from the standard permit types shipped with SafePermit; an installation may define its own types."
+    }
+  ],
+  "activities": [
+    {
+      "key": "welding",
+      "name": {
+        "en": "Welding",
+        "ar": "اللحام"
+      },
+      "category": "hot-work",
+      "suggestedPermitTypeCode": "hot",
+      "reviewerDecision": null
+    },
+    {
+      "key": "cutting",
+      "name": {
+        "en": "Cutting (gas or abrasive)",
+        "ar": "القطع (بالغاز أو بالقرص)"
+      },
+      "category": "hot-work",
+      "suggestedPermitTypeCode": "hot",
+      "reviewerDecision": null
+    },
+    {
+      "key": "grinding",
+      "name": {
+        "en": "Grinding",
+        "ar": "الجلخ"
+      },
+      "category": "hot-work",
+      "suggestedPermitTypeCode": "hot",
+      "reviewerDecision": null
+    },
+    {
+      "key": "vessel-entry",
+      "name": {
+        "en": "Entry into a tank, vessel or pit",
+        "ar": "دخول خزان أو وعاء أو حفرة"
+      },
+      "category": "confined-space",
+      "suggestedPermitTypeCode": "cse",
+      "reviewerDecision": null
+    },
+    {
+      "key": "panel-work",
+      "name": {
+        "en": "Work in electrical panels or switchgear",
+        "ar": "العمل في لوحات أو مفاتيح كهربائية"
+      },
+      "category": "electrical",
+      "suggestedPermitTypeCode": "elec",
+      "reviewerDecision": null
+    },
+    {
+      "key": "cable-work",
+      "name": {
+        "en": "Cable installation or termination",
+        "ar": "تمديد الكابلات أو إنهاؤها"
+      },
+      "category": "electrical",
+      "suggestedPermitTypeCode": "elec",
+      "reviewerDecision": null
+    },
+    {
+      "key": "roof-work",
+      "name": {
+        "en": "Roof work",
+        "ar": "العمل على الأسطح"
+      },
+      "category": "work-at-height",
+      "suggestedPermitTypeCode": "wah",
+      "reviewerDecision": null
+    },
+    {
+      "key": "scaffold-work",
+      "name": {
+        "en": "Scaffold or elevated platform work",
+        "ar": "العمل على سقالة أو منصة مرتفعة"
+      },
+      "category": "work-at-height",
+      "suggestedPermitTypeCode": "wah",
+      "reviewerDecision": null
+    },
+    {
+      "key": "trenching",
+      "name": {
+        "en": "Trenching or digging",
+        "ar": "حفر الخنادق أو الحفر"
+      },
+      "category": "excavation",
+      "suggestedPermitTypeCode": "exc",
+      "reviewerDecision": null
+    },
+    {
+      "key": "crane-lift",
+      "name": {
+        "en": "Crane or hoist lift",
+        "ar": "الرفع بالرافعة أو الونش"
+      },
+      "category": "lifting",
+      "suggestedPermitTypeCode": null,
+      "reviewerDecision": null
+    },
+    {
+      "key": "forklift-lift",
+      "name": {
+        "en": "Lifting or moving heavy items with a forklift",
+        "ar": "رفع أو نقل أجسام ثقيلة بالرافعة الشوكية"
+      },
+      "category": "lifting",
+      "suggestedPermitTypeCode": null,
+      "reviewerDecision": null
+    },
+    {
+      "key": "machine-repair",
+      "name": {
+        "en": "Repair or cleaning of machinery",
+        "ar": "إصلاح الآلات أو تنظيفها"
+      },
+      "category": "energy-isolation",
+      "suggestedPermitTypeCode": "gen",
+      "reviewerDecision": null
+    },
+    {
+      "key": "combined-work",
+      "name": {
+        "en": "Several activities in one area",
+        "ar": "عدة أنشطة في منطقة واحدة"
+      },
+      "category": "simultaneous-operations",
+      "suggestedPermitTypeCode": null,
+      "reviewerDecision": null
+    },
+    {
+      "key": "chemical-handling",
+      "name": {
+        "en": "Handling, decanting or mixing chemicals",
+        "ar": "التعامل مع المواد الكيميائية أو تفريغها أو خلطها"
+      },
+      "category": "hazardous-substances",
+      "suggestedPermitTypeCode": "gen",
+      "reviewerDecision": null
+    },
+    {
+      "key": "machine-operation",
+      "name": {
+        "en": "Operating, clearing or maintaining machinery",
+        "ar": "تشغيل الآلات أو إزالة الانحشار أو صيانتها"
+      },
+      "category": "machinery-safety",
+      "suggestedPermitTypeCode": "gen",
+      "reviewerDecision": null
+    },
+    {
+      "key": "inspection",
+      "name": {
+        "en": "Inspection, painting or general repair",
+        "ar": "التفتيش أو الدهان أو الإصلاح العام"
+      },
+      "category": "general-maintenance",
+      "suggestedPermitTypeCode": "gen",
+      "reviewerDecision": null
+    }
+  ]
+}

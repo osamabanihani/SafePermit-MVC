@@ -1,0 +1,42 @@
+/* Planned hazards on a task: shared editor, summary and the safety officer's recommendation queue. */
+.sp-th__rows{display:grid;gap:14px;margin-bottom:12px}
+.sp-th__row{margin:0;padding:16px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg);display:grid;gap:12px}
+.sp-th__row legend{padding-inline:6px;font-weight:700}
+.sp-th__field{display:grid;gap:6px;min-width:0;font-weight:600;font-size:.875rem}
+.sp-th__field span{color:var(--sp-text-soft)}
+.sp-th__field :is(input,textarea,select){width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-surface);color:var(--sp-text);font:inherit;font-weight:400}
+.sp-th__field textarea{min-height:72px;resize:vertical;line-height:1.55}
+.sp-th__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(110px,.55fr);gap:12px 16px}
+.sp-th__score{align-self:center;font-weight:700;font-size:.9375rem}
+.sp-th__score.is-bad{color:var(--sp-danger)}
+.sp-th__remove{justify-self:start;min-height:40px}
+.sp-th :is(input,textarea,select,button):focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.sp-th__summary{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.sp-th__summary li{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg);overflow-wrap:anywhere}
+.sp-th__summary small{color:var(--sp-text-soft);font-weight:600}
+/* Safety officer queue */
+.sp-th--queue{margin-block:20px;padding:24px;border:1px solid var(--sp-border);border-left:3px solid var(--color-accent);background:var(--sp-surface)}
+html[dir=rtl] .sp-th--queue{border-left:1px solid var(--sp-border);border-right:3px solid var(--color-accent)}
+.sp-th--queue[hidden]{display:none}
+.sp-th--queue h2{margin:0 0 8px;font-size:1.25rem}
+.sp-th__lede{max-width:72ch;line-height:1.65;color:var(--sp-text-soft)}
+.sp-th__card{margin-top:18px;padding:18px;border:1px solid var(--sp-border);border-radius:var(--radius-control);display:grid;gap:12px}
+.sp-th__card h3{margin:0;font-size:1.0625rem}
+.sp-th__meta{margin:0;color:var(--sp-text-soft);font-size:.875rem}
+.sp-th__desc{margin:0;line-height:1.6}
+.sp-th__sub{font-size:.875rem;font-weight:600;color:var(--sp-text-soft)}
+.sp-th__card textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg);color:var(--sp-text);font:inherit;resize:vertical}
+.sp-th__actions{display:flex;flex-wrap:wrap;gap:10px}
+.sp-th .sp-btn{min-height:44px}
+.sp-th__feedback:not(:empty){margin:0;font-weight:600}
+.sp-th__feedback[data-state=error]{color:var(--sp-danger)}
+@media(max-width:600px){.sp-th__grid{grid-template-columns:minmax(0,1fr)}.sp-th--queue{padding:18px}}
+/* Supervisor task card: stage, safety officer's note and the planned hazards */
+.sp-task-baseline{margin-top:18px;padding-top:16px;border-top:1px solid var(--sp-border);display:grid;gap:10px}
+.sp-task-baseline h4{margin:0;font-size:.875rem;font-weight:700;color:var(--sp-text)}
+.sp-task-baseline blockquote{margin:0;padding:12px;border:1px solid var(--sp-border);background:var(--sp-bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.sp-task-baseline details summary{cursor:pointer;font-weight:600;padding-block:4px}
+.sp-task-baseline .sp-th__actions{margin-top:4px}
+.sp-task-hazards-field{margin-block:20px;padding:16px;border:1px solid var(--sp-border)}
+.sp-task-hazards-field legend{padding-inline:6px;font-weight:700}
+.sp-task-hazards-field>p{margin:0 0 12px;max-width:72ch;color:var(--sp-text-soft);line-height:1.6}

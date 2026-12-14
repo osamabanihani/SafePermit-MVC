@@ -1,0 +1,49 @@
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using SafePermit.Data;
+using SafePermit.Install;
+using SafePermit.Web.Permits;
+
+namespace SafePermit.Web.Tests;
+
+/// <summary>Slice S (document 77): the installer's read-only confirmation of a data-preserving soft rollback, over plans recorded through the application.</summary>
+public sealed partial class PermitsApiTests
+{
+    [Fact]
+    public async Task A_soft_rollback_is_confirmed_only_with_the_switch_off_and_every_plan_row_in_place()
+    {
+        var f = await ReleasedTaskAsync();
+        var (iso, _, _) = await RecordedPlanAsync(f);
+        var rows = await PlanRowsAsync(iso);
+        Target target;
+        using (var scope = app.Services.CreateScope())
+        {
+            var connection = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(scope.ServiceProvider.GetRequiredService<SafePermitDbContext>().Database.GetConnectionString());
+            Assert.StartsWith("SafePermit_Test_", connection.InitialCatalog, StringComparison.Ordinal);
+            target = Target.Create(connection.DataSource, connection.InitialCatalog, true);
+        }
+        using var bench = InstallBench.Create();
+        var snapshot = await Installer.SnapshotAsync(target);
+
+        bench.Switches("true", "false");
+        Assert.Equal("SWITCH_NOT_DISABLED", (await Assert.ThrowsAsync<RefusedException>(() => Installer.SoftRollbackCheckAsync(target, snapshot, bench.App, "Production"))).Code);
+        bench.Switches("false", "false");
+        using (var off = app.WithWebHostBuilder(b => b.UseSetting(StructuredIsolationOptions.SettingName, "false")))
+        {
+            using var officer = off.CreateClient(); await officer.LoginAsync(f.SafetyUser.Email!);
+            Assert.Contains("\"available\":false", await officer.GetStringAsync(Base(iso) + "/structured"));
+            var (ok, problems, _) = await Installer.SoftRollbackCheckAsync(target, snapshot, bench.App, "Production");
+            Assert.True(ok, string.Join("; ", problems));
+            await SafetyOk(await officer.PostJsonAsync(Base(iso) + "/verify", new { evidence = "Zero energy confirmed with tester", expectedVersion = 1 }));   // LEGACY work goes on
+            var (stillOk, _, others) = await Installer.SoftRollbackCheckAsync(target, snapshot, bench.App, "Production");
+            Assert.True(stillOk); Assert.Contains("dbo.permit_isolations", others);
+        }
+        Assert.Equal(rows, await PlanRowsAsync(iso));
+        Assert.Contains("\"available\":true", await f.Safety.GetStringAsync(Base(iso) + "/structured"));
+
+        await NewDraftAsync(f, iso, basedOn: 1);                                  // a plan row changes after the snapshot
+        var (changed, found, _) = await Installer.SoftRollbackCheckAsync(target, snapshot, bench.App, "Production");
+        Assert.False(changed); Assert.Contains(found, p => p.StartsWith("dbo.isolation_plan_revisions"));
+    }
+}

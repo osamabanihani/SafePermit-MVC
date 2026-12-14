@@ -1,0 +1,33 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+const {launch}=require('./helpers/browser.cjs');
+test('Owner bento shows real commercial data, accessible filters, empty states, themes and RTL without writing storage',{timeout:65000},async()=>{
+ const b=await launch(path.resolve(__dirname,'../src/SafePermit.Web/wwwroot')),out=path.resolve(__dirname,'../docs/qa/platform-owner');
+ const today=new Date().toISOString().slice(0,10),year=Number(today.slice(0,4)),at=today+'T00:00:00Z',end=(year+1)+'-12-01';
+ const data={requests:[{id:'r1',owner:'public',kind:'demo',createdAt:at,payload:{company:'QA Commercial',name:'Test contact',email:'qa@example.test',phone:'',needs:'QA preview only',sites:1,people:20,consent:true}}],companies:[{id:'c1',requestId:'r1',name:'QA Commercial',email:'qa@example.test',billingKey:null,createdAt:at}],quotes:[],subscriptions:[],invoices:[],payments:[],leadEvents:[],audit:[]};
+ ['JOD','USD'].forEach((currency,i)=>{const id=String(i),totalMinor=i?12345:199000;data.quotes.push({id:'q'+id,companyId:'c1',status:'accepted',evidence:'QA recorded external acceptance',totalMinor,currency,sites:1,users:20,validUntil:'2099-01-01',scope:'QA hosting and support agreement',createdAt:at});data.subscriptions.push({id:'s'+id,companyId:'c1',quoteId:'q'+id,startDate:today,endDate:end,status:'paid-awaiting-setup',createdAt:at});data.invoices.push({id:'i'+id,number:'QA-INV-'+id,companyId:'c1',quoteId:'q'+id,subscriptionId:'s'+id,totalMinor,currency,status:'paid',dueDate:today,issuedAt:at});data.payments.push({id:'p'+id,companyId:'c1',invoiceId:'i'+id,totalMinor,currency,method:'bank-transfer',reference:'QA-TRANSFER-'+id,note:'QA manual transfer evidence',paidDate:today,recordedAt:at});});
+ const empty=Object.fromEntries(Object.keys(data).map(k=>[k,[]]));
+ async function until(fn){for(let i=0;i<140;i++){if(await b.eval(fn))return;await b.delay(40);}throw Error('Dashboard did not settle');}
+ async function shot(name){fs.mkdirSync(out,{recursive:true});const r=await b.command('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(r.data,'base64'));}
+ try{
+  await b.command('Page.addScriptToEvaluateOnNewDocument',{source:`window.__fixture=${JSON.stringify(data)};window.__empty=${JSON.stringify(empty)};window.__showEmpty=false;window.SafePermitOwnerAccess={mode:'fixture',async getSession(){return {scope:'platform-owner'};},async signOut(){}};window.SafePermitOwnerRepository={mode:'fixture',async snapshot(){return window.__showEmpty?window.__empty:window.__fixture;}};`});
+  await b.command('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});await b.goto('/platform-owner/dashboard/');await until(()=>!!document.querySelector('[data-collection-total]'));
+  assert.equal(await b.eval(()=>document.querySelector('[data-collection-total]').dataset.collectionTotal),'199000');assert.equal(await b.eval(()=>document.querySelectorAll('.sp-owner-dash__card').length),4);
+  const before=await b.eval(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>/BusinessPreview|CommercialPreview|SubmittedPermits/.test(k))));
+  await b.eval(()=>{const s=document.querySelector('[data-focus=currency]');s.value='USD';s.dispatchEvent(new Event('change'));});assert.equal(await b.eval(()=>document.querySelector('[data-collection-total]').dataset.collectionTotal),'12345');assert.equal(await b.eval(()=>document.activeElement.dataset.focus),'currency');
+  await b.eval(()=>{const s=document.querySelector('[data-focus=year]');s.value=String(new Date().getUTCFullYear()+1);s.dispatchEvent(new Event('change'));document.querySelectorAll('.sp-owner-dash__details').forEach(d=>d.open=true);});assert.equal(await b.eval(()=>document.querySelectorAll('.sp-owner-dash__radar-value').length),1);
+  assert.match(await b.eval(()=>document.querySelector('.sp-owner-dash__period').textContent),/UTC/);
+  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-owner-dash__chart[tabindex="0"]').length),2);
+  await b.eval(()=>{const c=document.querySelector('.sp-owner-dash__chart');c.focus();c.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));});
+  assert.match(await b.eval(()=>document.querySelector('.sp-owner-dash__readout').textContent),/US\$|USD/);
+  assert.equal(await b.eval(()=>document.querySelector('.sp-owner-dash__marker').getAttribute('visibility')),'visible');
+  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-owner-dash__renewals details[open]').length),1);
+  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-owner-dash__month').length),12);assert.notEqual(await b.eval(()=>document.querySelector('.sp-owner-dash__month').textContent),'1');
+  await b.eval(()=>{SafePermitTheme.setTheme('dark');document.querySelectorAll('.sp-owner-dash__details').forEach(d=>d.open=false);});await b.delay(450);await shot('bento-desktop-dark');
+  await b.eval(()=>SafePermitTheme.setTheme('light'));await b.delay(450);await shot('bento-desktop-light');
+  for(const width of [390,768]){await b.command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:false});await b.eval(()=>SafePermitI18n.setLanguage('ar'));await b.delay(160);assert.equal(await b.eval(()=>document.documentElement.scrollWidth>innerWidth+1),false);assert.equal(await b.eval(()=>getComputedStyle(document.querySelector('.sp-owner-dash__card h2')).fontFamily.includes('Tajawal')),true);if(width===390)await shot('bento-mobile-ar');}
+  await b.command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});assert.equal(await b.eval(()=>getComputedStyle(document.querySelector('.sp-owner-dash__grid')).animationName),'none');
+  await b.eval(()=>{window.__showEmpty=true;document.getElementById('ownerRefresh').click();});await until(()=>document.querySelector('[data-collection-total]')?.dataset.collectionTotal==='0');assert.equal(await b.eval(()=>document.querySelectorAll('.sp-owner-dash__tile,.sp-owner-dash__radar-value').length),0);
+  assert.equal(await b.eval(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>/BusinessPreview|CommercialPreview|SubmittedPermits/.test(k)))),before);
+  assert.deepEqual(await b.eval(()=>[...document.querySelectorAll('.sp-owner-dash__actions a')].map(a=>new URL(a.href).pathname)),['/platform-owner/requests/','/platform-owner/quotes/','/platform-owner/invoices/','/platform-owner/subscriptions/','/platform-owner/subscriptions/']);assert.deepEqual(b.errors,[]);
+ }finally{await b.close();}
+});

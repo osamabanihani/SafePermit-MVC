@@ -1,0 +1,10 @@
+✔ Proposed API covers every persisted permit stage and discloses unconnected/incomplete integration (1.7818ms)
+✔ D3 migration guidance keeps the status constraint and populated evidence explicit (0.9249ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.6419

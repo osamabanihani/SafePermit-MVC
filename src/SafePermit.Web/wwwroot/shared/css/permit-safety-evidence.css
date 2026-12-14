@@ -1,0 +1,69 @@
+.sp-evidence { margin-block: 24px; padding: clamp(18px, 2vw, 28px); border: 1px solid var(--sp-border); border-radius: var(--radius-card, 4px); background: var(--sp-surface); color: var(--sp-text); min-width: 0; }
+.sp-evidence [hidden] { display: none !important; }
+.sp-evidence__header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.sp-evidence h2 { margin: 0; font-family: inherit; font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 800; }
+.sp-evidence h3 { font-family: inherit; font-size: 1rem; margin-block: 0 12px; }
+.sp-evidence h4 { font-family: inherit; font-size: 1rem; margin-block: 0 10px; }
+.sp-evidence p, .sp-evidence li, .sp-evidence dd { line-height: 1.65; overflow-wrap: anywhere; }
+.sp-evidence__notice { margin-block: 18px 12px; color: var(--sp-text-soft); max-width: 90ch; }
+.sp-evidence__feedback { margin-block: 12px 20px; color: var(--sp-text-soft); }
+.sp-evidence__feedback[role="alert"] { color: var(--sp-text); font-weight: 700; }
+.sp-evidence__facts, .sp-evidence__checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 20px; margin: 0; border-block-start: 1px solid var(--sp-border); }
+.sp-evidence__checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sp-evidence dt { font-size: .875rem; color: var(--sp-text-soft); margin-block-end: 6px; }
+.sp-evidence dd { font-size: 1rem; font-weight: 700; margin: 0; }
+.sp-evidence__blockers { border-block-start: 1px solid var(--sp-border); padding-block: 20px 8px; }
+.sp-evidence__blockers ul { padding-inline-start: 22px; }
+.sp-evidence__blockers li { margin-block: 10px; }
+.sp-evidence__records { margin-block-start: 22px; }
+.sp-evidence details { border-block-start: 1px solid var(--sp-border); }
+.sp-evidence summary { display: list-item; cursor: pointer; min-height: 48px; padding-block: 16px; font-weight: 700; }
+.sp-evidence__state { display: inline-block; font-size: .875rem; color: var(--sp-text-soft); padding-inline-start: 20px; }
+.sp-evidence__content { padding-block: 0 22px; }
+.sp-evidence__items { list-style: none; margin: 0; padding: 0; }
+.sp-evidence__items > li { border-block-start: 1px solid var(--sp-border); padding-block: 20px; }
+.sp-evidence__items dl { margin: 12px 0 0; }
+.sp-evidence__items dl > div { margin-block: 12px; }
+.sp-evidence .sp-btn { min-height: 44px; white-space: normal; text-align: center; }
+.sp-evidence :is(button, a, summary):focus-visible { outline: 2px solid var(--sp-secondary); outline-offset: 4px; }
+.sp-evidence [aria-disabled="true"] { opacity: .65; cursor: progress; }
+@media (max-width: 680px) {
+  .sp-evidence__facts, .sp-evidence__checks { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sp-evidence__state { display: block; padding-inline-start: 0; padding-block-start: 6px; }
+}
+
+/* M3-a: LOTO record facts. Long stored text must wrap, never widen the page. */
+.sp-evidence__loto dd, .sp-evidence__hint { overflow-wrap: anywhere; }
+.sp-evidence__hint { margin: 8px 0 0; font-size: .9em; opacity: .9; }
+
+/* M3-b1 structured isolation plan. Long stored text wraps and never widens the page; logical properties keep RTL correct. */
+.sp-plan { margin-block-start: 12px; padding-block-start: 8px; border-block-start: 1px solid currentColor; overflow-wrap: anywhere; }
+.sp-plan__heading { margin: 0 0 6px; font-size: 1rem; }
+.sp-plan__points { margin: 8px 0; padding-inline-start: 1.25em; display: grid; gap: 8px; }
+.sp-plan__points dl, .sp-plan__row { margin: 0; }
+.sp-plan__points dl > div { display: grid; grid-template-columns: minmax(7em, 14em) 1fr; gap: 4px 12px; }
+.sp-plan__points dt { font-weight: 600; }
+.sp-plan__points dd { margin: 0; }
+.sp-plan__hint { font-size: .9em; opacity: .9; margin: 4px 0; }
+.sp-plan__history h6, .sp-plan__revisiontitle { margin: 12px 0 6px; font-size: .95rem; }
+.sp-plan__history ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sp-plan__history li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-inline-size: 0; }
+.sp-plan__history a[aria-current="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
+.sp-plan__revision { margin-block-start: 12px; padding: 8px 12px; border: 2px dashed var(--sp-border, currentColor); border-radius: var(--radius-control, 2px); min-inline-size: 0; }
+.sp-plan__historical { font-weight: 600; margin: 4px 0; }
+.sp-plan__revision[hidden] { display: none; }
+.sp-plan__overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .55); }
+.sp-plan__dialog { width: min(100%, 52rem); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; overflow: hidden; padding: 16px; border-radius: var(--radius-card, 4px); background: var(--sp-surface, Canvas); color: var(--sp-text, CanvasText); border: 1px solid currentColor; }
+.sp-plan__title { margin: 0 0 8px; font-size: 1.15rem; }
+.sp-plan__body { flex: 1 1 auto; min-block-size: 0; overflow: auto; padding: 3px; }
+.sp-plan__footer { flex: 0 0 auto; }
+.sp-plan__disclosure { margin: 8px 0; font-size: .9em; }
+.sp-plan__banner { margin: 8px 0; padding: 8px 12px; border-inline-start: 4px solid currentColor; font-weight: 600; }
+.sp-plan__row { display: grid; gap: 4px; margin-block: 8px; padding: 8px; border: 1px solid var(--sp-border, currentColor); border-radius: var(--radius-control, 2px); min-inline-size: 0; }
+.sp-plan__row label { font-weight: 600; }
+.sp-plan__row input, .sp-plan__row textarea, .sp-plan__dialog textarea { inline-size: 100%; box-sizing: border-box; font: inherit; }
+.sp-plan__row [aria-invalid="true"], .sp-plan__dialog [aria-invalid="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
+.sp-plan__tools, .sp-plan__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+@media (max-width: 480px) { .sp-plan__points dl > div { grid-template-columns: 1fr; } }
+/* Short screens: one scrolling dialog; the messages stay directly above the actions in the same flow. */
+@media (max-height: 640px) { .sp-plan__dialog { display: block; overflow: auto; } .sp-plan__body { overflow: visible; } }

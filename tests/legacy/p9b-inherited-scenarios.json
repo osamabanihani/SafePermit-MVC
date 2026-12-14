@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "4699596b89433166ff2634bc9d90d255c46d7d9d",
+  "purpose": "Reference-only original skipped source, not executable passing tests. Dispositions and current evidence are in report 28.",
+  "originalScenarioCount": 25,
+  "blocks": [
+    {
+      "scenarioIds": [
+        1
+      ],
+      "file": "tests/phase1-accessibility.test.cjs",
+      "sourceSha256": "e90bade35fa10b6bc7ed010a7ad88e2f156d479cd1df4c71101005ab781bc344",
+      "originalSource": "    await t.test('Basic Info: chronology and worker-count blockers retained, valid data still continues',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await preferences();await b.goto('/worker/create-permit/basic-info/');\n      await b.eval(()=>{\n        const values={permitType:'electrical',workTitle:'QA panel inspection',description:'Inspect isolated panel',site:'factory-a',\n          startDate:'2026-10-20',startTime:'08:00',endDate:'2026-10-20',endTime:'07:00',supervisor:'sup-001',workerCount:'51'};\n        for(const [id,value] of Object.entries(values)){document.getElementById(id).value=value;document.getElementById(id).dispatchEvent(new Event('change'));}\n        document.getElementById('area').value='electrical-room';document.getElementById('basicInfoForm').requestSubmit();\n      });\n      assert.equal(await b.eval(()=>document.activeElement.id),'endDate');\n      for(const id of ['endDate','endTime','workerCount']) assert.equal(await b.eval(id=>document.getElementById(id).getAttribute('aria-invalid'),id),'true');\n      assert.equal(await b.eval(()=>localStorage.getItem('safePermitDraftBasicInfo')),null);\n      await b.eval(()=>{document.getElementById('endTime').value='12:00';document.getElementById('workerCount').value='1';document.getElementById('basicInfoForm').requestSubmit();});\n      assert.equal(await b.eval(()=>document.getElementById('validationSummary').hidden),true);\n      assert.equal(await b.eval(()=>JSON.parse(localStorage.getItem('safePermitDraftBasicInfo')).workTitle),'QA panel inspection');\n      await b.delay(650);assert.match(await b.eval(()=>location.pathname),/\\/risk-assessment\\/$/);\n      assert.deepEqual(b.errors,[]);\n    });"
+    },
+    {
+      "scenarioIds": [
+        2
+      ],
+      "file": "tests/phase2-navigation-context.test.cjs",
+      "sourceSha256": "cd06fdc4f752b70398a0a336cf5f97142b4a312bca8b30fad801b432e1d1b2b9",
+      "originalSource": "    await t.test('remaining lists restore search/filter state and keep navigation orientation',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      for(const [route,search] of [['safety/review-queue/','queueSearch'],['admin/pending-permits/','permitSearch'],\n        ['supervisor/history/','historySearch'],['safety/history/','historySearch'],['supervisor/active-supervision/','activeSearch'],['safety/risk-overview/','riskSearch']]){\n        await goto('/'+route+'?q=phase-two-no-match&risk=high');\n        assert.equal(await b.eval(id=>document.getElementById(id).value,search),'phase-two-no-match',route);\n        if(await b.eval(()=>!!document.getElementById('riskFilter')))assert.equal(await b.eval(()=>document.getElementById('riskFilter').value),'high');\n        assert.equal(await b.eval(()=>document.querySelector('.sp-list-feedback').dataset.state),'filtered',route);\n        await b.eval(()=>document.querySelector('.sp-list-feedback button').click());await b.delay(70);\n        assert.equal(await b.eval(id=>document.getElementById(id).value,search),'',route);\n      }\n      await goto('/supervisor/history/?status=returned&q=QA');\n      assert.equal(await b.eval(()=>document.getElementById('decisionFilter').value),'return');\n      await goto('/worker/permits/?status=draft&q=1022');\n      assert.equal(await b.eval(()=>document.querySelector('.sp-session-link[aria-current=page]').dataset.spNavId),'drafts');\n      await b.eval(()=>document.querySelector('.sp-list-feedback button').click());await b.delay(70);\n      assert.equal(await b.eval(()=>document.querySelector('.sp-session-link[aria-current=page]').dataset.spNavId),'drafts','Clearing search keeps the worker’s Drafts workspace');\n      assert.equal(await b.eval(()=>new URLSearchParams(location.search).has('q')),false);\n      assert.match(await b.eval(()=>SafePermitNav.permitRoute('admin','PTW-1876','Approved')),/status=approved&q=PTW-1876/);\n    });"
+    },
+    {
+      "scenarioIds": [
+        3
+      ],
+      "file": "tests/phase2-navigation-context.test.cjs",
+      "sourceSha256": "bada8f002b3cf52e39597a4c0a62f2cb53df7561957fd639e4df7b05dfd580a7",
+      "originalSource": "    await t.test('Admin approval filter restores case-insensitively without activating or weakening blockers',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await goto('/admin/active-permits/?status=approved&q=1042');\n      assert.equal(await b.eval(()=>document.querySelector('#statusFilter').value),'Approved');\n      assert.equal(await b.eval(()=>document.querySelector('#permitSearch').getAttribute('aria-label')),'Search permits');\n      const activate=await b.eval(()=>{const button=document.querySelector('[data-action=activate]');return button&&{disabled:button.disabled,id:button.dataset.id};});\n      assert.deepEqual(activate,{disabled:true,id:'PTW-1042'},'expired demo activation is still blocked');\n      await b.eval(()=>document.querySelector('.sp-list-feedback button').click());await b.delay(80);\n      assert.equal(await b.eval(()=>document.querySelector('#statusFilter').value),'');\n    });"
+    },
+    {
+      "scenarioIds": [
+        4
+      ],
+      "file": "tests/phase2-navigation-context.test.cjs",
+      "sourceSha256": "0f69a66a7340c08f82c0152775775084286a59232cee681f751b55b85d36eba8",
+      "originalSource": "    await t.test('reference verification stays explicitly unverified, including expired and unknown records',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await b.goto('/permit-verify/?id=PTW-1042');\n      assert.match(await b.eval(()=>document.body.innerText),/DEMO.*UNVERIFIED/s);\n      assert.match(await b.eval(()=>document.body.innerText),/NOT AUTHORIZED/);\n      await b.goto('/permit-verify/?id=PTW-NOT-RECORDED');\n      assert.match(await b.eval(()=>document.body.innerText),/No permit record is available/);\n    });"
+    },
+    {
+      "scenarioIds": [
+        5
+      ],
+      "file": "tests/phase2-navigation-context.test.cjs",
+      "sourceSha256": "4f5a00427bb5e36f6e27bb0bdecaa426abc1e288c8296061f0c9f460040476bb",
+      "originalSource": "    await t.test('a missing bundled image reports failure without inventing a code or authorization',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await goto('/worker/permits/');\n      await b.eval(()=>SafePermitPermitQR.show('PTW-1024'));\n      await b.eval(()=>{document.querySelector('.sp-qr-panel img').src='/missing-qa-reference.svg';});await b.delay(100);\n      assert.equal(await b.eval(()=>document.querySelector('.sp-qr-panel img')),null);\n      assert.match(await b.eval(()=>document.querySelector('.sp-qr-panel').textContent),/QR image unavailable/);\n      assert.match(await b.eval(()=>document.querySelector('.sp-qr-warning').textContent),/UNVERIFIED/);\n      await b.key('Escape');\n    });"
+    },
+    {
+      "scenarioIds": [
+        6
+      ],
+      "file": "tests/phase2-navigation-context.test.cjs",
+      "sourceSha256": "9e084d521bf5ad81b5e14079f170a15e36140478260ee411e876872648a7bd7b",
+      "originalSource": "    await t.test('mobile QR and filters work in EN/AR, light/dark, RTL/LTR and reduced motion',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      for(const lang of ['en','ar'])for(const theme of ['light','dark'])for(const width of [320,390,768]){\n        await b.eval(([lang,theme])=>{localStorage.setItem('safePermitLanguage',lang);localStorage.setItem('safePermitTheme',theme);},[lang,theme]);\n        await b.command('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<600});\n        await b.command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});\n        await goto('/worker/permits/?q=1024');\n        const row=width<821?'#permitCards .permit-item:not(.is-hidden)':'#permitTableBody tr:not(.is-hidden)';\n        await b.eval(selector=>{const button=document.querySelector(selector+' .sp-qr-entry');button.focus();button.click();},row);\n        const state=await b.eval(()=>({id:document.querySelector('.sp-qr-panel bdi').textContent,dir:document.documentElement.dir,\n          overflow:document.documentElement.scrollWidth-innerWidth,animation:getComputedStyle(document.querySelector('.sp-qr-panel')).animationName,text:document.querySelector('.sp-qr-warning').textContent,\n          background:getComputedStyle(document.querySelector('.sp-qr-panel')).backgroundColor,initial:document.activeElement.id}));\n        assert.equal(state.id,'PTW-1024');assert.equal(state.dir,lang==='ar'?'rtl':'ltr');assert.equal(state.overflow,0,JSON.stringify({width,lang,theme}));assert.equal(state.animation,'none');\n        assert.match(state.text,lang==='ar'?/غير موثّق/:/UNVERIFIED/);\n        assert.equal(state.initial,'sp-qr-title');assert.equal(state.background,theme==='dark'?'rgb(21, 37, 47)':'rgb(255, 255, 255)');\n        await b.key('Escape');assert.equal(await b.eval(()=>document.activeElement.dataset.permitId),'PTW-1024');\n        assert.deepEqual(b.errors,[]);\n      }\n    });"
+    },
+    {
+      "scenarioIds": [
+        7
+      ],
+      "file": "tests/phase3-operational-ux.test.cjs",
+      "sourceSha256": "eefc4ea58ec0ab16e10da0ad9b34ac9cd1d776c09ee97224de1481e3d96a5a46",
+      "originalSource": "    await t.test('interrupted edits save to recovery, require explicit restore, and retain every Basic Info field',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await seed();await b.goto(basic);await edit();\n      assert.equal(await b.eval(()=>document.getElementById('draftState').dataset.state),'unsaved');\n      await b.delay(850);\n      assert.equal(await b.eval(()=>document.getElementById('draftState').dataset.state),'saved');\n      assert.equal(await b.eval(key=>localStorage.getItem(key),draftKey),null,'recovery does not bypass wizard validation');\n      await b.goto(basic);\n      assert.equal(await b.eval(()=>document.getElementById('basicInfoForm').inert),true);\n      assert.equal(await b.eval(()=>document.getElementById('workTitle').value),'');\n      await b.eval(()=>document.getElementById('recoverDraft').focus());\n      await b.key('Tab');assert.equal(await b.eval(()=>document.activeElement.id),'newDraft');\n      await b.key('Tab',true);assert.equal(await b.eval(()=>document.activeElement.id),'recoverDraft');\n      await b.eval(()=>document.getElementById('recoverDraft').click());\n      assert.deepEqual(await b.eval(ids=>Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value])),Object.keys(values)),values);\n      assert.equal(await b.eval(()=>document.getElementById('draftState').dataset.state),'recovered');\n      assert.equal(await b.eval(()=>document.activeElement.id),'permitType');\n      await b.eval(()=>document.getElementById('saveDraftButton').click());\n      assert.equal(await b.eval(key=>JSON.parse(localStorage.getItem(key)).workTitle,draftKey),values.workTitle);\n      assert.equal(await b.eval(key=>JSON.parse(localStorage.getItem(key))._draftMeta.version,draftKey),1);\n    });"
+    },
+    {
+      "scenarioIds": [
+        8
+      ],
+      "file": "tests/phase3-operational-ux.test.cjs",
+      "sourceSha256": "c0d39a59ad4d7f51d6d152a6db7adf6d8cabf27b38c67b31c39dfe54149a727a",
+      "originalSource": "    await t.test('quota failure never reports Saved or advances; retry succeeds without losing entries',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await seed();await b.goto(basic);await edit();\n      await b.eval(()=>{window.originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('safePermitDraftBasicInfo'))throw new DOMException('Quota exceeded','QuotaExceededError');return window.originalSet.call(this,key,value);};document.getElementById('basicInfoForm').requestSubmit();});\n      assert.equal(await b.eval(()=>document.getElementById('draftState').dataset.state),'failed');\n      await b.delay(850);assert.match(await b.eval(()=>location.pathname),/basic-info/);\n      assert.equal(await b.eval(()=>document.getElementById('workTitle').value),values.workTitle);\n      assert.equal(await b.eval(key=>localStorage.getItem(key),draftKey),null);\n      assert.equal(await b.eval(()=>{const e=new Event('beforeunload',{cancelable:true});window.dispatchEvent(e);return e.defaultPrevented;}),true);\n      await b.eval(()=>{Storage.prototype.setItem=window.originalSet;document.getElementById('saveDraftButton').click();});\n      assert.equal(await b.eval(()=>document.getElementById('draftState').dataset.state),'saved');\n    });"
+    },
+    {
+      "scenarioIds": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "file": "tests/phase3-operational-ux.test.cjs",
+      "sourceSha256": "3b3413f88d26c2cfdb0929bbf2fcf16cf5b9e363bd2ddf01124f8e6b17ef6748",
+      "originalSource": "    for(const [label,data,allowed,kind] of [\n      ['malformed','{broken',false,'invalid'],['array',[],false,'invalid'],\n      ['incompatible',{...values,_draftMeta:{version:99,context:'new',savedAt:new Date().toISOString()}},false,'invalid'],\n      ['wrong workflow',{...values,_draftMeta:{version:1,context:'correction:PTW-OTHER',savedAt:new Date().toISOString()}},false,'invalid'],\n      ['invalid option',{...values,site:'nonexistent'},false,'invalid'],\n      ['invalid calendar',{...values,startDate:'2099-02-30'},false,'invalid'],\n      ['invalid number',{...values,workerCount:'not-a-number'},false,'invalid'],\n      ['legacy',values,true,'legacy'],\n      ['stale',{...values,_draftMeta:{version:1,context:'new',savedAt:'2020-01-01T00:00:00.000Z'}},true,'stale']\n    ]) await t.test(label+' draft never silently populates or overwrites storage',{skip:'phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data'},async()=>{\n      await seed({[draftKey]:data});await b.goto(basic);\n      assert.equal(await b.eval(()=>document.getElementById('workTitle').value),'');\n      assert.equal(await b.eval(()=>document.getElementById('recoverDraft').hidden),!allowed);\n      assert.equal(await b.eval(()=>document.getElementById('draftRecovery').dataset.recoveryKind),kind);\n      const before=await b.eval(key=>localStorage.getItem(key),draftKey);\n      await b.eval(()=>document.getElementById('newDraft').click());\n      assert.equal(await b.eval(key=>localStorage.getItem(key),draftKey),before);\n      if(kind==='stale') { await b.goto(basic);await b.eval(()=>document.getElementById('recoverDraft').click());assert.equal(await b.eval(()=>document.getElementById('workTitle').value),values.workTitle); }\n    });"
+    },
+    {
+      "scenarioIds": [
+        18
+      ],
+      "file": "tests/phase3-operational-ux.test.cjs",
+      "sourceSha256": "fba588ea64a80ce0e1a136a76737fdaa6829d408184e2a0e5113d84243cb1337",
+      "originalSource": "    await t.test('a mismatched correction context cannot be overwritten by a new draft',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      const context={id:'PTW-RETURNED',originalPermit:{id:'PTW-RETURNED',status:'Returned for Correction'}};\n      await seed({[draftKey]:values,safePermitCorrectionContext:context});await b.goto(basic);\n      assert.equal(await b.eval(()=>document.getElementById('basicInfoForm').inert),true);\n      assert.equal(await b.eval(()=>document.getElementById('newDraft').hidden),true);\n      assert.match(await b.eval(()=>document.getElementById('draftContextLink').href),/mode=correction&id=PTW-RETURNED/);\n      await b.goto(basic+'?mode=correction&id=PTW-RETURNED');\n      await b.eval(()=>document.getElementById('recoverDraft').click());await edit({workTitle:'Corrected panel scope'});\n      await b.eval(()=>document.getElementById('saveDraftButton').click());\n      assert.equal(await b.eval(key=>JSON.parse(localStorage.getItem(key))._draftMeta.context,draftKey),'correction:PTW-RETURNED');\n      assert.deepEqual(await b.eval(()=>JSON.parse(localStorage.getItem('safePermitCorrectionContext'))),context);\n    });"
+    },
+    {
+      "scenarioIds": [
+        19
+      ],
+      "file": "tests/phase3-operational-ux.test.cjs",
+      "sourceSha256": "eedee38a831256a5623389cd11636442505ed6a72a3e732aad6f61aca5fe0ada",
+      "originalSource": "    await t.test('edits during continuation cannot advance using an earlier validation result',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n      await seed();await b.goto(basic);await edit();\n      await b.eval(()=>{document.getElementById('basicInfoForm').requestSubmit();document.getElementById('workerCount').value='51';document.getElementById('workerCount').dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('saveDraftButton').click();});\n      await b.delay(600);assert.match(await b.eval(()=>location.pathname),/basic-info/);\n      assert.match(await b.eval(()=>document.getElementById('formMessage').textContent),/revalidate/);\n      await b.eval(()=>document.getElementById('basicInfoForm').requestSubmit());\n      assert.equal(await b.eval(()=>document.activeElement.id),'workerCount');\n    });"
+    },
+    {
+      "scenarioIds": [
+        20,
+        21,
+        22
+      ],
+      "file": "tests/phase5-browser.test.cjs",
+      "sourceSha256": "f3a38a81badc2967e09b6729b42f53fd945729711bbc918a83e7a5f6547505b3",
+      "originalSource": " for(const[role,status,comment]of[['supervisor','Pending Supervisor Review','reviewComment'],['safety','Pending Safety Review','safetyComment'],['admin','Pending Admin Approval','adminComment']])await t.test('F02 '+role+' completion has contained focus, safe Escape and no duplicate decision',{skip:'phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data'},async()=>{\n  const id='PTW-8891',p={id,status,basicInfo:values,...safety(id),supervisorDecision:decision(id,'supervisor'),safetyDecision:decision(id,'safety')};await seed({safePermitSubmittedPermits:[p]});await b.goto('/'+role+'/review-permit/?id='+id);await b.eval(c=>{document.querySelector('input[type=radio][value=approve]').click();document.getElementById(c).value='QA documented controls reviewed';document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=true);document.getElementById('submitDecisionButton').focus();document.getElementById('submitDecisionButton').click();},comment);await b.delay(1200);\n  assert.equal(await b.eval(()=>!!document.activeElement.closest('#decisionModal [role=dialog]')),true);assert.equal(await b.eval(()=>document.querySelector('main').inert),true);for(let i=0;i<8;i++)await b.key('Tab',i%2===1);assert.equal(await b.eval(()=>!!document.activeElement.closest('#decisionModal')),true);\n  const saved=await b.eval(()=>SafePermitData.getPermit('PTW-8891'));await b.key('Escape');assert.equal(await b.eval(()=>document.getElementById('decisionModal').hidden),true);assert.equal(await b.eval(()=>document.querySelector('main').inert),false);assert.equal(await b.eval(()=>!!document.activeElement.closest('#decisionModal')),false);await b.delay(900);assert.equal(await b.eval(()=>document.getElementById('decisionModal').hidden),true);assert.deepEqual(await b.eval(()=>SafePermitData.getPermit('PTW-8891')),saved);\n });"
+    },
+    {
+      "scenarioIds": [
+        23
+      ],
+      "file": "tests/phase5-browser.test.cjs",
+      "sourceSha256": "4c33399d041e36864c903bccd5331de421f6754f2c671193e423947b5a1acdab",
+      "originalSource": " await t.test('F05 native individual notification action, unread focus and failed save truth',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n  await seed();await b.goto('/admin/notifications/');assert.ok(await b.eval(()=>!!document.querySelector('[data-notification-read]')));await b.eval(()=>{document.getElementById('notificationFilter').value='unread';document.getElementById('notificationFilter').dispatchEvent(new Event('change'));document.querySelector('[data-notification-read]').focus();});await b.command('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',text:'\\r',windowsVirtualKeyCode:13});await b.command('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await b.delay(100);assert.equal(await b.eval(()=>JSON.parse(localStorage.getItem('safePermitAdminNotifications')).find(n=>n.id===1).read),true);assert.equal(await b.eval(()=>!!document.activeElement.closest('[data-id]')||document.activeElement.id==='notificationFilter'),true);\n  await b.eval(()=>{Storage.prototype.setItem=function(){throw Error('Quota')};document.querySelector('[data-notification-read]').click();});assert.match(await b.eval(()=>document.getElementById('notificationFeedback').textContent),/not.*saved|could not|failed/i);assert.equal(await b.eval(()=>document.querySelectorAll('.is-unread').length),2);\n });"
+    },
+    {
+      "scenarioIds": [
+        24
+      ],
+      "file": "tests/phase5-browser.test.cjs",
+      "sourceSha256": "a47b485ef36e694e776297a6627cc395fb2ccbee12534466ef34906413ff63fe",
+      "originalSource": " await t.test('F06 consumed draft is not offered again; newer recovery survives',{skip:\"phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data\"},async()=>{\n  await submit();await b.goto('/worker/create-permit/basic-info/');assert.equal(await b.eval(()=>document.getElementById('basicInfoForm').inert),false);assert.equal(await b.eval(()=>document.getElementById('draftRecovery').hidden),true);\n  await b.eval(()=>{const base=localStorage.getItem('safePermitDraftBasicInfo'),data=JSON.parse(base);data.workTitle='Newer unsaved scope';delete data._draftMeta;localStorage.setItem('safePermitDraftBasicInfo:recovery:v1',JSON.stringify({base,data,meta:{version:1,context:'new',savedAt:new Date().toISOString()}}));});await b.goto('/worker/create-permit/basic-info/');assert.equal(await b.eval(()=>document.getElementById('draftRecovery').hidden),false);await b.eval(()=>document.getElementById('recoverDraft').click());assert.equal(await b.eval(()=>document.getElementById('workTitle').value),'Newer unsaved scope');\n });"
+    },
+    {
+      "scenarioIds": [
+        25
+      ],
+      "file": "tests/phase6-browser-boundaries.test.cjs",
+      "sourceSha256": "71ccace408e371f8825635a25c4ad2639e9d976570c1bd396e1b791e413ec63a",
+      "originalSource": "  for(const recovered of [false,true])await t.test((recovered?'recovered':'direct')+' invalid draft cannot submit',{skip:recovered?'phase 6: needed the removed sample sites, supervisors or rows; re-cover against server data':false},async()=>{\n   const s=safety('PTW-X');await seed({safePermitDraftBasicInfo:values,safePermitDraftRiskAssessment:s.riskAssessment,safePermitDraftSafetyChecklist:s.safetyChecklist});\n   if(recovered){await b.goto('/worker/create-permit/basic-info/');await b.eval(()=>document.getElementById('recoverDraft').click());assert.equal(await b.eval(()=>document.getElementById('workerCount').value),'51');await b.eval(()=>document.getElementById('saveDraftButton').click());}\n   await b.goto('/worker/create-permit/review-submit/');await b.eval(()=>{document.getElementById('submitConfirmation').checked=true;document.getElementById('submitPermitButton').click();});\n   assert.equal(await b.eval(()=>localStorage.getItem('safePermitSubmittedPermits')),null);\n   assert.equal(await b.eval(()=>document.activeElement.id),'reviewMessage');\n   assert.equal(await b.eval(()=>document.querySelector('#reviewMessage a').getAttribute('href')),'../basic-info/#workerCount');\n  });"
+    }
+  ]
+}

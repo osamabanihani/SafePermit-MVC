@@ -1,0 +1,34 @@
+/* Scoped additions reuse SafePermit's operational palette, fonts and controls. */
+.sp-journey { padding:clamp(16px,2vw,24px); margin-block:20px; background:var(--sp-surface); color:var(--sp-text); border:1px solid var(--sp-border); border-radius:var(--radius-card); }
+.sp-journey-summary { min-width:0; line-height:1.65; overflow-wrap:anywhere; }
+.sp-journey-summary > strong { display:block; font-size:1.0625rem; }
+.sp-journey-summary > span { display:block; color:var(--sp-text-soft); font-size:.875rem; margin-block:4px 8px; }
+.sp-journey-summary > p { max-width:80ch; margin:0; color:var(--sp-text-soft); }
+.sp-journey__actions,.sp-task-page-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-block-start:16px; }
+.sp-journey .sp-btn,.sp-task-page-actions .sp-btn,#taskFeedback .sp-btn { min-height:44px; white-space:normal; text-align:center; }
+.sp-journey :focus-visible,.sp-task-page-actions :focus-visible,#taskFeedback :focus-visible { outline:2px solid var(--sp-accent); outline-offset:4px; }
+.sp-worker-task > .sp-journey-summary { grid-column:1/-1; padding-block:12px; border-block-start:1px solid var(--sp-border); }
+.sp-assignee__who .sp-journey-summary { margin-block-start:8px; font-size:.875rem; }
+.sp-assignee__who .sp-journey-summary > strong { font-size:.875rem; }
+.sp-assignee__who .sp-journey-summary > span { margin:0; }
+.sp-assignee__who .sp-journey-summary > p { display:none; }
+#taskListTitle,#taskEditorTitle,#workerCompletionReport,#supervisorCompletionReport,#correctionAction,#safetyEvidenceTitle { scroll-margin-block-start:24px; }
+.sp-task-records[aria-busy="true"] { opacity:.7; }
+#taskToolbar .sp-task-filters { flex-wrap:wrap; }
+.admin-active-header { flex-wrap:wrap; }
+.admin-active-header > div { flex:1 1 580px; }
+.admin-active-header > button.sp-btn { min-height:44px; white-space:normal; }
+.active-card > .sp-journey-summary { grid-column:1/-1; padding-block-start:12px; border-block-start:1px solid var(--sp-border); }
+.active-card .sp-journey-summary > p { font-size:.875rem; line-height:1.65; }
+.safety-queue-header { flex-wrap:wrap; }
+.safety-queue-header .sp-task-page-actions { flex-basis:100%; margin-block:8px 0; }
+#taskHazardQueue { border-inline-start-width:1px; }
+#taskHazardQueue .sp-th__feedback { font-size:1rem; line-height:1.6; }
+#taskHazardQueue .sp-btn { min-height:44px; white-space:normal; }
+#permitDecision,#permitReviewQueue,#taskHazardQueue { scroll-margin-block-start:24px; }
+.resume-action-help { max-width:72ch; line-height:1.65; color:var(--sp-text-soft); }
+#resumeActionHelp { flex-basis:100%; }
+@media(max-width:760px) { .admin-active-header > div { flex:0 1 auto; } }
+@media(max-width:700px) { .sp-journey__actions { align-items:stretch; } .sp-journey__actions .sp-btn { flex:1 1 100%; } .sp-task-page-actions { align-items:stretch; } .sp-task-page-actions .sp-btn { flex:1 1 160px; } }
+
+.safety-queue-toolbar input::placeholder { color:var(--sp-text-soft); opacity:1; }

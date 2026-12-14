@@ -1,0 +1,291 @@
+﻿"Entry id","Entry status","Source id","Title","Issuer","URL","Edition or date","Accessed","Applicability","Claims that cite it (hazard, consequences, controls) with section and framing","Document obtained and read (Y/N)","Edition recorded matches the copy read (Y/N)","Section really supports each claim (Y/N)","Still current, not superseded (Y/N)","Requirement versus guidance stated correctly (Y/N)","Applies in our jurisdiction and to our equipment (Y/N)","Licence or terms allow our use (Y/N)","Verified by (name)","Date","Notes and differences from local practice"
+"HZ-PROP-HOT-P03","DRAFT","S1","Welding, Cutting, and Brazing - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/welding-cutting-brazing/hazards-solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Hazards and Solutions (introduction)]
+consequence 1 [S1 §Hazards and Solutions (introduction)]
+consequence 2 [S1 §Hazards and Solutions (introduction)]
+control C1 [S1 §Hazards and Solutions (introduction) (not stated)]
+control C2 [S1 §Hazards and Solutions (introduction) (not stated)]","","","","","","","","","",""
+"HZ-PROP-HOT-P04","DRAFT","S1","Welding, Cutting, and Brazing - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/welding-cutting-brazing/hazards-solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Hazards and Solutions (introduction)]
+consequence 1 [S1 §Hazards and Solutions (introduction)]
+control C3 [S1 §Hazards and Solutions (introduction) (not stated)]","","","","","","","","","",""
+"HZ-PROP-HOT-P04","DRAFT","S2","Control measures to prevent or limit exposure to hazardous substances","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/control.htm","page footer 2025-08-22","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C1 [S2 §Control equipment (not stated)]
+control C2 [S2 §Control equipment (not stated)]","","","","","","","","","",""
+"HZ-PROP-HOT-P06","DRAFT","S1","Welding, Cutting, and Brazing - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/welding-cutting-brazing/hazards-solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Hazards and Solutions (introduction)]
+consequence 1 [S1 §Hazards and Solutions (introduction)]
+consequence 2 [S1 §Hazards and Solutions (introduction)]
+control C1 [S1 §Hazards and Solutions (introduction) (not stated)]
+control C2 [S1 §Hazards and Solutions (introduction) (not stated)]","","","","","","","","","",""
+"HZ-PROP-CON-P01","DRAFT","S1","Introduction to working in confined spaces","Health and Safety Executive (UK)","https://www.hse.gov.uk/confinedspace/introduction.htm","updated 2026-01-12","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C1 [S1 §What you have to do (requirement)]
+control C3 [S1 §Do not (not stated)]","","","","","","","","","",""
+"HZ-PROP-CON-P01","DRAFT","S2","Confined Spaces - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/confined-spaces/hazards-solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C2 [S2 §Hazards and Solutions (introduction) (guidance)]","","","","","","","","","",""
+"HZ-PROP-CON-P02","DRAFT","S1","Introduction to working in confined spaces","Health and Safety Executive (UK)","https://www.hse.gov.uk/confinedspace/introduction.htm","updated 2026-01-12","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1, S1 §crane example]
+consequence 1 [S1]
+consequence 2 [S1 §crane example]
+control C1 [S1 §What you have to do (guidance)]
+control C2 [S1 §What you have to do (requirement)]
+control C3 [S1 §What you have to do (guidance)]","","","","","","","","","",""
+"HZ-PROP-CON-P03","DRAFT","S1","Introduction to working in confined spaces","Health and Safety Executive (UK)","https://www.hse.gov.uk/confinedspace/introduction.htm","updated 2026-01-12","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C3 [S1 §What you have to do (guidance)]","","","","","","","","","",""
+"HZ-PROP-CON-P03","DRAFT","S2","Confined Spaces - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/confined-spaces/hazards-solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C1 [S2 §Hazards and Solutions (introduction) (guidance)]
+control C2 [S2 §Hazards and Solutions (introduction) (guidance)]","","","","","","","","","",""
+"HZ-PROP-CON-P04","DRAFT","S1","Confined Spaces - Overview","OSHA (US Department of Labor)","https://www.osha.gov/confined-spaces","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+consequence 2 [S1]","","","","","","","","","",""
+"HZ-PROP-CON-P04","DRAFT","S2","Introduction to working in confined spaces","Health and Safety Executive (UK)","https://www.hse.gov.uk/confinedspace/introduction.htm","updated 2026-01-12","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S2 §What you have to do (guidance)]
+control C2 [S2 §What you have to do (requirement)]","","","","","","","","","",""
+"HZ-PROP-CON-P05","DRAFT","S1","Introduction to working in confined spaces","Health and Safety Executive (UK)","https://www.hse.gov.uk/confinedspace/introduction.htm","updated 2026-01-12","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+consequence 2 [S1]
+control C1 [S1 §What you have to do (guidance)]
+control C2 [S1 §What you have to do (guidance)]
+control C3 [S1 §Do (not stated)]","","","","","","","","","",""
+"HZ-PROP-CON-P06","DRAFT","S1","Confined Spaces - Overview","OSHA (US Department of Labor)","https://www.osha.gov/confined-spaces","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]","","","","","","","","","",""
+"HZ-PROP-CON-P06","DRAFT","S2","Introduction to working in confined spaces","Health and Safety Executive (UK)","https://www.hse.gov.uk/confinedspace/introduction.htm","updated 2026-01-12","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]","","","","","","","","","",""
+"HZ-PROP-ELE-P01","DRAFT","S1","Introduction to electrical safety","Health and Safety Executive (UK)","https://www.hse.gov.uk/electricity/introduction.htm","updated 2025-04-16","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §The main electrical hazards]
+consequence 1 [S1 §The main electrical hazards]
+consequence 2 [S1 §The main electrical hazards]
+control C1 [S1 §Actions you must take (requirement)]
+control C2 [S1 §Checklist of points to remember (guidance)]
+control C4 [S1 §Checklist of points to remember (guidance)]","","","","","","","","","",""
+"HZ-PROP-ELE-P01","DRAFT","S2","Electrical - Possible Solutions","OSHA (US Department of Labor)","https://www.osha.gov/electrical/solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","control C3 [S2 §Possible Solutions (guidance)]","","","","","","","","","",""
+"HZ-PROP-ELE-P02","DRAFT","S1","Introduction to electrical safety","Health and Safety Executive (UK)","https://www.hse.gov.uk/electricity/introduction.htm","updated 2025-04-16","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §The main electrical hazards]
+consequence 1 [S1 §The main electrical hazards]","","","","","","","","","",""
+"HZ-PROP-ELE-P02","DRAFT","S2","Electrical - Electric-Arc Flash Hazards","OSHA (US Department of Labor)","https://www.osha.gov/electrical/flash-hazards","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §body text]
+consequence 2 [S2 §body text]
+control C1 [S2 §Did you know (requirement)]
+control C2 [S2 §Did you know (guidance)]
+control C3 [S2 §Did you know (requirement)]","","","","","","","","","",""
+"HZ-PROP-ELE-P03","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What is hazardous energy?]
+consequence 1 [S1 §What is hazardous energy?]
+control C1 [S1 §What can be done to control hazardous energy? (guidance)]","","","","","","","","","",""
+"HZ-PROP-ELE-P03","DRAFT","S2","Introduction to electrical safety","Health and Safety Executive (UK)","https://www.hse.gov.uk/electricity/introduction.htm","updated 2025-04-16","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §example]
+consequence 2 [S2 §example]
+control C2 [S2 §Checklist of points to remember (guidance)]
+control C3 [S2 §Actions you must take (requirement)]","","","","","","","","","",""
+"HZ-PROP-ELE-P05","DRAFT","S1","Introduction to electrical safety","Health and Safety Executive (UK)","https://www.hse.gov.uk/electricity/introduction.htm","updated 2025-04-16","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §The main electrical hazards]
+consequence 1 [S1 §The main electrical hazards]
+control C1 [S1 §Actions you must take (requirement)]
+control C2 [S1 §Actions you must take (guidance)]
+control C3 [S1 §Checklist of points to remember (guidance)]
+control C4 [S1 §Maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-ELE-P05","DRAFT","S2","Electrical - Overview","OSHA (US Department of Labor)","https://www.osha.gov/electrical","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §Overview]
+consequence 2 [S2 §Overview]","","","","","","","","","",""
+"HZ-PROP-ELE-P06","DRAFT","S1","Introduction to electrical safety","Health and Safety Executive (UK)","https://www.hse.gov.uk/electricity/introduction.htm","updated 2025-04-16","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §introduction, S1 §example]
+consequence 1 [S1 §introduction]
+consequence 2 [S1 §example]
+control C1 [S1 §Maintenance (requirement)]
+control C2 [S1 §Maintenance (guidance)]
+control C3 [S1 §Maintenance (guidance)]
+control C4 [S1 §Maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-WOR-P01","DRAFT","S1","Fall Protection - Overview","OSHA (US Department of Labor)","https://www.osha.gov/fall-protection","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Overview]
+consequence 1 [S1 §Overview]","","","","","","","","","",""
+"HZ-PROP-WOR-P01","DRAFT","S2","Introduction to working at height safely","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/introduction.htm","updated 2021-03-01","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §Introduction]
+consequence 2 [S2 §Introduction]
+control C1 [S2 §Assessing and controlling the risks (guidance)]
+control C2 [S2 §Collective protection (guidance)]
+control C4 [S2 §Personal protection (guidance)]
+control C5 [S2 §What you have to do (requirement)]","","","","","","","","","",""
+"HZ-PROP-WOR-P01","DRAFT","S3","Work at height: step-by-step guide","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm","updated 2024-10-29","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C3 [S3 §Can you minimise the distance and/or consequences of a fall? (requirement)]","","","","","","","","","",""
+"HZ-PROP-WOR-P02","DRAFT","S1","Introduction to working at height safely","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/introduction.htm","updated 2021-03-01","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Introduction]
+consequence 1 [S1 §Introduction]
+consequence 2 [S1 §Introduction]
+control C1 [S1 §What to do and not do when working at height (guidance)]
+control C3 [S1 §Assessing and controlling the risks (guidance)]","","","","","","","","","",""
+"HZ-PROP-WOR-P02","DRAFT","S2","Work at height: step-by-step guide","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm","updated 2024-10-29","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C2 [S2 §Can you prevent a fall from occurring? (guidance)]","","","","","","","","","",""
+"HZ-PROP-WOR-P03","DRAFT","S1","Introduction to working at height safely","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/introduction.htm","updated 2021-03-01","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What to do and not do when working at height]
+control C1 [S1 §What to do and not do when working at height (guidance)]","","","","","","","","","",""
+"HZ-PROP-WOR-P04","DRAFT","S1","Introduction to working at height safely","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/introduction.htm","updated 2021-03-01","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Introduction, S1 §Example]
+consequence 1 [S1 §Introduction]
+consequence 2 [S1 §Example]
+control C1 [S1 §What to do and not do when working at height (guidance)]
+control C2 [S1 §Example: Preventing falls from ladders (guidance)]
+control C3 [S1 §What to do and not do when working at height (guidance)]
+control C4 [S1 §What to do and not do when working at height (guidance)]","","","","","","","","","",""
+"HZ-PROP-WOR-P06","DRAFT","S1","Fall Protection - Overview","OSHA (US Department of Labor)","https://www.osha.gov/fall-protection","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Overview]
+consequence 1 [S1 §Overview]
+control C1 [S1 §What can be done to reduce falls? (requirement)]
+control C2 [S1 §What can be done to reduce falls? (requirement)]
+control C4 [S1 §What can be done to reduce falls? (not stated)]","","","","","","","","","",""
+"HZ-PROP-WOR-P06","DRAFT","S2","Work at height: step-by-step guide","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm","updated 2024-10-29","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C3 [S2 §Can you prevent a fall from occurring? (guidance)]","","","","","","","","","",""
+"HZ-PROP-EXC-P01","DRAFT","S1","Trenching and Excavation - Overview","OSHA (US Department of Labor)","https://www.osha.gov/trenching-excavation","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Overview]
+consequence 1 [S1 §Overview]
+control C1 [S1 §Overview (guidance)]","","","","","","","","","",""
+"HZ-PROP-EXC-P01","DRAFT","S2","Excavations","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/excavations.htm","dated 2022-02-10","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C2 [S2 §What you need to do (requirement)]
+control C4 [S2 §Collapse of excavations (not stated)]","","","","","","","","","",""
+"HZ-PROP-EXC-P01","DRAFT","S3","eTool: Construction - Trenching and Excavation","OSHA (US Department of Labor)","https://www.osha.gov/etools/construction/trenching","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","control C3 [S3 §Ensure trenches have cave-in protection (requirement)]","","","","","","","","","",""
+"HZ-PROP-EXC-P02","DRAFT","S1","Electricity - underground cables","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/underground.htm","dated 2024-10-30","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C2 [S1 §Using cable plans (guidance)]
+control C3 [S1 §Cable locating devices (requirement)]
+control C4 [S1 §Safe digging practices (guidance)]","","","","","","","","","",""
+"HZ-PROP-EXC-P02","DRAFT","S2","Excavations","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/excavations.htm","dated 2022-02-10","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C1 [S2 §Underground and overhead services (guidance)]","","","","","","","","","",""
+"HZ-PROP-EXC-P03","DRAFT","S1","Excavations","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/excavations.htm","dated 2022-02-10","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C1 [S1 §Falling into excavations (guidance)]
+control C2 [S1 §Falling into excavations (not stated)]
+control C3 [S1 §Falling into excavations (not stated)]","","","","","","","","","",""
+"HZ-PROP-EXC-P04","DRAFT","S1","eTool: Construction - Trenching and Excavation","OSHA (US Department of Labor)","https://www.osha.gov/etools/construction/trenching","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C1 [S1 §Look for standing water and test for atmospheric hazards (not stated)]
+control C2 [S1 §Look for standing water and test for atmospheric hazards (not stated)]","","","","","","","","","",""
+"HZ-PROP-EXC-P04","DRAFT","S2","Excavations","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/excavations.htm","dated 2022-02-10","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C3 [S2 §Other aspects of excavation safety (not stated)]","","","","","","","","","",""
+"HZ-PROP-EXC-P05","DRAFT","S1","eTool: Construction - Trenching and Excavation","OSHA (US Department of Labor)","https://www.osha.gov/etools/construction/trenching","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]","","","","","","","","","",""
+"HZ-PROP-EXC-P05","DRAFT","S2","Excavations","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/excavations.htm","dated 2022-02-10","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C1 [S2 §Inflow of ground and surface water (guidance)]
+control C2 [S2 §Inflow of ground and surface water (not stated)]
+control C3 [S2 §Inflow of ground and surface water (guidance)]","","","","","","","","","",""
+"HZ-PROP-EXC-P06","DRAFT","S1","Excavations","Health and Safety Executive (UK)","https://www.hse.gov.uk/construction/safetytopics/excavations.htm","dated 2022-02-10","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C1 [S1 §Falling or dislodging material (not stated)]","","","","","","","","","",""
+"HZ-PROP-EXC-P06","DRAFT","S2","eTool: Construction - Trenching and Excavation","OSHA (US Department of Labor)","https://www.osha.gov/etools/construction/trenching","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2]
+consequence 2 [S2]
+control C2 [S2 §Keep materials away from the edge of the trench (requirement)]
+control C3 [S2 §Keep materials away from the edge of the trench (not stated)]","","","","","","","","","",""
+"HZ-PROP-LIF-P02","DRAFT","S1","Crane, Derrick and Hoist Safety - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/cranes-derricks/hazards","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Hazards and Solutions]
+consequence 1 [S1 §Hazards and Solutions]
+consequence 2 [S1 §Hazards and Solutions]
+control C1 [S1 §OSHA and the Crane, Hoist and Monorail Alliance (not stated)]
+control C2 [S1 §OSHA and the Crane, Hoist and Monorail Alliance (not stated)]
+control C3 [S1 §OSHA and the Crane, Hoist and Monorail Alliance (not stated)]","","","","","","","","","",""
+"HZ-PROP-LIF-P03","DRAFT","S1","Crane, Derrick and Hoist Safety - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/cranes-derricks/hazards","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §OSHA and the Altec Alliance]
+control C1 [S1 §OSHA and the Altec Alliance (requirement)]
+control C2 [S1 §OSHA and the Altec Alliance (requirement)]","","","","","","","","","",""
+"HZ-PROP-LIF-P04","DRAFT","S1","Crane, Derrick and Hoist Safety - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/cranes-derricks/hazards","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Hazards and Solutions]
+consequence 1 [S1 §Hazards and Solutions]","","","","","","","","","",""
+"HZ-PROP-LIF-P06","DRAFT","S1","Crane, Derrick and Hoist Safety - Hazards and Solutions","OSHA (US Department of Labor)","https://www.osha.gov/cranes-derricks/hazards","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §OSHA and the Crane, Hoist and Monorail Alliance]
+control C1 [S1 §OSHA and the Crane, Hoist and Monorail Alliance (not stated)]
+control C2 [S1 §OSHA and the Crane, Hoist and Monorail Alliance (not stated)]","","","","","","","","","",""
+"HZ-PROP-ENE-P01","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What is hazardous energy?, S1 §What are the harmful effects of hazardous energy?]
+consequence 1 [S1 §What is hazardous energy?]
+consequence 2 [S1 §What are the harmful effects of hazardous energy?]
+control C1 [S1 §What can be done to control hazardous energy? (guidance)]
+control C2 [S1 §What can be done to control hazardous energy? (requirement)]
+control C3 [S1 §What can be done to control hazardous energy? (requirement)]
+control C4 [S1 §What can be done to control hazardous energy? (requirement)]","","","","","","","","","",""
+"HZ-PROP-ENE-P02","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What are the harmful effects of hazardous energy?]
+consequence 1 [S1 §What are the harmful effects of hazardous energy?]
+consequence 2 [S1 §What are the harmful effects of hazardous energy?]
+control C1 [S1 §What can be done to control hazardous energy? (requirement)]
+control C2 [S1 §What can be done to control hazardous energy? (requirement)]","","","","","","","","","",""
+"HZ-PROP-ENE-P03","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What is hazardous energy?, S1 §What are the harmful effects of hazardous energy?]
+consequence 1 [S1 §What is hazardous energy?]
+consequence 2 [S1 §What are the harmful effects of hazardous energy?]
+control C1 [S1 §What can be done to control hazardous energy? (requirement)]
+control C2 [S1 §What can be done to control hazardous energy? (requirement)]","","","","","","","","","",""
+"HZ-PROP-ENE-P05","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What are the harmful effects of hazardous energy?, S1 §example]
+consequence 1 [S1 §What are the harmful effects of hazardous energy?]
+consequence 2 [S1 §example]
+control C1 [S1 §What can be done to control hazardous energy? (guidance)]
+control C2 [S1 §What can be done to control hazardous energy? (requirement)]","","","","","","","","","",""
+"HZ-PROP-ENE-P06","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What are the harmful effects of hazardous energy?]
+consequence 1 [S1 §What are the harmful effects of hazardous energy?]
+control C2 [S1 §What can be done to control hazardous energy? (requirement)]
+control C4 [S1 §What can be done to control hazardous energy? (requirement)]","","","","","","","","","",""
+"HZ-PROP-ENE-P06","DRAFT","S2","Electrical - Electric-Arc Flash Hazards","OSHA (US Department of Labor)","https://www.osha.gov/electrical/flash-hazards","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S2 §Did you know (requirement)]","","","","","","","","","",""
+"HZ-PROP-ENE-P06","DRAFT","S3","Introduction to electrical safety","Health and Safety Executive (UK)","https://www.hse.gov.uk/electricity/introduction.htm","updated 2025-04-16","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C3 [S3 §Actions you must take (requirement)]","","","","","","","","","",""
+"HZ-PROP-SIM-P01","DRAFT","S1","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Maintenance of work equipment (introduction), S1 §Why maintenance of plant and equipment is important]
+consequence 1 [S1 §Maintenance of work equipment (introduction)]
+consequence 2 [S1 §Why maintenance of plant and equipment is important]
+control C1 [S1 §Safe working areas (guidance)]
+control C2 [S1 §Safe working areas (guidance)]
+control C3 [S1 §Dos and don'ts of plant and equipment maintenance (guidance)]
+control C4 [S1 §Before you start maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-SIM-P01","DRAFT","S2","Multi-Employer Citation Policy","OSHA (US Department of Labor)","https://www.osha.gov/enforcement/directives/cpl-02-00-124","effective 1999-12-10","2026-11-07","United States (OSHA guidance); an enforcement policy, not a statute. Whether it applies to this installation is for the reviewer to decide.","control C5 [S2 §The Controlling Employer (not stated)]","","","","","","","","","",""
+"HZ-PROP-SIM-P02","DRAFT","S1","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Other factors you need to consider]
+consequence 1 [S1 §Other factors you need to consider]
+control C1 [S1 §Other factors you need to consider (guidance)]
+control C2 [S1 §Dos and don'ts of plant and equipment maintenance (guidance)]
+control C3 [S1 §High-risk equipment (guidance)]","","","","","","","","","",""
+"HZ-PROP-SIM-P04","DRAFT","S1","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Actions you must take to reduce risk]
+consequence 1 [S1 §Actions you must take to reduce risk]
+consequence 2 [S1 §Actions you must take to reduce risk]
+control C1 [S1 §Actions you must take to reduce risk (guidance)]
+control C2 [S1 §Before you start maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-SIM-P04","DRAFT","S2","Multi-Employer Citation Policy","OSHA (US Department of Labor)","https://www.osha.gov/enforcement/directives/cpl-02-00-124","effective 1999-12-10","2026-11-07","United States (OSHA guidance); an enforcement policy, not a statute. Whether it applies to this installation is for the reviewer to decide.","control C3 [S2 §The Exposing Employer (not stated)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P01","DRAFT","S1","Control measures to prevent or limit exposure to hazardous substances","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/control.htm","page footer 2025-08-22","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1]
+consequence 1 [S1]
+control C1 [S1 §Control equipment (not stated)]
+control C2 [S1 §Control equipment (not stated)]
+control C3 [S1 §Ways of working (not stated)]
+control C4 [S1 §Ways of working (not stated)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P02","DRAFT","S1","Control measures to prevent or limit exposure to hazardous substances","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/control.htm","page footer 2025-08-22","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Worker behaviour, S1 §Control equipment]
+control C1 [S1 §Worker behaviour (not stated)]
+control C2 [S1 §Control equipment (not stated)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P02","DRAFT","S2","Chemical safety data sheets","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/datasheets.htm","page footer 2025-08-22","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §Chemical safety data sheets]
+control C3 [S2 §Chemical safety data sheets (not stated)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P05","DRAFT","S1","Emergencies - be prepared","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/emergencies.htm","page footer 2025-07-03","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Emergencies - be prepared (introduction)]
+consequence 1 [S1 §Emergencies - be prepared (introduction)]
+control C2 [S1 §Emergencies - be prepared (introduction list) (not stated)]
+control C3 [S1 §Emergencies - be prepared (introduction list) (not stated)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P05","DRAFT","S2","Control measures to prevent or limit exposure to hazardous substances","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/control.htm","page footer 2025-08-22","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S2 §Control equipment (not stated)]
+control C4 [S2 §Ways of working (not stated)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P06","DRAFT","S1","Hazard Communication - Overview","OSHA (US Department of Labor)","https://www.osha.gov/hazcom","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Hazard Communication Standard]
+consequence 1 [S1 §Hazard Communication Standard]
+control C1 [S1 §Hazard Communication Standard (requirement)]
+control C2 [S1 §Hazard Communication Standard (requirement)]","","","","","","","","","",""
+"HZ-PROP-HAZ-P06","DRAFT","S2","Chemical safety data sheets","Health and Safety Executive (UK)","https://www.hse.gov.uk/coshh/basics/datasheets.htm","page footer 2025-08-22","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C3 [S2 §Chemical safety data sheets (requirement)]
+control C4 [S2 §Caution (guidance)]","","","","","","","","","",""
+"HZ-PROP-MAC-P01","DRAFT","S1","Machine Guarding - Possible Solutions","OSHA (US Department of Labor)","https://www.osha.gov/machine-guarding/solutions","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §reference description]
+consequence 1 [S1 §reference description]","","","","","","","","","",""
+"HZ-PROP-MAC-P01","DRAFT","S2","Machine Guarding - Overview","OSHA (US Department of Labor)","https://www.osha.gov/machine-guarding","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §Overview]
+consequence 2 [S2 §Overview]","","","","","","","","","",""
+"HZ-PROP-MAC-P01","DRAFT","S3","Provision and Use of Work Equipment Regulations 1998 - overview","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","updated 2024-11-21","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S3 §What you must do (requirement)]
+control C2 [S3 §What you must do (requirement)]
+control C3 [S3 §What you must do (requirement)]","","","","","","","","","",""
+"HZ-PROP-MAC-P02","DRAFT","S1","Machine Guarding - Overview","OSHA (US Department of Labor)","https://www.osha.gov/machine-guarding","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Overview]
+consequence 1 [S1 §Overview]","","","","","","","","","",""
+"HZ-PROP-MAC-P02","DRAFT","S2","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §What are the harmful effects of hazardous energy?]
+consequence 2 [S2 §What are the harmful effects of hazardous energy?]","","","","","","","","","",""
+"HZ-PROP-MAC-P02","DRAFT","S3","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S3 §Other factors you need to consider (guidance)]
+control C2 [S3 §Significant hazards during maintenance (guidance)]
+control C3 [S3 §Other factors you need to consider (guidance)]
+control C4 [S3 §Significant hazards during maintenance (guidance)]
+control C5 [S3 §Significant hazards during maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-MAC-P03","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What are the harmful effects of hazardous energy?]
+consequence 1 [S1 §What are the harmful effects of hazardous energy?]","","","","","","","","","",""
+"HZ-PROP-MAC-P03","DRAFT","S2","Provision and Use of Work Equipment Regulations 1998 - overview","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","updated 2024-11-21","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §What you must do]
+consequence 2 [S2 §What you must do]
+control C1 [S2 §What you must do (requirement)]","","","","","","","","","",""
+"HZ-PROP-MAC-P03","DRAFT","S3","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C2 [S3 §Other factors you need to consider (guidance)]
+control C3 [S3 §Significant hazards during maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-MAC-P04","DRAFT","S1","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §Poor training and work practices]
+consequence 1 [S1 §Poor training and work practices]
+control C3 [S1 §How you can maintain equipment safely; Significant hazards during maintenance (guidance)]","","","","","","","","","",""
+"HZ-PROP-MAC-P04","DRAFT","S2","Machine Guarding - Overview","OSHA (US Department of Labor)","https://www.osha.gov/machine-guarding","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §Overview]
+consequence 2 [S2 §Overview]
+control C2 [S2 §Overview (introduction) (guidance)]","","","","","","","","","",""
+"HZ-PROP-MAC-P04","DRAFT","S3","Provision and Use of Work Equipment Regulations 1998 - overview","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","updated 2024-11-21","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S3 §What you must do (requirement)]
+control C4 [S3 §What you must do (power presses) (requirement)]","","","","","","","","","",""
+"HZ-PROP-MAC-P05","DRAFT","S1","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What is hazardous energy?]
+consequence 1 [S1 §What is hazardous energy?]
+control C3 [S1 §What can be done to control hazardous energy? (requirement)]
+control C4 [S1 §What can be done to control hazardous energy? (requirement)]","","","","","","","","","",""
+"HZ-PROP-MAC-P05","DRAFT","S2","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §Poor training and work practices]
+consequence 2 [S2 §Poor training and work practices]
+control C2 [S2 §Safe isolation; Other factors you need to consider (guidance)]
+control C5 [S2 §High-risk equipment (guidance)]","","","","","","","","","",""
+"HZ-PROP-MAC-P05","DRAFT","S3","Provision and Use of Work Equipment Regulations 1998 - overview","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","updated 2024-11-21","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C1 [S3 §What you must do (requirement)]","","","","","","","","","",""
+"HZ-PROP-MAC-P06","DRAFT","S1","Provision and Use of Work Equipment Regulations 1998 - overview","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","updated 2024-11-21","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S1 §What you must do]
+consequence 1 [S1 §What you must do]
+control C1 [S1 §What you must do (requirement)]","","","","","","","","","",""
+"HZ-PROP-MAC-P06","DRAFT","S2","Control of Hazardous Energy (Lockout/Tagout) - Overview","OSHA (US Department of Labor)","https://www.osha.gov/control-hazardous-energy","","2026-11-07","United States (OSHA guidance). Whether it applies to this installation is for the reviewer to decide.","hazard [S2 §What are the harmful effects of hazardous energy?]
+consequence 2 [S2 §What are the harmful effects of hazardous energy?]","","","","","","","","","",""
+"HZ-PROP-MAC-P06","DRAFT","S3","Maintenance of work equipment","Health and Safety Executive (UK)","https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm","updated 2024-11-19","2026-11-07","United Kingdom (HSE guidance). Whether it applies to this installation is for the reviewer to decide.","control C2 [S3 §Other factors you need to consider (guidance)]","","","","","","","","","",""

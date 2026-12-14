@@ -1,0 +1,13 @@
+/* Reserve the shared fixed navigation's space on the owner access page. */
+[data-owner-view="login"] #shared-navbar {
+  min-block-size: max(var(--sp-nav-bar-height, 88px), calc(84px + env(safe-area-inset-top, 0px)));
+}
+
+[data-owner-view="login"] #shared-navbar[data-variant="home"] .sp-navbar {
+  background: var(--sp-bg);
+}
+
+.spg-body[data-owner-view="login"] .spg-permit .auth-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}

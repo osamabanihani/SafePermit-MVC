@@ -1,0 +1,984 @@
+erDiagram
+    AspNetUserClaims {
+        int Id PK
+        nvarchar_max ClaimType
+        nvarchar_max ClaimValue
+        char_36 UserId FK
+    }
+    users ||--o{ AspNetUserClaims : "FK_AspNetUserClaims_users_UserId"
+    AspNetUserLogins {
+        nvarchar_450 LoginProvider PK
+        nvarchar_450 ProviderKey PK
+        nvarchar_max ProviderDisplayName
+        char_36 UserId FK
+    }
+    users ||--o{ AspNetUserLogins : "FK_AspNetUserLogins_users_UserId"
+    AspNetUserTokens {
+        char_36 UserId PK
+        nvarchar_450 LoginProvider PK
+        nvarchar_450 Name PK
+        nvarchar_max Value
+    }
+    users ||--o{ AspNetUserTokens : "FK_AspNetUserTokens_users_UserId"
+    attachments {
+        char_36 id PK
+        char_36 action_verification_id FK
+        char_36 checklist_response_id FK
+        char_36 contractor_id FK
+        char_36 corrective_action_id FK
+        datetime2_3 deleted_at
+        nvarchar_30 document_type
+        bigint file_size_bytes
+        char_36 incident_id FK
+        char_36 inspection_id FK
+        char_36 isolation_id FK
+        nvarchar_100 mime_type
+        char_36 organization_id FK
+        nvarchar_255 original_filename
+        char_36 permit_id FK
+        char_36 resume_request_id FK
+        char_36 risk_assessment_id FK
+        char_36 safety_gate_id FK
+        char_36 safety_passport_id FK
+        nchar_64 sha256
+        char_36 stop_work_case_id FK
+        nvarchar_500 storage_key
+        nvarchar_30 upload_state
+        datetime2_3 uploaded_at
+        char_36 uploaded_by_id FK
+        char_36 user_id FK
+    }
+    contractors |o--o{ attachments : "FK_attachments_contractors_contractor_id_organization_id"
+    corrective_action_verifications |o--o{ attachments : "FK_attachments_corrective_action_verifications_action_verification_id_organization_id"
+    corrective_actions |o--o{ attachments : "FK_attachments_corrective_actions_corrective_action_id_organization_id"
+    incidents |o--o{ attachments : "FK_attachments_incidents_incident_id_organization_id"
+    inspections |o--o{ attachments : "FK_attachments_inspections_inspection_id_organization_id"
+    organizations ||--o{ attachments : "FK_attachments_organizations_organization_id"
+    permit_checklist_responses |o--o{ attachments : "FK_attachments_permit_checklist_responses_checklist_response_id"
+    permit_isolations |o--o{ attachments : "FK_attachments_permit_isolations_isolation_id_organization_id"
+    permit_resume_requests |o--o{ attachments : "FK_attachments_permit_resume_requests_resume_request_id_organization_id"
+    permit_safety_gates |o--o{ attachments : "FK_attachments_permit_safety_gates_safety_gate_id_organization_id"
+    permits |o--o{ attachments : "FK_attachments_permits_permit_id_organization_id"
+    risk_assessments |o--o{ attachments : "FK_attachments_risk_assessments_risk_assessment_id_organization_id"
+    safety_passports |o--o{ attachments : "FK_attachments_safety_passports_safety_passport_id_organization_id"
+    stop_work_cases |o--o{ attachments : "FK_attachments_stop_work_cases_stop_work_case_id_organization_id"
+    users ||--o{ attachments : "FK_attachments_users_uploaded_by_id"
+    users |o--o{ attachments : "FK_attachments_users_user_id"
+    audit_logs {
+        bigint id PK
+        nvarchar_80 action
+        char_36 actor_user_id FK
+        datetime2_3 created_at
+        nvarchar_64 entity_id
+        nvarchar_60 entity_type
+        nvarchar_64 ip_address
+        nvarchar_max new_values
+        char_36 organization_id FK
+        nvarchar_max previous_values
+        nvarchar_64 request_id
+        nvarchar_500 user_agent
+    }
+    organizations |o--o{ audit_logs : "FK_audit_logs_organizations_organization_id"
+    users |o--o{ audit_logs : "FK_audit_logs_users_actor_user_id"
+    checklist_template_items {
+        char_36 id PK
+        bit allow_not_applicable
+        nvarchar_40 code
+        nvarchar_1000 guidance
+        bit is_required
+        decimal_12_3 numeric_max
+        decimal_12_3 numeric_min
+        nvarchar_300 prompt
+        bit requires_evidence
+        nvarchar_30 response_type
+        int sort_order
+        char_36 template_id FK
+        nvarchar_20 unit
+    }
+    checklist_templates ||--o{ checklist_template_items : "FK_checklist_template_items_checklist_templates_template_id"
+    checklist_templates {
+        char_36 id PK
+        datetime2_3 created_at
+        bit is_active
+        nvarchar_160 name
+        char_36 organization_id FK
+        char_36 permit_type_id FK
+        datetime2_3 published_at
+        datetime2_3 updated_at
+        int version
+    }
+    organizations ||--o{ checklist_templates : "FK_checklist_templates_organizations_organization_id"
+    permit_types ||--o{ checklist_templates : "FK_checklist_templates_permit_types_permit_type_id_organization_id"
+    contact_messages {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_100 email
+        nvarchar_800 message
+        nvarchar_80 name
+        char_36 organization_id FK
+        datetime2_3 read_at
+        char_36 read_by_id FK
+        char_36 submitted_by_id FK
+        nvarchar_40 topic
+        datetime2_3 updated_at
+        int version
+    }
+    organizations |o--o{ contact_messages : "FK_contact_messages_organizations_organization_id"
+    users |o--o{ contact_messages : "FK_contact_messages_users_read_by_id"
+    users |o--o{ contact_messages : "FK_contact_messages_users_submitted_by_id"
+    contractors {
+        char_36 id PK
+        date approval_expires_at
+        nvarchar_30 approval_status
+        datetime2_3 approved_at
+        char_36 approved_by_id FK
+        date certification_expires_at
+        nvarchar_30 certification_status
+        nvarchar_200 company_name
+        nvarchar_160 contact_name
+        datetime2_3 created_at
+        datetime2_3 deleted_at
+        nvarchar_254 email
+        decimal_14_2 insurance_coverage_amount
+        date insurance_expires_at
+        nvarchar_80 insurance_policy_number
+        nvarchar_160 insurance_provider
+        char_36 organization_id FK
+        nvarchar_40 phone
+        nvarchar_80 registration_number
+        datetime2_3 updated_at
+    }
+    organizations ||--o{ contractors : "FK_contractors_organizations_organization_id"
+    users |o--o{ contractors : "FK_contractors_users_approved_by_id"
+    corrective_action_verifications {
+        char_36 id PK
+        char_36 corrective_action_id FK
+        datetime2_3 created_at
+        datetime2_3 decided_at
+        nvarchar_30 decision
+        nvarchar_max evidence
+        char_36 organization_id FK
+        int reviewed_action_version
+        char_36 reviewer_id FK
+        int verification_cycle
+    }
+    corrective_actions ||--o{ corrective_action_verifications : "FK_corrective_action_verifications_corrective_actions_corrective_action_id_organization_id"
+    organizations ||--o{ corrective_action_verifications : "FK_corrective_action_verifications_organizations_organization_id"
+    users ||--o{ corrective_action_verifications : "FK_corrective_action_verifications_users_reviewer_id"
+    corrective_actions {
+        char_36 id PK
+        datetime2_3 completed_at
+        char_36 completed_by_id FK
+        nvarchar_max completion_notes
+        datetime2_3 created_at
+        nvarchar_max description
+        date due_date
+        datetime2_3 due_reminder_sent_at
+        char_36 incident_id FK
+        char_36 inspection_finding_id FK
+        bit mandatory
+        char_36 organization_id FK
+        char_36 responsible_person_id FK
+        nvarchar_30 severity
+        char_36 site_id FK
+        nvarchar_30 source_type
+        nvarchar_300 standard_reference
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        int verification_cycle
+        int version
+    }
+    incidents |o--o{ corrective_actions : "FK_corrective_actions_incidents_incident_id_organization_id"
+    inspection_findings |o--o{ corrective_actions : "FK_corrective_actions_inspection_findings_inspection_finding_id"
+    organizations ||--o{ corrective_actions : "FK_corrective_actions_organizations_organization_id"
+    sites |o--o{ corrective_actions : "FK_corrective_actions_sites_site_id_organization_id"
+    users |o--o{ corrective_actions : "FK_corrective_actions_users_completed_by_id"
+    users ||--o{ corrective_actions : "FK_corrective_actions_users_responsible_person_id"
+    email_change_deliveries {
+        char_36 id PK
+        int attempt_count
+        datetime2_3 created_at
+        varbinary_max encrypted_payload
+        nvarchar_200 encryption_key_id
+        nvarchar_80 last_error_code
+        datetime2_3 lease_until
+        datetime2_3 next_attempt_at
+        nvarchar_200 provider_message_id
+        nvarchar_254 recipient_email
+        datetime2_3 sent_at
+        nvarchar_20 status
+        datetime2_3 updated_at
+        char_36 verification_id FK
+    }
+    email_change_verifications ||--o| email_change_deliveries : "FK_email_change_deliveries_email_change_verifications_verification_id"
+    email_change_requests {
+        char_36 id PK
+        datetime2_3 cancelled_at
+        datetime2_3 completed_at
+        datetime2_3 created_at
+        nvarchar_254 current_email
+        datetime2_3 expires_at
+        nvarchar_254 new_email
+        nvarchar_30 status
+        char_36 user_id FK
+    }
+    users ||--o{ email_change_requests : "FK_email_change_requests_users_user_id"
+    email_change_verifications {
+        char_36 id PK
+        nvarchar_20 address_role
+        datetime2_3 consumed_at
+        datetime2_3 created_at
+        datetime2_3 issued_at
+        char_36 request_id FK
+        nchar_64 token_hash
+    }
+    email_change_requests ||--o{ email_change_verifications : "FK_email_change_verifications_email_change_requests_request_id"
+    hazard_categories {
+        char_36 id PK
+        nvarchar_40 code
+        datetime2_3 created_at
+        nvarchar_500 description
+        bit is_active
+        nvarchar_120 name
+        char_36 organization_id FK
+        datetime2_3 updated_at
+    }
+    organizations ||--o{ hazard_categories : "FK_hazard_categories_organizations_organization_id"
+    hazards {
+        char_36 id PK
+        char_36 category_id FK
+        datetime2_3 created_at
+        nvarchar_1000 description
+        bit is_active
+        nvarchar_160 name
+        char_36 organization_id FK
+        nvarchar_2000 typical_controls
+        datetime2_3 updated_at
+    }
+    hazard_categories ||--o{ hazards : "FK_hazards_hazard_categories_category_id_organization_id"
+    organizations ||--o{ hazards : "FK_hazards_organizations_organization_id"
+    idempotency_requests {
+        char_36 id PK
+        char_36 actor_user_id FK
+        datetime2_3 created_at
+        char_36 email_change_request_id FK
+        datetime2_3 expires_at
+        nvarchar_80 hmac_key_id
+        nvarchar_80 operation
+        nchar_64 payload_hmac
+        nvarchar_128 request_key
+        nvarchar_max response_body
+        int response_status
+        nvarchar_20 state
+    }
+    email_change_requests |o--o{ idempotency_requests : "FK_idempotency_requests_email_change_requests_email_change_request_id"
+    users ||--o{ idempotency_requests : "FK_idempotency_requests_users_actor_user_id"
+    incidents {
+        char_36 id PK
+        datetime2_3 closed_at
+        char_36 closed_by_id FK
+        nvarchar_max closure_evidence
+        datetime2_3 created_at
+        nvarchar_max description
+        nvarchar_max immediate_action
+        nvarchar_30 incident_type
+        char_36 investigation_lead_id FK
+        nvarchar_30 investigation_status
+        nvarchar_300 location_detail
+        datetime2_3 occurred_at
+        char_36 organization_id FK
+        char_36 permit_id FK
+        char_36 reported_by_id FK
+        nvarchar_max root_cause
+        nvarchar_30 severity
+        char_36 site_id FK
+        nvarchar_160 title
+        datetime2_3 updated_at
+        char_36 work_area_id FK
+    }
+    organizations ||--o{ incidents : "FK_incidents_organizations_organization_id"
+    permits |o--o{ incidents : "FK_incidents_permits_permit_id_site_id_organization_id"
+    sites ||--o{ incidents : "FK_incidents_sites_site_id_organization_id"
+    users |o--o{ incidents : "FK_incidents_users_closed_by_id"
+    users |o--o{ incidents : "FK_incidents_users_investigation_lead_id"
+    users ||--o{ incidents : "FK_incidents_users_reported_by_id"
+    work_areas |o--o{ incidents : "FK_incidents_work_areas_work_area_id_site_id"
+    inspection_findings {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_max description
+        char_36 inspection_id FK
+        nvarchar_30 severity
+    }
+    inspections ||--o{ inspection_findings : "FK_inspection_findings_inspections_inspection_id"
+    inspections {
+        char_36 id PK
+        datetime2_3 completed_at
+        datetime2_3 created_at
+        datetime2_3 inspected_at
+        nvarchar_30 inspection_type
+        char_36 inspector_id FK
+        char_36 organization_id FK
+        char_36 permit_id FK
+        datetime2_3 scheduled_for
+        char_36 site_id FK
+        nvarchar_30 status
+        nvarchar_max summary
+        datetime2_3 updated_at
+        char_36 work_area_id FK
+    }
+    organizations ||--o{ inspections : "FK_inspections_organizations_organization_id"
+    permits |o--o{ inspections : "FK_inspections_permits_permit_id_site_id_organization_id"
+    sites ||--o{ inspections : "FK_inspections_sites_site_id_organization_id"
+    users ||--o{ inspections : "FK_inspections_users_inspector_id"
+    work_areas |o--o{ inspections : "FK_inspections_work_areas_work_area_id_site_id"
+    membership_roles {
+        char_36 id PK
+        datetime2_3 created_at
+        char_36 granted_by_id FK
+        char_36 membership_id FK
+        char_36 role_id FK
+        char_36 site_id FK
+    }
+    organization_memberships ||--o{ membership_roles : "FK_membership_roles_organization_memberships_membership_id"
+    roles ||--o{ membership_roles : "FK_membership_roles_roles_role_id"
+    sites |o--o{ membership_roles : "FK_membership_roles_sites_site_id"
+    users |o--o{ membership_roles : "FK_membership_roles_users_granted_by_id"
+    notifications {
+        char_36 id PK
+        char_36 corrective_action_id FK
+        datetime2_3 created_at
+        char_36 incident_id FK
+        nvarchar_1000 message
+        char_36 organization_id FK
+        char_36 permit_id FK
+        datetime2_3 read_at
+        char_36 recipient_id FK
+        nvarchar_160 title
+        nvarchar_30 type
+    }
+    corrective_actions |o--o{ notifications : "FK_notifications_corrective_actions_corrective_action_id_organization_id"
+    incidents |o--o{ notifications : "FK_notifications_incidents_incident_id_organization_id"
+    organizations ||--o{ notifications : "FK_notifications_organizations_organization_id"
+    permits |o--o{ notifications : "FK_notifications_permits_permit_id_organization_id"
+    users ||--o{ notifications : "FK_notifications_users_recipient_id"
+    organization_memberships {
+        char_36 id PK
+        char_36 contractor_id FK
+        datetime2_3 created_at
+        nvarchar_60 employee_number
+        char_36 organization_id FK
+        nvarchar_30 status
+        datetime2_3 updated_at
+        char_36 user_id FK
+    }
+    contractors |o--o{ organization_memberships : "FK_organization_memberships_contractors_contractor_id_organization_id"
+    organizations ||--o{ organization_memberships : "FK_organization_memberships_organizations_organization_id"
+    users ||--o{ organization_memberships : "FK_organization_memberships_users_user_id"
+    organizations {
+        char_36 id PK
+        nvarchar_200 address_line1
+        nvarchar_200 address_line2
+        nvarchar_120 city
+        nchar_2 country_code
+        datetime2_3 created_at
+        nvarchar_120 display_name
+        nvarchar_254 email
+        nvarchar_120 industry
+        nvarchar_200 legal_name
+        nvarchar_500 logo_url
+        nvarchar_40 phone
+        nvarchar_20 postal_code
+        nvarchar_120 region
+        nvarchar_60 slug
+        nvarchar_30 status
+        nvarchar_64 timezone
+        datetime2_3 updated_at
+    }
+    permissions {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_300 description
+        nvarchar_80 key
+    }
+    permit_approvals {
+        char_36 id PK
+        char_36 assigned_reviewer_id FK
+        nvarchar_max comments
+        datetime2_3 created_at
+        datetime2_3 decided_at
+        char_36 decided_by_id FK
+        nvarchar_30 decision
+        char_36 permit_id FK
+        nvarchar_max rejection_reason
+        char_36 required_role_id FK
+        int review_cycle FK
+        char_36 review_cycle_record_id FK
+        int reviewed_permit_version
+        nvarchar_120 step_name
+        int step_order
+    }
+    permit_review_cycles |o--o{ permit_approvals : "FK_permit_approvals_permit_review_cycles_review_cycle_record_id_permit_id_review_cycle"
+    permits ||--o{ permit_approvals : "FK_permit_approvals_permits_permit_id"
+    roles ||--o{ permit_approvals : "FK_permit_approvals_roles_required_role_id"
+    users |o--o{ permit_approvals : "FK_permit_approvals_users_assigned_reviewer_id"
+    users |o--o{ permit_approvals : "FK_permit_approvals_users_decided_by_id"
+    permit_checklist_responses {
+        char_36 id PK
+        datetime2_3 completed_at
+        char_36 completed_by_id FK
+        datetime2_3 created_at
+        nvarchar_2000 notes
+        decimal_12_3 numeric_value
+        char_36 permit_id FK
+        char_36 template_item_id FK
+        nvarchar_2000 text_value
+        datetime2_3 updated_at
+        nvarchar_30 yes_no_na
+    }
+    checklist_template_items ||--o{ permit_checklist_responses : "FK_permit_checklist_responses_checklist_template_items_template_item_id"
+    permits ||--o{ permit_checklist_responses : "FK_permit_checklist_responses_permits_permit_id"
+    users |o--o{ permit_checklist_responses : "FK_permit_checklist_responses_users_completed_by_id"
+    permit_extensions {
+        char_36 id PK
+        datetime2_3 created_at
+        datetime2_3 decided_at
+        char_36 decided_by_id FK
+        nvarchar_1000 decision_comment
+        char_36 permit_id FK
+        datetime2_3 previous_end_at
+        nvarchar_1000 reason
+        char_36 requested_by_id FK
+        datetime2_3 requested_end_at
+        nvarchar_30 status
+    }
+    permits ||--o{ permit_extensions : "FK_permit_extensions_permits_permit_id"
+    users |o--o{ permit_extensions : "FK_permit_extensions_users_decided_by_id"
+    users ||--o{ permit_extensions : "FK_permit_extensions_users_requested_by_id"
+    permit_isolations {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_max energy_and_control_details
+        nvarchar_300 location_reference
+        char_36 organization_id FK
+        char_36 permit_id FK
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        nvarchar_max verification_evidence
+        datetime2_3 verified_at
+        char_36 verified_by_id FK
+        char_36 verifier_id FK
+        int version
+    }
+    organizations ||--o{ permit_isolations : "FK_permit_isolations_organizations_organization_id"
+    permits ||--o{ permit_isolations : "FK_permit_isolations_permits_permit_id_organization_id"
+    users |o--o{ permit_isolations : "FK_permit_isolations_users_verified_by_id"
+    users |o--o{ permit_isolations : "FK_permit_isolations_users_verifier_id"
+    permit_number_sequences {
+        char_36 organization_id PK
+        int next_value
+        nvarchar_10 prefix
+    }
+    organizations ||--o| permit_number_sequences : "FK_permit_number_sequences_organizations_organization_id"
+    permit_passports {
+        char_36 id PK
+        datetime2_3 created_at
+        char_36 linked_by_id FK
+        char_36 organization_id FK
+        char_36 passport_id FK
+        char_36 permit_id FK
+        char_36 site_id FK
+    }
+    organizations ||--o{ permit_passports : "FK_permit_passports_organizations_organization_id"
+    permits ||--o{ permit_passports : "FK_permit_passports_permits_permit_id_site_id_organization_id"
+    safety_passports ||--o{ permit_passports : "FK_permit_passports_safety_passports_passport_id_site_id_organization_id"
+    sites ||--o{ permit_passports : "FK_permit_passports_sites_site_id_organization_id"
+    users ||--o{ permit_passports : "FK_permit_passports_users_linked_by_id"
+    permit_resume_requests {
+        char_36 id PK
+        datetime2_3 created_at
+        datetime2_3 decided_at
+        char_36 decided_by_id FK
+        nvarchar_max decision_evidence
+        char_36 organization_id FK
+        char_36 permit_id FK
+        nvarchar_1000 reason
+        datetime2_3 requested_at
+        char_36 requested_by_id FK
+        int reviewed_permit_version
+        nvarchar_30 status
+        char_36 suspension_id FK
+        datetime2_3 updated_at
+        int version
+    }
+    organizations ||--o{ permit_resume_requests : "FK_permit_resume_requests_organizations_organization_id"
+    permit_suspensions ||--o{ permit_resume_requests : "FK_permit_resume_requests_permit_suspensions_suspension_id_permit_id"
+    permits ||--o{ permit_resume_requests : "FK_permit_resume_requests_permits_permit_id_organization_id"
+    users |o--o{ permit_resume_requests : "FK_permit_resume_requests_users_decided_by_id"
+    users ||--o{ permit_resume_requests : "FK_permit_resume_requests_users_requested_by_id"
+    permit_review_cycles {
+        char_36 id PK
+        datetime2_3 closed_at
+        nvarchar_max configuration_snapshot
+        datetime2_3 created_at
+        int cycle_number
+        char_36 organization_id FK
+        char_36 permit_id FK
+        int permit_version
+        nvarchar_30 reason
+        datetime2_3 started_at
+        char_36 started_by_id FK
+        nvarchar_max submission_snapshot
+    }
+    organizations ||--o{ permit_review_cycles : "FK_permit_review_cycles_organizations_organization_id"
+    permits ||--o{ permit_review_cycles : "FK_permit_review_cycles_permits_permit_id_organization_id"
+    users ||--o{ permit_review_cycles : "FK_permit_review_cycles_users_started_by_id"
+    permit_revisions {
+        char_36 id PK
+        datetime2_3 approved_at
+        char_36 approved_by_id FK
+        char_36 changed_by_id FK
+        nvarchar_max changes
+        datetime2_3 created_at
+        char_36 permit_id FK
+        nvarchar_1000 reason
+        int revision_number
+    }
+    permits ||--o{ permit_revisions : "FK_permit_revisions_permits_permit_id"
+    users |o--o{ permit_revisions : "FK_permit_revisions_users_approved_by_id"
+    users ||--o{ permit_revisions : "FK_permit_revisions_users_changed_by_id"
+    permit_safety_gates {
+        char_36 id PK
+        datetime2_3 created_at
+        char_36 organization_id FK
+        char_36 permit_id FK
+        nvarchar_max required_evidence
+        char_36 reviewer_id FK
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        nvarchar_max verification_evidence
+        datetime2_3 verified_at
+        char_36 verified_by_id FK
+        int version
+    }
+    organizations ||--o{ permit_safety_gates : "FK_permit_safety_gates_organizations_organization_id"
+    permits ||--o{ permit_safety_gates : "FK_permit_safety_gates_permits_permit_id_organization_id"
+    users |o--o{ permit_safety_gates : "FK_permit_safety_gates_users_reviewer_id"
+    users |o--o{ permit_safety_gates : "FK_permit_safety_gates_users_verified_by_id"
+    permit_status_transitions {
+        nvarchar_30 from_status PK
+        nvarchar_30 to_status PK
+    }
+    permit_suspensions {
+        char_36 id PK
+        char_36 permit_id FK
+        nvarchar_30 previous_status
+        nvarchar_1000 reason
+        nvarchar_1000 resume_reason
+        char_36 resume_requested_by_id FK
+        datetime2_3 resumed_at
+        char_36 resumed_by_id FK
+        datetime2_3 suspended_at
+        char_36 suspended_by_id FK
+    }
+    permits ||--o{ permit_suspensions : "FK_permit_suspensions_permits_permit_id"
+    users |o--o{ permit_suspensions : "FK_permit_suspensions_users_resume_requested_by_id"
+    users |o--o{ permit_suspensions : "FK_permit_suspensions_users_resumed_by_id"
+    users ||--o{ permit_suspensions : "FK_permit_suspensions_users_suspended_by_id"
+    permit_type_approval_steps {
+        char_36 id PK
+        datetime2_3 created_at
+        bit is_active
+        nvarchar_120 name
+        char_36 permit_type_id FK
+        char_36 required_role_id FK
+        int step_order
+        datetime2_3 updated_at
+    }
+    permit_types ||--o{ permit_type_approval_steps : "FK_permit_type_approval_steps_permit_types_permit_type_id"
+    roles ||--o{ permit_type_approval_steps : "FK_permit_type_approval_steps_roles_required_role_id"
+    permit_types {
+        char_36 id PK
+        nvarchar_40 code
+        nchar_7 color_hex
+        datetime2_3 created_at
+        int default_validity_hours
+        nvarchar_1000 description
+        bit is_active
+        int max_validity_hours
+        nvarchar_120 name
+        char_36 organization_id FK
+        bit requires_gas_test
+        bit requires_isolation
+        char_36 risk_matrix_id FK
+        datetime2_3 updated_at
+    }
+    organizations ||--o{ permit_types : "FK_permit_types_organizations_organization_id"
+    risk_matrices |o--o{ permit_types : "FK_permit_types_risk_matrices_risk_matrix_id_organization_id"
+    permit_workers {
+        char_36 id PK
+        nvarchar_30 assigned_role
+        nvarchar_30 attendance_status
+        bit briefing_acknowledged
+        datetime2_3 briefing_acknowledged_at
+        int briefing_review_cycle FK
+        datetime2_3 created_at
+        char_36 permit_id FK
+        datetime2_3 updated_at
+        char_36 worker_id FK
+    }
+    permit_review_cycles |o--o{ permit_workers : "FK_permit_workers_permit_review_cycles_permit_id_briefing_review_cycle"
+    permits ||--o{ permit_workers : "FK_permit_workers_permits_permit_id"
+    users ||--o{ permit_workers : "FK_permit_workers_users_worker_id"
+    permits {
+        char_36 id PK
+        datetime2_3 actual_end_at
+        datetime2_3 actual_start_at
+        datetime2_3 approved_at
+        nvarchar_max cancellation_reason
+        char_36 checklist_template_id FK
+        datetime2_3 closed_at
+        char_36 closed_by_id FK
+        nvarchar_max closure_notes
+        char_36 contractor_id FK
+        datetime2_3 created_at
+        nvarchar_max description
+        nvarchar_max emergency_instructions
+        bit is_emergency
+        nvarchar_max isolation_requirements
+        datetime2_3 issued_at
+        char_36 issued_by_id FK
+        char_36 organization_id FK
+        nvarchar_30 permit_number
+        char_36 permit_type_id FK
+        datetime2_3 planned_end_at
+        datetime2_3 planned_start_at
+        int planned_worker_count
+        nvarchar_30 priority
+        char_36 requested_by_id FK
+        nvarchar_max required_ppe
+        bit requires_competency_check
+        bit requires_gas_test
+        bit requires_isolation
+        int review_cycle
+        int revision_number
+        char_36 site_id FK
+        nvarchar_30 status
+        datetime2_3 submitted_at
+        char_36 supervisor_id FK
+        nvarchar_64 timezone
+        nvarchar_160 title
+        nvarchar_max tools_and_equipment
+        datetime2_3 updated_at
+        int version
+        char_36 work_area_id FK
+        nvarchar_max work_conditions
+    }
+    checklist_templates |o--o{ permits : "FK_permits_checklist_templates_checklist_template_id_permit_type_id"
+    contractors |o--o{ permits : "FK_permits_contractors_contractor_id_organization_id"
+    organizations ||--o{ permits : "FK_permits_organizations_organization_id"
+    permit_types ||--o{ permits : "FK_permits_permit_types_permit_type_id_organization_id"
+    sites ||--o{ permits : "FK_permits_sites_site_id_organization_id"
+    users |o--o{ permits : "FK_permits_users_closed_by_id"
+    users |o--o{ permits : "FK_permits_users_issued_by_id"
+    users ||--o{ permits : "FK_permits_users_requested_by_id"
+    users |o--o{ permits : "FK_permits_users_supervisor_id"
+    work_areas ||--o{ permits : "FK_permits_work_areas_work_area_id_site_id"
+    risk_assessments {
+        char_36 id PK
+        nvarchar_1000 cause
+        nvarchar_1000 consequence
+        nvarchar_max control_measures
+        datetime2_3 created_at
+        char_36 created_by_id FK
+        nvarchar_500 hazard_description
+        char_36 hazard_id FK
+        int likelihood
+        char_36 organization_id FK
+        char_36 permit_id FK
+        int residual_likelihood
+        nvarchar_30 residual_risk_level
+        int residual_risk_score
+        int residual_severity
+        char_36 responsible_person_id FK
+        nvarchar_30 review_status
+        datetime2_3 reviewed_at
+        char_36 reviewed_by_id FK
+        nvarchar_30 risk_level
+        char_36 risk_matrix_id FK
+        int risk_score
+        int severity
+        datetime2_3 updated_at
+    }
+    hazards |o--o{ risk_assessments : "FK_risk_assessments_hazards_hazard_id_organization_id"
+    permits ||--o{ risk_assessments : "FK_risk_assessments_permits_permit_id_organization_id"
+    risk_matrices ||--o{ risk_assessments : "FK_risk_assessments_risk_matrices_risk_matrix_id_organization_id"
+    users ||--o{ risk_assessments : "FK_risk_assessments_users_created_by_id"
+    users |o--o{ risk_assessments : "FK_risk_assessments_users_responsible_person_id"
+    users |o--o{ risk_assessments : "FK_risk_assessments_users_reviewed_by_id"
+    risk_indicators {
+        char_36 id PK
+        char_36 analyst_id FK
+        datetime2_3 created_at
+        nvarchar_max interpretation
+        nvarchar_300 location_reference
+        char_36 organization_id FK
+        char_36 site_id FK
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        int version
+    }
+    organizations ||--o{ risk_indicators : "FK_risk_indicators_organizations_organization_id"
+    sites ||--o{ risk_indicators : "FK_risk_indicators_sites_site_id_organization_id"
+    users ||--o{ risk_indicators : "FK_risk_indicators_users_analyst_id"
+    risk_matrices {
+        char_36 id PK
+        datetime2_3 created_at
+        bit is_default
+        int likelihood_levels
+        int max_acceptable_residual
+        nvarchar_120 name
+        char_36 organization_id FK
+        int severity_levels
+        datetime2_3 updated_at
+        int version
+    }
+    organizations ||--o{ risk_matrices : "FK_risk_matrices_organizations_organization_id"
+    risk_matrix_bands {
+        char_36 id PK
+        nvarchar_30 level
+        char_36 matrix_id FK
+        int max_score
+        int min_score
+    }
+    risk_matrices ||--o{ risk_matrix_bands : "FK_risk_matrix_bands_risk_matrices_matrix_id"
+    risk_register_entries {
+        char_36 id PK
+        nvarchar_max controls
+        datetime2_3 created_at
+        int likelihood
+        char_36 organization_id FK
+        char_36 owner_user_id FK
+        char_36 permit_id FK
+        int residual_likelihood
+        char_36 risk_matrix_id FK
+        int severity
+        char_36 site_id FK
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        int version
+        char_36 work_area_id FK
+    }
+    organizations ||--o{ risk_register_entries : "FK_risk_register_entries_organizations_organization_id"
+    permits |o--o{ risk_register_entries : "FK_risk_register_entries_permits_permit_id_site_id_organization_id"
+    risk_matrices ||--o{ risk_register_entries : "FK_risk_register_entries_risk_matrices_risk_matrix_id_organization_id"
+    sites ||--o{ risk_register_entries : "FK_risk_register_entries_sites_site_id_organization_id"
+    users ||--o{ risk_register_entries : "FK_risk_register_entries_users_owner_user_id"
+    work_areas |o--o{ risk_register_entries : "FK_risk_register_entries_work_areas_work_area_id_site_id"
+    role_permissions {
+        char_36 role_id PK
+        char_36 permission_id PK
+    }
+    permissions ||--o{ role_permissions : "FK_role_permissions_permissions_permission_id"
+    roles ||--o{ role_permissions : "FK_role_permissions_roles_role_id"
+    roles {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_500 description
+        nvarchar_60 key
+        nvarchar_120 name
+        nvarchar_30 scope
+        datetime2_3 updated_at
+    }
+    safety_passports {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_60 employee_identifier
+        char_36 organization_id FK
+        char_36 site_id FK
+        nvarchar_30 status
+        char_36 subject_user_id FK
+        nvarchar_160 title
+        nvarchar_max training_evidence
+        datetime2_3 updated_at
+        date valid_until
+        datetime2_3 verified_at
+        char_36 verified_by_id FK
+        int version
+    }
+    organizations ||--o{ safety_passports : "FK_safety_passports_organizations_organization_id"
+    sites ||--o{ safety_passports : "FK_safety_passports_sites_site_id_organization_id"
+    users ||--o{ safety_passports : "FK_safety_passports_users_subject_user_id"
+    users |o--o{ safety_passports : "FK_safety_passports_users_verified_by_id"
+    sessions {
+        char_36 id PK
+        datetime2_3 created_at
+        datetime2_3 expires_at
+        nvarchar_64 ip_address
+        datetime2_3 revoked_at
+        nchar_64 token_hash
+        nvarchar_500 user_agent
+        char_36 user_id FK
+    }
+    users ||--o{ sessions : "FK_sessions_users_user_id"
+    simops_conflicts {
+        char_36 id PK
+        datetime2_3 created_at
+        nvarchar_40 detection_basis
+        nvarchar_300 location_reference
+        char_36 organization_id FK
+        char_36 permit_a_id FK
+        char_36 permit_b_id FK
+        char_36 reported_by_id FK
+        nvarchar_max resolution_evidence
+        datetime2_3 reviewed_at
+        char_36 reviewed_by_id FK
+        char_36 site_id FK
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        int version
+        char_36 work_area_id FK
+    }
+    organizations ||--o{ simops_conflicts : "FK_simops_conflicts_organizations_organization_id"
+    permits ||--o{ simops_conflicts : "FK_simops_conflicts_permits_permit_a_id_site_id_organization_id"
+    permits ||--o{ simops_conflicts : "FK_simops_conflicts_permits_permit_b_id_site_id_organization_id"
+    sites ||--o{ simops_conflicts : "FK_simops_conflicts_sites_site_id_organization_id"
+    users |o--o{ simops_conflicts : "FK_simops_conflicts_users_reported_by_id"
+    users |o--o{ simops_conflicts : "FK_simops_conflicts_users_reviewed_by_id"
+    work_areas |o--o{ simops_conflicts : "FK_simops_conflicts_work_areas_work_area_id_site_id"
+    sites {
+        char_36 id PK
+        nvarchar_300 address
+        nvarchar_30 code
+        datetime2_3 created_at
+        nvarchar_500 description
+        decimal_9_6 latitude
+        decimal_9_6 longitude
+        nvarchar_160 name
+        char_36 organization_id FK
+        rowversion row_version
+        nvarchar_30 status
+        nvarchar_64 timezone
+        datetime2_3 updated_at
+    }
+    organizations ||--o{ sites : "FK_sites_organizations_organization_id"
+    stop_work_cases {
+        char_36 id PK
+        datetime2_3 closed_at
+        char_36 closed_by_id FK
+        nvarchar_max closure_evidence
+        datetime2_3 created_at
+        nvarchar_300 location_reference
+        char_36 organization_id FK
+        char_36 permit_id FK
+        char_36 reported_by_id FK
+        nvarchar_max resumption_conditions
+        char_36 reviewer_id FK
+        nvarchar_30 status
+        char_36 suspension_id FK
+        nvarchar_160 title
+        nvarchar_max unsafe_condition
+        datetime2_3 updated_at
+        int version
+    }
+    organizations ||--o{ stop_work_cases : "FK_stop_work_cases_organizations_organization_id"
+    permit_suspensions |o--o{ stop_work_cases : "FK_stop_work_cases_permit_suspensions_suspension_id_permit_id"
+    permits ||--o{ stop_work_cases : "FK_stop_work_cases_permits_permit_id_organization_id"
+    users |o--o{ stop_work_cases : "FK_stop_work_cases_users_closed_by_id"
+    users ||--o{ stop_work_cases : "FK_stop_work_cases_users_reported_by_id"
+    users |o--o{ stop_work_cases : "FK_stop_work_cases_users_reviewer_id"
+    user_roles {
+        char_36 user_id PK
+        char_36 role_id PK
+        datetime2_3 created_at
+        char_36 granted_by_id FK
+    }
+    roles ||--o{ user_roles : "FK_user_roles_roles_role_id"
+    users |o--o{ user_roles : "FK_user_roles_users_granted_by_id"
+    users ||--o{ user_roles : "FK_user_roles_users_user_id"
+    users {
+        char_36 id PK
+        int AccessFailedCount
+        nvarchar_max ConcurrencyStamp
+        bit EmailConfirmed
+        bit LockoutEnabled
+        datetimeoffset LockoutEnd
+        nvarchar_max PhoneNumber
+        bit PhoneNumberConfirmed
+        nvarchar_max SecurityStamp
+        bit TwoFactorEnabled
+        datetime2_3 created_at
+        datetime2_3 deleted_at
+        nvarchar_254 email
+        datetime2_3 email_verified_at
+        int failed_login_count
+        nvarchar_160 full_name
+        nvarchar_120 job_title
+        datetime2_3 last_login_at
+        datetime2_3 locked_until
+        bit must_change_password
+        nvarchar_256 normalized_email
+        nvarchar_256 normalized_user_name
+        datetime2_3 password_changed_at
+        nvarchar_255 password_hash
+        nvarchar_40 phone
+        nvarchar_500 profile_image_url
+        nvarchar_30 status
+        datetime2_3 updated_at
+        nvarchar_256 user_name
+    }
+    work_areas {
+        char_36 id PK
+        nvarchar_30 code
+        datetime2_3 created_at
+        nvarchar_500 description
+        nvarchar_160 name
+        char_36 organization_id FK
+        rowversion row_version
+        char_36 site_id FK
+        nvarchar_30 status
+        datetime2_3 updated_at
+        char_36 zone_id FK
+    }
+    organizations ||--o{ work_areas : "FK_work_areas_organizations_organization_id"
+    sites ||--o{ work_areas : "FK_work_areas_sites_site_id_organization_id"
+    zones |o--o{ work_areas : "FK_work_areas_zones_zone_id_site_id"
+    zone_risk_observations {
+        char_36 id PK
+        nvarchar_max controls
+        datetime2_3 created_at
+        int likelihood
+        nvarchar_300 location_reference
+        char_36 organization_id FK
+        char_36 recorded_by_id FK
+        int severity
+        char_36 site_id FK
+        nvarchar_30 status
+        nvarchar_160 title
+        datetime2_3 updated_at
+        int version
+        char_36 zone_id FK
+    }
+    organizations ||--o{ zone_risk_observations : "FK_zone_risk_observations_organizations_organization_id"
+    sites ||--o{ zone_risk_observations : "FK_zone_risk_observations_sites_site_id_organization_id"
+    users ||--o{ zone_risk_observations : "FK_zone_risk_observations_users_recorded_by_id"
+    zones |o--o{ zone_risk_observations : "FK_zone_risk_observations_zones_zone_id_site_id"
+    zones {
+        char_36 id PK
+        nvarchar_30 code
+        datetime2_3 created_at
+        nvarchar_500 description
+        nvarchar_160 name
+        char_36 organization_id FK
+        char_36 site_id FK
+        nvarchar_30 status
+        datetime2_3 updated_at
+    }
+    organizations ||--o{ zones : "FK_zones_organizations_organization_id"
+    sites ||--o{ zones : "FK_zones_sites_site_id_organization_id"

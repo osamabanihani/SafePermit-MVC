@@ -1,0 +1,41 @@
+// Optional real HTTP verification: start the Postman simulation documented in docs/ACCOUNT-EMAIL.md.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const {launch}=require('./helpers/browser.cjs');
+(async()=>{const base=process.env.SAFE_PERMIT_EMAIL_API;if(!base)throw Error('Set SAFE_PERMIT_EMAIL_API to the running Postman /accounts/api/v1 URL.');
+ const ctx={URL,AbortController,Date,setTimeout,clearTimeout,fetch,location:{href:'http://localhost/'}};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../src/SafePermit.Web/wwwroot/shared/js/account-settings.js'),'utf8'),ctx);
+ const factory=ctx.SafePermitAccountSettings.createHttpAdapter,auth=()=> 'synthetic-test-token',api=factory({baseUrl:base,getAccessToken:auth}),key=n=>'qa-idempotency-key-'+n;
+ const reset=()=>fetch(base.replace(/\/api\/v1\/?$/,'')+'/__qa/reset',{method:'POST'});
+ await reset();assert.equal((await api.getAccount()).email,'worker@example.test');
+ await assert.rejects(()=>factory({baseUrl:base,getAccessToken:()=>''}).getAccount(),e=>e.code==='ACCOUNT_SESSION');
+ await assert.rejects(()=>factory({baseUrl:base,getAccessToken:()=> 'invalid'}).getAccount(),e=>e.status===401);
+ assert.throws(()=>factory({baseUrl:'http://example.test/api/v1',getAccessToken:auth}),/HTTPS/);
+ await assert.rejects(()=>api.requestEmailChange({newEmail:'new@example.test',currentPassword:'SyntheticPassword42'}),e=>e.code==='IDEMPOTENCY_REQUIRED');
+ for(const [email,pw,code,status]of [['taken@example.test','SyntheticPassword42','EMAIL_IN_USE',409],['new@example.test','WrongPassword42','CURRENT_PASSWORD',403],['unavailable@example.test','SyntheticPassword42','MAIL_UNAVAILABLE',503],['malformed@example.test','SyntheticPassword42','INVALID_RESPONSE',undefined],['rate@example.test','SyntheticPassword42','RATE_LIMITED',429]]){
+  await assert.rejects(()=>api.requestEmailChange({newEmail:email,currentPassword:pw},{idempotencyKey:key(email.split('@')[0])}),e=>e.code===code&&(status===undefined||e.status===status)&&(status!==429||e.retryAfterMs===1000));assert.equal((await api.getAccount()).email,'worker@example.test');
+ }
+ const payload={newEmail:'new@example.test',currentPassword:'SyntheticPassword42'},pending=await api.requestEmailChange(payload,{idempotencyKey:key('stable')});assert.equal(pending.status,'pending-verification');assert.equal((await api.requestEmailChange(payload,{idempotencyKey:key('stable')})).requestId,pending.requestId);
+ await assert.rejects(()=>api.requestEmailChange({...payload,newEmail:'another@example.test'},{idempotencyKey:key('stable')}),e=>e.code==='IDEMPOTENCY_CONFLICT');assert.equal((await api.getAccount()).email,'worker@example.test');
+ await assert.rejects(()=>api.confirmEmailChange({requestId:pending.requestId,token:'wrong'}),e=>e.code==='INVALID_TOKEN');
+ assert.equal((await api.confirmEmailChange({requestId:pending.requestId,token:'qa-current-email-token'})).status,'pending-verification');assert.equal((await api.getAccount()).email,'worker@example.test');assert.equal((await api.confirmEmailChange({requestId:pending.requestId,token:'qa-new-email-token'})).account.email,'new@example.test');assert.equal((await api.getAccount()).email,'new@example.test');await assert.rejects(()=>api.confirmEmailChange({requestId:pending.requestId,token:'qa-new-email-token'}),e=>e.status===410);
+ await reset();const expired=await api.requestEmailChange({newEmail:'expired@example.test',currentPassword:'SyntheticPassword42'},{idempotencyKey:key('expired')});await assert.rejects(()=>api.confirmEmailChange({requestId:expired.requestId,token:'qa-new-email-token'}),e=>e.code==='TOKEN_EXPIRED');assert.equal((await api.getAccount()).email,'worker@example.test');
+ await reset();await assert.rejects(()=>factory({baseUrl:base,getAccessToken:auth,timeoutMs:60}).requestEmailChange({newEmail:'slow@example.test',currentPassword:'SyntheticPassword42'},{idempotencyKey:key('slow')}),e=>e.code==='REQUEST_TIMEOUT');await new Promise(r=>setTimeout(r,350));const retried=await api.requestEmailChange({newEmail:'slow@example.test',currentPassword:'SyntheticPassword42'},{idempotencyKey:key('slow')});assert.equal(retried.status,'pending-verification');assert.equal((await api.getAccount()).email,'worker@example.test');
+ console.log('Real HTTP transport against Postman: pending/confirm/replay/expiry/duplicate/password/401/429/503/malformed/timeout and retry PASS');
+ await reset();const b=await launch(path.resolve(__dirname,'../src/SafePermit.Web/wwwroot'));async function until(fn){for(let i=0;i<100;i++){try{if(await b.eval(fn))return}catch{}await b.delay(30)}throw Error('Timed out '+fn)}
+ try{
+  await b.goto('/auth/login/');await b.eval(async()=>{const credential=await SafePermitAccounts.createCredential('SyntheticPassword42');localStorage.setItem('safePermitAdminUsers',JSON.stringify([{id:'QA-HTTP',name:'QA Worker',email:'worker@example.test',role:'Worker',status:'Active',createdAt:'2026-10-28T00:00:00Z',mustChangePassword:false,passwordCredential:credential}]));await SafePermitAccounts.signIn('worker@example.test','SyntheticPassword42')});await b.goto('/worker/profile/');await until(()=>!!document.getElementById('changeEmailForm'));
+  const before=await b.eval(()=>localStorage.getItem('safePermitAdminUsers'));
+  await b.eval(base=>SafePermitAccountSettings.configure(SafePermitAccountSettings.createHttpAdapter({baseUrl:base,getAccessToken:()=> 'synthetic-test-token'})),base);await until(()=>document.getElementById('emailAccountContext').textContent==='worker@example.test'&&!document.querySelector('#changeEmailForm button').disabled);
+  await b.eval(()=>{document.getElementById('newAccountEmail').value='new@example.test';document.getElementById('emailCurrentPassword').value='SyntheticPassword42';document.getElementById('changeEmailForm').requestSubmit()});await until(()=>!document.getElementById('email-settings').hasAttribute('aria-busy')&&document.getElementById('accountEmailMessage').textContent.length>0);
+  assert.match(await b.eval(()=>document.getElementById('accountEmailMessage').textContent),/current sign-in email is unchanged/);assert.equal(await b.eval(()=>document.getElementById('emailAccountContext').textContent),'worker@example.test');assert.equal(await b.eval(()=>localStorage.getItem('safePermitAdminUsers')),before);
+  await b.eval(()=>{document.getElementById('newAccountEmail').value='taken@example.test';document.getElementById('emailCurrentPassword').value='SyntheticPassword42';document.getElementById('changeEmailForm').requestSubmit()});await until(()=>!document.getElementById('email-settings').hasAttribute('aria-busy')&&document.getElementById('accountEmailMessage').dataset.state==='error');assert.equal(await b.eval(()=>document.getElementById('newAccountEmail').value),'taken@example.test');assert.equal(await b.eval(()=>document.getElementById('emailCurrentPassword').value),'SyntheticPassword42');assert.equal(await b.eval(()=>localStorage.getItem('safePermitAdminUsers')),before);assert.deepEqual(b.errors,[]);
+  await b.eval(base=>SafePermitAccountSettings.configure(SafePermitAccountSettings.createHttpAdapter({baseUrl:base,getAccessToken:()=> 'invalid'})),base);
+  await until(()=>!document.getElementById('retryEmailSettings').hidden&&document.querySelector('#changeEmailForm button').disabled);
+  assert.equal(await b.eval(()=>document.getElementById('newAccountEmail').value),'taken@example.test');
+  await b.eval(base=>SafePermitAccountSettings.configure(SafePermitAccountSettings.createHttpAdapter({baseUrl:base,getAccessToken:()=> 'synthetic-test-token'})),base);
+  await until(()=>document.getElementById('retryEmailSettings').hidden&&!document.querySelector('#changeEmailForm button').disabled);
+  assert.equal(await b.eval(()=>document.getElementById('newAccountEmail').value),'taken@example.test');
+  assert.equal(await b.eval(()=>localStorage.getItem('safePermitAdminUsers')),before);
+  console.log('Backend identity load 401 → retryable settings state → restored provider preserves entries PASS');
+  console.log('Browser UI through real Postman HTTP: 202 stays pending, 409 retains inputs, no local fallback or canonical mutation PASS');
+ }finally{await b.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

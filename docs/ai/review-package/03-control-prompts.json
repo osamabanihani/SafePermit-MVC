@@ -1,0 +1,95 @@
+{
+  "status": "PROPOSED_UNVERIFIED",
+  "version": "0.1.0-proposed",
+  "notice": "PROPOSED - UNVERIFIED. Written by the engineering team to give qualified safety professionals something to correct. Not reviewed, not approved, not a safety standard, and not to be used to plan, review or authorise real work. These are QUESTIONS in the order of the usual hierarchy of controls. They are not control measures; the experts write the controls.",
+  "prompts": [
+    {
+      "key": "eliminate",
+      "name": {
+        "en": "Eliminate",
+        "ar": "الإزالة"
+      },
+      "question": {
+        "en": "Can the hazard be removed altogether (a different method, the work done elsewhere, or not done at all)?",
+        "ar": "هل يمكن إزالة الخطر كليًا (بطريقة مختلفة أو بتنفيذ العمل في مكان آخر أو بعدم تنفيذه)؟"
+      }
+    },
+    {
+      "key": "substitute",
+      "name": {
+        "en": "Substitute",
+        "ar": "الاستبدال"
+      },
+      "question": {
+        "en": "Can a less hazardous material, tool or method be used instead?",
+        "ar": "هل يمكن استخدام مادة أو أداة أو طريقة أقل خطورة بدلًا منها؟"
+      }
+    },
+    {
+      "key": "engineer",
+      "name": {
+        "en": "Engineering controls",
+        "ar": "الضوابط الهندسية"
+      },
+      "question": {
+        "en": "Which physical safeguards apply (isolation, guarding, barriers, ventilation, detection)? To what standard?",
+        "ar": "ما الحمايات المادية المنطبقة (العزل أو الحواجز أو التهوية أو الكشف)؟ وفق أي معيار؟"
+      }
+    },
+    {
+      "key": "administrative",
+      "name": {
+        "en": "Administrative controls",
+        "ar": "الضوابط الإدارية"
+      },
+      "question": {
+        "en": "Which procedures, training, competence checks, supervision, signage, permits and time limits apply?",
+        "ar": "ما الإجراءات والتدريب وفحوص الكفاءة والإشراف واللافتات والتصاريح والحدود الزمنية المنطبقة؟"
+      }
+    },
+    {
+      "key": "ppe",
+      "name": {
+        "en": "Personal protective equipment",
+        "ar": "معدات الوقاية الشخصية"
+      },
+      "question": {
+        "en": "Which protective equipment is the last line of defence here, and to what standard must it conform?",
+        "ar": "ما معدات الوقاية التي تمثل خط الدفاع الأخير هنا، وما المعيار الذي يجب أن تطابقه؟"
+      }
+    },
+    {
+      "key": "emergency",
+      "name": {
+        "en": "Emergency arrangements",
+        "ar": "ترتيبات الطوارئ"
+      },
+      "question": {
+        "en": "Which emergency, rescue and communication arrangements must be in place before work starts?",
+        "ar": "ما ترتيبات الطوارئ والإنقاذ والتواصل الواجب توافرها قبل بدء العمل؟"
+      }
+    },
+    {
+      "key": "verify",
+      "name": {
+        "en": "Verification",
+        "ar": "التحقق"
+      },
+      "question": {
+        "en": "How is each control verified before and during the work (tests, inspections, sign-off), and by whom?",
+        "ar": "كيف يتم التحقق من كل ضابط قبل العمل وأثناءه (اختبارات أو فحوص أو توقيعات)، ومن يقوم بذلك؟"
+      }
+    },
+    {
+      "key": "handback",
+      "name": {
+        "en": "Resumption and close-out",
+        "ar": "الاستئناف والإغلاق"
+      },
+      "question": {
+        "en": "What must be true before work resumes after a stop, and before the permit is closed?",
+        "ar": "ما الذي يجب تحققه قبل استئناف العمل بعد التوقف وقبل إغلاق التصريح؟"
+      }
+    }
+  ]
+}

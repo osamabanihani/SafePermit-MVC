@@ -1,0 +1,17 @@
+case_id,scenario,initial_state,expected_result,actual_result,task_id,permit_id,permit_number,evidence_path,build_reference,tested_at,status
+C01,Demo configuration,NOT_CHECKED,Disclosure on and AI Stripe Zoom SMTP off,,,,,,,,NOT_RUN
+C02,Seed baseline,NOT_CREATED,6 users 10 tasks 8 permits exact LEGACY migrations,,,,,,,,NOT_RUN
+C03,Two assigned workers,NOT_PREPARED,Two distinct permits same task separate owners,,,,,,,,NOT_RUN
+C04,Worker isolation,NOT_PREPARED,Worker cannot read other worker permit,,,,,,,,NOT_RUN
+C05,S01 wizard,Released task,Permit reaches Supervisor review through valid wizard,,,,,,,,NOT_RUN
+C06,S02 recommendation,Awaiting recommendation,Recommendation then explicit release,,,,,,,,NOT_RUN
+C07,S03-S05 reviews,Separate seeded stages,Ordered roles and correct next actor,,,,,,,,NOT_RUN
+C08,S10 correction,Returned,Reason visible and new review cycle on resubmit,,,,,,,,NOT_RUN
+C09,S06 activation,Approved,Explicit activation only after current gates pass,,,,,,,,NOT_RUN
+C10,S07 report closure,Active,Report acknowledgment then closure and QR not authorized,,,,,,,,NOT_RUN
+C11,S08 stop QR,Active,Stop and same QR becomes not authorized,,,,,,,,NOT_RUN
+C12,S09 resume,Stopped,Case closure alone no resume then accepted resume to Safety review,,,,,,,,NOT_RUN
+C13,Contact,Empty inbox,Synthetic contact reaches Company Admin,,,,,,,,NOT_RUN
+C14,Demo request,Empty owner requests,Synthetic request reaches Platform Owner,,,,,,,,NOT_RUN
+C15,Owner boundaries,Company user and owner,Owner no company permit access commercial empty states accurate,,,,,,,,NOT_RUN
+C16,D2 optional,Separate fixtures,Disclosed non-operational in-memory prototype,,,,,,,,NOT_RUN

@@ -1,0 +1,50 @@
+@section Head {
+
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit - Contact Messages" name="description"/>
+<title>Messages | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="messages.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/><link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+
+}
+<main class="sp-inbox-app"><div class="sp-container sp-inbox-shell"><aside class="admin-sidebar" id="adminSidebar">
+<div class="admin-sidebar__top">
+<div class="admin-profile">
+<div class="admin-profile__avatar" data-i18n-text="admin.users.rh">RH</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="admin.users.system_admin">System Admin</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="admin-sidebar__close" data-i18n-aria-label="admin.users.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Admin navigation" class="admin-nav" data-i18n-aria-label="admin.dashboard.admin_navigation"><a class="admin-nav__item" data-admin-nav="dashboard" data-i18n-text="admin.dashboard.dashboard" href="../dashboard/">Dashboard</a><a class="admin-nav__item" data-admin-nav="pending-permits" data-i18n-text="admin.dashboard.pending_permits" href="../pending-permits/">Pending Permits</a><a class="admin-nav__item" data-admin-nav="active-permits" data-i18n-text="admin.dashboard.active_permits" href="../active-permits/">Active Permits</a><a class="admin-nav__item" data-admin-nav="notifications" data-i18n-text="admin.settings.notifications" href="../notifications/">Notifications</a><a aria-current="page" class="admin-nav__item is-active" data-admin-nav="users" data-i18n-text="admin.dashboard.users" href="./">Users</a><a class="admin-nav__item" data-admin-nav="sites-areas" data-i18n-text="admin.dashboard.sites_areas" href="../sites-areas/">Sites &amp; Areas</a><a class="admin-nav__item" data-admin-nav="permit-types" data-i18n-text="admin.dashboard.permit_types" href="../permit-types/">Permit Types</a><a class="admin-nav__item" data-admin-nav="reports-audit" data-i18n-text="admin.dashboard.reports_audit" href="../reports-audit/">Reports &amp; Audit</a><a class="admin-nav__item" data-admin-nav="settings" data-i18n-text="admin.dashboard.settings" href="../settings/">Settings</a><a class="admin-nav__item" data-admin-nav="profile" data-i18n-text="admin.dashboard.profile" href="../profile/">Profile</a><a class="admin-nav__item sp-ai-nav-link" data-admin-nav="ai-assistant" data-i18n-text="admin.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a></nav>
+<div class="admin-sidebar__tip">
+<span data-i18n-text="admin.users.access_control">Access Control</span>
+<strong data-i18n-text="admin.users.keep_roles_accounts_accurate">Keep roles and accounts accurate.</strong>
+<p data-i18n-text="admin.users.user_status_controls_system_access_role_changes">
+            User status controls system access. Role changes affect what each account can access.
+          </p>
+</div>
+</aside>
+<section class="sp-inbox-main" data-i18n-ignore>
+ <header class="sp-inbox-heading"><div><h1 data-msg="title">Messages</h1><p data-msg="intro">Read messages sent from Contact Us and keep track of what needs attention.</p></div><button class="sp-btn sp-btn--secondary" id="inboxRefresh" type="button" data-msg="refresh">Refresh</button></header>
+ <p class="sp-inbox-disclosure" data-msg="disclosure">Browser prototype: this inbox receives messages submitted in this browser and website origin. Other devices need a backend connection.</p>
+ <div class="sp-inbox-tools"><p id="inboxCounts" aria-live="polite"></p><label><span data-msg="filter">Show</span><select id="inboxFilter"><option value="all" data-msg="all">All messages</option><option value="unread" data-msg="unread">Unread</option><option value="read" data-msg="read">Read</option></select></label></div>
+ <p class="sp-inbox-feedback" id="inboxFeedback" role="status"></p>
+ <div class="sp-inbox-layout"><div class="sp-inbox-list" id="inboxList" role="group" aria-label="Messages"></div><article class="sp-inbox-detail" id="inboxDetail" tabindex="-1"><h2 data-msg="choose">Choose a message to read it.</h2></article></div>
+</section></div></main>
+
+@section Scripts {
+<script src="../../shared/js/paths.js?v=13.10.0"></script><script src="../../shared/js/account-onboarding.js?v=13.10.0"></script><script src="../../shared/js/theme.js?v=13.10.0"></script><script src="../../shared/js/i18n.js"></script><script src="../../shared/js/shared.js?v=13.12.0"></script><script src="../../shared/js/contact-messages.js?v=13.10.0"></script><script src="messages.js?v=13.10.0"></script>
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit - High and Critical Risk Overview" name="description"/>
+<title data-i18n-text="safety.risk_overview.high_critical_risk_safepermit">High &amp; Critical Risk | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="risk-overview.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/><link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+</head>
+<body class="risk-body sp-refined">
+<main class="risk-app">
+<div class="sp-container risk-shell">
+<aside class="risk-sidebar" id="safetySidebar">
+<div class="risk-sidebar__top">
+<div class="risk-profile">
+<div class="risk-profile__avatar" data-i18n-text="safety.risk_overview.sn">SN</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="safety.risk_overview.safety_officer">Safety Officer</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="risk-sidebar__close" data-i18n-aria-label="safety.risk_overview.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Safety Officer navigation" class="risk-nav" data-i18n-aria-label="safety.risk_overview.safety_officer_navigation">
+<a class="risk-nav__item" data-i18n-text="safety.risk_overview.dashboard" href="../dashboard/">Dashboard</a>
+<a class="risk-nav__item" data-i18n-text="safety.risk_overview.safety_review_queue" href="../review-queue/">
+            Safety Review Queue
+            <span class="risk-nav__badge risk-nav__badge--warning"></span>
+</a>
+<a class="risk-nav__item is-active" data-i18n-text="safety.risk_overview.high_critical_risk" href="./">
+            High &amp; Critical Risk
+          </a>
+<a class="risk-nav__item" data-i18n-text="safety.risk_overview.history" href="../history/">History</a>
+<a class="risk-nav__item" data-i18n-text="safety.risk_overview.notifications" href="../notifications/">
+            Notifications
+            <span class="risk-nav__badge"></span>
+</a>
+<a class="risk-nav__item" data-i18n-text="safety.risk_overview.profile" href="../profile/">Profile</a>
+<a class="risk-nav__item sp-ai-nav-link" data-i18n-text="safety.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a></nav>
+<div class="risk-sidebar__tip">
+<span data-i18n-text="safety.risk_overview.risk_focus">Risk Focus</span>
+<strong data-i18n-text="safety.risk_overview.residual_risk_drives_view">Residual risk drives this view.</strong>
+<p data-i18n-text="safety.risk_overview.permit_status_risk_level_separate_high_risk">
+            Permit Status and Risk Level are separate. High risk does not automatically mean rejected.
+          </p>
+</div>
+</aside>
+<section class="risk-content">
+<div class="risk-mobile-top">
+<button aria-label="Open Safety Officer navigation" class="risk-menu-button" data-i18n-aria-label="safety.risk_overview.open_safety_officer_navigation" id="sidebarOpen" type="button">
+<span></span><span></span><span></span>
+</button>
+<span data-i18n-text="safety.risk_overview.safety_workspace">Safety Workspace</span>
+</div>
+<header class="risk-header">
+<div>
+<a class="risk-back-link" data-i18n-text="safety.risk_overview.back_to_queue" href="../review-queue/">← Pending safety reviews</a>
+<span class="risk-kicker" data-i18n-text="safety.risk_overview.safety_workspace">Safety Workspace</span>
+<h1 data-i18n-text="safety.risk_overview.high_critical_risk">High &amp; Critical Risk</h1>
+<p data-i18n-text="safety.risk_overview.focus_permits_elevated_residual_risk_verify_whether">
+              Permits whose risk after controls is High or Critical, at any stage. Check their controls here; record decisions from Pending safety reviews.
+            </p>
+</div>
+</header>
+<section class="risk-summary">
+<article class="risk-stat">
+<span data-i18n-text="safety.risk_overview.high_critical_permits">High / Critical Permits</span>
+<strong id="highCriticalCount">3</strong>
+<small data-i18n-text="safety.risk_overview.currently_requiring_attention">Currently requiring attention</small>
+</article>
+<article class="risk-stat">
+<span data-i18n-text="safety.risk_overview.critical_risk">Critical Risk</span>
+<strong id="criticalCount">1</strong>
+<small data-i18n-text="safety.risk_overview.highest_review_priority">Highest review priority</small>
+</article>
+<article class="risk-stat">
+<span data-i18n-text="safety.risk_overview.high_risk">High Risk</span>
+<strong id="highCount">2</strong>
+<small data-i18n-text="safety.risk_overview.requires_detailed_verification">Requires detailed verification</small>
+</article>
+<article class="risk-stat">
+<span data-i18n-text="safety.risk_overview.pending_safety_review">Pending Safety Review</span>
+<strong id="pendingSafetyCount">2</strong>
+<small data-i18n-text="safety.risk_overview.decision_still_required">Decision still required</small>
+</article>
+</section>
+<section hidden class="risk-alert">
+<div class="risk-alert__icon">!</div>
+<div>
+<span data-i18n-text="safety.risk_overview.critical_risk_focus">Critical Risk Focus</span>
+<strong data-i18n-ignore="">— · Confined Space Entry</strong>
+<p data-i18n-text="safety.risk_overview.residual_risk_remains_critical_after_controls_review">
+              Residual risk remains Critical after controls. Review rescue arrangements,
+              atmospheric testing, isolation, PPE, and access controls carefully.
+            </p>
+</div>
+<a data-i18n-text="safety.risk_overview.review_permit" href="../review-permit/?id=">Review Permit →</a>
+</section>
+<section class="risk-panel">
+<div class="risk-toolbar">
+<div aria-label="Risk level filter" class="risk-tabs" data-i18n-aria-label="safety.risk_overview.risk_level_filter" role="group">
+<button class="risk-tab is-active" data-i18n-text="safety.risk_overview.all_elevated_risk" data-risk-filter="all" type="button">
+                All Elevated Risk
+              </button>
+<button class="risk-tab" data-i18n-text="safety.risk_overview.critical" data-risk-filter="critical" type="button">
+                Critical
+              </button>
+<button class="risk-tab" data-i18n-text="safety.risk_overview.high" data-risk-filter="high" type="button">
+                High
+              </button>
+</div>
+<div class="risk-toolbar__controls">
+<div class="risk-search">
+<span aria-hidden="true">
+<svg viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<path d="m16 16 5 5"></path>
+</svg>
+</span>
+<input aria-label="Search elevated-risk permits" data-i18n-aria-label="safety.risk_overview.search_elevated_risk_permits" data-i18n-placeholder="safety.risk_overview.search_permit_worker_site" id="riskSearch" placeholder="Search permit, worker, site..." type="search"/>
+</div>
+<select aria-label="Filter by permit status" data-i18n-aria-label="safety.risk_overview.filter_by_permit_status" id="statusFilter">
+<option data-i18n-text="safety.risk_overview.all_permit_statuses" value="all">All Permit Statuses</option>
+<option data-i18n-text="safety.risk_overview.pending_safety_review" value="pending-safety">Pending Safety Review</option>
+<option data-i18n-text="safety.risk_overview.pending_admin_approval" value="pending-admin">Pending Admin Approval</option>
+<option data-i18n-text="safety.risk_overview.approved" value="approved">Approved</option>
+<option data-i18n-text="safety.risk_overview.active" value="active">Active</option>
+</select>
+<select aria-label="Sort elevated-risk permits" data-i18n-aria-label="safety.risk_overview.sort_elevated_risk_permits" id="sortFilter">
+<option data-i18n-text="safety.risk_overview.highest_risk_first" value="risk">Highest Risk First</option>
+<option data-i18n-text="safety.risk_overview.highest_score_first" value="score">Highest Score First</option>
+<option data-i18n-text="safety.risk_overview.soonest_start" value="start">Soonest Start</option>
+<option data-i18n-text="safety.risk_overview.permit_id" value="id">Permit ID</option>
+</select>
+</div>
+</div>
+<div class="risk-list" id="riskList">
+</div>
+<div class="risk-empty" hidden="" id="riskEmpty">
+<div class="risk-empty__icon">✓</div>
+<strong data-i18n-text="safety.risk_overview.no_elevated_risk_permits_match_filters">No elevated-risk permits match your filters</strong>
+<p data-i18n-text="safety.risk_overview.try_changing_status_risk_tab_search_term">Try changing the status, risk tab, or search term.</p>
+</div>
+<footer class="risk-panel__footer">
+<span data-i18n-text="safety.risk_overview.3_permits_shown" id="riskVisibleCount">3 permits shown</span>
+<span data-i18n-text="safety.risk_overview.risk_level_independent_from_permit_status">Risk level and permit status are separate: a permit can be high risk at any stage.</span>
+</footer>
+</section>
+</section>
+</div>
+<div class="risk-overlay" id="safetyOverlay"></div>
+</main>
+<div id="shared-footer"></div>
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/risk-engine.js"></script>
+<script src="risk-overview.js?v=13.10.0"></script>
+<script src="../../shared/js/ai-entry-nav.js"></script></body>
+</html>

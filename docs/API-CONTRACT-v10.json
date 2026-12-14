@@ -1,0 +1,2657 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SafePermit API (Proposed)",
+    "version": "1.0.0",
+    "description": "Proposed backend contract; not implemented or deployed. Enforce all safety decisions server-side."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "Permit": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "workType",
+          "siteId",
+          "createdBy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Pending Supervisor Review",
+              "Pending Safety Review",
+              "Pending Admin Approval",
+              "Approved",
+              "Active",
+              "Returned for Correction",
+              "Rejected",
+              "Stopped",
+              "Closed",
+              "Cancelled",
+              "Expired"
+            ]
+          },
+          "workType": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "areaId": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "description": "Proposed response projection. Active is a persisted lifecycle stage; expiry is a separate validity state. The shipped UI uses a richer nested browser-local record. Map basicInfo, riskAssessment, safetyChecklist and current-cycle reviewer evidence explicitly before enabling HTTP. This schema alone is not a complete create/update contract."
+      },
+      "Decision": {
+        "type": "object",
+        "required": [
+          "role",
+          "decision"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "supervisor",
+              "safety",
+              "admin"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "return",
+              "reject"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "description": "Requested decision and role are untrusted client intent. The backend must derive the authenticated actor, enforce assigned role/site/organization and current stage, and assign trusted timestamps. Recompute safety blockers in the same transaction."
+      },
+      "SafetyReview": {
+        "type": "object",
+        "properties": {
+          "permitId": {
+            "type": "string"
+          },
+          "eligibleForApproval": {
+            "type": "boolean"
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Record": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "permitId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Placeholder shared record projection. Each safety module requires its own validated schema and lifecycle contract before backend implementation."
+      },
+      "AccountIdentity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "email",
+          "workspaceRole",
+          "emailVerified"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "workspaceRole": {
+            "type": "string",
+            "enum": [
+              "worker",
+              "supervisor",
+              "safety",
+              "admin"
+            ]
+          },
+          "emailVerified": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        }
+      },
+      "EmailChangePending": {
+        "type": "object",
+        "required": [
+          "status",
+          "requestId",
+          "currentEmail",
+          "newEmail",
+          "expiresAt",
+          "confirmationPolicy",
+          "verification"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending-verification"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "currentEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "newEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "confirmationPolicy": {
+            "type": "string",
+            "enum": [
+              "current-and-new-email"
+            ]
+          },
+          "verification": {
+            "type": "object",
+            "required": [
+              "currentEmailConfirmed",
+              "newEmailConfirmed"
+            ],
+            "properties": {
+              "currentEmailConfirmed": {
+                "type": "boolean"
+              },
+              "newEmailConfirmed": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "AccountSettingsError": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "ACCOUNT_SESSION",
+                  "CURRENT_PASSWORD",
+                  "EMAIL_INVALID",
+                  "EMAIL_UNCHANGED",
+                  "EMAIL_IN_USE",
+                  "ACCOUNT_CHANGED",
+                  "RATE_LIMITED",
+                  "INVALID_TOKEN",
+                  "TOKEN_EXPIRED",
+                  "MAIL_UNAVAILABLE",
+                  "IDEMPOTENCY_CONFLICT"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Hazard": {
+        "type": "object",
+        "required": [
+          "hazard",
+          "controls",
+          "initialLikelihood",
+          "initialSeverity",
+          "residualLikelihood",
+          "residualSeverity"
+        ],
+        "properties": {
+          "hazard": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "controls": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 500
+          },
+          "initialLikelihood": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "initialSeverity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "residualLikelihood": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "residualSeverity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "initialScore": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "residualScore": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "worker"
+            ],
+            "readOnly": true
+          }
+        },
+        "description": "Scores are computed by the server (likelihood x severity, 1-25); client values are ignored. Residual score must be below 10 and below the initial score. A baseline hazard cannot be removed or edited by the worker."
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "permitType": {
+            "type": "string",
+            "enum": [
+              "electrical",
+              "hot-work",
+              "height",
+              "confined",
+              "excavation",
+              "general"
+            ]
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "areaId": {
+            "type": "string"
+          },
+          "startAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "supervisorId": {
+            "type": "string",
+            "readOnly": true
+          },
+          "workerIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "string"
+            }
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "awaiting-safety",
+              "recommended",
+              "returned",
+              "released"
+            ],
+            "readOnly": true
+          },
+          "hazards": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/Hazard"
+            }
+          },
+          "recommendation": {
+            "type": "object",
+            "nullable": true,
+            "readOnly": true,
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "recommended",
+                  "returned"
+                ]
+              },
+              "comment": {
+                "type": "string"
+              },
+              "byId": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "changed": {
+                "type": "boolean"
+              }
+            }
+          },
+          "version": {
+            "type": "integer"
+          }
+        },
+        "description": "One task per piece of supervised work; each named worker gets a separate permit. Legacy tasks without a stage count as released. After release, permitType, siteId and areaId cannot change."
+      },
+      "TaskRecommendationInput": {
+        "type": "object",
+        "required": [
+          "hazards"
+        ],
+        "properties": {
+          "hazards": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/Hazard"
+            }
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "description": "Safety Officer only; the task must be awaiting-safety."
+      },
+      "TaskReturnInput": {
+        "type": "object",
+        "required": [
+          "comment"
+        ],
+        "properties": {
+          "comment": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "description": "Safety Officer only; the task must be awaiting-safety."
+      },
+      "CompletionReportInput": {
+        "type": "object",
+        "required": [
+          "workCompleted",
+          "hazards",
+          "unplannedHad",
+          "incidentLevel",
+          "siteSafe"
+        ],
+        "properties": {
+          "workCompleted": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "partial"
+            ]
+          },
+          "hazards": {
+            "type": "array",
+            "description": "One entry per planned hazard of the permit, in order.",
+            "items": {
+              "type": "object",
+              "required": [
+                "controlsWorked"
+              ],
+              "properties": {
+                "controlsWorked": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "partly",
+                    "no"
+                  ]
+                },
+                "comment": {
+                  "type": "string",
+                  "description": "At least 5 characters unless controlsWorked is yes."
+                }
+              }
+            }
+          },
+          "unplannedHad": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "none"
+            ]
+          },
+          "unplannedDescription": {
+            "type": "string",
+            "description": "At least 5 characters when unplannedHad is yes."
+          },
+          "incidentLevel": {
+            "type": "string",
+            "enum": [
+              "none",
+              "near-miss",
+              "incident"
+            ]
+          },
+          "incidentDescription": {
+            "type": "string",
+            "description": "At least 10 characters unless incidentLevel is none."
+          },
+          "siteSafe": {
+            "type": "boolean",
+            "description": "Must be true."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "description": "Only the worker who owns an Active or Expired permit may file. A near miss or incident creates one record in the safety incident register (not again on resubmission)."
+      },
+      "CompletionReport": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CompletionReportInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "Submitted",
+                  "Returned",
+                  "Acknowledged"
+                ]
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "submittedById": {
+                "type": "string"
+              },
+              "submittedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "review": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "acknowledge",
+                      "return"
+                    ]
+                  },
+                  "comment": {
+                    "type": "string"
+                  },
+                  "reviewerAccountId": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CompletionReportReviewInput": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "acknowledge",
+              "return"
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "description": "At least 5 characters when returning."
+          }
+        },
+        "description": "Only the supervisor assigned to the permit."
+      },
+      "CloseInput": {
+        "type": "object",
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 10
+          },
+          "withoutReport": {
+            "type": "boolean",
+            "description": "Explicit exception to close a task-based permit without an acknowledged report; recorded in the audit trail as closedWithoutReport."
+          }
+        },
+        "description": "Admin only. A permit that came from a task needs an acknowledged completion report unless withoutReport is true. Every linked isolation must be Closed or Resolved."
+      },
+      "AdminSettings": {
+        "type": "object",
+        "properties": {
+          "defaultPermitValidity": {
+            "type": "number",
+            "description": "Hours"
+          },
+          "maximumPermitDuration": {
+            "type": "number",
+            "description": "Hours; longer tasks are refused"
+          },
+          "supportEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "notifications": {
+            "type": "object",
+            "properties": {
+              "reviewAssignment": {
+                "type": "boolean"
+              },
+              "returnedRejected": {
+                "type": "boolean"
+              },
+              "finalApproval": {
+                "type": "boolean"
+              },
+              "permitExpiry": {
+                "type": "boolean"
+              },
+              "expiryAlertMinutes": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "description": "Only these fields change behavior. Auto-expiry, decision confirmation, activation recheck and the closure note are fixed server rules, not settings."
+      }
+    }
+  },
+  "paths": {
+    "/permits": {
+      "get": {
+        "summary": "List permits visible to actor",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Permit"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create permit",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Permit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/permits/{permitId}": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get authorized permit",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update permit with optimistic concurrency",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Permit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/permits/{permitId}/decisions": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Apply authorized transition and re-evaluate safety checks atomically",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/permits/{permitId}/safety-review": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read latest server-side safety evaluation",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafetyReview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      }
+    },
+    "/risks": {
+      "get": {
+        "summary": "List risks",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create risks",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/incidents": {
+      "get": {
+        "summary": "List incidents",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create incidents",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corrective-actions": {
+      "get": {
+        "summary": "List corrective-actions",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create corrective-actions",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/isolations": {
+      "get": {
+        "summary": "List isolations",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create isolations",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/competencies": {
+      "get": {
+        "summary": "List competencies",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create competencies",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stop-work": {
+      "get": {
+        "summary": "List stop-work",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create stop-work",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/simops-conflicts": {
+      "get": {
+        "summary": "List simops-conflicts",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create simops-conflicts",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safety-gates": {
+      "get": {
+        "summary": "List safety-gates",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create safety-gates",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/risk-zones": {
+      "get": {
+        "summary": "List risk-zones",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create risk-zones",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/audit-events": {
+      "get": {
+        "summary": "Read immutable audit events",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Record"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Safety constraints failed"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getCurrentAccount",
+        "summary": "Read authenticated identity without credentials or password verifiers",
+        "responses": {
+          "200": {
+            "description": "Authenticated account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountIdentity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired authentication; no mutation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/email-change-requests": {
+      "post": {
+        "operationId": "requestEmailChange",
+        "summary": "Request a verified sign-in email change after password reauthentication",
+        "description": "Proposed, not deployed. Resolve the actor from bearer authentication, never a user ID in the body. Require completed password setup and recent current-password verification. Trim and case-normalize email consistently with sign-in; enforce database uniqueness against current and pending claims. Persist a hashed, expiring, single-use token bound to the user and target address, and transactional mail outbox. Never change the active email in this operation. Notify the previous address without including verification secrets. Invalidate superseded requests. Idempotency is scoped to actor and payload: replay returns the same request, while a changed payload with the same key returns 409. Do not log passwords/tokens. Rate-limit reauthentication and verification attempts. The current account email must already be verified; otherwise use the administrator/recovery process. This password-only contract requires distinct confirmation tokens to BOTH current and new addresses. Neither token alone changes the active email. Tokens are separately purpose-bound, single-use, hashed and expiring.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "newEmail",
+                  "currentPassword"
+                ],
+                "properties": {
+                  "newEmail": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "writeOnly": true
+                  }
+                }
+              },
+              "example": {
+                "newEmail": "updated@example.test",
+                "currentPassword": "SyntheticPassword42"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Pending verification only; current email and authentication remain unchanged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChangePending"
+                },
+                "example": {
+                  "status": "pending-verification",
+                  "requestId": "qa-request-1",
+                  "currentEmail": "worker@example.test",
+                  "newEmail": "updated@example.test",
+                  "expiresAt": "2099-01-01T00:00:00Z",
+                  "confirmationPolicy": "current-and-new-email",
+                  "verification": {
+                    "currentEmailConfirmed": false,
+                    "newEmailConfirmed": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid email or unchanged address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired authentication; no mutation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current password rejected or initial password setup incomplete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Normalized email conflict, concurrent account change, or idempotency payload conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After must be honored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Email delivery cannot be queued; current sign-in email stays active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/email-change-requests/{requestId}/confirm": {
+      "post": {
+        "operationId": "confirmEmailChange",
+        "summary": "Consume the email verification token and atomically change the sign-in email",
+        "description": "Authenticated actor must own the request. Recheck active account, required password setup, request expiry, token hash, supersession, and target uniqueness under a database transaction. Consume token once, update the same immutable user ID and normalized email, and revoke other sessions; the confirming session must remain usable or receive replacement credentials through the authentication integration. Pending/failed/expired requests never change the current email. Tokens must not appear in logs, analytics or referrer URLs. Send verification tokens in the POST body; a verification page should use a fragment then remove it from browser history. No frontend-provided emailVerified flag is accepted. Confirm the purpose attached to this token. Return 202 while the other address is unconfirmed; commit only after both confirmations. Repeated use of either consumed token is rejected, including after the other token completes the change.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "requestId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "writeOnly": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed email change; old email no longer authenticates the account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "account"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "changed"
+                      ]
+                    },
+                    "account": {
+                      "$ref": "#/components/schemas/AccountIdentity"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "This address is confirmed; waiting for confirmation from the other address. Active email is unchanged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailChangePending"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired authentication; no mutation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current password rejected or initial password setup incomplete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Normalized email conflict, concurrent account change, or idempotency payload conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Expired, consumed, superseded, or invalid verification token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; Retry-After must be honored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSettingsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks": {
+      "get": {
+        "summary": "List tasks visible to the caller (worker: released tasks they are named on; supervisor: own tasks; safety officer: queue)",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a task with planned hazards (Supervisor). Starts awaiting-safety.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}": {
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read a task",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Correct a task (Supervisor). After a recommendation the hazards go back to awaiting-safety; after release scope is locked.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Task"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/recommendation": {
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Safety Officer recommends (and may adjust) the planned hazards",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskRecommendationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/return": {
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Safety Officer returns the hazards with a reason",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskReturnInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/resend": {
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Supervisor corrects a returned task and sends it again",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskRecommendationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/release": {
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Supervisor releases a recommended task so named workers see it",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/permits/{permitId}/activate": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Admin activates an Approved permit; the server re-reads evidence, blockers and the scheduled start at execution time",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/permits/{permitId}/close": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Admin closes an Active permit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/permits/{permitId}/completion-report": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "put": {
+        "summary": "Worker files or refiles the final work report (Active or Expired permit)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionReportInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Worker withdraws a submitted report before review",
+        "responses": {
+          "204": {
+            "description": "Withdrawn"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/permits/{permitId}/completion-report/review": {
+      "parameters": [
+        {
+          "name": "permitId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Assigned supervisor acknowledges or returns the report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionReportReviewInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    },
+    "/admin-settings": {
+      "get": {
+        "summary": "Read admin settings",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      },
+      "put": {
+        "summary": "Save admin settings (Admin)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminSettings"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "State/version conflict"
+          },
+          "422": {
+            "description": "Rules failed (details per field)"
+          }
+        }
+      }
+    }
+  },
+  "x-implementation-status": "proposal-not-connected",
+  "x-backend-handoff": "BACKEND-HANDOFF-2026-10-30.ar.md",
+  "x-data-model": "BACKEND-DATA-MODEL-2026-11-04.ar.md"
+}

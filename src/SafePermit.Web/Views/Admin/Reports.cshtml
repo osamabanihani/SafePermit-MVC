@@ -1,0 +1,68 @@
+@section Head {
+
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="SafePermit - Admin operational reports and CSV export" name="description"/>
+<title>Operational reports | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="../reports-audit/reports-audit.css" rel="stylesheet"/><link href="../../shared/css/reports.css" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/><link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+
+}
+
+<main class="admin-audit-app">
+<div class="sp-container admin-audit-shell">
+<aside class="admin-sidebar" id="adminSidebar">
+<div class="admin-sidebar__top">
+<div class="admin-profile">
+<div class="admin-profile__avatar" data-i18n-text="admin.reports_audit.rh">RH</div>
+<div>
+<strong data-i18n-ignore="">—</strong>
+<span data-i18n-text="admin.reports_audit.system_admin">System Admin</span>
+</div>
+</div>
+<button aria-label="Close sidebar" class="admin-sidebar__close" data-i18n-aria-label="admin.reports_audit.close_sidebar" id="sidebarClose" type="button">
+            ×
+          </button>
+</div>
+<nav aria-label="Admin navigation" class="admin-nav" data-i18n-aria-label="admin.dashboard.admin_navigation"><a class="admin-nav__item" data-admin-nav="dashboard" data-i18n-text="admin.dashboard.dashboard" href="../dashboard/">Dashboard</a><a class="admin-nav__item" data-admin-nav="pending-permits" data-i18n-text="admin.dashboard.pending_permits" href="../pending-permits/">Pending Permits</a><a class="admin-nav__item" data-admin-nav="active-permits" data-i18n-text="admin.dashboard.active_permits" href="../active-permits/">Active Permits</a><a class="admin-nav__item" data-admin-nav="notifications" data-i18n-text="admin.settings.notifications" href="../notifications/">Notifications</a><a class="admin-nav__item" data-admin-nav="users" data-i18n-text="admin.dashboard.users" href="../users/">Users</a><a class="admin-nav__item" data-admin-nav="sites-areas" data-i18n-text="admin.dashboard.sites_areas" href="../sites-areas/">Sites &amp; Areas</a><a class="admin-nav__item" data-admin-nav="permit-types" data-i18n-text="admin.dashboard.permit_types" href="../permit-types/">Permit Types</a><a class="admin-nav__item" data-admin-nav="reports-audit" data-i18n-text="admin.dashboard.reports_audit" href="./">Reports &amp; Audit</a><a aria-current="page" class="admin-nav__item is-active" data-admin-nav="reports" href="./">Operational reports</a><a class="admin-nav__item" data-admin-nav="settings" data-i18n-text="admin.dashboard.settings" href="../settings/">Settings</a><a class="admin-nav__item" data-admin-nav="profile" data-i18n-text="admin.dashboard.profile" href="../profile/">Profile</a><a class="admin-nav__item sp-ai-nav-link" data-admin-nav="ai-assistant" data-i18n-text="admin.dashboard.ai_entry.nav" href="../dashboard/#ai-assistant-entry">Automated Check</a></nav>
+<div class="admin-sidebar__tip">
+<span data-i18n-text="admin.reports_audit.traceability">Traceability</span>
+<strong data-i18n-text="admin.reports_audit.every_human_decision_should_be_auditable">Every human decision should be auditable.</strong>
+<p data-i18n-text="admin.reports_audit.use_page_review_status_changes_reviewers_comments">
+            Use this page to review status changes, reviewers, comments, and approval history.
+          </p>
+</div>
+</aside>
+<section class="admin-audit-content">
+<div class="admin-mobile-top"><button aria-label="Open Admin navigation" class="admin-menu-button" id="sidebarOpen" type="button"><span></span><span></span><span></span></button><span id="reportsMobileLabel">Admin Workspace</span></div>
+<header class="admin-audit-header"><div><span class="admin-kicker" id="reportsKicker">Administration</span><h1 id="reportsHeading" tabindex="-1">Operational reports</h1><p id="reportsIntro">Permits, tasks, safety and the audit trail for this company, with filters and CSV export. Exports are recorded in the audit trail.</p></div></header>
+<div id="reportsHost" data-i18n-ignore></div>
+</section>
+</div>
+<div class="admin-overlay" id="adminOverlay"></div>
+</main>
+<div id="shared-footer"></div>
+
+@section Scripts {
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+
+
+
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/reports.js"></script><script src="reports-page.js"></script>
+<script src="../../shared/js/ai-entry-nav.js"></script>
+}

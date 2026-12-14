@@ -1,0 +1,34 @@
+/* Release A demonstration disclosure. The markup is placed by the server (Security/DemoDisclosure.cs) only when demonstration mode is configured.
+   In normal page flow: never fixed or sticky, so it cannot cover a form, a button or navigation. No animation. Self-contained colours, so it reads the
+   same on pages that do not load the shared theme. */
+.sp-demo-disclosure {
+  display: block; box-sizing: border-box; width: 100%; flex: 0 0 auto; grid-column: 1 / -1;
+  margin: 0; padding: 8px 16px; border: 0; border-bottom: 2px solid #8a6a12;
+  background: #fff3cd; text-align: center;
+}
+.sp-demo-disclosure p { margin: 0; padding: 0; max-width: none; text-align: center !important; color: #3b2a00; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.sp-demo-disclosure p + p { margin-top: 4px; }
+.sp-demo-disclosure strong { color: inherit; font-weight: 800; margin-inline-end: 6px; }
+
+/* Public pages pin their navigation bar to the top of the window, which would sit on top of the notice. With the notice present the bar starts below it
+   and still stays pinned once the notice has scrolled away: its (empty) host becomes the sticky element and the bar is placed inside it. */
+.sp-demo-disclosure ~ #shared-navbar { position: sticky; top: 0; z-index: 10020; }
+.sp-demo-disclosure ~ #shared-navbar .sp-navbar { position: absolute !important; top: 0 !important; inset-inline: 0; width: auto; }
+
+/* Error pages centre their only child; the notice stays a full-width strip at the top and the card stays centred below it. */
+.error-page:has(> .sp-demo-disclosure) { grid-template-rows: auto 1fr; }
+.error-page > .sp-demo-disclosure { align-self: start; justify-self: stretch; width: auto; margin: -28px -28px 28px; }
+
+html[data-theme="dark"] .sp-demo-disclosure { background: #3a2e0b; border-bottom-color: #d9b44a; }
+html[data-theme="dark"] .sp-demo-disclosure p { color: #ffe9a8; }
+
+/* Once the language script has run, show the page language only. Without it, both stay visible. */
+html[data-language="en"] .sp-demo-disclosure p[lang="ar"],
+html[data-language="ar"] .sp-demo-disclosure p[lang="en"] { display: none; }
+
+@media (max-width: 600px) { .sp-demo-disclosure { padding: 8px 12px; } .sp-demo-disclosure p { font-size: 13px; } }
+
+@media print {
+  .sp-demo-disclosure { display: block !important; background: #fff !important; border: 2px solid #000 !important; }
+  .sp-demo-disclosure p { color: #000 !important; }
+}

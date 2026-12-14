@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafePermit database design</title>
+<meta name="description" content="Documentation of the SafePermit SQL Server database: ER diagram, schema diagram, tables, SQL script and rules.">
+<link rel="stylesheet" href="database.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-head">
+  <div class="wrap head-grid">
+    <div class="head-main">
+      <p class="eyebrow" id="project-engine"></p>
+      <h1 id="project-name">Database design</h1>
+      <p class="lede" id="project-summary"></p>
+      <details class="about">
+        <summary>About this database</summary>
+        <p class="stores"><strong>Main things it stores:</strong> <span id="project-stores"></span></p>
+        <p class="source" id="project-source"></p>
+        <ul class="source-legend" id="source-legend" aria-label="Where each table comes from"></ul>
+      </details>
+    </div>
+    <ul class="stats" id="project-stats" aria-label="Size of the database"></ul>
+  </div>
+</header>
+
+<nav class="tab-bar" aria-label="Database views">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Database views">
+      <button class="tab" role="tab" id="tab-er" aria-controls="panel-er" aria-selected="true" tabindex="0" type="button">ER diagram</button>
+      <button class="tab" role="tab" id="tab-schema" aria-controls="panel-schema" aria-selected="false" tabindex="-1" type="button">Schema diagram</button>
+      <button class="tab" role="tab" id="tab-tables" aria-controls="panel-tables" aria-selected="false" tabindex="-1" type="button">Tables</button>
+      <button class="tab" role="tab" id="tab-sql" aria-controls="panel-sql" aria-selected="false" tabindex="-1" type="button">SQL script</button>
+      <button class="tab" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" tabindex="-1" type="button">Rules</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <section class="panel" id="panel-er" role="tabpanel" aria-labelledby="tab-er">
+    <h2 class="sr-only">ER diagram</h2>
+    <p class="hint">Each box is a table with its column count and key. Lines use crow's-foot notation: a bar means one, a circle means zero, three feet mean many. Hover or click a table to follow its links.</p>
+    <div class="toolbar" data-diagram="er">
+      <div class="toggles" data-role="hubs"></div>
+      <label class="check"><input type="checkbox" data-role="labels" checked> Show relationship names</label>
+      <span class="line-count" data-role="count" aria-live="polite"></span>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button class="btn" type="button" data-role="zoom-out" aria-label="Zoom out">&minus;</button>
+        <span class="zoom-level" data-role="zoom-level" aria-live="polite">100%</span>
+        <button class="btn" type="button" data-role="zoom-in" aria-label="Zoom in">+</button>
+        <button class="btn" type="button" data-role="fit">Fit</button>
+      </div>
+    </div>
+    <ul class="legend" data-role="legend" aria-label="Table groups"></ul>
+    <p class="info-bar" data-role="info" role="status" aria-live="polite">Hover or click a table to see how it connects.</p>
+    <div class="diagram-scroll" data-role="scroll" tabindex="-1"></div>
+  </section>
+
+  <section class="panel" id="panel-schema" role="tabpanel" aria-labelledby="tab-schema" hidden>
+    <h2 class="sr-only">Schema diagram</h2>
+    <p class="hint">Full tables with every column. Chips on the left mark primary keys (PK), foreign keys (FK) and unique columns (UQ); the type is on the right. Each line runs from the foreign-key row to the primary-key row it points at.</p>
+    <div class="toolbar" data-diagram="schema">
+      <div class="toggles" data-role="hubs"></div>
+      <span class="line-count" data-role="count" aria-live="polite"></span>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button class="btn" type="button" data-role="zoom-out" aria-label="Zoom out">&minus;</button>
+        <span class="zoom-level" data-role="zoom-level" aria-live="polite">100%</span>
+        <button class="btn" type="button" data-role="zoom-in" aria-label="Zoom in">+</button>
+        <button class="btn" type="button" data-role="fit">Fit</button>
+      </div>
+    </div>
+    <ul class="legend" data-role="legend" aria-label="Table groups"></ul>
+    <p class="info-bar" data-role="info" role="status" aria-live="polite">Hover or click a table to see how it connects.</p>
+    <div class="diagram-scroll" data-role="scroll" tabindex="-1"></div>
+  </section>
+
+  <section class="panel" id="panel-tables" role="tabpanel" aria-labelledby="tab-tables" hidden>
+    <h2 class="sr-only">Tables</h2>
+    <p class="hint">One card per table, grouped. Each card shows its source, columns, constraints and what it points to or is referenced by. Columns marked new are part of the backend proposal.</p>
+    <div class="toolbar">
+      <label class="search"><span>Search tables and columns</span> <input type="search" id="table-search" autocomplete="off" placeholder="e.g. permits, residual, currency"></label>
+      <span class="line-count" id="table-search-count" role="status" aria-live="polite"></span>
+    </div>
+    <div id="tables-root"></div>
+  </section>
+
+  <section class="panel" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql" hidden>
+    <h2 class="sr-only">SQL script</h2>
+    <p class="hint" id="sql-hint"></p>
+    <div class="toolbar">
+      <button class="btn primary" type="button" id="sql-copy">Copy</button>
+      <button class="btn" type="button" id="sql-download">Download .sql</button>
+      <span class="status" id="sql-status" role="status" aria-live="polite"></span>
+    </div>
+    <pre class="sql" tabindex="0" aria-label="SQL script"><code id="sql-code"></code></pre>
+  </section>
+
+  <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+    <h2 class="sr-only">Rules</h2>
+    <p class="hint">Who guarantees each rule: the database, the backend, the application workflow or a person at the worksite. SQL constraints alone never prove that real-world safety work happened.</p>
+    <div class="toolbar"><label class="search"><span>Show rules enforced by</span> <select id="rule-filter"></select></label><span class="line-count" id="rule-count" role="status" aria-live="polite"></span></div>
+    <div id="rules-root"></div>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  <div class="wrap"><p>Generated from <code>database-data.js</code>. Change that one file and every view updates.</p></div>
+</footer>
+
+<script src="database-data.js"></script>
+<script src="database.js"></script>
+</body>
+</html>
