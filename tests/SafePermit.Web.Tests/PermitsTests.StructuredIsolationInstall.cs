@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SafePermit.Data;
+using SafePermit.Data.ReferenceData;
 using SafePermit.Install;
 using SafePermit.Web.Permits;
 
@@ -12,6 +13,23 @@ public sealed partial class PermitsApiTests
 {
     [Fact]
     public async Task A_soft_rollback_is_confirmed_only_with_the_switch_off_and_every_plan_row_in_place()
+    {
+        // The shared application fixture includes the optional session migration (#12).
+        // This installer deliberately supports only #11. Prepare its own guarded database
+        // through the real installer; never downgrade the shared fixture or relax the guard.
+        await using var database = await InstallDatabase.CreateAsync(6);
+        using var installer = InstallBench.Create();
+        var receipt = await installer.ApplyAsync(database, await installer.ApprovalAsync(database));
+        Assert.True(receipt.Status == Installer.Installed, string.Join("; ", receipt.Problems));
+        Assert.Equal(Artifact.Chain, await database.HistoryAsync());
+        using var installed = new InstalledDatabaseFixture(database.Connection, structured: true);
+        using (var scope = installed.Services.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<ReferenceDataSeeder>().SeedAsync();
+        await new PermitsApiTests(installed).Check_soft_rollback_at_the_supported_installation_target();
+        Assert.Equal(Artifact.Chain, await database.HistoryAsync());
+    }
+
+    private async Task Check_soft_rollback_at_the_supported_installation_target()
     {
         var f = await ReleasedTaskAsync();
         var (iso, _, _) = await RecordedPlanAsync(f);

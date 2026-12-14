@@ -11,13 +11,15 @@ using SafePermit.Web.Permits;
 namespace SafePermit.Web.Tests;
 
 /// <summary>The web application over a database somebody else created: used only after the installation tool has installed it. Its own database is never created or dropped.</summary>
-internal sealed class InstalledDatabaseFixture(string connection) : AppFixture
+internal sealed class InstalledDatabaseFixture(string connection, bool structured = false) : AppFixture
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         base.ConfigureWebHost(builder);
         builder.UseSetting("ConnectionStrings:SafePermit", connection);
-        builder.UseSetting(StructuredIsolationOptions.SettingName, "false");   // the state the installation leaves: both switches off
+        // Installation leaves both switches off. A feature journey may explicitly opt in
+        // against this separately owned test database without changing its migration history.
+        builder.UseSetting(StructuredIsolationOptions.SettingName, structured ? "true" : "false");
         builder.UseSetting(Installer.DurableSwitch, "false");
     }
 }
