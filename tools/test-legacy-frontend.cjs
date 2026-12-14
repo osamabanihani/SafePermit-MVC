@@ -14,7 +14,7 @@ try {
   fs.cpSync(repo, temporary, { recursive: true, filter: source => {
     const relative = path.relative(repo, source);
     const parts = relative.split(path.sep);
-    if (parts.some(p => ['.git', '.vs', 'bin', 'obj', '__pycache__', 'node_modules'].includes(p))) return false;
+    if (parts.some(p => ['.git', '.vs', '.mvc-run', 'bin', 'obj', '__pycache__', 'node_modules'].includes(p))) return false;
     if (relative === path.join('tests', 'fixtures', 'legacy-pages')) return false;
     if (relative.startsWith(path.join('docs', 'qa') + path.sep)) {
       return [path.join('docs', 'qa', 'phase4'), path.join('docs', 'qa', 'phase4', 'source-inventory.json')].includes(relative);

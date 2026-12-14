@@ -142,6 +142,16 @@ public sealed class InstallRefusalTests
     }
 
     [Fact]
+    public void Security_patch_changes_only_EF_history_product_versions_in_the_reviewed_SQL()
+    {
+        var (forward, rollback, _) = Artifact.Generate();
+        Assert.Contains("10.0.16", forward);
+        Assert.Equal("63231545b4c8392d46b2ba04156a15e5ead85c1e803e3f47f399d1d01bace232",
+            Artifact.ContentSha256(forward.Replace("10.0.16", "10.0.14")));
+        Assert.Equal("6f73b60e27e523aa5c5910b03a5db4360238923cebd35b5993dfaeb07f7a9669", Artifact.ContentSha256(rollback));
+    }
+
+    [Fact]
     public void The_build_is_recognised_only_with_the_corrected_rollback_step()
     {
         var (forward, rollback, migrations) = Artifact.Generate();

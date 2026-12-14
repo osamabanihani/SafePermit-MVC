@@ -37,7 +37,9 @@ public static class Artifact
     public static readonly string[] BeyondTarget = [.. Data.Migrations.FeatureMigrations.All.Select(m => m.Migration)];
 
     /// <summary>SHA-256 of the generated SQL with line endings normalised: the idempotent forward script 0 to #11, and the single rollback step #11 to #10 (which holds the seal).</summary>
-    public const string ForwardPin = "63231545b4c8392d46b2ba04156a15e5ead85c1e803e3f47f399d1d01bace232", RollbackStepPin = "6f73b60e27e523aa5c5910b03a5db4360238923cebd35b5993dfaeb07f7a9669";
+    // EF 10.0.16 changes only ProductVersion values from the reviewed 10.0.14 script.
+    // The compatibility regression pins that full byte-level relationship; rollback is unchanged.
+    public const string ForwardPin = "bfa442dd6e7ae470dff283ea3b6f7cf3d52aeb430f60d4493776c180f3f21e4b", RollbackStepPin = "6f73b60e27e523aa5c5910b03a5db4360238923cebd35b5993dfaeb07f7a9669";
 
     private const string UncorrectedSeal = "sealed_by_rollback int NOT NULL", CorrectedSeal = "AS (CONVERT(int, ''sealed_by_rollback:'' + id)) PERSISTED NOT NULL";
 
