@@ -4,7 +4,7 @@ body.sp-refined { color: var(--color-text); }
 .sp-refined a.sp-skip-link { color: #fff; }
 /* Standalone navigation and labels need an actual target, not just a short text line. */
 .sp-refined :is(.sp-breadcrumb a, .sp-breadcrumbs a, .details-back-link, .details-track-link,
-  .details-full-trail, table a, .sp-footer__link, .sp-pfooter__link, .sp-navbar__link,
+  .details-full-trail, table a, .spc-item__id, .sp-footer__link, .sp-pfooter__link, .sp-navbar__link,
   .checklist-confirmation, .auth-checkbox) {
   min-height: 24px;
   min-width: 24px;
