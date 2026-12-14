@@ -69,7 +69,10 @@ async function main() {
     // Reconstruct the frozen legacy documents outside publication, alongside the current assets.
     steps[0].args = ['tools/test-legacy-frontend.cjs', '--test-reporter=tap', '--test-concurrency=1'];
     const backend = steps.find(s => s.id.endsWith('-backend'));
-    backend.args.push('--logger', 'trx;LogFileName=backend.trx', '--results-directory', path.join(out, 'backend'), '--collect:XPlat Code Coverage');
+    // Data/installer binaries must keep the exact application hashes checked by Artifact.
+    // Measure Web only. This changes instrumentation, never the test inventory or guards.
+    backend.args.push('--logger', 'trx;LogFileName=backend.trx', '--results-directory', path.join(out, 'backend'),
+      '--settings', path.join(repo, 'tests/mvc-coverage.runsettings'), '--collect:XPlat Code Coverage');
     const recovery = steps.find(s => s.id.endsWith('-recovery'));
     recovery.args.push('--logger', 'trx;LogFileName=recovery.trx', '--results-directory', path.join(out, 'recovery'));
     for (const step of steps) {
