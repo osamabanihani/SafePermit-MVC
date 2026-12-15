@@ -51,9 +51,10 @@
 <div>
 <span class="admin-kicker" data-i18n-text="admin.settings.administration">Administration</span>
 <h1 data-i18n-text="admin.settings.settings">Settings</h1>
-<p data-i18n-text="admin.settings.configure_safepermit_defaults_notification_behavior_permit_control">
+<p data-i18n-text="clarity.settingsIntro">Update support details, defaults for new tasks, and notifications.</p>
+<details class="sp-plain-help"><summary data-i18n-text="clarity.settingsHelp">What can I change?</summary><p data-i18n-text="admin.settings.configure_safepermit_defaults_notification_behavior_permit_control">
               Permit rules are fixed (approval order, risk limits, automatic expiry, a note on every decision). These settings change: the default and maximum length of new tasks, which Admin notifications you receive and when an expiry alert appears, and the support contact shown in the account menu.
-            </p>
+            </p></details>
 </div>
 <div class="admin-settings-header__actions">
 <button class="sp-btn sp-btn--secondary" data-i18n-text="admin.settings.reset_defaults" id="resetSettingsButton" type="button">
@@ -113,32 +114,32 @@
 </div>
 </div>
 <div class="admin-setting-switches">
-<label class="admin-setting-switch">
+<div class="admin-setting-rule">
 <span>
 <strong data-i18n-text="admin.settings.auto_expire_permits_after_end_time">Auto-expire permits after end time</strong>
 <small data-i18n-text="admin.settings.permits_automatically_move_expired_after_their_approved">Always on: permits move to Expired automatically once their end time passes.</small>
 </span>
-<input checked="" disabled="" id="autoExpirePermits" type="checkbox"/>
-</label>
-<label class="admin-setting-switch">
+<input checked="" disabled="" id="autoExpirePermits" type="checkbox" hidden="" aria-hidden="true"/>
+<span class="sp-fixed-rule" data-i18n-text="clarity.fixedRule">Always enforced</span></div>
+<div class="admin-setting-rule">
 <span>
 <strong data-i18n-text="admin.settings.require_final_confirmation_before_decisions">Require final confirmation before decisions</strong>
 <small data-i18n-text="admin.settings.reviewers_must_confirm_they_checked_permit_details">Always on: reviewers must confirm they checked the permit before submitting a decision.</small>
 </span>
-<input checked="" disabled="" id="requireDecisionConfirmation" type="checkbox"/>
-</label>
-<label class="admin-setting-switch">
+<input checked="" disabled="" id="requireDecisionConfirmation" type="checkbox" hidden="" aria-hidden="true"/>
+<span class="sp-fixed-rule" data-i18n-text="clarity.fixedRule">Always enforced</span></div>
+<div class="admin-setting-rule">
 <span>
 <strong data-i18n-text="admin.settings.require_comments_return_reject">Require comments for Return and Reject</strong>
 <small data-i18n-text="admin.settings.clear_reason_must_be_provided_return_correction">A clear reason must be provided for Return for Correction and Reject decisions.</small>
 </span>
-<input checked="" disabled="" type="checkbox"/>
-</label>
+<input checked="" disabled="" type="checkbox" hidden="" aria-hidden="true"/>
+<span class="sp-fixed-rule" data-i18n-text="clarity.fixedRule">Always enforced</span></div>
 </div>
 </section>
 <section class="admin-settings-card">
 <div class="admin-settings-card__header"><div><span class="admin-settings-card__eyebrow">Lifecycle Control</span><h2>Activation &amp; Closure</h2><p>Admin owns the transitions from Approved to Active and from Active to Closed.</p></div><span class="admin-profile-readonly-badge">Admin controlled</span></div>
-<div class="admin-setting-switches"><label class="admin-setting-switch"><span><strong>Require confirmation before activation</strong><small>Always on: activation rechecks every condition immediately before it is saved.</small></span><input checked="" disabled="" id="requireActivationConfirmation" type="checkbox"/></label><label class="admin-setting-switch"><span><strong>Require closure comment</strong><small>Always on: closing needs a note of at least 10 characters.</small></span><input checked="" disabled="" id="requireClosureComment" type="checkbox"/></label></div>
+<div class="admin-setting-switches"><div class="admin-setting-rule"><span><strong>Require confirmation before activation</strong><small>Always on: activation rechecks every condition immediately before it is saved.</small></span><input checked="" disabled="" id="requireActivationConfirmation" type="checkbox" hidden="" aria-hidden="true"/><span class="sp-fixed-rule" data-i18n-text="clarity.fixedRule">Always enforced</span></div><div class="admin-setting-rule"><span><strong>Require closure comment</strong><small>Always on: closing needs a note of at least 10 characters.</small></span><input checked="" disabled="" id="requireClosureComment" type="checkbox" hidden="" aria-hidden="true"/><span class="sp-fixed-rule" data-i18n-text="clarity.fixedRule">Always enforced</span></div></div>
 <div class="admin-settings-fields"><div class="admin-settings-field"><label>Permit control page</label><a class="sp-btn sp-btn--secondary" href="../active-permits/">Open Active Permits</a><small>Use the lifecycle page for Activate and Close actions.</small></div></div></section>
 <section class="admin-settings-card">
 <div class="admin-settings-card__header">

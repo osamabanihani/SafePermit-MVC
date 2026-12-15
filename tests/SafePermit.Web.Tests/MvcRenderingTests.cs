@@ -78,9 +78,14 @@ public sealed class MvcRenderingTests
         using var app = new MvcRenderingFactory();
         using var client = Client(app);
         Assert.Equal(74, PageCatalog.All.Count);
+        // Approved MVC copy/layout changes have their own expectations. Keep the
+        // original prototype frozen, and continue comparing every head and script.
+        var refreshedPages = new HashSet<string> { "/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/" };
         foreach (var page in PageCatalog.All)
         {
-            var source = await File.ReadAllTextAsync(Path.Combine(Root(), "tests/fixtures/legacy-pages", page.Alias.TrimStart('/')));
+            var refreshed = Path.Combine(Root(), "tests/fixtures/mvc-pages", page.Alias.TrimStart('/'));
+            Assert.Equal(refreshedPages.Contains(page.Route), File.Exists(refreshed));
+            var source = await File.ReadAllTextAsync(File.Exists(refreshed) ? refreshed : Path.Combine(Root(), "tests/fixtures/legacy-pages", page.Alias.TrimStart('/')));
             foreach (var route in new[] { page.Route, page.Alias }.Distinct())
             {
                 var response = await client.GetAsync(route);

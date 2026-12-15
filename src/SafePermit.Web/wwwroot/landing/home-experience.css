@@ -209,3 +209,11 @@ html[data-theme="dark"] .sc-page .sx-checklist__note[data-tone="blocked"] { colo
 @media (prefers-reduced-motion: reduce) {
   .sc-page :is(.sx-purpose, .sx-journey, .sx-ai, .sx-intel) *, .sc-page .sx-film-cta * { animation: none !important; transition: none !important; }
 }
+
+
+/* Optional reading follows the Home palette and its dedicated translation controller. */
+.sc-page .sp-home-details { width: min(1200px, calc(100% - 2 * var(--sc-gutter))); margin: 24px auto; padding-block: 8px; border-block: 1px solid var(--sc-line); color: var(--sc-text); background: var(--sc-paper); }
+.sc-page .sp-home-details > summary { padding: 14px 4px; min-height: 56px; font-size: clamp(17px, 2vw, 21px); font-weight: 700; line-height: 1.5; cursor: pointer; }
+.sc-page .sp-home-details > summary:focus-visible { outline: 2px solid var(--sc-text); outline-offset: 3px; }
+.sc-page .sp-home-details__intro { max-width: 70ch; margin: 0 4px 20px; font-size: 16px; line-height: 1.75; }
+@media (max-width: 600px) { .sc-page .sp-home-details { width: calc(100% - 32px); margin-block: 16px; } }

@@ -59,11 +59,11 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
       await until(() => !!document.querySelector('#workerSidebar .sp-session-nav a') && !!document.querySelector('.sp-worker-task__actions .sp-btn'), 'tasks page with a task');
       const state = await b.eval(() => { const links = [...document.querySelectorAll('#workerSidebar .sp-session-nav a')]; return { ids: links.map(a => a.dataset.spNavId).sort(), routes: links.map(a => a.pathname + a.search + a.hash), sections: document.querySelectorAll('.sp-worker-nav-section').length, memory: document.querySelectorAll('#workerSidebar .sp-session-memory a').length }; });
       assert.deepEqual(state.ids, ['home', ...await b.eval(() => SafePermitNav.roles.worker.items.map(e => e.id))].sort());
-      assert.equal(new Set(state.routes).size, state.routes.length, 'no destination twice'); assert.equal(state.sections, 3); assert.equal(state.memory, 0);
+      assert.equal(new Set(state.routes).size, state.routes.length, 'no destination twice'); assert.equal(state.sections, 2); assert.equal(state.memory, 0);
       for (const id of ['dashboard', 'create', 'notifications', 'permits', 'drafts', 'returned', 'rejected', 'ready', 'active', 'stopped']) assert.equal(await b.eval(x => !!document.querySelector('.sp-worker-navigation [data-sp-nav-id="' + x + '"]'), id), true, id);
-      assert.equal(await b.eval(() => !!document.querySelector('.sp-worker-support [data-sp-nav-id=tracking]')), true);
+      assert.equal(await b.eval(() => !!document.querySelector('.sp-worker-navigation [data-sp-nav-id=tracking]')), true);
       assert.equal(await b.eval(() => { const icon = id => (document.querySelector('#workerSidebar [data-sp-nav-id="' + id + '"] svg') || {}).innerHTML || ''; return !!icon('ready') && icon('ready') !== icon('tracking'); }), true, 'awaiting activation has its own icon');
-      assert.deepEqual(await b.eval(() => { const first = document.querySelector('.sp-worker-navigation .sp-worker-nav-section a'); return [first.dataset.spNavId, first.textContent.trim(), !!document.querySelector('.sp-worker-support [data-sp-nav-id=home]')]; }), ['home', 'Home', false]);
+      assert.deepEqual(await b.eval(() => { const first = document.querySelector('.sp-worker-navigation .sp-worker-nav-section a'); return [first.dataset.spNavId, first.textContent.trim(), !!document.querySelector('.sp-worker-support [data-sp-nav-id=home]')]; }), ['dashboard', 'Dashboard', true]);
       assert.equal(await b.eval(() => document.querySelector('.sp-worker-task__actions .sp-btn').getBoundingClientRect().height >= 44), true, 'touch-sized primary action');
       assert.equal(await b.eval(() => document.querySelector('.sp-worker-task__actions .sp-btn').textContent), 'Prepare my permit');
       for (const [id, status] of [['ready', 'ready'], ['active', 'active'], ['stopped', 'stopped'], ['returned', 'returned']]) {
@@ -76,7 +76,7 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
       await b.eval(() => document.getElementById('sidebarOpen').click()); await ui.delay(150);
       assert.equal(await b.eval(() => document.getElementById('workerSidebar').inert), false, 'the opened sidebar is reachable');
       assert.equal(await b.eval(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no sideways scroll on a phone');
-      assert.equal(await b.eval(() => document.querySelectorAll('.sp-worker-nav-section .sp-session-nav-heading').length), 3);
+      assert.equal(await b.eval(() => document.querySelectorAll('.sp-worker-nav-section .sp-session-nav-heading').length), 2);
       assert.equal(await b.eval(() => document.documentElement.dir), 'rtl');
       await ui.language('en'); await ui.theme('light'); await ui.desktop();
       await b.goto('/worker/dashboard/'); await b.signOut();

@@ -663,6 +663,9 @@
       ? "Your permits, read from the SafePermit server for your signed-in account."
       : "Permits your account is allowed to see, read from the SafePermit server.") : scopeNote));
     const count = el("span", "spc-meta__count");
+    // Account scope is already established by the signed-in workspace. Keep
+    // storage implementation details out of the operational dashboard.
+    if (SERVER) { badge.hidden = true; note.hidden = true; }
     meta.append(badge, note, count);
     const focus = el("div", "spc-focus");
     focus.setAttribute("aria-label", "Operational focus");
@@ -710,7 +713,7 @@
     container.dataset.state = "ready";
     container.classList.toggle("spc--reduced", reduced.matches);
     const ctx = buildContext(state);
-    state.dom.meta.replaceChildren(el("span", "", tr("Stored permits:")), num(ctx.all.length));
+    state.dom.meta.replaceChildren(el("span", "", SERVER ? (doc.documentElement.lang === "ar" ? "التصاريح:" : "Permits:") : tr("Stored permits:")), num(ctx.all.length));
     setGreeting(role);
     renderFocus(state, ctx);
     renderToolbar(state, ctx);

@@ -18,6 +18,35 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
+    },
+    "MVC Demo": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "http://127.0.0.1:5285",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://127.0.0.1:5285",
+        "ConnectionStrings__SafePermit": "Server=localhost;Database=SafePermit_Demo_MVC20261213;Integrated Security=True;TrustServerCertificate=True",
+        "Demo__Enabled": "false",
+        "Demo__ReleaseReference": "MVC-20261213",
+        "Ai__Enabled": "false",
+        "Ai__Provider": "disabled",
+        "Payments__Stripe__SecretKey": "",
+        "Payments__Stripe__WebhookSecret": "",
+        "Payments__AllowLiveKeys": "false",
+        "Zoom__AccountId": "",
+        "Zoom__ClientId": "",
+        "Zoom__ClientSecret": "",
+        "Email__Smtp__Host": "",
+        "Email__Smtp__Username": "",
+        "Email__Smtp__Password": "",
+        "Email__FromAddress": "",
+        "Auth__LoginRateLimitPerMinute": "60",
+        "PublicBaseUrl": "http://127.0.0.1:5285",
+        "DOTNET_ROOT": "C:\\Users\\user\\AppData\\Local\\SafePermit\\mvc-runtime-10.0.16",
+        "DOTNET_ROOT_X64": "C:\\Users\\user\\AppData\\Local\\SafePermit\\mvc-runtime-10.0.16"
+      }
     }
   }
 }

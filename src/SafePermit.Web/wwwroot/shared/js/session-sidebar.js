@@ -232,14 +232,21 @@
       const main=element('div','sp-session-priority sp-worker-navigation');
       const used=new Set();
       const sections=[
-        ['Start here','ابدأ من هنا',['home','dashboard','create','notifications']],
-        ['My permit requests','طلبات التصاريح',['permits','drafts','returned','rejected']],
-        ['Work status','حالة العمل',['ready','active','stopped']]
+        ['My work','عملي',['dashboard','create','permits','tracking','notifications']],
+        ['Current work','العمل الحالي',['active','stopped']],
+        ['Filter permits','تصفية التصاريح',['drafts','returned','rejected','ready'],true]
       ];
-      sections.forEach(function([en,ar,ids]){
-        const section=element('div','sp-worker-nav-section');
-        section.append(localized('span','sp-session-nav-heading sp-session-label',en,ar));
-        ids.forEach(function(id){const link=links.find(link=>link.dataset.spNavId===id);if(link){used.add(id);section.append(link);}});
+      sections.forEach(function([en,ar,ids,folded]){
+        const section=element(folded?'details':'div',folded?'sp-session-group sp-worker-filters':'sp-worker-nav-section');
+        let contents=section;
+        if(folded){
+          section.dataset.spSessionGroup='workerFilters';
+          const summary=element('summary','sp-session-group-toggle');
+          summary.append(icon('permits'),localized('span','sp-session-group-name sp-session-label',en,ar));
+          const caret=icon('chevrons');caret.classList.add('sp-session-filter-caret');summary.append(caret);
+          section.append(summary);contents=element('div','sp-session-group-links');section.append(contents);
+        }else section.append(localized('span','sp-session-nav-heading sp-session-label',en,ar));
+        ids.forEach(function(id){const link=links.find(link=>link.dataset.spNavId===id);if(link){used.add(id);contents.append(link);}});
         main.append(section);
       });
       nav.append(main);

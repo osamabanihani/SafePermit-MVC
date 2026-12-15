@@ -41,7 +41,7 @@
       { id: "stopped", group: "work", en: "Stopped work", ar: "أعمال تم إيقافها", route: "worker/permits/?status=stopped", icon: "lock" },
       { id: "guidance", group: "work", en: "Safety guidance", ar: "إرشادات السلامة", route: "worker/safety-guidance/", icon: "helmet" },
       { id: "notifications", group: "account", en: "Notifications", ar: "الإشعارات", route: "worker/notifications/", icon: "notifications", badge: { id: "sidebarUnreadBadge" } },
-      { id: "ai", group: "account", en: "AI assistant", ar: "المساعد الذكي", route: "worker/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
+      { id: "ai", group: "account", en: "Review help", ar: "مساعدة المراجعة", route: "worker/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
       { id: "profile", group: "account", en: "Profile", ar: "الملف الشخصي", route: "worker/profile/", icon: "profile" }
     ] },
     supervisor: { en: "Supervisor workspace", ar: "مساحة المشرف", items: [
@@ -53,7 +53,7 @@
       { id: "completion", group: "team", en: "Final report review", ar: "مراجعة تقارير الإنجاز", route: "supervisor/assignments/?view=reports", icon: "reports" },
       { id: "supervision", group: "team", en: "Active supervision", ar: "الإشراف النشط", route: "supervisor/active-supervision/", match: ["supervisor/permit-details/"], icon: "active" },
       { id: "notifications", group: "account", en: "Notifications", ar: "الإشعارات", route: "supervisor/notifications/", icon: "notifications", badge: { id: "sidebarUnreadBadge" } },
-      { id: "ai", group: "account", en: "AI assistant", ar: "المساعد الذكي", route: "supervisor/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
+      { id: "ai", group: "account", en: "Review help", ar: "مساعدة المراجعة", route: "supervisor/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
       { id: "profile", group: "account", en: "Profile", ar: "الملف الشخصي", route: "supervisor/profile/", icon: "profile" }
     ] },
     safety: { en: "Safety workspace", ar: "مساحة السلامة", items: [
@@ -72,7 +72,7 @@
       { id: "actions", group: "incidents", en: "Compliance & actions", ar: "الامتثال والإجراءات", route: CC + "#actions", icon: "approval" },
       { id: "indicators", group: "insights", en: "Risk intelligence", ar: "تحليلات المخاطر", route: CC + "#indicators", icon: "reports" },
       { id: "notifications", group: "account", en: "Notifications", ar: "الإشعارات", route: "safety/notifications/", icon: "notifications", badge: { id: "sidebarUnreadBadge" } },
-      { id: "ai", group: "account", en: "AI assistant", ar: "المساعد الذكي", route: "safety/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
+      { id: "ai", group: "account", en: "Review help", ar: "مساعدة المراجعة", route: "safety/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
       { id: "profile", group: "account", en: "Profile", ar: "الملف الشخصي", route: "safety/profile/", icon: "profile" }
     ] },
     admin: { en: "Admin workspace", ar: "مساحة الإدارة", items: [
@@ -92,7 +92,7 @@
       { id: "subscription", group: "system", en: "Subscription & invoices", ar: "الاشتراك والفواتير", route: "admin/subscription/", icon: "reports" },
       { id: "settings", group: "system", en: "Settings", ar: "الإعدادات", route: "admin/settings/", icon: "settings" },
       { id: "ptw-readiness", group: "system", en: "PTW readiness", ar: "جاهزية دورة التصاريح", route: "admin/ptw-readiness/", icon: "settings" },
-      { id: "ai", group: "system", en: "AI assistant", ar: "المساعد الذكي", route: "admin/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
+      { id: "ai", group: "system", en: "Review help", ar: "مساعدة المراجعة", route: "admin/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
       { id: "profile", group: "system", en: "Profile", ar: "الملف الشخصي", route: "admin/profile/", icon: "profile" }
     ] }
   });

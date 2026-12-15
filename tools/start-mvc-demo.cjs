@@ -25,7 +25,8 @@ deps.foreground = (command, args, { env }) => {
   // Keep browser cookies and local storage separate from the source copy's localhost origin.
   const result = spawnSync(dotnet, [application], {
     cwd: path.dirname(application), windowsHide: true, stdio: 'inherit',
-    env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: origin, PublicBaseUrl: origin }
+    // The owner requested hiding the presentation banner in this MVC copy.
+    env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: origin, PublicBaseUrl: origin, Demo__Enabled: 'false' }
   });
   if (result.error) throw result.error;
   return result.status ?? 1;

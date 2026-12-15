@@ -676,6 +676,31 @@
   }, true);
 
   window.addEventListener("storage", syncRoleProfileAvatar);
+
+  // Optional reading sections stay out of the main task flow. Direct links still
+  // reveal their target, including links opened in a new tab or after a reload.
+  function revealReadingTarget(hash) {
+    if (!hash || hash.length < 2) return;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch (_) { return; }
+    for (let parent = target?.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches("details.sp-home-details, details.sp-plain-help")) parent.open = true;
+    }
+  }
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest?.("a[href]");
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname) revealReadingTarget(url.hash);
+  }, true);
+  document.addEventListener("toggle", function (event) {
+    if (event.target.matches?.("details.sp-home-details") && event.target.open)
+      requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); });
+  }, true);
+  window.addEventListener("hashchange", function () { revealReadingTarget(location.hash); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { revealReadingTarget(location.hash); });
+  else revealReadingTarget(location.hash);
   document.addEventListener("safepermit:i18nready", syncRoleProfileAvatar);
   document.addEventListener("safepermit:profilechange", syncRoleProfileAvatar);
   document.addEventListener("safepermit:languagechange", function(){ window.setTimeout(syncRoleProfileAvatar, 0); });
