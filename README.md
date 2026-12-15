@@ -1,5 +1,7 @@
 # Independent MVC working copy — 2026-12-13
 
+Independent ASP.NET Core MVC demonstration project. The frozen application source at `c9da36b776bdf678c349b305f8626c94bb57843e` passed two consecutive complete acceptance rounds: 14 groups and 4,358 successful results. A clean source/dependency workspace on the same Windows machine also completed sign-in and the permit workflow using its own disposable database. See the [final acceptance report and limitations](docs/mvc/FINAL-ACCEPTANCE-2026-12-15.ar.md) and [Arabic setup guide](START-HERE.ar.md). Database contents, real credentials, and the private runtime are not included.
+
 This folder is the separate Razor MVC version of the backend at `f80be38`. Start with [START-HERE.ar.md](START-HERE.ar.md). All 74 pages now render through MVC controllers and Razor views with a shared layout; `wwwroot` contains their static assets. Existing business APIs remain in place. The backend source folder and GitHub repository were not changed by this conversion. Local secrets and database contents were not copied. The original backend documentation below remains useful, but its static-page instructions are superseded by [the MVC migration notes](docs/mvc/MIGRATION.md).
 
 ---

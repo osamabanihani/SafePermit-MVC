@@ -2,6 +2,8 @@
 
 ## Independent MVC copy — 2026-12-13
 
+On 2026-12-15 the owner separately authorized creating the public repository `osamabanihani/SafePermit-MVC` and publishing this independent MVC copy there. That authorization includes committing the handover documentation and selected non-secret acceptance evidence, and the initial push to this new repository only. The original repository and all original database contents remain outside scope. Earlier statements below about having no remote describe the pre-publication state; this authorization does not permit unrelated future pushes.
+
 The owner subsequently approved and created the separate local database `SafePermit_Demo_MVC20261213` through `tools/demo-setup.cjs`, using exactly the six LEGACY migrations through `AddEmailOutbox`. Start this copy with `node tools/start-mvc-demo.cjs` at `http://127.0.0.1:5285`; see [docs/mvc/DATABASE-SETUP.md](docs/mvc/DATABASE-SETUP.md). Only this new database is approved for interactive demo use. The original database remains outside scope. Do not reset/recreate this demo or install optional migrations without new authorization. Credentials stay outside the repository in the existing demo-tool state folder.
 
 This checkout is an independent export of `SafePermit-Backend-Ready` at `f80be38faae44a16802efff3e76e732f9bc803d4`. The source checkout must stay unchanged. Read [START-HERE.ar.md](START-HERE.ar.md) and [docs/mvc/MIGRATION.md](docs/mvc/MIGRATION.md) for this copy's current architecture and verification.

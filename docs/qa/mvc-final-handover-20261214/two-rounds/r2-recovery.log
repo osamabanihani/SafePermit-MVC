@@ -1,0 +1,5 @@
+Test run for C:\Users\user\Desktop\SafePermit-MVC\tests\SafePermit.Recovery.Tests\bin\Release\net10.0-windows\SafePermit.Recovery.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\user\Desktop\SafePermit-MVC\docs\qa\mvc-final-handover-20261214\two-rounds\r2-recovery\recovery.trx
+
+Passed!  - Failed:     0, Passed:   126, Skipped:     0, Total:   126, Duration: 127 ms - SafePermit.Recovery.Tests.dll (net10.0)

@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-12-14T17:45:25.776Z",
+  "permitId": "8c8582f5-9f48-48b1-9b46-9cbf5aac5a12",
+  "permitNumber": "PTW-1210",
+  "status": "CLOSED",
+  "taskId": "dd2126c5-d918-4cd0-9261-709052075dd9",
+  "reviewCycle": 1,
+  "closedWithoutReport": false,
+  "approvals": [
+    {
+      "cycle": 1,
+      "step": 1,
+      "name": "Supervisor review",
+      "decision": "APPROVED",
+      "decidedBy": "Demo Supervisor",
+      "decidedAt": "2026-12-14T17:40:06.777",
+      "comments": "Software acceptance demonstration only: reviewed the displayed scope and recorded controls. No real work is authorized.",
+      "decidedById": "42328ff6-c15a-4a0a-aa74-60a346bb4a8b"
+    },
+    {
+      "cycle": 1,
+      "step": 2,
+      "name": "Safety review",
+      "decision": "APPROVED",
+      "decidedBy": "Demo Safety Officer",
+      "decidedAt": "2026-12-14T17:40:11.54",
+      "comments": "Software acceptance demonstration only: reviewed the displayed scope and recorded controls. No real work is authorized.",
+      "decidedById": "e23188fa-de3f-4c8f-a94e-75d7723b56df"
+    },
+    {
+      "cycle": 1,
+      "step": 3,
+      "name": "Admin approval",
+      "decision": "APPROVED",
+      "decidedBy": "Demo Company Admin",
+      "decidedAt": "2026-12-14T17:40:16.605",
+      "comments": "Software acceptance demonstration only: reviewed the displayed scope and recorded controls. No real work is authorized.",
+      "decidedById": "1ff07cd4-ae5f-452b-b1c1-ed347e9784c9"
+    }
+  ],
+  "report": {
+    "id": "475a9799-1f24-416c-b609-d94c9b79d0e2",
+    "revision": 1,
+    "status": "ACKNOWLEDGED",
+    "workCompleted": "YES",
+    "hazards": [
+      {
+        "hazard": "Synthetic hot-work risk for software acceptance only",
+        "controlsWorked": "YES",
+        "comment": null
+      }
+    ],
+    "unplannedHad": false,
+    "unplannedDescription": null,
+    "incidentLevel": "NONE",
+    "incidentDescription": null,
+    "incidentId": null,
+    "siteSafe": true,
+    "notes": "Synthetic software acceptance only. No physical work or on-site verification occurred.",
+    "submittedById": "f999897a-513b-432e-91b6-32a1ce9f6f06",
+    "submittedByName": "Demo Worker",
+    "submittedAt": "2026-12-14T17:40:26.721",
+    "review": {
+      "decision": "ACKNOWLEDGE",
+      "comment": null,
+      "reviewer": "Demo Supervisor",
+      "reviewerId": "42328ff6-c15a-4a0a-aa74-60a346bb4a8b",
+      "at": "2026-12-14T17:40:31.839"
+    },
+    "history": []
+  },
+  "workerRead": 200,
+  "worker2Read": 404,
+  "ownerPermitRead": 403,
+  "closedQr": {
+    "status": "CLOSED",
+    "authorized": false
+  },
+  "passed": true
+}

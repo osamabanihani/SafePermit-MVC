@@ -1,0 +1,359 @@
+{
+  "startedAt": "2026-12-14T18:24:58.700Z",
+  "originalBaseline": "f80be38",
+  "revisionAtStart": {
+    "head": "c9da36b776bdf678c349b305f8626c94bb57843e",
+    "trackedChanges": [
+      " M START-HERE.ar.md",
+      " M docs/mvc/COMPREHENSIVE-TEST-REPORT-2026-12-14.ar.md",
+      " M docs/mvc/FIXES-2026-12-14.ar.md"
+    ],
+    "sourceChanges": []
+  },
+  "revisionAtLastStep": {
+    "head": "c9da36b776bdf678c349b305f8626c94bb57843e",
+    "trackedChanges": [
+      " M START-HERE.ar.md",
+      " M docs/mvc/COMPREHENSIVE-TEST-REPORT-2026-12-14.ar.md",
+      " M docs/mvc/FIXES-2026-12-14.ar.md"
+    ],
+    "sourceChanges": []
+  },
+  "mode": "release freeze; two consecutive complete rounds; no automatic retries",
+  "sourceAtStart": {
+    "sha256": "eb2518c419b56ddac96450689f26283895bc15d8826fe3586522e43ca3b8c32a",
+    "files": 1052
+  },
+  "sourceAtLastStep": {
+    "sha256": "eb2518c419b56ddac96450689f26283895bc15d8826fe3586522e43ca3b8c32a",
+    "files": 1052
+  },
+  "sourceUnchanged": true,
+  "browserConcurrency": 1,
+  "results": [
+    {
+      "id": "r1-frontend",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/test-legacy-frontend.cjs",
+        "--test-reporter=tap",
+        "--test-concurrency=1"
+      ],
+      "startedAt": "2026-12-14T18:24:58.702Z",
+      "durationMs": 885248,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "tests": 588,
+        "pass": 588,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "r1-frontend.log",
+      "passed": true
+    },
+    {
+      "id": "r1-server-browser",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/server/*.test.cjs"
+      ],
+      "startedAt": "2026-12-14T18:39:44.283Z",
+      "durationMs": 4883317,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "tests": 369,
+        "pass": 369,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "r1-server-browser.log",
+      "passed": true
+    },
+    {
+      "id": "r1-backend",
+      "command": [
+        "dotnet",
+        "test",
+        "tests/SafePermit.Web.Tests",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--no-build",
+        "-v",
+        "quiet",
+        "--logger",
+        "console;verbosity=minimal",
+        "--logger",
+        "trx;LogFileName=backend.trx",
+        "--results-directory",
+        "C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\mvc-final-handover-20261214\\two-rounds\\r1-backend",
+        "--settings",
+        "C:\\Users\\user\\Desktop\\SafePermit-MVC\\tests\\mvc-coverage.runsettings",
+        "--collect:XPlat Code Coverage"
+      ],
+      "startedAt": "2026-12-14T20:01:07.972Z",
+      "durationMs": 1074078,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "fail": 0,
+        "pass": 1001,
+        "skipped": 0,
+        "tests": 1001
+      },
+      "log": "r1-backend.log",
+      "passed": true
+    },
+    {
+      "id": "r1-recovery",
+      "command": [
+        "dotnet",
+        "test",
+        "tests/SafePermit.Recovery.Tests",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--no-build",
+        "-v",
+        "quiet",
+        "--logger",
+        "trx;LogFileName=recovery.trx",
+        "--results-directory",
+        "C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\mvc-final-handover-20261214\\two-rounds\\r1-recovery"
+      ],
+      "startedAt": "2026-12-14T20:19:02.372Z",
+      "durationMs": 1343,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "fail": 0,
+        "pass": 126,
+        "skipped": 0,
+        "tests": 126
+      },
+      "log": "r1-recovery.log",
+      "passed": true
+    },
+    {
+      "id": "r1-e2e-tasks",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/e2e-tasks.cjs"
+      ],
+      "startedAt": "2026-12-14T20:19:04.040Z",
+      "durationMs": 42164,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {},
+      "log": "r1-e2e-tasks.log",
+      "passed": true
+    },
+    {
+      "id": "r1-e2e-permits",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/e2e-permits.cjs"
+      ],
+      "startedAt": "2026-12-14T20:19:46.537Z",
+      "durationMs": 105563,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {},
+      "log": "r1-e2e-permits.log",
+      "passed": true
+    },
+    {
+      "id": "r1-e2e-server-mode",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/e2e-server-mode.cjs"
+      ],
+      "startedAt": "2026-12-14T20:21:32.452Z",
+      "durationMs": 48144,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {},
+      "log": "r1-e2e-server-mode.log",
+      "passed": true
+    },
+    {
+      "id": "r2-frontend",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/test-legacy-frontend.cjs",
+        "--test-reporter=tap",
+        "--test-concurrency=1"
+      ],
+      "startedAt": "2026-12-14T20:22:20.930Z",
+      "durationMs": 867288,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "tests": 588,
+        "pass": 588,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "r2-frontend.log",
+      "passed": true
+    },
+    {
+      "id": "r2-server-browser",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/server/*.test.cjs"
+      ],
+      "startedAt": "2026-12-14T20:36:48.731Z",
+      "durationMs": 5238362,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "tests": 369,
+        "pass": 369,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "r2-server-browser.log",
+      "passed": true
+    },
+    {
+      "id": "r2-backend",
+      "command": [
+        "dotnet",
+        "test",
+        "tests/SafePermit.Web.Tests",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--no-build",
+        "-v",
+        "quiet",
+        "--logger",
+        "console;verbosity=minimal",
+        "--logger",
+        "trx;LogFileName=backend.trx",
+        "--results-directory",
+        "C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\mvc-final-handover-20261214\\two-rounds\\r2-backend",
+        "--settings",
+        "C:\\Users\\user\\Desktop\\SafePermit-MVC\\tests\\mvc-coverage.runsettings",
+        "--collect:XPlat Code Coverage"
+      ],
+      "startedAt": "2026-12-14T22:04:07.432Z",
+      "durationMs": 1187276,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "fail": 0,
+        "pass": 1001,
+        "skipped": 0,
+        "tests": 1001
+      },
+      "log": "r2-backend.log",
+      "passed": true
+    },
+    {
+      "id": "r2-recovery",
+      "command": [
+        "dotnet",
+        "test",
+        "tests/SafePermit.Recovery.Tests",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--no-build",
+        "-v",
+        "quiet",
+        "--logger",
+        "trx;LogFileName=recovery.trx",
+        "--results-directory",
+        "C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\mvc-final-handover-20261214\\two-rounds\\r2-recovery"
+      ],
+      "startedAt": "2026-12-14T22:23:55.024Z",
+      "durationMs": 1382,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "fail": 0,
+        "pass": 126,
+        "skipped": 0,
+        "tests": 126
+      },
+      "log": "r2-recovery.log",
+      "passed": true
+    },
+    {
+      "id": "r2-e2e-tasks",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/e2e-tasks.cjs"
+      ],
+      "startedAt": "2026-12-14T22:23:56.721Z",
+      "durationMs": 43282,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {},
+      "log": "r2-e2e-tasks.log",
+      "passed": true
+    },
+    {
+      "id": "r2-e2e-permits",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/e2e-permits.cjs"
+      ],
+      "startedAt": "2026-12-14T22:24:40.303Z",
+      "durationMs": 106258,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {},
+      "log": "r2-e2e-permits.log",
+      "passed": true
+    },
+    {
+      "id": "r2-e2e-server-mode",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "tools/e2e-server-mode.cjs"
+      ],
+      "startedAt": "2026-12-14T22:26:26.882Z",
+      "durationMs": 48502,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "counts": {},
+      "log": "r2-e2e-server-mode.log",
+      "passed": true
+    }
+  ],
+  "allFourteenGroupsCompleted": true,
+  "allPassedWithoutSkips": true
+}

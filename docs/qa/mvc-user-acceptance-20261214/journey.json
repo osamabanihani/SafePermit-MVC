@@ -1,0 +1,251 @@
+{
+  "origin": "http://127.0.0.1:5285",
+  "database": "SafePermit_Demo_MVC20261213",
+  "title": "MVC handover software acceptance 1797269834801",
+  "steps": [
+    {
+      "step": "dedicated area created",
+      "at": "2026-12-14T17:37:17.054Z"
+    },
+    {
+      "step": "new task created through authenticated API",
+      "at": "2026-12-14T17:37:17.410Z"
+    },
+    {
+      "step": "task released",
+      "at": "2026-12-14T17:37:17.608Z"
+    },
+    {
+      "step": "worker submitted through MVC wizard",
+      "at": "2026-12-14T17:40:02.380Z",
+      "permitNumber": "PTW-1210"
+    },
+    {
+      "step": "supervisor approved",
+      "at": "2026-12-14T17:40:07.023Z"
+    },
+    {
+      "step": "safety approved",
+      "at": "2026-12-14T17:40:11.806Z"
+    },
+    {
+      "step": "admin approved",
+      "at": "2026-12-14T17:40:16.857Z"
+    },
+    {
+      "step": "activated",
+      "at": "2026-12-14T17:40:21.897Z"
+    },
+    {
+      "step": "worker report submitted",
+      "at": "2026-12-14T17:40:26.939Z"
+    },
+    {
+      "step": "supervisor acknowledged report",
+      "at": "2026-12-14T17:40:32.103Z"
+    },
+    {
+      "step": "closed normally",
+      "at": "2026-12-14T17:40:37.120Z"
+    }
+  ],
+  "visual": [
+    {
+      "role": "worker",
+      "language": "en",
+      "theme": "light",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": false,
+      "heading": "Good evening.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "worker",
+      "language": "ar",
+      "theme": "dark",
+      "width": 390,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": false,
+      "heading": "مساء الخير.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "worker2",
+      "language": "en",
+      "theme": "light",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": false,
+      "heading": "Good evening.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "worker2",
+      "language": "ar",
+      "theme": "dark",
+      "width": 390,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": false,
+      "heading": "مساء الخير.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "supervisor",
+      "language": "en",
+      "theme": "light",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": false,
+      "heading": "Good evening.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "supervisor",
+      "language": "ar",
+      "theme": "dark",
+      "width": 390,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": false,
+      "heading": "مساء الخير.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "safety",
+      "language": "en",
+      "theme": "light",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": false,
+      "heading": "Good evening.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "safety",
+      "language": "ar",
+      "theme": "dark",
+      "width": 390,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": false,
+      "heading": "مساء الخير.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "admin",
+      "language": "en",
+      "theme": "light",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": false,
+      "heading": "Good evening.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "admin",
+      "language": "ar",
+      "theme": "dark",
+      "width": 390,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": false,
+      "heading": "مساء الخير.",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "owner",
+      "language": "en",
+      "theme": "light",
+      "width": 1440,
+      "lang": "en",
+      "dir": "ltr",
+      "overflow": false,
+      "heading": "Commercial overview",
+      "brokenImages": 0,
+      "passed": true
+    },
+    {
+      "role": "owner",
+      "language": "ar",
+      "theme": "dark",
+      "width": 390,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": false,
+      "heading": "المتابعة التجارية",
+      "brokenImages": 0,
+      "passed": true
+    }
+  ],
+  "startedAt": "2026-12-14T17:37:14.801Z",
+  "areaId": "cd6b58c2-2d8e-47fa-88d9-56558384bcb6",
+  "taskId": "dd2126c5-d918-4cd0-9261-709052075dd9",
+  "plannedStartAt": "2026-12-14T17:07:17.054Z",
+  "plannedEndAt": "2026-12-14T21:37:17.054Z",
+  "passed": true,
+  "previousAttempts": [
+    {
+      "error": "timeout: review",
+      "recordedAt": "2026-12-14T17:39:51.664Z"
+    }
+  ],
+  "permitId": "8c8582f5-9f48-48b1-9b46-9cbf5aac5a12",
+  "permitNumber": "PTW-1210",
+  "savedResult": {
+    "status": "CLOSED",
+    "closedWithoutReport": false,
+    "reportStatus": "ACKNOWLEDGED",
+    "approvals": [
+      {
+        "cycle": 1,
+        "step": 1,
+        "name": "Supervisor review",
+        "decision": "APPROVED",
+        "decidedBy": "Demo Supervisor",
+        "decidedAt": "2026-12-14T17:40:06.777",
+        "comments": "Software acceptance demonstration only: reviewed the displayed scope and recorded controls. No real work is authorized.",
+        "decidedById": "42328ff6-c15a-4a0a-aa74-60a346bb4a8b"
+      },
+      {
+        "cycle": 1,
+        "step": 2,
+        "name": "Safety review",
+        "decision": "APPROVED",
+        "decidedBy": "Demo Safety Officer",
+        "decidedAt": "2026-12-14T17:40:11.54",
+        "comments": "Software acceptance demonstration only: reviewed the displayed scope and recorded controls. No real work is authorized.",
+        "decidedById": "e23188fa-de3f-4c8f-a94e-75d7723b56df"
+      },
+      {
+        "cycle": 1,
+        "step": 3,
+        "name": "Admin approval",
+        "decision": "APPROVED",
+        "decidedBy": "Demo Company Admin",
+        "decidedAt": "2026-12-14T17:40:16.605",
+        "comments": "Software acceptance demonstration only: reviewed the displayed scope and recorded controls. No real work is authorized.",
+        "decidedById": "1ff07cd4-ae5f-452b-b1c1-ed347e9784c9"
+      }
+    ],
+    "worker2Status": 404
+  },
+  "finishedAt": "2026-12-14T17:41:05.929Z"
+}

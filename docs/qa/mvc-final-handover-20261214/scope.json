@@ -1,0 +1,16 @@
+{
+  "level": "R",
+  "codeCommit": "c9da36b776bdf678c349b305f8626c94bb57843e",
+  "groups": 14,
+  "concurrency": [
+    1,
+    1
+  ],
+  "adaptations": [
+    "existing MVC legacy fixture wrapper",
+    "existing Web-only coverage profile to preserve installer binary hashes"
+  ],
+  "productChanges": false,
+  "automaticRetries": 0,
+  "originalDatabaseAccess": false
+}

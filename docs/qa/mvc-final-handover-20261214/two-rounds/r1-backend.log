@@ -1,0 +1,7 @@
+Test run for C:\Users\user\Desktop\SafePermit-MVC\tests\SafePermit.Web.Tests\bin\Release\net10.0\SafePermit.Web.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:  1001, Skipped:     0, Total:  1001, Duration: 17 m 25 s - SafePermit.Web.Tests.dll (net10.0)
+
+Attachments:
+  C:\Users\user\Desktop\SafePermit-MVC\docs\qa\mvc-final-handover-20261214\two-rounds\r1-backend\d2411054-2c00-40c0-b21d-0a9a83888bc4\coverage.cobertura.xml

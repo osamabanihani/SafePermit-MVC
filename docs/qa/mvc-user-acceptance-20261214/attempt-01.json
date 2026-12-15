@@ -1,0 +1,27 @@
+{
+  "origin": "http://127.0.0.1:5285",
+  "database": "SafePermit_Demo_MVC20261213",
+  "title": "MVC handover software acceptance 1797269834801",
+  "steps": [
+    {
+      "step": "dedicated area created",
+      "at": "2026-12-14T17:37:17.054Z"
+    },
+    {
+      "step": "new task created through authenticated API",
+      "at": "2026-12-14T17:37:17.410Z"
+    },
+    {
+      "step": "task released",
+      "at": "2026-12-14T17:37:17.608Z"
+    }
+  ],
+  "visual": [],
+  "startedAt": "2026-12-14T17:37:14.801Z",
+  "areaId": "cd6b58c2-2d8e-47fa-88d9-56558384bcb6",
+  "taskId": "dd2126c5-d918-4cd0-9261-709052075dd9",
+  "plannedStartAt": "2026-12-14T17:07:17.054Z",
+  "plannedEndAt": "2026-12-14T21:37:17.054Z",
+  "error": "timeout: review",
+  "passed": false
+}

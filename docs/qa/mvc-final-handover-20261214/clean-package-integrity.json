@@ -1,0 +1,6 @@
+{
+  "files": 1495,
+  "changed": [],
+  "passed": true,
+  "initialExtractionCommandIssue": "Expand-Archive initially omitted -Force after clone; corrected with the documented -Force before verification/build."
+}

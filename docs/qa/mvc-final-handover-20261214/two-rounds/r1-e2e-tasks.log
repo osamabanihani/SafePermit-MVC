@@ -1,0 +1,17 @@
+PASS installer creates the first admin
+(node:8108) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS setup: site, area, work type and four employees created through the API
+PASS the supervisor form lists the active workers and work types from the server (no sample data)
+PASS the task is stored by the server awaiting the safety officer
+PASS the supervisor sees the task in the page
+PASS no task copy is kept in the browser
+PASS a residual score of 10 or more is refused by the server
+PASS the safety officer sees the task waiting for a recommendation
+PASS the recommendation is stored by the server
+PASS the supervisor releases the task and the server stores it as released
+PASS the named worker sees the released task with its planned hazards
+PASS a worker who is not named sees no task
+PASS no page errors
+dropped SafePermit_E2E_4f80e50e: true
+13/13 checks passed

@@ -1,0 +1,3568 @@
+TAP version 13
+# Subtest: A1: local mode keeps its browser-storage and simulation wording
+ok 1 - A1: local mode keeps its browser-storage and simulation wording
+  ---
+  duration_ms: 6203.2697
+  type: 'test'
+  ...
+# Subtest: A1: both wordings stay in the source, each behind the mode it is true for
+ok 2 - A1: both wordings stay in the source, each behind the mode it is true for
+  ---
+  duration_ms: 10.3064
+  type: 'test'
+  ...
+# Subtest: A2: the four static fallbacks are mode-neutral in the HTML and in both locale files
+ok 3 - A2: the four static fallbacks are mode-neutral in the HTML and in both locale files
+  ---
+  duration_ms: 15.3698
+  type: 'test'
+  ...
+# Subtest: A2: the local harness still shows its own browser-demo wording after the script runs, in English and Arabic
+ok 4 - A2: the local harness still shows its own browser-demo wording after the script runs, in English and Arabic
+  ---
+  duration_ms: 6425.4746
+  type: 'test'
+  ...
+# Subtest: About page: complete content, local assets, responsive themes, scroll words, fallback and no-JS
+    # Subtest: every requested section is present, sources and shared navigation resolve
+    ok 1 - every requested section is present, sources and shared navigation resolve
+      ---
+      duration_ms: 616.0235
+      type: 'test'
+      ...
+    # Subtest: five responsive bilingual/theme variants remain readable and reduced motion shows every word
+    ok 2 - five responsive bilingual/theme variants remain readable and reduced motion shows every word
+      ---
+      duration_ms: 4040.261
+      type: 'test'
+      ...
+    # Subtest: native scroll timeline highlights one word, reaches the logo and reverses
+    ok 3 - native scroll timeline highlights one word, reaches the logo and reverses
+      ---
+      duration_ms: 3537.8764
+      type: 'test'
+      ...
+    # Subtest: JavaScript fallback works without native timeline support
+    ok 4 - JavaScript fallback works without native timeline support
+      ---
+      duration_ms: 1958.7012
+      type: 'test'
+      ...
+    # Subtest: without JavaScript the full page, all words and CTA links are available
+    ok 5 - without JavaScript the full page, all words and CTA links are available
+      ---
+      duration_ms: 180.0679
+      type: 'test'
+      ...
+    1..5
+ok 5 - About page: complete content, local assets, responsive themes, scroll words, fallback and no-JS
+  ---
+  duration_ms: 10842.0915
+  type: 'test'
+  ...
+# Subtest: Every role changes the actual sign-in email with reauthentication; failures retain input and old demo fallback is blocked
+ok 6 - Every role changes the actual sign-in email with reauthentication; failures retain input and old demo fallback is blocked
+  ---
+  duration_ms: 28853.964
+  type: 'test'
+  ...
+# Subtest: Worker email change updates canonical identity/session without changing ID, credentials or evidence
+ok 7 - Worker email change updates canonical identity/session without changing ID, credentials or evidence
+  ---
+  duration_ms: 143.3994
+  type: 'test'
+  ...
+# Subtest: Supervisor email change updates canonical identity/session without changing ID, credentials or evidence
+ok 8 - Supervisor email change updates canonical identity/session without changing ID, credentials or evidence
+  ---
+  duration_ms: 135.0778
+  type: 'test'
+  ...
+# Subtest: Safety Officer email change updates canonical identity/session without changing ID, credentials or evidence
+ok 9 - Safety Officer email change updates canonical identity/session without changing ID, credentials or evidence
+  ---
+  duration_ms: 135.4032
+  type: 'test'
+  ...
+# Subtest: Admin email change updates canonical identity/session without changing ID, credentials or evidence
+ok 10 - Admin email change updates canonical identity/session without changing ID, credentials or evidence
+  ---
+  duration_ms: 136.567
+  type: 'test'
+  ...
+# Subtest: wrong password, duplicate inactive address, unchanged case-only email, invalid email and first-login state reject without mutation
+ok 11 - wrong password, duplicate inactive address, unchanged case-only email, invalid email and first-login state reject without mutation
+  ---
+  duration_ms: 134.4308
+  type: 'test'
+  ...
+# Subtest: canonical failure, session failure and silently discarded write never report success; retry preserves user metadata
+ok 12 - canonical failure, session failure and silently discarded write never report success; retry preserves user metadata
+  ---
+  duration_ms: 378.5988
+  type: 'test'
+  ...
+# Subtest: rechecks identity, account status and normalized uniqueness after asynchronous password verification
+ok 13 - rechecks identity, account status and normalized uniqueness after asynchronous password verification
+  ---
+  duration_ms: 311.3999
+  type: 'test'
+  ...
+# Subtest: created account identity replaces sample names and keeps profile preferences isolated across all roles
+    # Subtest: worker actual name, metadata, locale and isolated saved contact
+    ok 1 - worker actual name, metadata, locale and isolated saved contact
+      ---
+      duration_ms: 4422.1334
+      type: 'test'
+      ...
+    # Subtest: supervisor actual name, metadata, locale and isolated saved contact
+    ok 2 - supervisor actual name, metadata, locale and isolated saved contact
+      ---
+      duration_ms: 4138.121
+      type: 'test'
+      ...
+    # Subtest: safety actual name, metadata, locale and isolated saved contact
+    ok 3 - safety actual name, metadata, locale and isolated saved contact
+      ---
+      duration_ms: 3976.4126
+      type: 'test'
+      ...
+    # Subtest: admin actual name, metadata, locale and isolated saved contact
+    ok 4 - admin actual name, metadata, locale and isolated saved contact
+      ---
+      duration_ms: 3913.0526
+      type: 'test'
+      ...
+    1..4
+ok 14 - created account identity replaces sample names and keeps profile preferences isolated across all roles
+  ---
+  duration_ms: 18981.5345
+  type: 'test'
+  ...
+# Subtest: Account permits: fresh state, ownership, drafts, links, counts, review visibility and preserved browser records
+ok 15 - Account permits: fresh state, ownership, drafts, links, counts, review visibility and preserved browser records
+  ---
+  duration_ms: 22149.7872
+  type: 'test'
+  ...
+# Subtest: formula-looking cells become text, other cells are only quoted
+ok 16 - formula-looking cells become text, other cells are only quoted
+  ---
+  duration_ms: 0.6392
+  type: 'test'
+  ...
+# Subtest: Admin cycle: no lockout, no sample rows or audit events for a signed-in account, activation is audited
+ok 17 - Admin cycle: no lockout, no sample rows or audit events for a signed-in account, activation is audited
+  ---
+  duration_ms: 5335.648
+  type: 'test'
+  ...
+# Subtest: Permit control, Activation checks and Stopped / on hold show their own counters and permits
+ok 18 - Permit control, Activation checks and Stopped / on hold show their own counters and permits
+  ---
+  duration_ms: 5791.7695
+  type: 'test'
+  ...
+# Subtest: Admin settings only offer what they change: defaults for new tasks, notification choices, expiry alert, support contact
+ok 19 - Admin settings only offer what they change: defaults for new tasks, notification choices, expiry alert, support contact
+  ---
+  duration_ms: 9474.2192
+  type: 'test'
+  ...
+# Subtest: Animated SafePermit theme: real transitions, accessibility and resilient fallbacks
+    # Subtest: native circular transition commits once, persists, animates from the clicked control and unlocks
+    ok 1 - native circular transition commits once, persists, animates from the clicked control and unlocks
+      ---
+      duration_ms: 5551.7341
+      type: 'test'
+      ...
+    # Subtest: reduced motion avoids View Transitions and Arabic labels follow the current action
+    ok 2 - reduced motion avoids View Transitions and Arabic labels follow the current action
+      ---
+      duration_ms: 2330.1993
+      type: 'test'
+      ...
+    # Subtest: missing API and blocked storage still update display
+    ok 3 - missing API and blocked storage still update display
+      ---
+      duration_ms: 2257.118
+      type: 'test'
+      ...
+    # Subtest: a rejected transition falls back and permits the next toggle
+    ok 4 - a rejected transition falls back and permits the next toggle
+      ---
+      duration_ms: 3086.6952
+      type: 'test'
+      ...
+    # Subtest: storage changes synchronize controls and notify existing theme consumers
+    ok 5 - storage changes synchronize controls and notify existing theme consumers
+      ---
+      duration_ms: 2050.9446
+      type: 'test'
+      ...
+    1..5
+ok 20 - Animated SafePermit theme: real transitions, accessibility and resilient fallbacks
+  ---
+  duration_ms: 15790.6841
+  type: 'test'
+  ...
+# Subtest: Animated theme account preferences: worker desktop and Arabic mobile
+ok 21 - Animated theme account preferences: worker desktop and Arabic mobile
+  ---
+  duration_ms: 12326.2979
+  type: 'test'
+  ...
+# Subtest: Animated theme account preferences: supervisor desktop and Arabic mobile
+ok 22 - Animated theme account preferences: supervisor desktop and Arabic mobile
+  ---
+  duration_ms: 12046.2977
+  type: 'test'
+  ...
+# Subtest: Animated theme account preferences: safety desktop and Arabic mobile
+ok 23 - Animated theme account preferences: safety desktop and Arabic mobile
+  ---
+  duration_ms: 11973.4091
+  type: 'test'
+  ...
+# Subtest: Animated theme account preferences: admin desktop and Arabic mobile
+ok 24 - Animated theme account preferences: admin desktop and Arabic mobile
+  ---
+  duration_ms: 11902.0288
+  type: 'test'
+  ...
+# Subtest: H: the TCP table is read for listeners on every address and an unreadable table is an error
+ok 25 - H: the TCP table is read for listeners on every address and an unreadable table is an error
+  ---
+  duration_ms: 2.0853
+  type: 'test'
+  ...
+# Subtest: H: configured secrets, connection passwords and link tokens are removed from kept output
+ok 26 - H: configured secrets, connection passwords and link tokens are removed from kept output
+  ---
+  duration_ms: 0.3132
+  type: 'test'
+  ...
+# Subtest: H: a successful start is the launched process, alone on the port, and stop ends it and frees the port
+ok 27 - H: a successful start is the launched process, alone on the port, and stop ends it and frees the port
+  ---
+  duration_ms: 453.7255
+  type: 'test'
+  ...
+# Subtest: H: a port held by a non-application server (503) is refused before launch; the owner gets no request and is left running
+ok 28 - H: a port held by a non-application server (503) is refused before launch; the owner gets no request and is left running
+  ---
+  duration_ms: 21.3353
+  type: 'test'
+  ...
+# Subtest: H: a port held by an impostor answering 200 ok is refused before launch; the owner gets no request and is left running
+ok 29 - H: a port held by an impostor answering 200 ok is refused before launch; the owner gets no request and is left running
+  ---
+  duration_ms: 21.0026
+  type: 'test'
+  ...
+# Subtest: H: a port held by a listener on all addresses is refused before launch; the owner gets no request and is left running
+ok 30 - H: a port held by a listener on all addresses is refused before launch; the owner gets no request and is left running
+  ---
+  duration_ms: 20.7637
+  type: 'test'
+  ...
+# Subtest: H: a port held by a listener on the IPv6 loopback only is refused before launch; the owner gets no request and is left running
+ok 31 - H: a port held by a listener on the IPv6 loopback only is refused before launch; the owner gets no request and is left running
+  ---
+  duration_ms: 20.5517
+  type: 'test'
+  ...
+# Subtest: H: another responder that takes the port after the launch is refused and never asked; only the launched process is ended
+ok 32 - H: another responder that takes the port after the launch is refused and never asked; only the launched process is ended
+  ---
+  duration_ms: 135.2443
+  type: 'test'
+  ...
+# Subtest: H: a listener owned by any other process, including a child of the launched one, is not identity
+ok 33 - H: a listener owned by any other process, including a child of the launched one, is not identity
+  ---
+  duration_ms: 349.0799
+  type: 'test'
+  ...
+# Subtest: H: a start failure is reported at once with the exit code and redacted diagnostics
+ok 34 - H: a start failure is reported at once with the exit code and redacted diagnostics
+  ---
+  duration_ms: 61.6688
+  type: 'test'
+  ...
+# Subtest: H: a process that never listens ends the start with an error and is cleaned up
+ok 35 - H: a process that never listens ends the start with an error and is cleaned up
+  ---
+  duration_ms: 687.3409
+  type: 'test'
+  ...
+# Subtest: H: an announcement without a listener is not readiness
+ok 36 - H: an announcement without a listener is not readiness
+  ---
+  duration_ms: 682.262
+  type: 'test'
+  ...
+# Subtest: H: an unreachable database is not readiness
+ok 37 - H: an unreachable database is not readiness
+  ---
+  duration_ms: 1079.2063
+  type: 'test'
+  ...
+# Subtest: H: a 200 with a body the application does not send is refused
+ok 38 - H: a 200 with a body the application does not send is refused
+  ---
+  duration_ms: 335.3723
+  type: 'test'
+  ...
+# Subtest: H: an exit after readiness fails the stop and is recorded
+ok 39 - H: an exit after readiness fails the stop and is recorded
+  ---
+  duration_ms: 271.0461
+  type: 'test'
+  ...
+# Subtest: H: a second listener appearing after readiness fails the stop; its owner is left running
+ok 40 - H: a second listener appearing after readiness fails the stop; its owner is left running
+  ---
+  duration_ms: 373.4906
+  type: 'test'
+  ...
+# Subtest: H: when ownership cannot be determined the start is refused, before or after launch
+ok 41 - H: when ownership cannot be determined the start is refused, before or after launch
+  ---
+  duration_ms: 97.8027
+  type: 'test'
+  ...
+# Subtest: H: every launcher goes through the checked host; none accepts a bare health answer or kills by shell
+ok 42 - H: every launcher goes through the checked host; none accepts a bare health answer or kills by shell
+  ---
+  duration_ms: 0.8801
+  type: 'test'
+  ...
+# Subtest: Proposed API covers every persisted permit stage and discloses unconnected/incomplete integration
+ok 43 - Proposed API covers every persisted permit stage and discloses unconnected/incomplete integration
+  ---
+  duration_ms: 1.9896
+  type: 'test'
+  ...
+# Subtest: Safety checklist wizard: a mandatory item marked not applicable needs a written reason
+    # Subtest: mandatory not applicable shows the reason box and blocks saving until a reason is written
+    ok 1 - mandatory not applicable shows the reason box and blocks saving until a reason is written
+      ---
+      duration_ms: 3844.6966
+      type: 'test'
+      ...
+    # Subtest: an optional item marked not applicable needs no reason and shows no reason box
+    ok 2 - an optional item marked not applicable needs no reason and shows no reason box
+      ---
+      duration_ms: 2392.0116
+      type: 'test'
+      ...
+    # Subtest: Arabic shows the Arabic prompt (unreviewed wording) and blocks saving
+    ok 3 - Arabic shows the Arabic prompt (unreviewed wording) and blocks saving
+      ---
+      duration_ms: 2276.4616
+      type: 'test'
+      ...
+    1..3
+ok 44 - Safety checklist wizard: a mandatory item marked not applicable needs a written reason
+  ---
+  duration_ms: 9072.0561
+  type: 'test'
+  ...
+# Subtest: Activation waits for the start time; closing needs a note and released isolation; the worker can request and withdraw closure
+ok 45 - Activation waits for the start time; closing needs a note and released isolation; the worker can request and withdraw closure
+  ---
+  duration_ms: 7777.9026
+  type: 'test'
+  ...
+# Subtest: Final work report: validation, incident hand-off, supervisor decision, resubmission, and the Admin close rule
+ok 46 - Final work report: validation, incident hand-off, supervisor decision, resubmission, and the Admin close rule
+  ---
+  duration_ms: 24650.7872
+  type: 'test'
+  ...
+# Subtest: completion report guidance respects Expired and unsupported permit states in both languages
+ok 47 - completion report guidance respects Expired and unsupported permit states in both languages
+  ---
+  duration_ms: 1459.3417
+  type: 'test'
+  ...
+# Subtest: Contact → Admin Messages: preserved history, safe content, read state, failures and localized layout
+ok 48 - Contact → Admin Messages: preserved history, safe content, read state, failures and localized layout
+  ---
+  duration_ms: 6971.1712
+  type: 'test'
+  ...
+# Subtest: Contact desk: responsive preferences, real local saving, associated validation and safe failures
+    # Subtest: five layouts keep the form and genuine topic selection usable
+    ok 1 - five layouts keep the form and genuine topic selection usable
+      ---
+      duration_ms: 3724.0236
+      type: 'test'
+      ...
+    # Subtest: invalid inputs never write; field errors are associated and focused
+    ok 2 - invalid inputs never write; field errors are associated and focused
+      ---
+      duration_ms: 561.0207
+      type: 'test'
+      ...
+    # Subtest: a successful save is truthful, keeps canonical topic values and prevents duplicate submission
+    ok 3 - a successful save is truthful, keeps canonical topic values and prevents duplicate submission
+      ---
+      duration_ms: 36.8523
+      type: 'test'
+      ...
+    # Subtest: blocked writes retain the draft; corrupt records remain byte-for-byte intact
+    ok 4 - blocked writes retain the draft; corrupt records remain byte-for-byte intact
+      ---
+      duration_ms: 610.049
+      type: 'test'
+      ...
+    # Subtest: radio depth responds to field focus and reduces instantly with user preference
+    ok 5 - radio depth responds to field focus and reduces instantly with user preference
+      ---
+      duration_ms: 2146.6042
+      type: 'test'
+      ...
+    # Subtest: radio vibrates only after a successful save and cancels for reduced motion
+    ok 6 - radio vibrates only after a successful save and cancels for reduced motion
+      ---
+      duration_ms: 910.833
+      type: 'test'
+      ...
+    # Subtest: without JavaScript no message is falsely submitted, and guide links remain available
+    ok 7 - without JavaScript no message is falsely submitted, and guide links remain available
+      ---
+      duration_ms: 204.6396
+      type: 'test'
+      ...
+    1..7
+ok 49 - Contact desk: responsive preferences, real local saving, associated validation and safe failures
+  ---
+  duration_ms: 8754.9735
+  type: 'test'
+  ...
+# Subtest: Database documentation renders all five views from the data file and its controls work
+ok 50 - Database documentation renders all five views from the data file and its controls work
+  ---
+  duration_ms: 4066.3478
+  type: 'test'
+  ...
+# Subtest: A4: accepted targets are local instances with a new SafePermit_Demo_ database name
+ok 51 - A4: accepted targets are local instances with a new SafePermit_Demo_ database name
+  ---
+  duration_ms: 1.929
+  type: 'test'
+  ...
+# Subtest: A4: rejected targets: SafePermit_Dev, other databases, remote or ambiguous servers, injection, missing values
+ok 52 - A4: rejected targets: SafePermit_Dev, other databases, remote or ambiguous servers, injection, missing values
+  ---
+  duration_ms: 0.3393
+  type: 'test'
+  ...
+# Subtest: A4: the migration target is the six LEGACY migrations and the repository agrees
+ok 53 - A4: the migration target is the six LEGACY migrations and the repository agrees
+  ---
+  duration_ms: 0.9792
+  type: 'test'
+  ...
+# Subtest: A4: the demo host starts with providers off whatever the caller's shell contains
+ok 54 - A4: the demo host starts with providers off whatever the caller's shell contains
+  ---
+  duration_ms: 0.4472
+  type: 'test'
+  ...
+# Subtest: A4: setup without the exact confirmation connects to nothing and runs nothing
+ok 55 - A4: setup without the exact confirmation connects to nothing and runs nothing
+  ---
+  duration_ms: 4.4397
+  type: 'test'
+  ...
+# Subtest: A4: rejected targets never reach a connection or a command
+ok 56 - A4: rejected targets never reach a connection or a command
+  ---
+  duration_ms: 1.2273
+  type: 'test'
+  ...
+# Subtest: A4: an instance that is not this computer is refused after a read-only check, before anything is created
+ok 57 - A4: an instance that is not this computer is refused after a read-only check, before anything is created
+  ---
+  duration_ms: 0.6757
+  type: 'test'
+  ...
+# Subtest: A4: an existing database that this tool did not create is refused and left alone
+ok 58 - A4: an existing database that this tool did not create is refused and left alone
+  ---
+  duration_ms: 1.4158
+  type: 'test'
+  ...
+# Subtest: A4: a state folder for a database that no longer exists is refused, and a fresh run on a new name is not
+ok 59 - A4: a state folder for a database that no longer exists is refused, and a fresh run on a new name is not
+  ---
+  duration_ms: 0.9299
+  type: 'test'
+  ...
+# Subtest: A4: the state folder must be outside the repository
+ok 60 - A4: the state folder must be outside the repository
+  ---
+  duration_ms: 0.5189
+  type: 'test'
+  ...
+# Subtest: A4: a complete run uses the explicit migration target, the installer commands and no destructive command, and keeps secrets out of the output
+ok 61 - A4: a complete run uses the explicit migration target, the installer commands and no destructive command, and keeps secrets out of the output
+  ---
+  duration_ms: 7.744
+  type: 'test'
+  ...
+# Subtest: A4: a failure partway stops cleanly, says how to continue, and a resume skips finished steps without destroying anything
+ok 62 - A4: a failure partway stops cleanly, says how to continue, and a resume skips finished steps without destroying anything
+  ---
+  duration_ms: 4.8719
+  type: 'test'
+  ...
+# Subtest: A4: a failure while seeding keeps the progress, and the same credentials are used on resume
+ok 63 - A4: a failure while seeding keeps the progress, and the same credentials are used on resume
+  ---
+  duration_ms: 4.3451
+  type: 'test'
+  ...
+# Subtest: A4: a wrong migration history after the update stops the run before any data is created
+ok 64 - A4: a wrong migration history after the update stops the run before any data is created
+  ---
+  duration_ms: 1.2987
+  type: 'test'
+  ...
+# Subtest: A4: verification reports a wrong count or an expired scenario instead of passing
+ok 65 - A4: verification reports a wrong count or an expired scenario instead of passing
+  ---
+  duration_ms: 4.5974
+  type: 'test'
+  ...
+# Subtest: A4: accounts lists emails and roles without passwords unless asked
+ok 66 - A4: accounts lists emails and roles without passwords unless asked
+  ---
+  duration_ms: 3.5736
+  type: 'test'
+  ...
+# Subtest: A4: the tool code contains no destructive operation and the probe is read-only
+ok 67 - A4: the tool code contains no destructive operation and the probe is read-only
+  ---
+  duration_ms: 0.8522
+  type: 'test'
+  ...
+# Subtest: A4: the scenario table matches what verification expects and uses only synthetic identities
+ok 68 - A4: the scenario table matches what verification expects and uses only synthetic identities
+  ---
+  duration_ms: 0.2627
+  type: 'test'
+  ...
+# Subtest: A4: help and plan are available and print no secrets or state
+ok 69 - A4: help and plan are available and print no secrets or state
+  ---
+  duration_ms: 0.4566
+  type: 'test'
+  ...
+# Subtest: E2E navigation uses real document readiness and refuses external or credential-bearing targets
+ok 70 - E2E navigation uses real document readiness and refuses external or credential-bearing targets
+  ---
+  duration_ms: 1.4561
+  type: 'test'
+  ...
+# Subtest: E2E read waits survive known CDP navigation interruptions without repeating an action
+ok 71 - E2E read waits survive known CDP navigation interruptions without repeating an action
+  ---
+  duration_ms: 776.2925
+  type: 'test'
+  ...
+# Subtest: E2E read waits never swallow application, permission, SQL or timeout errors
+ok 72 - E2E read waits never swallow application, permission, SQL or timeout errors
+  ---
+  duration_ms: 0.6164
+  type: 'test'
+  ...
+# Subtest: A permit expires on its own once its scheduled end has passed
+ok 73 - A permit expires on its own once its scheduled end has passed
+  ---
+  duration_ms: 7147.8786
+  type: 'test'
+  ...
+# Subtest: Admin create → first sign-in → required password setup → subsequent direct sign-in for every role
+    # Subtest: Worker first setup and second sign-in
+    ok 1 - Worker first setup and second sign-in
+      ---
+      duration_ms: 6801.1977
+      type: 'test'
+      ...
+    # Subtest: Supervisor first setup and second sign-in
+    ok 2 - Supervisor first setup and second sign-in
+      ---
+      duration_ms: 7047.7705
+      type: 'test'
+      ...
+    # Subtest: Safety Officer first setup and second sign-in
+    ok 3 - Safety Officer first setup and second sign-in
+      ---
+      duration_ms: 6227.1855
+      type: 'test'
+      ...
+    # Subtest: Admin first setup and second sign-in
+    ok 4 - Admin first setup and second sign-in
+      ---
+      duration_ms: 6788.2541
+      type: 'test'
+      ...
+    1..4
+ok 74 - Admin create → first sign-in → required password setup → subsequent direct sign-in for every role
+  ---
+  duration_ms: 30351.0542
+  type: 'test'
+  ...
+# Subtest: initial credentials route each created role correctly; initial password is retired after first setup
+ok 75 - initial credentials route each created role correctly; initial password is retired after first setup
+  ---
+  duration_ms: 1002.6429
+  type: 'test'
+  ...
+# Subtest: password verification rejects wrong passwords and missing initial credentials without creating a session
+ok 76 - password verification rejects wrong passwords and missing initial credentials without creating a session
+  ---
+  duration_ms: 92.5918
+  type: 'test'
+  ...
+# Subtest: completion is per account, preserves other evidence and ignores the old role-wide readiness flag
+ok 77 - completion is per account, preserves other evidence and ignores the old role-wide readiness flag
+  ---
+  duration_ms: 284.9048
+  type: 'test'
+  ...
+# Subtest: inactive/blocked accounts cannot start or complete onboarding
+ok 78 - inactive/blocked accounts cannot start or complete onboarding
+  ---
+  duration_ms: 190.7287
+  type: 'test'
+  ...
+# Subtest: missing, stale, switched and tampered sessions cannot change a different account
+ok 79 - missing, stale, switched and tampered sessions cannot change a different account
+  ---
+  duration_ms: 176.107
+  type: 'test'
+  ...
+# Subtest: failed canonical write keeps all bytes and the initial password; retry succeeds
+ok 80 - failed canonical write keeps all bytes and the initial password; retry succeeds
+  ---
+  duration_ms: 272.1232
+  type: 'test'
+  ...
+# Subtest: profile change checks current password and policy, rejects reuse, rotates credentials and invalidates old sessions
+ok 81 - profile change checks current password and policy, rejects reuse, rotates credentials and invalidates old sessions
+  ---
+  duration_ms: 630.6244
+  type: 'test'
+  ...
+# Subtest: session persistence failure restores canonical credential bytes and permits retry
+ok 82 - session persistence failure restores canonical credential bytes and permits retry
+  ---
+  duration_ms: 388.5451
+  type: 'test'
+  ...
+# Subtest: damaged, duplicate and unsupported account records fail closed without mutation
+ok 83 - damaged, duplicate and unsupported account records fail closed without mutation
+  ---
+  duration_ms: 4.5435
+  type: 'test'
+  ...
+# Subtest: AI scenario reel keeps simulation, decisions, localization and responsive controls
+ok 84 - AI scenario reel keeps simulation, decisions, localization and responsive controls
+  ---
+  duration_ms: 11045.4154
+  type: 'test'
+  ...
+# Subtest: Native video hero: scroll reveal, responsive layout, playback preferences, failure and no-JS fallback
+    # Subtest: five layouts keep content separated and reveal reversibly
+    ok 1 - five layouts keep content separated and reveal reversibly
+      ---
+      duration_ms: 15737.9167
+      type: 'test'
+      ...
+    # Subtest: pause choice survives leaving the scene and play resumes explicitly
+    ok 2 - pause choice survives leaving the scene and play resumes explicitly
+      ---
+      duration_ms: 2651.3196
+      type: 'test'
+      ...
+    # Subtest: reduced motion and a short viewport show a fully readable static layout
+    ok 3 - reduced motion and a short viewport show a fully readable static layout
+      ---
+      duration_ms: 3469.1191
+      type: 'test'
+      ...
+    # Subtest: autoplay rejection and missing video retain poster and controls
+    ok 4 - autoplay rejection and missing video retain poster and controls
+      ---
+      duration_ms: 3324.3583
+      type: 'test'
+      ...
+    # Subtest: HTML remains readable without JavaScript
+    ok 5 - HTML remains readable without JavaScript
+      ---
+      duration_ms: 234.6945
+      type: 'test'
+      ...
+    1..5
+ok 85 - Native video hero: scroll reveal, responsive layout, playback preferences, failure and no-JS fallback
+  ---
+  duration_ms: 25939.4513
+  type: 'test'
+  ...
+# Subtest: Restored original home keeps six sections and an exclusive, interactive 3D helmet renderer
+ok 86 - Restored original home keeps six sections and an exclusive, interactive 3D helmet renderer
+  ---
+  duration_ms: 1794.745
+  type: 'test'
+  ...
+# Subtest: Readable journey paper preserves role progression and accessible details in both languages
+ok 87 - Readable journey paper preserves role progression and accessible details in both languages
+  ---
+  duration_ms: 1433.9845
+  type: 'test'
+  ...
+# Subtest: Home journey stays dark while Guardian and video follow live theme changes
+ok 88 - Home journey stays dark while Guardian and video follow live theme changes
+  ---
+  duration_ms: 8008.306
+  type: 'test'
+  ...
+# Subtest: sign-in adapter: a thin, frozen contract that only asks the account service
+ok 89 - sign-in adapter: a thin, frozen contract that only asks the account service
+  ---
+  duration_ms: 3.9631
+  type: 'test'
+  ...
+# Subtest: login: invalid input shows accessible errors, flags the field, never navigates
+ok 90 - login: invalid input shows accessible errors, flags the field, never navigates
+  ---
+  duration_ms: 4.6778
+  type: 'test'
+  ...
+# Subtest: login: wrong credentials give an honest message and no gateway
+ok 91 - login: wrong credentials give an honest message and no gateway
+  ---
+  duration_ms: 2.1742
+  type: 'test'
+  ...
+# Subtest: login: a successful sign-in plays the release, then navigates once from its callback
+ok 92 - login: a successful sign-in plays the release, then navigates once from its callback
+  ---
+  duration_ms: 1.4084
+  type: 'test'
+  ...
+# Subtest: login: forgot password keeps its route
+ok 93 - login: forgot password keeps its route
+  ---
+  duration_ms: 0.8699
+  type: 'test'
+  ...
+# Subtest: login: password toggle keeps an accessible, translatable label
+ok 94 - login: password toggle keeps an accessible, translatable label
+  ---
+  duration_ms: 0.8272
+  type: 'test'
+  ...
+# Subtest: login.js: decides nothing about identity and has no timers, role loop or shake
+ok 95 - login.js: decides nothing about identity and has no timers, role loop or shake
+  ---
+  duration_ms: 0.3319
+  type: 'test'
+  ...
+# Subtest: page: real sign-in only (no demo notice or quick roles), accessible, autofill-friendly, scripts in contract order
+ok 96 - page: real sign-in only (no demo notice or quick roles), accessible, autofill-friendly, scripts in contract order
+  ---
+  duration_ms: 0.3881
+  type: 'test'
+  ...
+# Subtest: scene: presentation only, no timers, reduced motion and the static fallback respected
+ok 97 - scene: presentation only, no timers, reduced motion and the static fallback respected
+  ---
+  duration_ms: 0.5809
+  type: 'test'
+  ...
+# Subtest: styles: no shake, no idle loops, autofill hook, reduced motion, release never claims approval
+ok 98 - styles: no shake, no idle loops, autofill hook, reduced motion, release never claims approval
+  ---
+  duration_ms: 1.0942
+  type: 'test'
+  ...
+# Subtest: dashboard entrance: one-time cue, role dashboards only, no lingering clip, off for reduced motion
+ok 99 - dashboard entrance: one-time cue, role dashboards only, no lingering clip, off for reduced motion
+  ---
+  duration_ms: 3.3517
+  type: 'test'
+  ...
+# Subtest: dashboards greet without inventing a user name
+ok 100 - dashboards greet without inventing a user name
+  ---
+  duration_ms: 8.6757
+  type: 'test'
+  ...
+# Subtest: locales: the login phrases have English and Arabic, and the Arabic grammar fix holds
+ok 101 - locales: the login phrases have English and Arabic, and the Arabic grammar fix holds
+  ---
+  duration_ms: 7.5373
+  type: 'test'
+  ...
+# Subtest: Every mobile navigation style keeps 3:1 icon contrast in both themes; real touch opens each role drawer
+ok 102 - Every mobile navigation style keeps 3:1 icon contrast in both themes; real touch opens each role drawer
+  ---
+  duration_ms: 17601.1281
+  type: 'test'
+  ...
+# Subtest: no bundled sample data is published
+ok 103 - no bundled sample data is published
+  ---
+  duration_ms: 88.2561
+  type: 'test'
+  ...
+# Subtest: the sample data folders and pre-generated sample QR images are gone
+ok 104 - the sample data folders and pre-generated sample QR images are gone
+  ---
+  duration_ms: 0.2947
+  type: 'test'
+  ...
+# Subtest: the ASP.NET host defaults to server mode
+ok 105 - the ASP.NET host defaults to server mode
+  ---
+  duration_ms: 0.2922
+  type: 'test'
+  ...
+# Subtest: Page loader: real readiness, exact logo, escapes, preferences and no-JS access
+    # Subtest: a real pending asset holds the overlay; ready page finishes without a minimum delay
+    ok 1 - a real pending asset holds the overlay; ready page finishes without a minimum delay
+      ---
+      duration_ms: 2441.9614
+      type: 'test'
+      ...
+    # Subtest: mobile and reduced motion use a static logo and then dismiss
+    ok 2 - mobile and reduced motion use a static logo and then dismiss
+      ---
+      duration_ms: 583.5171
+      type: 'test'
+      ...
+    # Subtest: maximum timeout releases a page even when an asset never finishes
+    ok 3 - maximum timeout releases a page even when an asset never finishes
+      ---
+      duration_ms: 5432.8323
+      type: 'test'
+      ...
+    # Subtest: keyboard interaction releases loading without moving focus or locking the body
+    ok 4 - keyboard interaction releases loading without moving focus or locking the body
+      ---
+      duration_ms: 567.9221
+      type: 'test'
+      ...
+    # Subtest: account pages and error pages dismiss against their actual readiness
+    ok 5 - account pages and error pages dismiss against their actual readiness
+      ---
+      duration_ms: 3865.8319
+      type: 'test'
+      ...
+    # Subtest: JavaScript disabled leaves the page and links readable
+    ok 6 - JavaScript disabled leaves the page and links readable
+      ---
+      duration_ms: 236.4269
+      type: 'test'
+      ...
+    1..6
+ok 106 - Page loader: real readiness, exact logo, escapes, preferences and no-JS access
+  ---
+  duration_ms: 13640.0811
+  type: 'test'
+  ...
+# Subtest: Loader bootstrap precedes other scripts on every active page and keeps relative assets valid
+ok 107 - Loader bootstrap precedes other scripts on every active page and keeps relative assets valid
+  ---
+  duration_ms: 19.4076
+  type: 'test'
+  ...
+# Subtest: all legacy and proposed display states have English and Arabic labels without granting operational support
+ok 108 - all legacy and proposed display states have English and Arabic labels without granting operational support
+  ---
+  duration_ms: 0.7991
+  type: 'test'
+  ...
+# Subtest: missing, malformed, prototype-key, case-mismatched and future values stay neutral with explicit fallbacks
+ok 109 - missing, malformed, prototype-key, case-mismatched and future values stay neutral with explicit fallbacks
+  ---
+  duration_ms: 0.282
+  type: 'test'
+  ...
+# {"status":"passed","assertions":15,"events":8,"scenarios":["create","read","clone isolation","supervisor approval","safety approval","admin approval","invalid transitions","return","resubmission","reject","deduplication","invalid ID","legacy precedence","review filtering"]}
+# Subtest: tests\\permit-workflow.test.cjs
+ok 37 - tests\\permit-workflow.test.cjs
+  ---
+  duration_ms: 45.8461
+  type: 'test'
+  ...
+# Subtest: Phase 1: real-browser accessibility and safety-preservation regressions
+    # Subtest: primary buttons meet 4.5:1 contrast in all four roles, themes and languages
+    ok 1 - primary buttons meet 4.5:1 contrast in all four roles, themes and languages
+      ---
+      duration_ms: 11480.1639
+      type: 'test'
+      ...
+    # Subtest: risks: initial focus, forward/backward containment, Escape, restoration
+    ok 2 - risks: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 624.4376
+      type: 'test'
+      ...
+    # Subtest: zones: initial focus, forward/backward containment, Escape, restoration
+    ok 3 - zones: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 613.5618
+      type: 'test'
+      ...
+    # Subtest: gates: initial focus, forward/backward containment, Escape, restoration
+    ok 4 - gates: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 611.1567
+      type: 'test'
+      ...
+    # Subtest: conflicts: initial focus, forward/backward containment, Escape, restoration
+    ok 5 - conflicts: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 608.2372
+      type: 'test'
+      ...
+    # Subtest: indicators: initial focus, forward/backward containment, Escape, restoration
+    ok 6 - indicators: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 607.6294
+      type: 'test'
+      ...
+    # Subtest: isolations: initial focus, forward/backward containment, Escape, restoration
+    ok 7 - isolations: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 611.3876
+      type: 'test'
+      ...
+    # Subtest: passports: initial focus, forward/backward containment, Escape, restoration
+    ok 8 - passports: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 629.2438
+      type: 'test'
+      ...
+    # Subtest: incidents: initial focus, forward/backward containment, Escape, restoration
+    ok 9 - incidents: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 618.9297
+      type: 'test'
+      ...
+    # Subtest: actions: initial focus, forward/backward containment, Escape, restoration
+    ok 10 - actions: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 631.4113
+      type: 'test'
+      ...
+    # Subtest: stopworks: initial focus, forward/backward containment, Escape, restoration
+    ok 11 - stopworks: initial focus, forward/backward containment, Escape, restoration
+      ---
+      duration_ms: 617.6974
+      type: 'test'
+      ...
+    # Subtest: dirty editor: Keep editing, Escape cancellation, navigation guard and discard without saving
+    ok 12 - dirty editor: Keep editing, Escape cancellation, navigation guard and discard without saving
+      ---
+      duration_ms: 979.8322
+      type: 'test'
+      ...
+    # Subtest: successful saves close safely; failed saves retain input and restore enabled controls
+    ok 13 - successful saves close safely; failed saves retain input and restore enabled controls
+      ---
+      duration_ms: 836.5097
+      type: 'test'
+      ...
+    # Subtest: a refresh failure after saving remains visible after the editor closes
+    ok 14 - a refresh failure after saving remains visible after the editor closes
+      ---
+      duration_ms: 734.588
+      type: 'test'
+      ...
+    # Subtest: modal integration still blocks high residual risk and incident closure
+    ok 15 - modal integration still blocks high residual risk and incident closure
+      ---
+      duration_ms: 1250.8241
+      type: 'test'
+      ...
+    # Subtest: compliance verification modal preserves evidence guard and modal-local errors
+    ok 16 - compliance verification modal preserves evidence guard and modal-local errors
+      ---
+      duration_ms: 842.6706
+      type: 'test'
+      ...
+    # Subtest: mobile Arabic/dark: modal prompt remains RTL, localized and keyboard contained
+    ok 17 - mobile Arabic/dark: modal prompt remains RTL, localized and keyboard contained
+      ---
+      duration_ms: 680.9155
+      type: 'test'
+      ...
+    # Subtest: Basic Info: associated errors, linked summary, clearing, language changes and reduced motion
+    ok 18 - Basic Info: associated errors, linked summary, clearing, language changes and reduced motion
+      ---
+      duration_ms: 1041.1407
+      type: 'test'
+      ...
+    1..18
+ok 111 - Phase 1: real-browser accessibility and safety-preservation regressions
+  ---
+  duration_ms: 26440.4933
+  type: 'test'
+  ...
+# Subtest: Phase 2 return paths reject external, cross-role and invented tool destinations at a deployment subpath
+ok 112 - Phase 2 return paths reject external, cross-role and invented tool destinations at a deployment subpath
+  ---
+  duration_ms: 4.9786
+  type: 'test'
+  ...
+# Subtest: Phase 2: contextual QR, role navigation, filters and safety-preserving deep links
+    # Subtest: record rows supply exact QR IDs with no default/prompt and no state changes
+    ok 1 - record rows supply exact QR IDs with no default/prompt and no state changes
+      ---
+      duration_ms: 827.0656
+      type: 'test'
+      ...
+    # Subtest: filters survive review round trips; tracking and contextual Back use the selected permit
+    ok 2 - filters survive review round trips; tracking and contextual Back use the selected permit
+      ---
+      duration_ms: 1896.0205
+      type: 'test'
+      ...
+    # Subtest: QR retains identity through a language change and restores focus after a record refresh
+    ok 3 - QR retains identity through a language change and restores focus after a record refresh
+      ---
+      duration_ms: 1169.2196
+      type: 'test'
+      ...
+    # Subtest: all four roles expose only their own authorized navigation, with urgent tools promoted
+    ok 4 - all four roles expose only their own authorized navigation, with urgent tools promoted
+      ---
+      duration_ms: 3506.3763
+      type: 'test'
+      ...
+    # Subtest: Supervisor queue preserves search/sort/risk and includes QR in desktop and mobile records
+    ok 5 - Supervisor queue preserves search/sort/risk and includes QR in desktop and mobile records
+      ---
+      duration_ms: 732.7522
+      type: 'test'
+      ...
+    # Subtest: missing/invalid/unavailable references never select unrelated IDs or expose detail QR
+    ok 6 - missing/invalid/unavailable references never select unrelated IDs or expose detail QR
+      ---
+      duration_ms: 4263.9244
+      type: 'test'
+      ...
+    # Subtest: Safety blocker links carry context into known-record tools and preserve the route guard
+    ok 7 - Safety blocker links carry context into known-record tools and preserve the route guard
+      ---
+      duration_ms: 2942.8115
+      type: 'test'
+      ...
+    # Subtest: no-match, empty data, unavailable storage and Retry remain distinct
+    ok 8 - no-match, empty data, unavailable storage and Retry remain distinct
+      ---
+      duration_ms: 1246.35
+      type: 'test'
+      ...
+    # Subtest: queue failure hides stale rows and can be retried without changing approvals
+    ok 9 - queue failure hides stale rows and can be retried without changing approvals
+      ---
+      duration_ms: 1147.0283
+      type: 'test'
+      ...
+    # Subtest: mobile drawers retain keyboard opening, dismissal and focus restoration in all roles
+    ok 10 - mobile drawers retain keyboard opening, dismissal and focus restoration in all roles
+      ---
+      duration_ms: 3742.805
+      type: 'test'
+      ...
+    1..10
+ok 113 - Phase 2: contextual QR, role navigation, filters and safety-preserving deep links
+  ---
+  duration_ms: 23906.5034
+  type: 'test'
+  ...
+# Subtest: Phase 3 operational UX in a real browser
+    # Subtest: unavailable storage reads remain recoverable after access returns
+    ok 1 - unavailable storage reads remain recoverable after access returns
+      ---
+      duration_ms: 2594.3416
+      type: 'test'
+      ...
+    # Subtest: a real browser navigation can be cancelled while edits are unsaved
+    ok 2 - a real browser navigation can be cancelled while edits are unsaved
+      ---
+      duration_ms: 1736.8755
+      type: 'test'
+      ...
+    # Subtest: unsaved navigation protection and cross-tab conflict preserve existing bytes
+    ok 3 - unsaved navigation protection and cross-tab conflict preserve existing bytes
+      ---
+      duration_ms: 1721.9185
+      type: 'test'
+      ...
+    # Subtest: attachments explicitly stay on the page, with no persisted contents or metadata
+    ok 4 - attachments explicitly stay on the page, with no persisted contents or metadata
+      ---
+      duration_ms: 2347.0799
+      type: 'test'
+      ...
+    # Subtest: activation shows every evidence category and visible expiration blocker without a tooltip
+    ok 5 - activation shows every evidence category and visible expiration blocker without a tooltip
+      ---
+      duration_ms: 1722.3366
+      type: 'test'
+      ...
+    # Subtest: ready snapshot cannot bypass a new safety blocker, expiry, missing approval or failed persistence
+    ok 6 - ready snapshot cannot bypass a new safety blocker, expiry, missing approval or failed persistence
+      ---
+      duration_ms: 8661.2992
+      type: 'test'
+      ...
+    # Subtest: activation pending/error/recheck and successful local update have distinct feedback
+    ok 7 - activation pending/error/recheck and successful local update have distinct feedback
+      ---
+      duration_ms: 2163.8875
+      type: 'test'
+      ...
+    # Subtest: Controlled Resume presents evidence first and requires an explicit consequential decision
+    ok 8 - Controlled Resume presents evidence first and requires an explicit consequential decision
+      ---
+      duration_ms: 2021.0127
+      type: 'test'
+      ...
+    # Subtest: request stays Stopped; HSE approval returns formerly Active work to Safety review
+    ok 9 - request stays Stopped; HSE approval returns formerly Active work to Safety review
+      ---
+      duration_ms: 1981.8009
+      type: 'test'
+      ...
+    # Subtest: open Stop-Work and other evidence blockers remain authoritative and failures retain input
+    ok 10 - open Stop-Work and other evidence blockers remain authoritative and failures retain input
+      ---
+      duration_ms: 3682.5362
+      type: 'test'
+      ...
+    # Subtest: audit timeline maps exact stored event order and safely renders unfamiliar evidence fields
+    ok 11 - audit timeline maps exact stored event order and safely renders unfamiliar evidence fields
+      ---
+      duration_ms: 1936.7719
+      type: 'test'
+      ...
+    # Subtest: failed resume writes keep Stop-Work, request evidence, notes and audit unchanged
+    ok 12 - failed resume writes keep Stop-Work, request evidence, notes and audit unchanged
+      ---
+      duration_ms: 3959.4688
+      type: 'test'
+      ...
+    # Subtest: resume actions cannot duplicate a pending write; successful save and refresh failure stay distinct
+    ok 13 - resume actions cannot duplicate a pending write; successful save and refresh failure stay distinct
+      ---
+      duration_ms: 1969.8313
+      type: 'test'
+      ...
+    # Subtest: affected screens support mobile, keyboard, EN/AR, themes, reduced motion and Phase 2 context/QR
+    ok 14 - affected screens support mobile, keyboard, EN/AR, themes, reduced motion and Phase 2 context/QR
+      ---
+      duration_ms: 35161.8905
+      type: 'test'
+      ...
+    1..14
+ok 114 - Phase 3 operational UX in a real browser
+  ---
+  duration_ms: 72247.8873
+  type: 'test'
+  ...
+# Subtest: Phase 4: all 50 active documents load their scoped refinement after existing styles
+ok 115 - Phase 4: all 50 active documents load their scoped refinement after existing styles
+  ---
+  duration_ms: 8.0678
+  type: 'test'
+  ...
+# Subtest: Phase 4: browser design, focus, motion and populated-component checks
+    # Subtest: brand fills stay intact and new semantic/focus foregrounds meet 4.5:1 across themes
+    ok 1 - brand fills stay intact and new semantic/focus foregrounds meet 4.5:1 across themes
+      ---
+      duration_ms: 2690.6887
+      type: 'test'
+      ...
+    # Subtest: all four populated dashboards retain 44px tools, readable captions and visible keyboard focus
+    ok 2 - all four populated dashboards retain 44px tools, readable captions and visible keyboard focus
+      ---
+      duration_ms: 6494.3256
+      type: 'test'
+      ...
+    # Subtest: motion feedback is short; reduced motion removes animation and keeps critical feedback visible
+    ok 3 - motion feedback is short; reduced motion removes animation and keeps critical feedback visible
+      ---
+      duration_ms: 821.0283
+      type: 'test'
+      ...
+    # Subtest: Command Center editor and contextual QR keep their controls and scroll within the mobile viewport
+    ok 4 - Command Center editor and contextual QR keep their controls and scroll within the mobile viewport
+      ---
+      duration_ms: 1109.9338
+      type: 'test'
+      ...
+    # Subtest: landing copy, paper-section contrast, controls and live journey remain readable at three widths
+    ok 5 - landing copy, paper-section contrast, controls and live journey remain readable at three widths
+      ---
+      duration_ms: 2367.1617
+      type: 'test'
+      ...
+    # Subtest: QR reference uses the shared bilingual theme and still warns against work authorization
+    ok 6 - QR reference uses the shared bilingual theme and still warns against work authorization
+      ---
+      duration_ms: 544.8863
+      type: 'test'
+      ...
+    1..6
+ok 116 - Phase 4: browser design, focus, motion and populated-component checks
+  ---
+  duration_ms: 16834.0887
+  type: 'test'
+  ...
+# Subtest: Phase 5 independent browser defect regressions
+    # Subtest: F01 original safePermitSubmittedPermit UI collision preserves Stopped evidence and creates a different record
+    ok 1 - F01 original safePermitSubmittedPermit UI collision preserves Stopped evidence and creates a different record
+      ---
+      duration_ms: 3811.4248
+      type: 'test'
+      ...
+    # Subtest: F01 original safePermitPermits UI collision preserves Stopped evidence and creates a different record
+    ok 2 - F01 original safePermitPermits UI collision preserves Stopped evidence and creates a different record
+      ---
+      duration_ms: 2329.8886
+      type: 'test'
+      ...
+    # Subtest: F01 failed storage creation never shows success or changes prior data
+    ok 3 - F01 failed storage creation never shows success or changes prior data
+      ---
+      duration_ms: 2006.9464
+      type: 'test'
+      ...
+    # Subtest: F02 Worker completion focuses/traps/restores; completed submit remains disabled
+    ok 4 - F02 Worker completion focuses/traps/restores; completed submit remains disabled
+      ---
+      duration_ms: 2355.4668
+      type: 'test'
+      ...
+    # Subtest: F03/F04 mobile menu names, contrast and drawer in en/light
+    ok 5 - F03/F04 mobile menu names, contrast and drawer in en/light
+      ---
+      duration_ms: 1440.4269
+      type: 'test'
+      ...
+    # Subtest: F03/F04 mobile menu names, contrast and drawer in en/dark
+    ok 6 - F03/F04 mobile menu names, contrast and drawer in en/dark
+      ---
+      duration_ms: 1305.0907
+      type: 'test'
+      ...
+    # Subtest: F03/F04 mobile menu names, contrast and drawer in ar/light
+    ok 7 - F03/F04 mobile menu names, contrast and drawer in ar/light
+      ---
+      duration_ms: 1385.4377
+      type: 'test'
+      ...
+    # Subtest: F03/F04 mobile menu names, contrast and drawer in ar/dark
+    ok 8 - F03/F04 mobile menu names, contrast and drawer in ar/dark
+      ---
+      duration_ms: 1360.4941
+      type: 'test'
+      ...
+    # Subtest: F06 reloading a completed Review cannot submit the consumed draft again; correction can reuse Basic Info
+    ok 9 - F06 reloading a completed Review cannot submit the consumed draft again; correction can reuse Basic Info
+      ---
+      duration_ms: 4308.1288
+      type: 'test'
+      ...
+    # Subtest: F01 real same-origin documents serialize duplicate creation with Web Locks
+    ok 10 - F01 real same-origin documents serialize duplicate creation with Web Locks
+      ---
+      duration_ms: 999.008
+      type: 'test'
+      ...
+    # Subtest: F02 competing QR defers completion; Escape closes each without focus-trap conflict
+    ok 11 - F02 competing QR defers completion; Escape closes each without focus-trap conflict
+      ---
+      duration_ms: 1226.7982
+      type: 'test'
+      ...
+    # Subtest: F06 receipt-write failure is distinguished from a failed submission and preserves draft
+    ok 12 - F06 receipt-write failure is distinguished from a failed submission and preserves draft
+      ---
+      duration_ms: 2148.8979
+      type: 'test'
+      ...
+    # Subtest: F07 precise invalid draft reason survives i18n-ready and locale changes
+    ok 13 - F07 precise invalid draft reason survives i18n-ready and locale changes
+      ---
+      duration_ms: 999.2261
+      type: 'test'
+      ...
+    1..13
+ok 117 - Phase 5 independent browser defect regressions
+  ---
+  duration_ms: 26184.3639
+  type: 'test'
+  ...
+# Subtest: F08 consolidated documentation identifies current QA and preserves historical provenance
+ok 118 - F08 consolidated documentation identifies current QA and preserves historical provenance
+  ---
+  duration_ms: 0.7798
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermits Stopped without modifying any bytes
+ok 119 - F01 create-only rejects safePermitSubmittedPermits Stopped without modifying any bytes
+  ---
+  duration_ms: 5.2289
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermits Active without modifying any bytes
+ok 120 - F01 create-only rejects safePermitSubmittedPermits Active without modifying any bytes
+  ---
+  duration_ms: 0.9755
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermits Approved without modifying any bytes
+ok 121 - F01 create-only rejects safePermitSubmittedPermits Approved without modifying any bytes
+  ---
+  duration_ms: 1.3032
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermits Expired without modifying any bytes
+ok 122 - F01 create-only rejects safePermitSubmittedPermits Expired without modifying any bytes
+  ---
+  duration_ms: 0.7295
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermits Closed without modifying any bytes
+ok 123 - F01 create-only rejects safePermitSubmittedPermits Closed without modifying any bytes
+  ---
+  duration_ms: 0.6958
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermit Stopped without modifying any bytes
+ok 124 - F01 create-only rejects safePermitSubmittedPermit Stopped without modifying any bytes
+  ---
+  duration_ms: 0.655
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermit Active without modifying any bytes
+ok 125 - F01 create-only rejects safePermitSubmittedPermit Active without modifying any bytes
+  ---
+  duration_ms: 0.6565
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermit Approved without modifying any bytes
+ok 126 - F01 create-only rejects safePermitSubmittedPermit Approved without modifying any bytes
+  ---
+  duration_ms: 0.7198
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermit Expired without modifying any bytes
+ok 127 - F01 create-only rejects safePermitSubmittedPermit Expired without modifying any bytes
+  ---
+  duration_ms: 0.7576
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitSubmittedPermit Closed without modifying any bytes
+ok 128 - F01 create-only rejects safePermitSubmittedPermit Closed without modifying any bytes
+  ---
+  duration_ms: 0.8087
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitPermits Stopped without modifying any bytes
+ok 129 - F01 create-only rejects safePermitPermits Stopped without modifying any bytes
+  ---
+  duration_ms: 0.6661
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitPermits Active without modifying any bytes
+ok 130 - F01 create-only rejects safePermitPermits Active without modifying any bytes
+  ---
+  duration_ms: 0.6405
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitPermits Approved without modifying any bytes
+ok 131 - F01 create-only rejects safePermitPermits Approved without modifying any bytes
+  ---
+  duration_ms: 0.6354
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitPermits Expired without modifying any bytes
+ok 132 - F01 create-only rejects safePermitPermits Expired without modifying any bytes
+  ---
+  duration_ms: 0.6268
+  type: 'test'
+  ...
+# Subtest: F01 create-only rejects safePermitPermits Closed without modifying any bytes
+ok 133 - F01 create-only rejects safePermitPermits Closed without modifying any bytes
+  ---
+  duration_ms: 0.6378
+  type: 'test'
+  ...
+# Subtest: F01 normal creation, repeated IDs, rapid allocation and fixture namespace
+ok 134 - F01 normal creation, repeated IDs, rapid allocation and fixture namespace
+  ---
+  duration_ms: 3.3677
+  type: 'test'
+  ...
+# Subtest: F01 orphan safety and lifecycle references reserve identity without inheriting blockers
+ok 135 - F01 orphan safety and lifecycle references reserve identity without inheriting blockers
+  ---
+  duration_ms: 1.4189
+  type: 'test'
+  ...
+# Subtest: F01 corrupt imported stores fail closed; imported/recovered draft identity cannot overwrite
+ok 136 - F01 corrupt imported stores fail closed; imported/recovered draft identity cannot overwrite
+  ---
+  duration_ms: 2.4665
+  type: 'test'
+  ...
+# Subtest: F01 second-write storage failure rolls back and never reports successful creation
+ok 137 - F01 second-write storage failure rolls back and never reports successful creation
+  ---
+  duration_ms: 0.8009
+  type: 'test'
+  ...
+# Subtest: F01 new creation refuses inherited approval/activation/audit; intended updates remain compatible
+ok 138 - F01 new creation refuses inherited approval/activation/audit; intended updates remain compatible
+  ---
+  duration_ms: 1.326
+  type: 'test'
+  ...
+# Subtest: F01 two contexts sharing storage and Web Lock reject the same explicit ID
+ok 139 - F01 two contexts sharing storage and Web Lock reject the same explicit ID
+  ---
+  duration_ms: 1.3629
+  type: 'test'
+  ...
+# Subtest: F01 exhausted namespace fails without timestamp fallback or data loss
+ok 140 - F01 exhausted namespace fails without timestamp fallback or data loss
+  ---
+  duration_ms: 11.426
+  type: 'test'
+  ...
+# Subtest: F01 correction rechecks live Returned state inside write boundary
+ok 141 - F01 correction rechecks live Returned state inside write boundary
+  ---
+  duration_ms: 0.8757
+  type: 'test'
+  ...
+# Subtest: Phase 6 browser mutation boundaries and localized save feedback
+    # Subtest: direct invalid draft cannot submit
+    ok 1 - direct invalid draft cannot submit
+      ---
+      duration_ms: 2177.152
+      type: 'test'
+      ...
+    # Subtest: Admin readiness and activation reject invalid current metadata
+    ok 2 - Admin readiness and activation reject invalid current metadata
+      ---
+      duration_ms: 1548.6408
+      type: 'test'
+      ...
+    # Subtest: risk-assessment en light 375: keyboard save and localized live failure
+    ok 3 - risk-assessment en light 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1079.6126
+      type: 'test'
+      ...
+    # Subtest: risk-assessment en light 1440: keyboard save and localized live failure
+    ok 4 - risk-assessment en light 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1082.3538
+      type: 'test'
+      ...
+    # Subtest: risk-assessment en dark 375: keyboard save and localized live failure
+    ok 5 - risk-assessment en dark 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1161.1083
+      type: 'test'
+      ...
+    # Subtest: risk-assessment en dark 1440: keyboard save and localized live failure
+    ok 6 - risk-assessment en dark 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1139.498
+      type: 'test'
+      ...
+    # Subtest: risk-assessment ar light 375: keyboard save and localized live failure
+    ok 7 - risk-assessment ar light 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1149.4936
+      type: 'test'
+      ...
+    # Subtest: risk-assessment ar light 1440: keyboard save and localized live failure
+    ok 8 - risk-assessment ar light 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1051.1617
+      type: 'test'
+      ...
+    # Subtest: risk-assessment ar dark 375: keyboard save and localized live failure
+    ok 9 - risk-assessment ar dark 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1048.5635
+      type: 'test'
+      ...
+    # Subtest: risk-assessment ar dark 1440: keyboard save and localized live failure
+    ok 10 - risk-assessment ar dark 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1071.5773
+      type: 'test'
+      ...
+    # Subtest: safety-checklist en light 375: keyboard save and localized live failure
+    ok 11 - safety-checklist en light 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1094.6105
+      type: 'test'
+      ...
+    # Subtest: safety-checklist en light 1440: keyboard save and localized live failure
+    ok 12 - safety-checklist en light 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1117.1705
+      type: 'test'
+      ...
+    # Subtest: safety-checklist en dark 375: keyboard save and localized live failure
+    ok 13 - safety-checklist en dark 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1168.1445
+      type: 'test'
+      ...
+    # Subtest: safety-checklist en dark 1440: keyboard save and localized live failure
+    ok 14 - safety-checklist en dark 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1046.7966
+      type: 'test'
+      ...
+    # Subtest: safety-checklist ar light 375: keyboard save and localized live failure
+    ok 15 - safety-checklist ar light 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1169.0608
+      type: 'test'
+      ...
+    # Subtest: safety-checklist ar light 1440: keyboard save and localized live failure
+    ok 16 - safety-checklist ar light 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1119.1925
+      type: 'test'
+      ...
+    # Subtest: safety-checklist ar dark 375: keyboard save and localized live failure
+    ok 17 - safety-checklist ar dark 375: keyboard save and localized live failure
+      ---
+      duration_ms: 1110.726
+      type: 'test'
+      ...
+    # Subtest: safety-checklist ar dark 1440: keyboard save and localized live failure
+    ok 18 - safety-checklist ar dark 1440: keyboard save and localized live failure
+      ---
+      duration_ms: 1119.1836
+      type: 'test'
+      ...
+    1..18
+ok 142 - Phase 6 browser mutation boundaries and localized save feedback
+  ---
+  duration_ms: 21946.9135
+  type: 'test'
+  ...
+# Subtest: Phase 6 Risk and Checklist truthful persistence states
+    # Subtest: risk-assessment: success, dirty, quota failure, retained input and retry
+    ok 1 - risk-assessment: success, dirty, quota failure, retained input and retry
+      ---
+      duration_ms: 3630.2307
+      type: 'test'
+      ...
+    # Subtest: safety-checklist: success, dirty, quota failure, retained input and retry
+    ok 2 - safety-checklist: success, dirty, quota failure, retained input and retry
+      ---
+      duration_ms: 3706.1921
+      type: 'test'
+      ...
+    # Subtest: risk-assessment: read exceptions are visible and contained
+    ok 3 - risk-assessment: read exceptions are visible and contained
+      ---
+      duration_ms: 1617.5673
+      type: 'test'
+      ...
+    # Subtest: safety-checklist: read exceptions are visible and contained
+    ok 4 - safety-checklist: read exceptions are visible and contained
+      ---
+      duration_ms: 1522.3827
+      type: 'test'
+      ...
+    1..4
+ok 143 - Phase 6 Risk and Checklist truthful persistence states
+  ---
+  duration_ms: 13093.931
+  type: 'test'
+  ...
+# Subtest: shared valid worker boundary "1"
+ok 144 - shared valid worker boundary "1"
+  ---
+  duration_ms: 4.5198
+  type: 'test'
+  ...
+# Subtest: shared valid worker boundary "50"
+ok 145 - shared valid worker boundary "50"
+  ---
+  duration_ms: 0.9592
+  type: 'test'
+  ...
+# Subtest: shared valid worker boundary 1
+ok 146 - shared valid worker boundary 1
+  ---
+  duration_ms: 1.3442
+  type: 'test'
+  ...
+# Subtest: shared valid worker boundary 50
+ok 147 - shared valid worker boundary 50
+  ---
+  duration_ms: 0.8249
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count "51" without writes
+ok 148 - direct creation rejects invalid worker count "51" without writes
+  ---
+  duration_ms: 1.4188
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count "0" without writes
+ok 149 - direct creation rejects invalid worker count "0" without writes
+  ---
+  duration_ms: 0.7553
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count "-1" without writes
+ok 150 - direct creation rejects invalid worker count "-1" without writes
+  ---
+  duration_ms: 0.7567
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count "" without writes
+ok 151 - direct creation rejects invalid worker count "" without writes
+  ---
+  duration_ms: 0.7732
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count "NaN" without writes
+ok 152 - direct creation rejects invalid worker count "NaN" without writes
+  ---
+  duration_ms: 0.8097
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count "Infinity" without writes
+ok 153 - direct creation rejects invalid worker count "Infinity" without writes
+  ---
+  duration_ms: 1.266
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count null without writes
+ok 154 - direct creation rejects invalid worker count null without writes
+  ---
+  duration_ms: 0.7355
+  type: 'test'
+  ...
+# Subtest: direct creation rejects invalid worker count undefined without writes
+ok 155 - direct creation rejects invalid worker count undefined without writes
+  ---
+  duration_ms: 0.6843
+  type: 'test'
+  ...
+# Subtest: shared required/schedule gate {"description":""}
+ok 156 - shared required/schedule gate {"description":""}
+  ---
+  duration_ms: 0.8781
+  type: 'test'
+  ...
+# Subtest: shared required/schedule gate {"supervisor":""}
+ok 157 - shared required/schedule gate {"supervisor":""}
+  ---
+  duration_ms: 0.7249
+  type: 'test'
+  ...
+# Subtest: shared required/schedule gate {"endTime":"07:59"}
+ok 158 - shared required/schedule gate {"endTime":"07:59"}
+  ---
+  duration_ms: 0.6988
+  type: 'test'
+  ...
+# Subtest: shared required/schedule gate {"startDate":"2099-02-30"}
+ok 159 - shared required/schedule gate {"startDate":"2099-02-30"}
+  ---
+  duration_ms: 0.7268
+  type: 'test'
+  ...
+# Subtest: invalid correction retains previous decisions, audit, history and raw draft bytes; valid correction resets evidence
+ok 160 - invalid correction retains previous decisions, audit, history and raw draft bytes; valid correction resets evidence
+  ---
+  duration_ms: 1.8158
+  type: 'test'
+  ...
+# Subtest: approval and activation reject invalid current data without mutating records
+ok 161 - approval and activation reject invalid current data without mutating records
+  ---
+  duration_ms: 1.636
+  type: 'test'
+  ...
+# Subtest: current record revalidated after asynchronous safety review
+ok 162 - current record revalidated after asynchronous safety review
+  ---
+  duration_ms: 1.0837
+  type: 'test'
+  ...
+# Subtest: second-write quota rollback still preserves all bytes for a valid boundary permit
+ok 163 - second-write quota rollback still preserves all bytes for a valid boundary permit
+  ---
+  duration_ms: 0.8884
+  type: 'test'
+  ...
+# Subtest: Owner bento shows real commercial data, accessible filters, empty states, themes and RTL without writing storage
+ok 164 - Owner bento shows real commercial data, accessible filters, empty states, themes and RTL without writing storage
+  ---
+  duration_ms: 2916.598
+  type: 'test'
+  ...
+# Subtest: Owner dashboard motion is interruptible, exact when settled, focus-safe and instant under reduced motion
+ok 165 - Owner dashboard motion is interruptible, exact when settled, focus-safe and instant under reduced motion
+  ---
+  duration_ms: 4401.8166
+  type: 'test'
+  ...
+# Subtest: Owner reporting uses UTC payment dates, exact minor units and separate currencies without mutating records
+ok 166 - Owner reporting uses UTC payment dates, exact minor units and separate currencies without mutating records
+  ---
+  duration_ms: 13.0259
+  type: 'test'
+  ...
+# Subtest: Empty reporting has zero counts, no invented comparison or radar values; queues use current status rather than reporting period
+ok 167 - Empty reporting has zero counts, no invented comparison or radar values; queues use current status rather than reporting period
+  ---
+  duration_ms: 1.0043
+  type: 'test'
+  ...
+# Subtest: Currency precision comes from Intl, comparison dates are explicit and an empty baseline is never a percentage
+ok 168 - Currency precision comes from Intl, comparison dates are explicit and an empty baseline is never a percentage
+  ---
+  duration_ms: 0.8282
+  type: 'test'
+  ...
+# Subtest: Owner UI handles unavailable/malformed backend DTOs, retry, field errors, unsaved edits and original sidebar controls
+ok 169 - Owner UI handles unavailable/malformed backend DTOs, retry, field errors, unsaved edits and original sidebar controls
+  ---
+  duration_ms: 3055.8702
+  type: 'test'
+  ...
+# Subtest: D3 migration guidance keeps the status constraint and populated evidence explicit
+ok 170 - D3 migration guidance keeps the status constraint and populated evidence explicit
+  ---
+  duration_ms: 0.9348
+  type: 'test'
+  ...
+# Subtest: Roles and How It Works have distinct destinations in navbar and footer
+ok 171 - Roles and How It Works have distinct destinations in navbar and footer
+  ---
+  duration_ms: 3508.6731
+  type: 'test'
+  ...
+# Subtest: acceptance runs all full suites twice, with bounded browser concurrency and no overlapping suite execution
+ok 172 - acceptance runs all full suites twice, with bounded browser concurrency and no overlapping suite execution
+  ---
+  duration_ms: 1.4724
+  type: 'test'
+  ...
+# Subtest: acceptance stops on the first failing suite without retrying, omitting its failure or starting another suite
+ok 173 - acceptance stops on the first failing suite without retrying, omitting its failure or starting another suite
+  ---
+  duration_ms: 0.1843
+  type: 'test'
+  ...
+# Subtest: a concurrent acceptance cannot steal a live runner lock; only its owner releases it
+ok 174 - a concurrent acceptance cannot steal a live runner lock; only its owner releases it
+  ---
+  duration_ms: 1.7084
+  type: 'test'
+  ...
+# Subtest: Risk guidance connects each cloned field to its label/help and keeps scores, drafts and continuation rules unchanged
+ok 175 - Risk guidance connects each cloned field to its label/help and keeps scores, drafts and continuation rules unchanged
+  ---
+  duration_ms: 3868.4753
+  type: 'test'
+  ...
+# Subtest: risk guide: responsive bilingual score exploration leaves permit data untouched
+ok 176 - risk guide: responsive bilingual score exploration leaves permit data untouched
+  ---
+  duration_ms: 5101.6922
+  type: 'test'
+  ...
+# Subtest: Risk wizard: a starting score of 1 stays acceptable, other unreduced scores do not
+    # Subtest: 1x1 to 1x1 is accepted and saved
+    ok 1 - 1x1 to 1x1 is accepted and saved
+      ---
+      duration_ms: 3322.906
+      type: 'test'
+      ...
+    # Subtest: a starting score of 2 that stays 2 is still refused and not saved
+    ok 2 - a starting score of 2 that stays 2 is still refused and not saved
+      ---
+      duration_ms: 2399.1318
+      type: 'test'
+      ...
+    # Subtest: 1x1 to a higher residual is still refused
+    ok 3 - 1x1 to a higher residual is still refused
+      ---
+      duration_ms: 2354.889
+      type: 'test'
+      ...
+    # Subtest: Arabic shows the Arabic minimum-score note (unreviewed wording)
+    ok 4 - Arabic shows the Arabic minimum-score note (unreviewed wording)
+      ---
+      duration_ms: 1987.1787
+      type: 'test'
+      ...
+    1..4
+ok 177 - Risk wizard: a starting score of 1 stays acceptable, other unreduced scores do not
+  ---
+  duration_ms: 10568.5757
+  type: 'test'
+  ...
+# Risk register v12.1 validation tests PASS (8 checks)
+# Subtest: tests\\risk-register-validation-v12_1.test.cjs
+ok 57 - tests\\risk-register-validation-v12_1.test.cjs
+  ---
+  duration_ms: 40.7661
+  type: 'test'
+  ...
+# Subtest: Risk choices explain the selected meaning and show an honest before/after comparison without changing ratings
+ok 179 - Risk choices explain the selected meaning and show an honest before/after comparison without changing ratings
+  ---
+  duration_ms: 1350.0249
+  type: 'test'
+  ...
+# Subtest: Created Safety accounts use shared stored permits without sample rows and keep personal activity/read state separate
+ok 180 - Created Safety accounts use shared stored permits without sample rows and keep personal activity/read state separate
+  ---
+  duration_ms: 10882.9328
+  type: 'test'
+  ...
+# safety cycle fixes PASSED
+# Subtest: tests\\safety-cycle-fixes.test.cjs
+ok 60 - tests\\safety-cycle-fixes.test.cjs
+  ---
+  duration_ms: 47.0012
+  type: 'test'
+  ...
+# Subtest: Safety dashboard explains hazard counts and compares before/after without overlapping arrows or changing records
+ok 182 - Safety dashboard explains hazard counts and compares before/after without overlapping arrows or changing records
+  ---
+  duration_ms: 3067.514
+  type: 'test'
+  ...
+# Subtest: Controlled resume lists stopped permits with the next step; command center headings follow the sidebar
+ok 183 - Controlled resume lists stopped permits with the next step; command center headings follow the sidebar
+  ---
+  duration_ms: 4774.2882
+  type: 'test'
+  ...
+# Safety suite repository tests PASS (11 assertions)
+# Subtest: tests\\safety-suite.test.cjs
+ok 63 - tests\\safety-suite.test.cjs
+  ---
+  duration_ms: 43.8233
+  type: 'test'
+  ...
+# v9 integration tests PASSED: SIMOPS, gates, approvals, stop-work and deduplication
+# Subtest: tests\\safety-workflow-v9.test.cjs
+ok 64 - tests\\safety-workflow-v9.test.cjs
+  ---
+  duration_ms: 54.5627
+  type: 'test'
+  ...
+# Subtest: Task scope can be corrected until a permit is in review; rejected hazards can be reused; resume decisions need a safety officer
+ok 186 - Task scope can be corrected until a permit is in review; rejected hazards can be reused; resume decisions need a safety officer
+  ---
+  duration_ms: 6876.2505
+  type: 'test'
+  ...
+# Subtest: Sign-in explains an insecure (plain HTTP) connection instead of failing, and works on localhost
+ok 187 - Sign-in explains an insecure (plain HTTP) connection instead of failing, and works on localhost
+  ---
+  duration_ms: 3127.3694
+  type: 'test'
+  ...
+# Subtest: Signed-out visitors are sent to sign-in once accounts exist; the account-free demo is unchanged
+ok 188 - Signed-out visitors are sent to sign-in once accounts exist; the account-free demo is unchanged
+  ---
+  duration_ms: 12863.144
+  type: 'test'
+  ...
+# Subtest: Correcting a returned task permit opens an editable Basic Info form that continues to resubmission
+ok 189 - Correcting a returned task permit opens an editable Basic Info form that continues to resubmission
+  ---
+  duration_ms: 5509.7199
+  type: 'test'
+  ...
+# v12.3 manual SIMOPS integration tests PASSED
+# Subtest: tests\\simops-manual-v12.3.test.cjs
+ok 68 - tests\\simops-manual-v12.3.test.cjs
+  ---
+  duration_ms: 52.9529
+  type: 'test'
+  ...
+# Subtest: A1: the skip link is the first Tab stop, readable, localized and lands on the main landmark
+ok 191 - A1: the skip link is the first Tab stop, readable, localized and lands on the main landmark
+  ---
+  duration_ms: 19487.4348
+  type: 'test'
+  ...
+# Subtest: Supervisor assignments are grouped by what needs attention, searchable, and long teams collapse
+ok 192 - Supervisor assignments are grouped by what needs attention, searchable, and long teams collapse
+  ---
+  duration_ms: 4064.4452
+  type: 'test'
+  ...
+# Subtest: Supervisor cycle: assignment scope, honest figures, no markup injection and accurate history
+ok 193 - Supervisor cycle: assignment scope, honest figures, no markup injection and accurate history
+  ---
+  duration_ms: 5717.4251
+  type: 'test'
+  ...
+# Subtest: Planned hazards: supervisor proposes, safety officer recommends, supervisor releases, worker receives them locked
+ok 194 - Planned hazards: supervisor proposes, safety officer recommends, supervisor releases, worker receives them locked
+  ---
+  duration_ms: 37227.5366
+  type: 'test'
+  ...
+# v10 contract tests PASSED
+# Subtest: tests\\v10-contract.test.cjs
+ok 73 - tests\\v10-contract.test.cjs
+  ---
+  duration_ms: 42.6501
+  type: 'test'
+  ...
+# Lifecycle v12.5: 7 assertions passed
+# Subtest: tests\\v12_5-lifecycle.test.cjs
+ok 74 - tests\\v12_5-lifecycle.test.cjs
+  ---
+  duration_ms: 50.7612
+  type: 'test'
+  ...
+# v12.7 LOTO and Passport tests PASSED (8 assertions)
+# Subtest: tests\\v12_7-loto-passport.test.cjs
+ok 75 - tests\\v12_7-loto-passport.test.cjs
+  ---
+  duration_ms: 46.8604
+  type: 'test'
+  ...
+# v12.8 incident workflow: 7 assertions passed
+# Subtest: tests\\v12_8-incidents.test.cjs
+ok 76 - tests\\v12_8-incidents.test.cjs
+  ---
+  duration_ms: 44.232
+  type: 'test'
+  ...
+# Compliance hardening: 8 assertions passed
+# Subtest: tests\\v12_8_1-compliance-hardening.test.cjs
+ok 77 - tests\\v12_8_1-compliance-hardening.test.cjs
+  ---
+  duration_ms: 42.8875
+  type: 'test'
+  ...
+# Subtest: expiration safety: past time blocked
+ok 200 - expiration safety: past time blocked
+  ---
+  duration_ms: 13.968
+  type: 'test'
+  ...
+# Subtest: expiration safety: future time accepted
+ok 201 - expiration safety: future time accepted
+  ---
+  duration_ms: 0.2118
+  type: 'test'
+  ...
+# Subtest: expiration safety: exact expiry blocked
+ok 202 - expiration safety: exact expiry blocked
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+# Subtest: expiration safety: missing or date-only fail closed
+ok 203 - expiration safety: missing or date-only fail closed
+  ---
+  duration_ms: 0.086
+  type: 'test'
+  ...
+# Subtest: expiration safety: malformed value blocked
+ok 204 - expiration safety: malformed value blocked
+  ---
+  duration_ms: 0.0852
+  type: 'test'
+  ...
+# Subtest: activation guard exists before persistence
+ok 205 - activation guard exists before persistence
+  ---
+  duration_ms: 0.1059
+  type: 'test'
+  ...
+# Subtest: activation denies undocumented approval
+ok 206 - activation denies undocumented approval
+  ---
+  duration_ms: 1.7048
+  type: 'test'
+  ...
+# Subtest: activation denies absent checklist
+ok 207 - activation denies absent checklist
+  ---
+  duration_ms: 1.0627
+  type: 'test'
+  ...
+# Subtest: activation denies unconfirmed mandatory control
+ok 208 - activation denies unconfirmed mandatory control
+  ---
+  duration_ms: 0.2416
+  type: 'test'
+  ...
+# Subtest: activation denies absent canonical record before persist
+ok 209 - activation denies absent canonical record before persist
+  ---
+  duration_ms: 0.6055
+  type: 'test'
+  ...
+# Subtest: activation review blocks on safety blockers
+ok 210 - activation review blocks on safety blockers
+  ---
+  duration_ms: 0.8838
+  type: 'test'
+  ...
+# Subtest: activation fails closed without safety service
+ok 211 - activation fails closed without safety service
+  ---
+  duration_ms: 0.2656
+  type: 'test'
+  ...
+# Subtest: activation uses full date and time and loads safety review
+ok 212 - activation uses full date and time and loads safety review
+  ---
+  duration_ms: 0.1627
+  type: 'test'
+  ...
+# Subtest: approval evidence: all 3 genuine decision shapes accepted in a demo
+ok 213 - approval evidence: all 3 genuine decision shapes accepted in a demo
+  ---
+  duration_ms: 3.6092
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects status string only
+ok 214 - approval evidence rejects status string only
+  ---
+  duration_ms: 1.265
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects approval for another permit
+ok 215 - approval evidence rejects approval for another permit
+  ---
+  duration_ms: 1.0816
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects missing reviewer
+ok 216 - approval evidence rejects missing reviewer
+  ---
+  duration_ms: 1.0702
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects missing timestamp
+ok 217 - approval evidence rejects missing timestamp
+  ---
+  duration_ms: 1.0634
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects invalid calendar timestamp
+ok 218 - approval evidence rejects invalid calendar timestamp
+  ---
+  duration_ms: 1.6176
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects missing rationale
+ok 219 - approval evidence rejects missing rationale
+  ---
+  duration_ms: 1.1035
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects wrong role
+ok 220 - approval evidence rejects wrong role
+  ---
+  duration_ms: 1.054
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects wrong next state
+ok 221 - approval evidence rejects wrong next state
+  ---
+  duration_ms: 1.0874
+  type: 'test'
+  ...
+# Subtest: approval evidence rejects contradictory previous stage
+ok 222 - approval evidence rejects contradictory previous stage
+  ---
+  duration_ms: 1.1518
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects missing checklist
+ok 223 - checklist evidence rejects missing checklist
+  ---
+  duration_ms: 1.094
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects empty checklist
+ok 224 - checklist evidence rejects empty checklist
+  ---
+  duration_ms: 1.344
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects unconfirmed checklist
+ok 225 - checklist evidence rejects unconfirmed checklist
+  ---
+  duration_ms: 0.9085
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects checklist on different permit
+ok 226 - checklist evidence rejects checklist on different permit
+  ---
+  duration_ms: 0.877
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects unanswered optional checklist
+ok 227 - checklist evidence rejects unanswered optional checklist
+  ---
+  duration_ms: 1.0069
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects failed mandatory control
+ok 228 - checklist evidence rejects failed mandatory control
+  ---
+  duration_ms: 0.9718
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects unknown mandatory flag
+ok 229 - checklist evidence rejects unknown mandatory flag
+  ---
+  duration_ms: 0.9264
+  type: 'test'
+  ...
+# Subtest: checklist evidence rejects optional no without note
+ok 230 - checklist evidence rejects optional no without note
+  ---
+  duration_ms: 1.378
+  type: 'test'
+  ...
+# Subtest: risk assessment rejects no hazards
+ok 231 - risk assessment rejects no hazards
+  ---
+  duration_ms: 0.9637
+  type: 'test'
+  ...
+# Subtest: risk assessment rejects missing initial score
+ok 232 - risk assessment rejects missing initial score
+  ---
+  duration_ms: 0.9623
+  type: 'test'
+  ...
+# Subtest: risk assessment rejects contradictory residual score
+ok 233 - risk assessment rejects contradictory residual score
+  ---
+  duration_ms: 0.9213
+  type: 'test'
+  ...
+# Subtest: risk assessment rejects noninteger residual score
+ok 234 - risk assessment rejects noninteger residual score
+  ---
+  duration_ms: 0.9051
+  type: 'test'
+  ...
+# Subtest: risk assessment rejects missing controls
+ok 235 - risk assessment rejects missing controls
+  ---
+  duration_ms: 0.9344
+  type: 'test'
+  ...
+# Subtest: risk assessment rejects no reduction in residual risk
+ok 236 - risk assessment rejects no reduction in residual risk
+  ---
+  duration_ms: 1.3918
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-10-13T12:00:00"
+ok 237 - expiration boundary/format "2026-10-13T12:00:00"
+  ---
+  duration_ms: 13.6004
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-10-13T12:00:01"
+ok 238 - expiration boundary/format "2026-10-13T12:00:01"
+  ---
+  duration_ms: 1.2198
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-10-13T11:59:59"
+ok 239 - expiration boundary/format "2026-10-13T11:59:59"
+  ---
+  duration_ms: 1.1015
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format ""
+ok 240 - expiration boundary/format ""
+  ---
+  duration_ms: 0.986
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-10-14"
+ok 241 - expiration boundary/format "2026-10-14"
+  ---
+  duration_ms: 1.0729
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-02-30T10:00"
+ok 242 - expiration boundary/format "2026-02-30T10:00"
+  ---
+  duration_ms: 0.9647
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2027-02-29T10:00"
+ok 243 - expiration boundary/format "2027-02-29T10:00"
+  ---
+  duration_ms: 1.002
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2028-02-29T10:00"
+ok 244 - expiration boundary/format "2028-02-29T10:00"
+  ---
+  duration_ms: 0.9817
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-10-14T24:00"
+ok 245 - expiration boundary/format "2026-10-14T24:00"
+  ---
+  duration_ms: 1.0898
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "2026-10-14T12:65"
+ok 246 - expiration boundary/format "2026-10-14T12:65"
+  ---
+  duration_ms: 0.9863
+  type: 'test'
+  ...
+# Subtest: expiration boundary/format "garbage"
+ok 247 - expiration boundary/format "garbage"
+  ---
+  duration_ms: 0.9949
+  type: 'test'
+  ...
+# Subtest: separate date+time normalized; incomplete basicInfo cannot be overridden by alternate end
+ok 248 - separate date+time normalized; incomplete basicInfo cannot be overridden by alternate end
+  ---
+  duration_ms: 0.2322
+  type: 'test'
+  ...
+# Subtest: activation good data passes preflight
+ok 249 - activation good data passes preflight
+  ---
+  duration_ms: 2.8888
+  type: 'test'
+  ...
+# Subtest: activation denies missing approval, other permit and stale risk
+ok 250 - activation denies missing approval, other permit and stale risk
+  ---
+  duration_ms: 1.1219
+  type: 'test'
+  ...
+# Subtest: repository refuses undocumented approval and leaves canonical state unchanged
+ok 251 - repository refuses undocumented approval and leaves canonical state unchanged
+  ---
+  duration_ms: 2.9383
+  type: 'test'
+  ...
+# Subtest: direct applyDecision export cannot bypass repository guard
+ok 252 - direct applyDecision export cannot bypass repository guard
+  ---
+  duration_ms: 1.1225
+  type: 'test'
+  ...
+# Subtest: repository refuses approval when integrated safety is unavailable
+ok 253 - repository refuses approval when integrated safety is unavailable
+  ---
+  duration_ms: 0.9987
+  type: 'test'
+  ...
+# Subtest: full canonical review chain succeeds with traceable records
+ok 254 - full canonical review chain succeeds with traceable records
+  ---
+  duration_ms: 2.4059
+  type: 'test'
+  ...
+# Subtest: supervisor approval required before Safety role approval
+ok 255 - supervisor approval required before Safety role approval
+  ---
+  duration_ms: 1.1713
+  type: 'test'
+  ...
+# Subtest: approval stops on unresolved stop-work
+ok 256 - approval stops on unresolved stop-work
+  ---
+  duration_ms: 1.9734
+  type: 'test'
+  ...
+# Subtest: malformed safety storage blocks integrated approval
+ok 257 - malformed safety storage blocks integrated approval
+  ---
+  duration_ms: 1.8784
+  type: 'test'
+  ...
+# Subtest: safety review blocks unknown permits and invalid risk register fields
+ok 258 - safety review blocks unknown permits and invalid risk register fields
+  ---
+  duration_ms: 1.69
+  type: 'test'
+  ...
+# Subtest: a pending resume request prevents integrated clearance
+ok 259 - a pending resume request prevents integrated clearance
+  ---
+  duration_ms: 1.4069
+  type: 'test'
+  ...
+# Subtest: QR differentiates expired Active and stored status
+ok 260 - QR differentiates expired Active and stored status
+  ---
+  duration_ms: 2.0462
+  type: 'test'
+  ...
+# Subtest: QR canonical Closed overrides a stale local lifecycle Active cache
+ok 261 - QR canonical Closed overrides a stale local lifecycle Active cache
+  ---
+  duration_ms: 0.9363
+  type: 'test'
+  ...
+# Subtest: QR active without full time is never effective authorization
+ok 262 - QR active without full time is never effective authorization
+  ---
+  duration_ms: 0.9247
+  type: 'test'
+  ...
+# Subtest: QR active future date is explicitly unverified
+ok 263 - QR active future date is explicitly unverified
+  ---
+  duration_ms: 0.8419
+  type: 'test'
+  ...
+# Subtest: QR refuses unknown and invalid input
+ok 264 - QR refuses unknown and invalid input
+  ---
+  duration_ms: 1.4497
+  type: 'test'
+  ...
+# Subtest: canonical lifecycle status wins against stale legacy Active override
+ok 265 - canonical lifecycle status wins against stale legacy Active override
+  ---
+  duration_ms: 1.6731
+  type: 'test'
+  ...
+# Subtest: activation persists Active only with canonical evidence, checklist, risk, and clearance
+ok 266 - activation persists Active only with canonical evidence, checklist, risk, and clearance
+  ---
+  duration_ms: 2.5664
+  type: 'test'
+  ...
+# Subtest: activation failure never writes state or lifecycle overrides
+ok 267 - activation failure never writes state or lifecycle overrides
+  ---
+  duration_ms: 1.3643
+  type: 'test'
+  ...
+# Subtest: click-time expiry checks canonical data instead of cached future date
+ok 268 - click-time expiry checks canonical data instead of cached future date
+  ---
+  duration_ms: 1.3043
+  type: 'test'
+  ...
+# Subtest: stale close action cannot close an already Stopped canonical record
+ok 269 - stale close action cannot close an already Stopped canonical record
+  ---
+  duration_ms: 1.5304
+  type: 'test'
+  ...
+# Subtest: admin users desktop row renders escaped name, email and site
+ok 270 - admin users desktop row renders escaped name, email and site
+  ---
+  duration_ms: 1.584
+  type: 'test'
+  ...
+# Subtest: admin users mobile card renders escaped stored fields
+ok 271 - admin users mobile card renders escaped stored fields
+  ---
+  duration_ms: 1.4081
+  type: 'test'
+  ...
+# Subtest: admin permit type card escapes name and description from editable settings
+ok 272 - admin permit type card escapes name and description from editable settings
+  ---
+  duration_ms: 0.8615
+  type: 'test'
+  ...
+# Subtest: Admin Pending Permit dynamic HTML encodes malicious permit input
+ok 273 - Admin Pending Permit dynamic HTML encodes malicious permit input
+  ---
+  duration_ms: 0.9303
+  type: 'test'
+  ...
+# Subtest: admin notification renderer escapes untrusted localStorage strings
+ok 274 - admin notification renderer escapes untrusted localStorage strings
+  ---
+  duration_ms: 1.2826
+  type: 'test'
+  ...
+# Subtest: controlled resume: HSE approval of the pending request succeeds and re-enters review
+ok 275 - controlled resume: HSE approval of the pending request succeeds and re-enters review
+  ---
+  duration_ms: 7.957
+  type: 'test'
+  ...
+# Subtest: controlled resume: other blockers still refuse approval
+ok 276 - controlled resume: other blockers still refuse approval
+  ---
+  duration_ms: 2.3379
+  type: 'test'
+  ...
+# Subtest: controlled resume: a closed stop-work alone never resumes the permit
+ok 277 - controlled resume: a closed stop-work alone never resumes the permit
+  ---
+  duration_ms: 1.6661
+  type: 'test'
+  ...
+# Subtest: stop-work records cannot be deleted; resume still requires closure
+ok 278 - stop-work records cannot be deleted; resume still requires closure
+  ---
+  duration_ms: 1.5331
+  type: 'test'
+  ...
+# Subtest: stop-work transactional rollback still removes a record whose permit write failed
+ok 279 - stop-work transactional rollback still removes a record whose permit write failed
+  ---
+  duration_ms: 1.4084
+  type: 'test'
+  ...
+# Subtest: incident cannot be closed by deleting an unverified mandatory corrective action
+ok 280 - incident cannot be closed by deleting an unverified mandatory corrective action
+  ---
+  duration_ms: 2.0538
+  type: 'test'
+  ...
+# Subtest: unlinked compliance findings remain deletable (no unrelated behavior change)
+ok 281 - unlinked compliance findings remain deletable (no unrelated behavior change)
+  ---
+  duration_ms: 1.0751
+  type: 'test'
+  ...
+# Subtest: stop-work linked with trailing space still blocks approval
+ok 282 - stop-work linked with trailing space still blocks approval
+  ---
+  duration_ms: 1.5275
+  type: 'test'
+  ...
+# Subtest: stop-work linked with lower case still blocks approval
+ok 283 - stop-work linked with lower case still blocks approval
+  ---
+  duration_ms: 1.3234
+  type: 'test'
+  ...
+# Subtest: stop-work linked with leading space still blocks approval
+ok 284 - stop-work linked with leading space still blocks approval
+  ---
+  duration_ms: 1.6074
+  type: 'test'
+  ...
+# Subtest: blank permit links never match a permit
+ok 285 - blank permit links never match a permit
+  ---
+  duration_ms: 2.1268
+  type: 'test'
+  ...
+# Subtest: auto SIMOPS detects overlapping submitted permits in the same site/area
+ok 286 - auto SIMOPS detects overlapping submitted permits in the same site/area
+  ---
+  duration_ms: 1.4952
+  type: 'test'
+  ...
+# Subtest: auto SIMOPS ignores a different area and non-overlapping schedules
+ok 287 - auto SIMOPS ignores a different area and non-overlapping schedules
+  ---
+  duration_ms: 1.3992
+  type: 'test'
+  ...
+# Subtest: auto SIMOPS conflict cleared only by a resolved HSE review
+ok 288 - auto SIMOPS conflict cleared only by a resolved HSE review
+  ---
+  duration_ms: 1.3209
+  type: 'test'
+  ...
+# Subtest: future-dated approval decisions are not evidence
+ok 289 - future-dated approval decisions are not evidence
+  ---
+  duration_ms: 1.0387
+  type: 'test'
+  ...
+# Subtest: approval trail must follow Supervisor, Safety, Admin order
+ok 290 - approval trail must follow Supervisor, Safety, Admin order
+  ---
+  duration_ms: 1.5267
+  type: 'test'
+  ...
+# Subtest: approvals that predate the latest resubmission are rejected
+ok 291 - approvals that predate the latest resubmission are rejected
+  ---
+  duration_ms: 0.9692
+  type: 'test'
+  ...
+# Subtest: repository refuses an Admin approval whose prior decisions are out of order
+ok 292 - repository refuses an Admin approval whose prior decisions are out of order
+  ---
+  duration_ms: 1.2822
+  type: 'test'
+  ...
+# Subtest: activation evidence check refuses an out-of-order approval trail
+ok 293 - activation evidence check refuses an out-of-order approval trail
+  ---
+  duration_ms: 1.6303
+  type: 'test'
+  ...
+# Subtest: resubmission clears prior-cycle decisions from the active record
+ok 294 - resubmission clears prior-cycle decisions from the active record
+  ---
+  duration_ms: 1.3824
+  type: 'test'
+  ...
+# Subtest: resubmission re-checks the live permit status before saving
+ok 295 - resubmission re-checks the live permit status before saving
+  ---
+  duration_ms: 0.4732
+  type: 'test'
+  ...
+# Subtest: Risk Command Center bands match the shared risk engine for every score
+ok 296 - Risk Command Center bands match the shared risk engine for every score
+  ---
+  duration_ms: 1.7374
+  type: 'test'
+  ...
+# Subtest: Safety Review shows a missing residual score as Not Assessed, not Low
+ok 297 - Safety Review shows a missing residual score as Not Assessed, not Low
+  ---
+  duration_ms: 0.5685
+  type: 'test'
+  ...
+# Subtest: every safety blocker and guard message has an Arabic translation
+ok 298 - every safety blocker and guard message has an Arabic translation
+  ---
+  duration_ms: 8.4212
+  type: 'test'
+  ...
+# Subtest: review pages require a rationale for every decision
+ok 299 - review pages require a rationale for every decision
+  ---
+  duration_ms: 0.3777
+  type: 'test'
+  ...
+# Subtest: approval evidence accepts genuine timestamps for every millisecond value
+ok 300 - approval evidence accepts genuine timestamps for every millisecond value
+  ---
+  duration_ms: 4.7316
+  type: 'test'
+  ...
+# Subtest: approval evidence still rejects impossible or non-UTC timestamps
+ok 301 - approval evidence still rejects impossible or non-UTC timestamps
+  ---
+  duration_ms: 1.0149
+  type: 'test'
+  ...
+# Subtest: Admin Review escapes hazard, controls and checklist item text
+ok 302 - Admin Review escapes hazard, controls and checklist item text
+  ---
+  duration_ms: 1.2476
+  type: 'test'
+  ...
+# Subtest: history class helpers cannot break out of the class attribute
+ok 303 - history class helpers cannot break out of the class attribute
+  ---
+  duration_ms: 1.4726
+  type: 'test'
+  ...
+# Subtest: Supervisor History mobile cards escape re-read cell text and dataset values
+ok 304 - Supervisor History mobile cards escape re-read cell text and dataset values
+  ---
+  duration_ms: 0.2191
+  type: 'test'
+  ...
+# Subtest: every sidebar route resolves to an existing page
+ok 305 - every sidebar route resolves to an existing page
+  ---
+  duration_ms: 4.4546
+  type: 'test'
+  ...
+# Subtest: sidebar item ids are unique per role and every group has a label
+ok 306 - sidebar item ids are unique per role and every group has a label
+  ---
+  duration_ms: 0.2366
+  type: 'test'
+  ...
+# Subtest: Command Center deep links name real sections, each exactly once
+ok 307 - Command Center deep links name real sections, each exactly once
+  ---
+  duration_ms: 0.8795
+  type: 'test'
+  ...
+# Subtest: D6: safety controls are only in the Safety Officer sidebar
+ok 308 - D6: safety controls are only in the Safety Officer sidebar
+  ---
+  duration_ms: 0.5401
+  type: 'test'
+  ...
+# Subtest: every role page is reachable from its sidebar or from a permit row
+ok 309 - every role page is reachable from its sidebar or from a permit row
+  ---
+  duration_ms: 0.6655
+  type: 'test'
+  ...
+# Subtest: moved pages keep working: redirects preserve query and hash
+ok 310 - moved pages keep working: redirects preserve query and hash
+  ---
+  duration_ms: 0.5261
+  type: 'test'
+  ...
+# Subtest: no external font or CDN request from the application
+ok 311 - no external font or CDN request from the application
+  ---
+  duration_ms: 24.4736
+  type: 'test'
+  ...
+# Subtest: D5: app stylesheets use radius tokens instead of literal pixel radii
+ok 312 - D5: app stylesheets use radius tokens instead of literal pixel radii
+  ---
+  duration_ms: 6.2105
+  type: 'test'
+  ...
+# Subtest: D2/D3: tokens hold the approved palette; dark theme accent is orange, not gold
+ok 313 - D2/D3: tokens hold the approved palette; dark theme accent is orange, not gold
+  ---
+  duration_ms: 0.5266
+  type: 'test'
+  ...
+# Subtest: Arabic parity for all English runtime strings
+ok 314 - Arabic parity for all English runtime strings
+  ---
+  duration_ms: 8.8087
+  type: 'test'
+  ...
+# Subtest: Worker My Permits groups Stopped permits separately (not as Pending)
+ok 315 - Worker My Permits groups Stopped permits separately (not as Pending)
+  ---
+  duration_ms: 1.1542
+  type: 'test'
+  ...
+# Subtest: active item: query-specific links win over the plain page link
+ok 316 - active item: query-specific links win over the plain page link
+  ---
+  duration_ms: 0.5906
+  type: 'test'
+  ...
+# Subtest: a status alone is never shown as approved: every claimed approval reads "missing"
+ok 317 - a status alone is never shown as approved: every claimed approval reads "missing"
+  ---
+  duration_ms: 7.2839
+  type: 'test'
+  ...
+# Subtest: documented, coherent, in-date permit with no blockers: all four layers clear
+ok 318 - documented, coherent, in-date permit with no blockers: all four layers clear
+  ---
+  duration_ms: 2.6766
+  type: 'test'
+  ...
+# Subtest: validity is checked against now and fails closed on missing or impossible dates
+ok 319 - validity is checked against now and fails closed on missing or impossible dates
+  ---
+  duration_ms: 1.4397
+  type: 'test'
+  ...
+# Subtest: approvals follow the stage: documented, awaiting, not reached
+ok 320 - approvals follow the stage: documented, awaiting, not reached
+  ---
+  duration_ms: 1.8334
+  type: 'test'
+  ...
+# Subtest: decisions from before a resubmission are stale, not documented
+ok 321 - decisions from before a resubmission are stale, not documented
+  ---
+  duration_ms: 1.7236
+  type: 'test'
+  ...
+# Subtest: out-of-order approvals are flagged as an incoherent trail
+ok 322 - out-of-order approvals are flagged as an incoherent trail
+  ---
+  duration_ms: 1.53
+  type: 'test'
+  ...
+# Subtest: returned and rejected decisions of the current cycle are reported as such
+ok 323 - returned and rejected decisions of the current cycle are reported as such
+  ---
+  duration_ms: 1.4178
+  type: 'test'
+  ...
+# Subtest: blockers map to the Command Center section that resolves them
+ok 324 - blockers map to the Command Center section that resolves them
+  ---
+  duration_ms: 2.3559
+  type: 'test'
+  ...
+# Subtest: an unavailable safety review fails closed
+ok 325 - an unavailable safety review fails closed
+  ---
+  duration_ms: 1.456
+  type: 'test'
+  ...
+# Subtest: a stopped permit keeps its previous status and its approval claims
+ok 326 - a stopped permit keeps its previous status and its approval claims
+  ---
+  duration_ms: 2.3428
+  type: 'test'
+  ...
+# Subtest: unknown permit: nothing is inferred
+ok 327 - unknown permit: nothing is inferred
+  ---
+  duration_ms: 1.1354
+  type: 'test'
+  ...
+# Subtest: dashboards show nothing when nothing is stored (no sample figures)
+ok 328 - dashboards show nothing when nothing is stored (no sample figures)
+  ---
+  duration_ms: 1.4874
+  type: 'test'
+  ...
+# Subtest: dashboards split work into my action, blocked and waiting from real records
+ok 329 - dashboards split work into my action, blocked and waiting from real records
+  ---
+  duration_ms: 13.9942
+  type: 'test'
+  ...
+# Subtest: safety dashboard: a stopped permit needs Safety action; resume is ready only once the case is closed
+ok 330 - safety dashboard: a stopped permit needs Safety action; resume is ready only once the case is closed
+  ---
+  duration_ms: 3.5237
+  type: 'test'
+  ...
+# Subtest: recent changes come from permits, decision history keys and stop-work records, newest first, deduplicated
+ok 331 - recent changes come from permits, decision history keys and stop-work records, newest first, deduplicated
+  ---
+  duration_ms: 1.8298
+  type: 'test'
+  ...
+# Subtest: dashboard pages carry no hard-coded figures and no sample analytics
+ok 332 - dashboard pages carry no hard-coded figures and no sample analytics
+  ---
+  duration_ms: 0.5406
+  type: 'test'
+  ...
+# Subtest: the status component is on the four permit pages, after the safety review scripts
+ok 333 - the status component is on the four permit pages, after the safety review scripts
+  ---
+  duration_ms: 0.4602
+  type: 'test'
+  ...
+# Subtest: every English phrase the new modules render has an Arabic runtime entry
+ok 334 - every English phrase the new modules render has an Arabic runtime entry
+  ---
+  duration_ms: 8.4857
+  type: 'test'
+  ...
+# Subtest: every letter of the SAFEPERMIT wordmark is a geometric glyph
+ok 335 - every letter of the SAFEPERMIT wordmark is a geometric glyph
+  ---
+  duration_ms: 3.9531
+  type: 'test'
+  ...
+# Subtest: shutter: three blades, a quarter turn per activation, pivot clamped inside the square
+ok 336 - shutter: three blades, a quarter turn per activation, pivot clamped inside the square
+  ---
+  duration_ms: 2.2047
+  type: 'test'
+  ...
+# Subtest: link scramble settles on the real label and never touches spaces or punctuation
+ok 337 - link scramble settles on the real label and never touches spaces or punctuation
+  ---
+  duration_ms: 1.4779
+  type: 'test'
+  ...
+# Subtest: public footer content: SafePermit brand, CTA to login, no demo branding, form or placeholder links
+ok 338 - public footer content: SafePermit brand, CTA to login, no demo branding, form or placeholder links
+  ---
+  duration_ms: 0.6715
+  type: 'test'
+  ...
+# Subtest: footer and navbar placement rules in shared.js
+ok 339 - footer and navbar placement rules in shared.js
+  ---
+  duration_ms: 0.6918
+  type: 'test'
+  ...
+# Subtest: landing page: inline .sc-footer replaced by the shared host, exactly once
+ok 340 - landing page: inline .sc-footer replaced by the shared host, exactly once
+  ---
+  duration_ms: 1.6887
+  type: 'test'
+  ...
+# Subtest: new styles and scripts use tokens only (no hard-coded colors)
+ok 341 - new styles and scripts use tokens only (no hard-coded colors)
+  ---
+  duration_ms: 1.0363
+  type: 'test'
+  ...
+# Subtest: new footer strings exist in English and Arabic
+ok 342 - new footer strings exist in English and Arabic
+  ---
+  duration_ms: 11.2279
+  type: 'test'
+  ...
+# Subtest: no React, Tailwind, Framer Motion or new dependency was introduced
+ok 343 - no React, Tailwind, Framer Motion or new dependency was introduced
+  ---
+  duration_ms: 0.9819
+  type: 'test'
+  ...
+# Subtest: v13.2.2 footer follows the original Shutter Glyph layout (orange, mono caps, inline shutter)
+ok 344 - v13.2.2 footer follows the original Shutter Glyph layout (orange, mono caps, inline shutter)
+  ---
+  duration_ms: 0.8059
+  type: 'test'
+  ...
+# Subtest: shared components survive Live Server script injection
+ok 345 - shared components survive Live Server script injection
+  ---
+  duration_ms: 1.5843
+  type: 'test'
+  ...
+# Subtest: shared components contain no Live Server injection points
+ok 346 - shared components contain no Live Server injection points
+  ---
+  duration_ms: 1.2838
+  type: 'test'
+  ...
+# Subtest: footer arrow slots are not picked up by the shared icon system (icons.js)
+ok 347 - footer arrow slots are not picked up by the shared icon system (icons.js)
+  ---
+  duration_ms: 1.0271
+  type: 'test'
+  ...
+# Subtest: Home has the approved six sections in order, with the footer host
+ok 348 - Home has the approved six sections in order, with the footer host
+  ---
+  duration_ms: 1.3097
+  type: 'test'
+  ...
+# Subtest: every anchor used by the navbar and old links still exists exactly once
+ok 349 - every anchor used by the navbar and old links still exists exactly once
+  ---
+  duration_ms: 0.9163
+  type: 'test'
+  ...
+# Subtest: real destinations are preserved: dashboards, resources, sign in, verification, about
+ok 350 - real destinations are preserved: dashboards, resources, sign in, verification, about
+  ---
+  duration_ms: 4.5101
+  type: 'test'
+  ...
+# Subtest: the scroll-locked journey is gone; the journey is interactive and accessible
+ok 351 - the scroll-locked journey is gone; the journey is interactive and accessible
+  ---
+  duration_ms: 0.7774
+  type: 'test'
+  ...
+# Subtest: safety experience focuses on PPE, hazards and isolation with resource links
+ok 352 - safety experience focuses on PPE, hazards and isolation with resource links
+  ---
+  duration_ms: 7.6449
+  type: 'test'
+  ...
+# Subtest: AI section is clearly a simulation and never touches data
+ok 353 - AI section is clearly a simulation and never touches data
+  ---
+  duration_ms: 1.9006
+  type: 'test'
+  ...
+# Subtest: English and Arabic copy have the same structure
+ok 354 - English and Arabic copy have the same structure
+  ---
+  duration_ms: 1.3702
+  type: 'test'
+  ...
+# Subtest: inspector encodes the real approval rule and keeps QR honest
+ok 355 - inspector encodes the real approval rule and keeps QR honest
+  ---
+  duration_ms: 1.1925
+  type: 'test'
+  ...
+# Subtest: new styles are scoped, responsive and respect reduced motion; scroll space reduced
+ok 356 - new styles are scoped, responsive and respect reduced motion; scroll space reduced
+  ---
+  duration_ms: 1.0427
+  type: 'test'
+  ...
+# Subtest: new landing assets are loaded once, versioned 13.4.0, and the old scroll story is gone
+ok 357 - new landing assets are loaded once, versioned 13.4.0, and the old scroll story is gone
+  ---
+  duration_ms: 1.0373
+  type: 'test'
+  ...
+# Subtest: no new WebGL context: the permit artifact is CSS 3D, the helmet keeps its single canvas
+ok 358 - no new WebGL context: the permit artifact is CSS 3D, the helmet keeps its single canvas
+  ---
+  duration_ms: 2.3041
+  type: 'test'
+  ...
+# Subtest: THE FOUR DECISIONS: four checkpoints, a permit artifact, controls and an honest finale
+ok 359 - THE FOUR DECISIONS: four checkpoints, a permit artifact, controls and an honest finale
+  ---
+  duration_ms: 1.8078
+  type: 'test'
+  ...
+# Subtest: THE FOUR DECISIONS: interruptible, keyboard/touch/mouse driven, never locks scrolling
+ok 360 - THE FOUR DECISIONS: interruptible, keyboard/touch/mouse driven, never locks scrolling
+  ---
+  duration_ms: 0.3635
+  type: 'test'
+  ...
+# Subtest: THE GUARDIAN: PPE, hazards and isolation; LOTO is a separate work procedure
+ok 361 - THE GUARDIAN: PPE, hazards and isolation; LOTO is a separate work procedure
+  ---
+  duration_ms: 0.9096
+  type: 'test'
+  ...
+# Subtest: THE GUARDIAN copy is complete in English, Arabic and the shared locales
+ok 362 - THE GUARDIAN copy is complete in English, Arabic and the shared locales
+  ---
+  duration_ms: 8.0782
+  type: 'test'
+  ...
+# Subtest: THE GUARDIAN studio: callouts on real anchors, rotation limits, pausing and fallbacks
+ok 363 - THE GUARDIAN studio: callouts on real anchors, rotation limits, pausing and fallbacks
+  ---
+  duration_ms: 1.0748
+  type: 'test'
+  ...
+# Subtest: THE GUARDIAN layout: themed studio, one viewport on desktop, adaptive on mobile
+ok 364 - THE GUARDIAN layout: themed studio, one viewport on desktop, adaptive on mobile
+  ---
+  duration_ms: 0.4927
+  type: 'test'
+  ...
+# Subtest: the industrial film still works the same way; the helmet left the safety script
+ok 365 - the industrial film still works the same way; the helmet left the safety script
+  ---
+  duration_ms: 0.4397
+  type: 'test'
+  ...
+# Subtest: four role sidebars provide Home and prioritized core routes without deleting any route
+ok 366 - four role sidebars provide Home and prioritized core routes without deleting any route
+  ---
+  duration_ms: 1.1757
+  type: 'test'
+  ...
+# Subtest: finder works with keyboard, localizes search, and stays a navigation aid
+ok 367 - finder works with keyboard, localizes search, and stays a navigation aid
+  ---
+  duration_ms: 0.209
+  type: 'test'
+  ...
+# Subtest: existing role navigation stays native and page transitions are subtle
+ok 368 - existing role navigation stays native and page transitions are subtle
+  ---
+  duration_ms: 0.352
+  type: 'test'
+  ...
+# Subtest: updated asset versions in all role pages avoid stale old shell
+ok 369 - updated asset versions in all role pages avoid stale old shell
+  ---
+  duration_ms: 6.8207
+  type: 'test'
+  ...
+# Subtest: stage, entry time and age come only from recorded timestamps (unknown stays unknown)
+ok 370 - stage, entry time and age come only from recorded timestamps (unknown stays unknown)
+  ---
+  duration_ms: 8.4716
+  type: 'test'
+  ...
+# Subtest: hazards are placed on the matrix only with recorded likelihood and severity
+ok 371 - hazards are placed on the matrix only with recorded likelihood and severity
+  ---
+  duration_ms: 2.3066
+  type: 'test'
+  ...
+# Subtest: recorded transitions count each stored event once (permit fields + history + stop-work)
+ok 372 - recorded transitions count each stored event once (permit fields + history + stop-work)
+  ---
+  duration_ms: 2.2545
+  type: 'test'
+  ...
+# Subtest: filters, CSV and activity never fabricate values
+ok 373 - filters, CSV and activity never fabricate values
+  ---
+  duration_ms: 2.6258
+  type: 'test'
+  ...
+# Subtest: Worker journey counts equal stored statuses; the Draft action is "Complete and submit"
+ok 374 - Worker journey counts equal stored statuses; the Draft action is "Complete and submit"
+  ---
+  duration_ms: 14.1628
+  type: 'test'
+  ...
+# Subtest: Supervisor flow: lanes, ages and planned starts match the records
+ok 375 - Supervisor flow: lanes, ages and planned starts match the records
+  ---
+  duration_ms: 5.8604
+  type: 'test'
+  ...
+# Subtest: Safety landscape: matrix cells, unplaced hazards and the approval-rule flag match the hazards
+ok 376 - Safety landscape: matrix cells, unplaced hazards and the approval-rule flag match the hazards
+  ---
+  duration_ms: 5.4739
+  type: 'test'
+  ...
+# Subtest: Admin pulse: columns are current statuses; ribbons are recorded transitions only
+ok 377 - Admin pulse: columns are current statuses; ribbons are recorded transitions only
+  ---
+  duration_ms: 5.4223
+  type: 'test'
+  ...
+# Subtest: dashboards load the cockpit, label demo data, and keep the AI entry and the role engine
+ok 378 - dashboards load the cockpit, label demo data, and keep the AI entry and the role engine
+  ---
+  duration_ms: 1.4104
+  type: 'test'
+  ...
+# Subtest: retired sample analytics are gone and nothing references them
+ok 379 - retired sample analytics are gone and nothing references them
+  ---
+  duration_ms: 26.6867
+  type: 'test'
+  ...
+# Subtest: every cockpit phrase has English and Arabic runtime entries; greetings follow the time of day
+ok 380 - every cockpit phrase has English and Arabic runtime entries; greetings follow the time of day
+  ---
+  duration_ms: 8.6341
+  type: 'test'
+  ...
+# Subtest: navigation: distinct group icons, permit lookup labelled as not access control, unpin fix, no artificial delay
+ok 381 - navigation: distinct group icons, permit lookup labelled as not access control, unpin fix, no artificial delay
+  ---
+  duration_ms: 3.6141
+  type: 'test'
+  ...
+# Subtest: the public landing page, navbar and footer components are untouched by the cockpit
+ok 382 - the public landing page, navbar and footer components are untouched by the cockpit
+  ---
+  duration_ms: 0.3566
+  type: 'test'
+  ...
+# Subtest: every local reference on the archived classic home page resolves to an existing file
+ok 383 - every local reference on the archived classic home page resolves to an existing file
+  ---
+  duration_ms: 3.519
+  type: 'test'
+  ...
+# Subtest: shared and asset references climb to the project root, never page-relative
+ok 384 - shared and asset references climb to the project root, never page-relative
+  ---
+  duration_ms: 0.2188
+  type: 'test'
+  ...
+# Subtest: the page loads its own frozen v13.0 safety and helmet files, never the live landing copies
+ok 385 - the page loads its own frozen v13.0 safety and helmet files, never the live landing copies
+  ---
+  duration_ms: 1.0244
+  type: 'test'
+  ...
+# Subtest: the archive stays unlinked from live pages
+ok 386 - the archive stays unlinked from live pages
+  ---
+  duration_ms: 0.6984
+  type: 'test'
+  ...
+# Subtest: search typing re-applies translations, so live counts and empty states switch to Arabic
+ok 387 - search typing re-applies translations, so live counts and empty states switch to Arabic
+  ---
+  duration_ms: 2.6756
+  type: 'test'
+  ...
+# Subtest: composite labels: hazard names, counters, user actions and verification status are translated
+ok 388 - composite labels: hazard names, counters, user actions and verification status are translated
+  ---
+  duration_ms: 2.5339
+  type: 'test'
+  ...
+# Subtest: every string found in English on Arabic pages now has a real Arabic entry
+ok 389 - every string found in English on Arabic pages now has a real Arabic entry
+  ---
+  duration_ms: 0.2104
+  type: 'test'
+  ...
+# Subtest: unused named greetings were removed from both locales
+ok 390 - unused named greetings were removed from both locales
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: error pages and the QR reference page load translations; pages without shared.js declare the favicon
+ok 391 - error pages and the QR reference page load translations; pages without shared.js declare the favicon
+  ---
+  duration_ms: 0.499
+  type: 'test'
+  ...
+# Subtest: risk step enforces the same residual rule the approval workflow applies
+ok 392 - risk step enforces the same residual rule the approval workflow applies
+  ---
+  duration_ms: 0.4126
+  type: 'test'
+  ...
+# Subtest: review pages explain a permit that has not reached their stage instead of implying a decision
+ok 393 - review pages explain a permit that has not reached their stage instead of implying a decision
+  ---
+  duration_ms: 1.6998
+  type: 'test'
+  ...
+# Subtest: every permit page loads the shared permit-state helper before its own script
+ok 394 - every permit page loads the shared permit-state helper before its own script
+  ---
+  duration_ms: 0.7522
+  type: 'test'
+  ...
+# Subtest: no permit page silently substitutes another permit or presents drafts as a submitted permit
+ok 395 - no permit page silently substitutes another permit or presents drafts as a submitted permit
+  ---
+  duration_ms: 1.7279
+  type: 'test'
+  ...
+# Subtest: the permit-state helper hides permit content, keeps navigation, and labels demo samples
+ok 396 - the permit-state helper hides permit content, keeps navigation, and labels demo samples
+  ---
+  duration_ms: 0.4251
+  type: 'test'
+  ...
+# Subtest: sample rows open in demo mode: links to unstored permits gain demo=1 at click time
+ok 397 - sample rows open in demo mode: links to unstored permits gain demo=1 at click time
+  ---
+  duration_ms: 0.2631
+  type: 'test'
+  ...
+# Subtest: both pages share the auth styles and the worksite, local scripts only, after the site styles
+ok 398 - both pages share the auth styles and the worksite, local scripts only, after the site styles
+  ---
+  duration_ms: 1.5001
+  type: 'test'
+  ...
+# Subtest: identity: existing fonts and tokens only — no new fonts, imports, serif, metallic gold or purple neon
+ok 399 - identity: existing fonts and tokens only — no new fonts, imports, serif, metallic gold or purple neon
+  ---
+  duration_ms: 0.5995
+  type: 'test'
+  ...
+# Subtest: entrance: about 1.0–1.3 s, the form is never hidden or delayed
+ok 400 - entrance: about 1.0–1.3 s, the form is never hidden or delayed
+  ---
+  duration_ms: 0.462
+  type: 'test'
+  ...
+# Subtest: success: gate, route and camera within 650–900 ms, one callback, instant with reduced motion
+ok 401 - success: gate, route and camera within 650–900 ms, one callback, instant with reduced motion
+  ---
+  duration_ms: 0.453
+  type: 'test'
+  ...
+# Subtest: login.js: explicit states and a single navigation guard
+ok 402 - login.js: explicit states and a single navigation guard
+  ---
+  duration_ms: 0.2993
+  type: 'test'
+  ...
+# Subtest: password setup: the worksite follows only validation booleans; sections return when a rule fails again
+ok 403 - password setup: the worksite follows only validation booleans; sections return when a rule fails again
+  ---
+  duration_ms: 4.03
+  type: 'test'
+  ...
+# Subtest: password setup: same policy and messages; success completes once, navigates once, never stores the password
+ok 404 - password setup: same policy and messages; success completes once, navigates once, never stores the password
+  ---
+  duration_ms: 2.2494
+  type: 'test'
+  ...
+# Subtest: password setup page: honest captions, preserved ids, reduced motion
+ok 405 - password setup page: honest captions, preserved ids, reduced motion
+  ---
+  duration_ms: 0.3733
+  type: 'test'
+  ...
+# Subtest: locales: every phrase on both pages has an Arabic translation
+ok 406 - locales: every phrase on both pages has an Arabic translation
+  ---
+  duration_ms: 0.2282
+  type: 'test'
+  ...
+# Subtest: scene: bundled Three.js only, procedural, no model or texture downloads
+ok 407 - scene: bundled Three.js only, procedural, no model or texture downloads
+  ---
+  duration_ms: 1.7725
+  type: 'test'
+  ...
+# Subtest: scene: performance — capped pixel ratio, lighter shadows on small or low-end devices, render on demand
+ok 408 - scene: performance — capped pixel ratio, lighter shadows on small or low-end devices, render on demand
+  ---
+  duration_ms: 0.2682
+  type: 'test'
+  ...
+# Subtest: scene: every listener and GPU resource is released on dispose
+ok 409 - scene: every listener and GPU resource is released on dispose
+  ---
+  duration_ms: 0.3713
+  type: 'test'
+  ...
+# Subtest: scene: accessible and calm — hidden canvas, desktop-mouse pointer only, never while typing, reduced motion
+ok 410 - scene: accessible and calm — hidden canvas, desktop-mouse pointer only, never while typing, reduced motion
+  ---
+  duration_ms: 0.1594
+  type: 'test'
+  ...
+# Subtest: scene: the gate opens only on completion; processing and invalid never move the camera or the gate
+ok 411 - scene: the gate opens only on completion; processing and invalid never move the camera or the gate
+  ---
+  duration_ms: 0.4434
+  type: 'test'
+  ...
+# Subtest: scene: password setup sections follow booleans only and connect the route only on a match
+ok 412 - scene: password setup sections follow booleans only and connect the route only on a match
+  ---
+  duration_ms: 0.1511
+  type: 'test'
+  ...
+# Subtest: adapters: login release calls back once; without the scene the image shows and callbacks run at once
+ok 413 - adapters: login release calls back once; without the scene the image shows and callbacks run at once
+  ---
+  duration_ms: 2.5939
+  type: 'test'
+  ...
+# Subtest: attach(): without WebGL or the vendor build, the static image shows and complete() never strands the page
+ok 414 - attach(): without WebGL or the vendor build, the static image shows and complete() never strands the page
+  ---
+  duration_ms: 2.848
+  type: 'test'
+  ...
+# Subtest: pages: the prototype controls and simulated success are gone; no demo disclosure or quick roles remain
+ok 415 - pages: the prototype controls and simulated success are gone; no demo disclosure or quick roles remain
+  ---
+  duration_ms: 1.3847
+  type: 'test'
+  ...
+# Subtest: Named team assignment: separate worker permits, scoped reviews, complete evidence and worker stop
+ok 416 - Named team assignment: separate worker permits, scoped reviews, complete evidence and worker stop
+  ---
+  duration_ms: 26150.9181
+  type: 'test'
+  ...
+# Subtest: Worker permit details show the stored report and its earlier revisions for a closed permit (EN/AR)
+ok 417 - Worker permit details show the stored report and its earlier revisions for a closed permit (EN/AR)
+  ---
+  duration_ms: 4571.8962
+  type: 'test'
+  ...
+# Subtest: Worker acceptance: independent task drafts, stale evidence, honest checklist readiness and contextual lists
+ok 418 - Worker acceptance: independent task drafts, stale evidence, honest checklist readiness and contextual lists
+  ---
+  duration_ms: 7559.8145
+  type: 'test'
+  ...
+# Subtest: Worker navigation: signed-out versus account empty states, no invented tasks and exact status filters
+ok 419 - Worker navigation: signed-out versus account empty states, no invented tasks and exact status filters
+  ---
+  duration_ms: 6469.0947
+  type: 'test'
+  ...
+# Subtest: Nine worker findings: real update feed, independent task context, immutable scope, truthful controls and distinct outcomes
+ok 420 - Nine worker findings: real update feed, independent task context, immutable scope, truthful controls and distinct outcomes
+  ---
+  duration_ms: 9521.009
+  type: 'test'
+  ...
+# Subtest: Worker sidebar keeps every destination once, prioritizes the cycle and preserves other role navigation
+ok 421 - Worker sidebar keeps every destination once, prioritizes the cycle and preserves other role navigation
+  ---
+  duration_ms: 6180.6901
+  type: 'test'
+  ...
+# Subtest: Created-account workflow: return by every reviewer, correction cycles, approvals, activation and closure
+    # Subtest: New accounts, initial submission and notification persistence
+    ok 1 - New accounts, initial submission and notification persistence
+      ---
+      duration_ms: 8823.5034
+      type: 'test'
+      ...
+    # Subtest: supervisor return and worker correction preserves review history
+    ok 2 - supervisor return and worker correction preserves review history
+      ---
+      duration_ms: 3983.1205
+      type: 'test'
+      ...
+    # Subtest: safety return and worker correction preserves review history
+    ok 3 - safety return and worker correction preserves review history
+      ---
+      duration_ms: 5993.5376
+      type: 'test'
+      ...
+    # Subtest: admin return and worker correction preserves review history
+    ok 4 - admin return and worker correction preserves review history
+      ---
+      duration_ms: 7866.0453
+      type: 'test'
+      ...
+    # Subtest: Ordered approvals and explicit activation
+    ok 5 - Ordered approvals and explicit activation
+      ---
+      duration_ms: 6452.1535
+      type: 'test'
+      ...
+    # Subtest: Worker final report and closure refusal before acknowledgment
+    ok 6 - Worker final report and closure refusal before acknowledgment
+      ---
+      duration_ms: 3352.4413
+      type: 'test'
+      ...
+    # Subtest: Supervisor acknowledgment does not bypass applied isolation
+    ok 7 - Supervisor acknowledgment does not bypass applied isolation
+      ---
+      duration_ms: 3399.422
+      type: 'test'
+      ...
+    # Subtest: Isolation release, Admin closure and role histories
+    ok 8 - Isolation release, Admin closure and role histories
+      ---
+      duration_ms: 6138.1942
+      type: 'test'
+      ...
+    # Subtest: Unverifiable safety storage fails closed
+    ok 9 - Unverifiable safety storage fails closed
+      ---
+      duration_ms: 1453.5813
+      type: 'test'
+      ...
+    1..9
+ok 422 - Created-account workflow: return by every reviewer, correction cycles, approvals, activation and closure
+  ---
+  duration_ms: 48006.5749
+  type: 'test'
+  ...
+# Subtest: whole worker count is enforced for create, correction, approval and activation: 1.5
+ok 423 - whole worker count is enforced for create, correction, approval and activation: 1.5
+  ---
+  duration_ms: 7.5489
+  type: 'test'
+  ...
+# Subtest: whole worker count is enforced for create, correction, approval and activation: 1.5
+ok 424 - whole worker count is enforced for create, correction, approval and activation: 1.5
+  ---
+  duration_ms: 2.2771
+  type: 'test'
+  ...
+# Subtest: whole worker count is enforced for create, correction, approval and activation: 49.9
+ok 425 - whole worker count is enforced for create, correction, approval and activation: 49.9
+  ---
+  duration_ms: 1.6344
+  type: 'test'
+  ...
+# Subtest: whole worker count is enforced for create, correction, approval and activation: 2.01
+ok 426 - whole worker count is enforced for create, correction, approval and activation: 2.01
+  ---
+  duration_ms: 1.5105
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: "{broken"
+ok 427 - damaged safety storage cannot be silently read, overwritten or deleted: "{broken"
+  ---
+  duration_ms: 2.84
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: "{}"
+ok 428 - damaged safety storage cannot be silently read, overwritten or deleted: "{}"
+  ---
+  duration_ms: 2.1363
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: "null"
+ok 429 - damaged safety storage cannot be silently read, overwritten or deleted: "null"
+  ---
+  duration_ms: 1.6961
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: ""
+ok 430 - damaged safety storage cannot be silently read, overwritten or deleted: ""
+  ---
+  duration_ms: 1.7017
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: "[null]"
+ok 431 - damaged safety storage cannot be silently read, overwritten or deleted: "[null]"
+  ---
+  duration_ms: 1.6793
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: "[42]"
+ok 432 - damaged safety storage cannot be silently read, overwritten or deleted: "[42]"
+  ---
+  duration_ms: 2.163
+  type: 'test'
+  ...
+# Subtest: damaged safety storage cannot be silently read, overwritten or deleted: "[[]]"
+ok 433 - damaged safety storage cannot be silently read, overwritten or deleted: "[[]]"
+  ---
+  duration_ms: 1.8084
+  type: 'test'
+  ...
+# Subtest: incident actions reject impossible calendar dates without saving
+ok 434 - incident actions reject impossible calendar dates without saving
+  ---
+  duration_ms: 1.4064
+  type: 'test'
+  ...
+# Subtest: competency expiry follows the local calendar used by permit schedules at midnight
+ok 435 - competency expiry follows the local calendar used by permit schedules at midnight
+  ---
+  duration_ms: 1.5064
+  type: 'test'
+  ...
+# Subtest: correction boundary archives the live cycle and clears all prior approvals itself
+ok 436 - correction boundary archives the live cycle and clears all prior approvals itself
+  ---
+  duration_ms: 1.4596
+  type: 'test'
+  ...
+# Subtest: canonical updates preserve damaged permit storage: safePermitSubmittedPermits {broken
+ok 437 - canonical updates preserve damaged permit storage: safePermitSubmittedPermits {broken
+  ---
+  duration_ms: 1.0677
+  type: 'test'
+  ...
+# Subtest: canonical updates preserve damaged permit storage: safePermitSubmittedPermits {}
+ok 438 - canonical updates preserve damaged permit storage: safePermitSubmittedPermits {}
+  ---
+  duration_ms: 1.379
+  type: 'test'
+  ...
+# Subtest: canonical updates preserve damaged permit storage: safePermitSubmittedPermits [null]
+ok 439 - canonical updates preserve damaged permit storage: safePermitSubmittedPermits [null]
+  ---
+  duration_ms: 0.9795
+  type: 'test'
+  ...
+# Subtest: canonical updates preserve damaged permit storage: safePermitSubmittedPermit []
+ok 440 - canonical updates preserve damaged permit storage: safePermitSubmittedPermit []
+  ---
+  duration_ms: 0.9408
+  type: 'test'
+  ...
+# Subtest: supervisor return is a terminal review result until explicit valid correction
+ok 441 - supervisor return is a terminal review result until explicit valid correction
+  ---
+  duration_ms: 1.3358
+  type: 'test'
+  ...
+# Subtest: supervisor reject is a terminal review result until explicit valid correction
+ok 442 - supervisor reject is a terminal review result until explicit valid correction
+  ---
+  duration_ms: 1.1794
+  type: 'test'
+  ...
+# Subtest: safety return is a terminal review result until explicit valid correction
+ok 443 - safety return is a terminal review result until explicit valid correction
+  ---
+  duration_ms: 1.1496
+  type: 'test'
+  ...
+# Subtest: safety reject is a terminal review result until explicit valid correction
+ok 444 - safety reject is a terminal review result until explicit valid correction
+  ---
+  duration_ms: 2.4044
+  type: 'test'
+  ...
+# Subtest: admin return is a terminal review result until explicit valid correction
+ok 445 - admin return is a terminal review result until explicit valid correction
+  ---
+  duration_ms: 1.1992
+  type: 'test'
+  ...
+# Subtest: admin reject is a terminal review result until explicit valid correction
+ok 446 - admin reject is a terminal review result until explicit valid correction
+  ---
+  duration_ms: 1.2056
+  type: 'test'
+  ...
+# Workflow dead-end fixes: stop/resume, approval expiry, task re-permit, cancel and closure gate PASSED
+# Subtest: tests\\workflow-dead-end-fixes.test.cjs
+ok 102 - tests\\workflow-dead-end-fixes.test.cjs
+  ---
+  duration_ms: 77.5967
+  type: 'test'
+  ...
+# Subtest: P7-B Safety/Admin next actions are navigation only and distinguish approval, activation, closure and expiry
+ok 448 - P7-B Safety/Admin next actions are navigation only and distinguish approval, activation, closure and expiry
+  ---
+  duration_ms: 3.7667
+  type: 'test'
+  ...
+# Subtest: P7-A display model covers every LEGACY state without authorizing a transition
+ok 449 - P7-A display model covers every LEGACY state without authorizing a transition
+  ---
+  duration_ms: 1.0687
+  type: 'test'
+  ...
+# Subtest: P7-A future, missing, malformed and malicious statuses have no actionable path in either language
+ok 450 - P7-A future, missing, malformed and malicious statuses have no actionable path in either language
+  ---
+  duration_ms: 13.7224
+  type: 'test'
+  ...
+# Subtest: P7-A bilingual ownership and navigation distinguish permit correction from report correction
+ok 451 - P7-A bilingual ownership and navigation distinguish permit correction from report correction
+  ---
+  duration_ms: 1.7981
+  type: 'test'
+  ...
+# v12.2 workflow synchronization repository regression PASS
+# Subtest: tests\\workflow-sync-v12_2.test.cjs
+ok 104 - tests\\workflow-sync-v12_2.test.cjs
+  ---
+  duration_ms: 42.0629
+  type: 'test'
+  ...
+# Subtest: Guidance remains in the worker workspace; public information pages retain every role session and a correct way back
+ok 453 - Guidance remains in the worker workspace; public information pages retain every role session and a correct way back
+  ---
+  duration_ms: 24473.2011
+  type: 'test'
+  ...
+1..453
+# tests 588
+# suites 0
+# pass 588
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 866322.5515

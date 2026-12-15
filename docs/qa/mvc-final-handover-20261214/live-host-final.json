@@ -1,0 +1,8 @@
+{
+  "pid": 17152,
+  "executablePath": "C:\\Users\\user\\AppData\\Local\\SafePermit\\mvc-runtime-10.0.16\\dotnet.exe",
+  "commandLine": "C:\\Users\\user\\AppData\\Local\\SafePermit\\mvc-runtime-10.0.16\\dotnet.exe C:\\Users\\user\\Desktop\\SafePermit-MVC\\.mvc-run\\current\\SafePermit.Web.dll",
+  "approvedServer": "localhost",
+  "approvedDatabase": "SafePermit_Demo_MVC20261213",
+  "healthStatus": 200
+}

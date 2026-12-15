@@ -1,0 +1,44 @@
+PASS installer creates the first admin
+(node:27668) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS setup: company data, four employees and a released task created through the API
+PASS the wizard prefills work type, site, area and schedule from the released task (read from the server)
+PASS the supervisor planned hazard appears locked as the baseline
+PASS the review page shows the work type and supervisor by name, not by id
+PASS submitting stores the permit on the server with a server-issued number, awaiting the supervisor
+PASS no permit copy is kept in the browser storage
+PASS the worker list shows the server permit
+PASS a worker who does not own the permit does not see it
+PASS the supervisor returns the permit with a reason and the server stores it
+PASS the worker sees the permit returned for correction with the reason
+PASS the page offers the correction flow
+PASS the resubmission starts review cycle 2, revision 1, and keeps the first decision as history
+PASS the supervisor approves and the permit moves to Safety Review
+PASS the safety officer approves and the permit moves to Admin Approval
+PASS the admin approves; the permit is Approved but not active
+PASS every activation check passes from the server records
+PASS the admin activates the permit and the server records it as Active
+PASS the admin closes the permit with a note (explicit no-report exception until reports are on the server)
+PASS LOTO "yes" without a verified isolation blocks the Safety decision, with the reason shown (decided by the server)
+PASS the Safety Officer records and verifies the isolation through the command center; the server stores it with the verifier
+PASS with the isolation verified the Safety decision is accepted
+PASS the Admin approves and activates (the same blockers are checked by the server)
+PASS the worker stops their own active permit; the server suspends it and opens a stop-work case
+PASS the Safety Officer closes the case with evidence; closing the case does not resume the permit
+PASS the authorized resume sends Active work back to Safety review (re-authorization), never straight to Active
+PASS a risk with a high residual score is recorded against the permit and shown as a blocker by the server
+PASS lowering the residual risk clears the blocker
+PASS a verified, in-date safety passport is linked to the permit by the Safety Officer (the server records who verified it)
+PASS an incident is recorded on the server and linked to the permit
+PASS the SIMOPS scan runs on the server
+PASS the worker files the final report through the page and the server stores it (with its incident level)
+PASS the near miss reached the Safety Officer register automatically (created by the server, not the browser)
+PASS the assigned supervisor acknowledges the report and the server records who and when
+PASS with an acknowledged report the Admin closes the permit without the no-report exception
+PASS the permit audit trail lists the real actions with their actors
+PASS a visitor message sent from the Contact Us page is stored by the server
+PASS the Admin reads the message in the inbox and marks it read (stored by the server)
+PASS the Admin reports and audit page shows the server permits and their audit trail
+PASS no page errors
+dropped SafePermit_E2E_f569aa75: true
+40/40 checks passed

@@ -1,0 +1,2411 @@
+TAP version 13
+# (node:24844) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A1: server-mode storage and simulation notices are truthful
+    # Subtest: Admin settings say the server stores them, in English and Arabic, and keep no browser copy
+    ok 1 - Admin settings say the server stores them, in English and Arabic, and keep no browser copy
+      ---
+      duration_ms: 6482.1971
+      type: 'test'
+      ...
+    # Subtest: Safety command center says its records are on the server, without demo wording
+    ok 2 - Safety command center says its records are on the server, without demo wording
+      ---
+      duration_ms: 6065.2472
+      type: 'test'
+      ...
+    # Subtest: Dashboards, profile panels and missing-permit messages describe the server, not this browser
+    ok 3 - Dashboards, profile panels and missing-permit messages describe the server, not this browser
+      ---
+      duration_ms: 10153.8676
+      type: 'test'
+      ...
+    # Subtest: A wizard draft is still described as kept in this browser, and it really is
+    ok 4 - A wizard draft is still described as kept in this browser, and it really is
+      ---
+      duration_ms: 2850.131
+      type: 'test'
+      ...
+    # Subtest: The contact form confirms delivery to the server, and public commercial pages make no "not connected" claim
+    ok 5 - The contact form confirms delivery to the server, and public commercial pages make no "not connected" claim
+      ---
+      duration_ms: 3522.7563
+      type: 'test'
+      ...
+    # Subtest: No false storage or simulation wording on any worker page after load, language switch and refresh
+    ok 6 - No false storage or simulation wording on any worker page after load, language switch and refresh
+      ---
+      duration_ms: 33734.6583
+      type: 'test'
+      ...
+    # Subtest: No false storage or simulation wording on any supervisor page after load, language switch and refresh
+    ok 7 - No false storage or simulation wording on any supervisor page after load, language switch and refresh
+      ---
+      duration_ms: 26315.2897
+      type: 'test'
+      ...
+    # Subtest: No false storage or simulation wording on any safety page after load, language switch and refresh
+    ok 8 - No false storage or simulation wording on any safety page after load, language switch and refresh
+      ---
+      duration_ms: 28166.9362
+      type: 'test'
+      ...
+    # Subtest: No false storage or simulation wording on any admin page after load, language switch and refresh
+    ok 9 - No false storage or simulation wording on any admin page after load, language switch and refresh
+      ---
+      duration_ms: 43786.5559
+      type: 'test'
+      ...
+    1..9
+ok 1 - A1: server-mode storage and simulation notices are truthful
+  ---
+  duration_ms: 184804.3169
+  type: 'test'
+  ...
+# (node:6820) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A2: demonstration mode on — every page carries the disclosure
+    # Subtest: The server sends the notice in the page itself, once, in both languages, and never caches it
+    ok 1 - The server sends the notice in the page itself, once, in both languages, and never caches it
+      ---
+      duration_ms: 239.1239
+      type: 'test'
+      ...
+    # Subtest: Access rules are unchanged: workspaces still need the right signed-in role
+    ok 2 - Access rules are unchanged: workspaces still need the right signed-in role
+      ---
+      duration_ms: 3317.9128
+      type: 'test'
+      ...
+    # Subtest: Public, sign-in and error pages: both languages, both themes, desktop and phone
+    ok 3 - Public, sign-in and error pages: both languages, both themes, desktop and phone
+      ---
+      duration_ms: 109306.7029
+      type: 'test'
+      ...
+    # Subtest: Public QR verification keeps the notice and the extra sentence beside a real and a forged result
+    ok 4 - Public QR verification keeps the notice and the extra sentence beside a real and a forged result
+      ---
+      duration_ms: 4791.888
+      type: 'test'
+      ...
+    # Subtest: Every worker page: both languages, both themes, desktop and phone, after load and refresh
+    ok 5 - Every worker page: both languages, both themes, desktop and phone, after load and refresh
+      ---
+      duration_ms: 76837.4313
+      type: 'test'
+      ...
+    # Subtest: Every supervisor page: both languages, both themes, desktop and phone, after load and refresh
+    ok 6 - Every supervisor page: both languages, both themes, desktop and phone, after load and refresh
+      ---
+      duration_ms: 60009.1781
+      type: 'test'
+      ...
+    # Subtest: Every safety page: both languages, both themes, desktop and phone, after load and refresh
+    ok 7 - Every safety page: both languages, both themes, desktop and phone, after load and refresh
+      ---
+      duration_ms: 64939.1399
+      type: 'test'
+      ...
+    # Subtest: Every admin page: both languages, both themes, desktop and phone, after load and refresh
+    ok 8 - Every admin page: both languages, both themes, desktop and phone, after load and refresh
+      ---
+      duration_ms: 98888.8245
+      type: 'test'
+      ...
+    # Subtest: Every Platform Owner page
+    ok 9 - Every Platform Owner page
+      ---
+      duration_ms: 53954.4308
+      type: 'test'
+      ...
+    # Subtest: Switching language in place, clearing browser state and navigating never lose the notice
+    ok 10 - Switching language in place, clearing browser state and navigating never lose the notice
+      ---
+      duration_ms: 5280.4877
+      type: 'test'
+      ...
+    # Subtest: Keyboard: the notice is never a tab stop
+    ok 11 - Keyboard: the notice is never a tab stop
+      ---
+      duration_ms: 1057.1379
+      type: 'test'
+      ...
+    # Subtest: With scripts switched off the page still shows the notice, in both languages
+    ok 12 - With scripts switched off the page still shows the notice, in both languages
+      ---
+      duration_ms: 5104.1925
+      type: 'test'
+      ...
+    # Subtest: A1 wording holds with the notice on: no false storage or simulation claim outside the notice
+    ok 13 - A1 wording holds with the notice on: no false storage or simulation claim outside the notice
+      ---
+      duration_ms: 21127.2358
+      type: 'test'
+      ...
+    1..13
+ok 2 - A2: demonstration mode on — every page carries the disclosure
+  ---
+  duration_ms: 530773.0908
+  type: 'test'
+  ...
+# Subtest: A2: demonstration mode off (the default) — pages are untouched and the browser cannot turn it on
+ok 3 - A2: demonstration mode off (the default) — pages are untouched and the browser cannot turn it on
+  ---
+  duration_ms: 20297.1974
+  type: 'test'
+  ...
+# (node:32316) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A2-Q1: public QR verification does not request the private permit list
+    # Subtest: the server boundaries are as before: the list refuses a visitor, verification answers one
+    ok 1 - the server boundaries are as before: the list refuses a visitor, verification answers one
+      ---
+      duration_ms: 42.1349
+      type: 'test'
+      ...
+    # Subtest: requirements 1, 3, 4: a signed-out scan of a genuine code shows the live result and nothing else, in English and Arabic
+    ok 2 - requirements 1, 3, 4: a signed-out scan of a genuine code shows the live result and nothing else, in English and Arabic
+      ---
+      duration_ms: 2537.193
+      type: 'test'
+      ...
+    # Subtest: requirement 2: forged, unknown and missing codes keep their refusal, with no list request and no banner
+    ok 3 - requirement 2: forged, unknown and missing codes keep their refusal, with no list request and no banner
+      ---
+      duration_ms: 7546.7523
+      type: 'test'
+      ...
+    # Subtest: requirement 5: a signed-in scan shows the same result, still without the list
+    ok 4 - requirement 5: a signed-in scan shows the same result, still without the list
+      ---
+      duration_ms: 3152.7921
+      type: 'test'
+      ...
+    # Subtest: requirement 7: a signed-in workspace page still loads the list and still reports a failed read
+    ok 5 - requirement 7: a signed-in workspace page still loads the list and still reports a failed read
+      ---
+      duration_ms: 1306.6238
+      type: 'test'
+      ...
+    # Subtest: requirement 1: the result is the live standing — after a stop-work the same code is no longer authorized
+    ok 6 - requirement 1: the result is the live standing — after a stop-work the same code is no longer authorized
+      ---
+      duration_ms: 1183.1523
+      type: 'test'
+      ...
+    1..6
+ok 4 - A2-Q1: public QR verification does not request the private permit list
+  ---
+  duration_ms: 37866.1454
+  type: 'test'
+  ...
+# Subtest: A2-Q1: only the public QR page carries the mark, and only the server branch of the adapter reads it
+ok 5 - A2-Q1: only the public QR page carries the mark, and only the server branch of the adapter reads it
+  ---
+  duration_ms: 8.2091
+  type: 'test'
+  ...
+# (node:17016) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A5 D4: the support email is optional on the Admin settings page, and an entered address is still validated
+ok 6 - A5 D4: the support email is optional on the Admin settings page, and an entered address is still validated
+  ---
+  duration_ms: 30607.8098
+  type: 'test'
+  ...
+# Subtest: A5 D6: "Submit demo request" reaches the Platform Owner inbox
+ok 7 - A5 D6: "Submit demo request" reaches the Platform Owner inbox
+  ---
+  duration_ms: 25382.3625
+  type: 'test'
+  ...
+# Subtest: A5 D5: the locale entries are in place and match the existing Arabic
+ok 8 - A5 D5: the locale entries are in place and match the existing Arabic
+  ---
+  duration_ms: 1.0536
+  type: 'test'
+  ...
+# (node:9432) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A5 D5: the Arabic shows in the Arabic UI and the English is unchanged
+ok 9 - A5 D5: the Arabic shows in the Arabic UI and the English is unchanged
+  ---
+  duration_ms: 27781.0229
+  type: 'test'
+  ...
+# (node:9724) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: account security page: status, new codes, replacement, unknown outcomes, languages, themes, owner
+ok 10 - account security page: status, new codes, replacement, unknown outcomes, languages, themes, owner
+  ---
+  duration_ms: 247717.8683
+  type: 'test'
+  ...
+# (node:11432) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: G07-b: the directory loads every page, shows the true total and finds an account past the first 500
+ok 11 - G07-b: the directory loads every page, shows the true total and finds an account past the first 500
+  ---
+  duration_ms: 37131.9586
+  type: 'test'
+  ...
+# (node:37008) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: H real: the application is identified by its own process and port; another start on the port is refused and leaves it running; stop ends it and drops its database
+ok 12 - H real: the application is identified by its own process and port; another start on the port is refused and leaves it running; stop ends it and drops its database
+  ---
+  duration_ms: 22890.6352
+  type: 'test'
+  ...
+# Subtest: H real: an unrelated responder on the port is refused before anything is built or created, receives no request and is left running
+ok 13 - H real: an unrelated responder on the port is refused before anything is built or created, receives no request and is left running
+  ---
+  duration_ms: 29.0045
+  type: 'test'
+  ...
+# Subtest: H real: an application that fails to start is reported with its exit and diagnostics, and its own database is dropped
+ok 14 - H real: an application that fails to start is reported with its exit and diagnostics, and its own database is dropped
+  ---
+  duration_ms: 22455.0904
+  type: 'test'
+  ...
+# Subtest: H real: an application that exits during a test fails the stop; its database is still dropped
+ok 15 - H real: an application that exits during a test fails the stop; its database is still dropped
+  ---
+  duration_ms: 22897.3144
+  type: 'test'
+  ...
+# (node:28268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: server-mode owner sign-in, billing page and online payment
+    # Subtest: the owner page asks for a real account: wrong password, a company account and the owner account
+    ok 1 - the owner page asks for a real account: wrong password, a company account and the owner account
+      ---
+      duration_ms: 1506.35
+      type: 'test'
+      ...
+    # Subtest: company staff cannot open the owner pages and the owner cannot open company workspaces
+    ok 2 - company staff cannot open the owner pages and the owner cannot open company workspaces
+      ---
+      duration_ms: 7628.5856
+      type: 'test'
+      ...
+    # Subtest: a visitor demo request is stored on the server and the owner sees it
+    ok 3 - a visitor demo request is stored on the server and the owner sees it
+      ---
+      duration_ms: 560.4719
+      type: 'test'
+      ...
+    # Subtest: the company Admin saves billing details and asks for a quotation on the server
+    ok 4 - the company Admin saves billing details and asks for a quotation on the server
+      ---
+      duration_ms: 1651.4414
+      type: 'test'
+      ...
+    # Subtest: the owner takes the request to an issued invoice and the Admin sees it with a Pay online button
+    ok 5 - the owner takes the request to an issued invoice and the Admin sees it with a Pay online button
+      ---
+      duration_ms: 743.8896
+      type: 'test'
+      ...
+    # Subtest: Pay online opens the provider checkout with the invoice amount; nothing is paid by opening it
+    ok 6 - Pay online opens the provider checkout with the invoice amount; nothing is paid by opening it
+      ---
+      duration_ms: 271.8487
+      type: 'test'
+      ...
+    # Subtest: only a correctly signed, matching webhook marks the invoice paid; replays change nothing
+    ok 7 - only a correctly signed, matching webhook marks the invoice paid; replays change nothing
+      ---
+      duration_ms: 199.6173
+      type: 'test'
+      ...
+    # Subtest: after the return from the hosted page the Admin sees Paid and the agreement awaiting setup
+    ok 8 - after the return from the hosted page the Admin sees Paid and the agreement awaiting setup
+      ---
+      duration_ms: 445.6372
+      type: 'test'
+      ...
+    # Subtest: the owner sees the invoice as paid online
+    ok 9 - the owner sees the invoice as paid online
+      ---
+      duration_ms: 1337.3339
+      type: 'test'
+      ...
+    1..9
+ok 16 - server-mode owner sign-in, billing page and online payment
+  ---
+  duration_ms: 45423.8438
+  type: 'test'
+  ...
+# (node:23236) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: billing controls become actionable only after the real billing response and handlers are ready
+ok 17 - billing controls become actionable only after the real billing response and handlers are ready
+  ---
+  duration_ms: 30115.1849
+  type: 'test'
+  ...
+# (node:1372) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: report locale resilience and contact inbox boundaries
+    # Subtest: worker locale changes preserve every dirty field, validation, focused control and selection
+    ok 1 - worker locale changes preserve every dirty field, validation, focused control and selection
+      ---
+      duration_ms: 5974.5643
+      type: 'test'
+      ...
+    # Subtest: pending Supervisor action survives language changes; a real stale response is localized without losing the comment
+    ok 2 - pending Supervisor action survives language changes; a real stale response is localized without losing the comment
+      ---
+      duration_ms: 2860.5901
+      type: 'test'
+      ...
+    # Subtest: public contact reaches Company Admin only; Platform Owner and company staff cannot read that inbox
+    ok 3 - public contact reaches Company Admin only; Platform Owner and company staff cannot read that inbox
+      ---
+      duration_ms: 5496.8686
+      type: 'test'
+      ...
+# Access UX screenshots: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-stage1-access-ux-commercial-20261121\\screens-d3Rg4e
+    1..3
+ok 18 - report locale resilience and contact inbox boundaries
+  ---
+  duration_ms: 41813.0784
+  type: 'test'
+  ...
+# (node:18588) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: Admin review resolves selected records from the current server state
+    # Subtest: stale Approved selection does not block a currently pending final review
+    ok 1 - stale Approved selection does not block a currently pending final review
+      ---
+      duration_ms: 423.7651
+      type: 'test'
+      ...
+    # Subtest: current pending review can record exactly the normal UI decision
+    ok 2 - current pending review can record exactly the normal UI decision
+      ---
+      duration_ms: 198.6593
+      type: 'test'
+      ...
+    # Subtest: stale Pending selection never enables a completed server record
+    ok 3 - stale Pending selection never enables a completed server record
+      ---
+      duration_ms: 373.1304
+      type: 'test'
+      ...
+    # Subtest: cached record absent from the server remains unavailable and read-only
+    ok 4 - cached record absent from the server remains unavailable and read-only
+      ---
+      duration_ms: 342.9388
+      type: 'test'
+      ...
+    1..4
+ok 19 - Admin review resolves selected records from the current server state
+  ---
+  duration_ms: 27765.3496
+  type: 'test'
+  ...
+# (node:18980) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: Admin filters and task editor locale preserve authoritative state and unsent input
+    # Subtest: Approved deep link, refresh and reset stay Approved in en
+    ok 1 - Approved deep link, refresh and reset stay Approved in en
+      ---
+      duration_ms: 884.0338
+      type: 'test'
+      ...
+    # Subtest: Approved deep link, refresh and reset stay Approved in ar
+    ok 2 - Approved deep link, refresh and reset stay Approved in ar
+      ---
+      duration_ms: 824.2944
+      type: 'test'
+      ...
+    # Subtest: Arabic general filter keeps stable values and retranslated cards after data refresh
+    ok 3 - Arabic general filter keeps stable values and retranslated cards after data refresh
+      ---
+      duration_ms: 810.6854
+      type: 'test'
+      ...
+    # Subtest: fixed Stopped view keeps its scope through reset and browser back/forward
+    ok 4 - fixed Stopped view keeps its scope through reset and browser back/forward
+      ---
+      duration_ms: 1028.863
+      type: 'test'
+      ...
+    # Subtest: task hazard copy changes language without replacing or clearing fields
+    ok 5 - task hazard copy changes language without replacing or clearing fields
+      ---
+      duration_ms: 1864.4732
+      type: 'test'
+      ...
+# Filters and locale screenshots: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-filters-locale-20261122\\run-XNy2r9
+    # Subtest: Arabic Worker details stay translated after an asynchronous final-report submission
+    ok 6 - Arabic Worker details stay translated after an asynchronous final-report submission
+      ---
+      duration_ms: 2364.2678
+      type: 'test'
+      ...
+    1..6
+ok 20 - Admin filters and task editor locale preserve authoritative state and unsent input
+  ---
+  duration_ms: 33653.4365
+  type: 'test'
+  ...
+# (node:10948) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: server first login requires password setup; logout and the old password cannot restore the session
+ok 21 - server first login requires password setup; logout and the old password cannot restore the session
+  ---
+  duration_ms: 26229.8171
+  type: 'test'
+  ...
+# (node:37856) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Owner empty-state evidence: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-phase2-ui-20261121\\owner-copy-jo0aKp
+# Subtest: empty owner invoices name the agreement destination in both languages and navigate without writing records
+ok 22 - empty owner invoices name the agreement destination in both languages and navigate without writing records
+  ---
+  duration_ms: 26132.2637
+  type: 'test'
+  ...
+# (node:35156) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: committee report identity guards stale Supervisor and Worker panels
+    # Subtest: an old English Supervisor decision retains its comment and cannot acknowledge a newer revision
+    ok 1 - an old English Supervisor decision retains its comment and cannot acknowledge a newer revision
+      ---
+      duration_ms: 6317.8715
+      type: 'test'
+      ...
+    # Subtest: an old Arabic dark Worker panel cannot withdraw a replacement with the same revision number
+    ok 2 - an old Arabic dark Worker panel cannot withdraw a replacement with the same revision number
+      ---
+      duration_ms: 2713.4203
+      type: 'test'
+      ...
+# Report identity screenshots: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-stage1-stop-report-qr-20261121\\report-ui-Sa2AIG
+    1..2
+ok 23 - committee report identity guards stale Supervisor and Worker panels
+  ---
+  duration_ms: 29234.7735
+  type: 'test'
+  ...
+# (node:2828) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: task and permit rating scales agree without changing numeric evidence
+    # Subtest: Supervisor before/after options match the Worker in en
+    ok 1 - Supervisor before/after options match the Worker in en
+      ---
+      duration_ms: 1692.2681
+      type: 'test'
+      ...
+    # Subtest: Supervisor before/after options match the Worker in ar
+    ok 2 - Supervisor before/after options match the Worker in ar
+      ---
+      duration_ms: 1561.3689
+      type: 'test'
+      ...
+    # Subtest: Safety recommendation uses the same labels and submits unchanged numbers
+    ok 3 - Safety recommendation uses the same labels and submits unchanged numbers
+      ---
+      duration_ms: 1794.8841
+      type: 'test'
+      ...
+# Q02 evidence: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-risk-scale-20261122\\run-Q8GutI
+    # Subtest: Worker inherits all five ratings locked, with unchanged scores and labels
+    ok 4 - Worker inherits all five ratings locked, with unchanged scores and labels
+      ---
+      duration_ms: 2033.1593
+      type: 'test'
+      ...
+    1..4
+ok 24 - task and permit rating scales agree without changing numeric evidence
+  ---
+  duration_ms: 34223.9125
+  type: 'test'
+  ...
+# (node:29152) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Committee UI matrix: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-phase2-ui-20261121\\matrix-oFfn4d (196 states)
+# Subtest: committee UI matrix across core role screens, languages, themes and viewport sizes
+ok 25 - committee UI matrix across core role screens, languages, themes and viewport sizes
+  ---
+  duration_ms: 103767.0665
+  type: 'test'
+  ...
+# (node:13800) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: Worker details reflect confirmed stop and preserve input on refusal
+    # Subtest: unrelated refresh leaves the report text, focus and selection intact
+    ok 1 - unrelated refresh leaves the report text, focus and selection intact
+      ---
+      duration_ms: 5068.3311
+      type: 'test'
+      ...
+    # Subtest: confirmed stop updates all details without navigation: en
+    ok 2 - confirmed stop updates all details without navigation: en
+      ---
+      duration_ms: 2769.2648
+      type: 'test'
+      ...
+    # Subtest: confirmed stop updates all details without navigation: ar
+    ok 3 - confirmed stop updates all details without navigation: ar
+      ---
+      duration_ms: 2703.5461
+      type: 'test'
+      ...
+    # Subtest: HTTP 403 preserves Active state and reason, then allows retry
+    ok 4 - HTTP 403 preserves Active state and reason, then allows retry
+      ---
+      duration_ms: 2384.0701
+      type: 'test'
+      ...
+    # Subtest: HTTP 409 preserves Active state and reason, then allows retry
+    ok 5 - HTTP 409 preserves Active state and reason, then allows retry
+      ---
+      duration_ms: 2272.2798
+      type: 'test'
+      ...
+# Q03 browser evidence: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\committee-worker-stop-refresh-20261122\\run-Eq6LXc
+    # Subtest: HTTP 503 preserves Active state and reason, then allows retry
+    ok 6 - HTTP 503 preserves Active state and reason, then allows retry
+      ---
+      duration_ms: 2206.0111
+      type: 'test'
+      ...
+    1..6
+ok 26 - Worker details reflect confirmed stop and preserve input on refusal
+  ---
+  duration_ms: 38622.3671
+  type: 'test'
+  ...
+# (node:35904) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: the Content Security Policy blocks nothing the site needs
+    # Subtest: public pages
+    ok 1 - public pages
+      ---
+      duration_ms: 11515.567
+      type: 'test'
+      ...
+    # Subtest: every role workspace
+    ok 2 - every role workspace
+      ---
+      duration_ms: 20664.5729
+      type: 'test'
+      ...
+    # Subtest: a permit page, its QR dialog and the verification page
+    ok 3 - a permit page, its QR dialog and the verification page
+      ---
+      duration_ms: 3898.8603
+      type: 'test'
+      ...
+    # Subtest: the platform owner workspace
+    ok 4 - the platform owner workspace
+      ---
+      duration_ms: 7167.2104
+      type: 'test'
+      ...
+    1..4
+ok 27 - the Content Security Policy blocks nothing the site needs
+  ---
+  duration_ms: 74617.0135
+  type: 'test'
+  ...
+# (node:27448) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S3-D: dashboard panel, tab lists and table view are bounded and keep whole-dataset counts
+ok 28 - S3-D: dashboard panel, tab lists and table view are bounded and keep whole-dataset counts
+  ---
+  duration_ms: 109932.9427
+  type: 'test'
+  ...
+# (node:28928) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A4: the demo seed builds the company, accounts and ten scenarios, survives an interruption, and is idempotent
+    # Subtest: an interruption part-way through leaves progress that a second run completes without duplicates
+    ok 1 - an interruption part-way through leaves progress that a second run completes without duplicates
+      ---
+      duration_ms: 6242.0137
+      type: 'test'
+      ...
+    # Subtest: records and counts are exactly what verification expects, read through the read-only probe
+    ok 2 - records and counts are exactly what verification expects, read through the read-only probe
+      ---
+      duration_ms: 3040.4737
+      type: 'test'
+      ...
+    # Subtest: running the seed again changes nothing
+    ok 3 - running the seed again changes nothing
+      ---
+      duration_ms: 1012.8882
+      type: 'test'
+      ...
+    # Subtest: every account signs in with the chosen password and has the right role boundary
+    ok 4 - every account signs in with the chosen password and has the right role boundary
+      ---
+      duration_ms: 601.8536
+      type: 'test'
+      ...
+    # Subtest: the Active scenario permit has a signed QR that verifies as authorized, and the Approved one does not
+    ok 5 - the Active scenario permit has a signed QR that verifies as authorized, and the Approved one does not
+      ---
+      duration_ms: 153.0789
+      type: 'test'
+      ...
+    1..5
+ok 29 - A4: the demo seed builds the company, accounts and ten scenarios, survives an interruption, and is idempotent
+  ---
+  duration_ms: 32087.9762
+  type: 'test'
+  ...
+# (node:32716) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: server-mode lists, review dialogs, notifications and references
+    # Subtest: the lists restore search and filter state from the address and can be cleared (server records)
+    ok 1 - the lists restore search and filter state from the address and can be cleared (server records)
+      ---
+      duration_ms: 12280.2234
+      type: 'test'
+      ...
+    # Subtest: the admin approved filter restores from the address and an approved permit with complete evidence can be activated
+    ok 2 - the admin approved filter restores from the address and an approved permit with complete evidence can be activated
+      ---
+      duration_ms: 1948.5378
+      type: 'test'
+      ...
+    # Subtest: P9-B D03: mixed-case Admin filters, clearing and refresh never activate a blocked approved server record
+    ok 3 - P9-B D03: mixed-case Admin filters, clearing and refresh never activate a blocked approved server record
+      ---
+      duration_ms: 3772.1141
+      type: 'test'
+      ...
+    # Subtest: queue failure hides stale rows and can be retried without changing approvals
+    ok 4 - queue failure hides stale rows and can be retried without changing approvals
+      ---
+      duration_ms: 1989.9803
+      type: 'test'
+      ...
+    # Subtest: the supervisor decision dialog traps focus, closes safely with Escape and records exactly one decision
+    ok 5 - the supervisor decision dialog traps focus, closes safely with Escape and records exactly one decision
+      ---
+      duration_ms: 3311.6226
+      type: 'test'
+      ...
+    # Subtest: the safety decision dialog traps focus, closes safely with Escape and records exactly one decision
+    ok 6 - the safety decision dialog traps focus, closes safely with Escape and records exactly one decision
+      ---
+      duration_ms: 3290.1245
+      type: 'test'
+      ...
+    # Subtest: the admin decision dialog traps focus, closes safely with Escape and records exactly one decision
+    ok 7 - the admin decision dialog traps focus, closes safely with Escape and records exactly one decision
+      ---
+      duration_ms: 3413.9645
+      type: 'test'
+      ...
+    # Subtest: admin notifications follow the server records; marking one read is by keyboard, keeps focus and a failed save is reported
+    ok 8 - admin notifications follow the server records; marking one read is by keyboard, keeps focus and a failed save is reported
+      ---
+      duration_ms: 1890.9492
+      type: 'test'
+      ...
+    # Subtest: a permit QR is a real signed code and its scan shows the live standing from the server
+    ok 9 - a permit QR is a real signed code and its scan shows the live standing from the server
+      ---
+      duration_ms: 3033.3954
+      type: 'test'
+      ...
+    # Subtest: the task-driven wizard locks the scope the supervisor set and keeps the worker draft on this browser only
+    ok 10 - the task-driven wizard locks the scope the supervisor set and keeps the worker draft on this browser only
+      ---
+      duration_ms: 1882.6791
+      type: 'test'
+      ...
+# dropped SafePermit_T_ae04fa32: true
+    1..10
+ok 30 - server-mode lists, review dialogs, notifications and references
+  ---
+  duration_ms: 64822.6495
+  type: 'test'
+  ...
+# (node:26364) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: signing out while other requests are in flight leaves the session closed
+ok 31 - signing out while other requests are in flight leaves the session closed
+  ---
+  duration_ms: 36995.8169
+  type: 'test'
+  ...
+# (node:4972) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: M3-a LOTO evidence panel: honest facts for pending, verified and released records (EN/AR, phone widths, roles)
+    # Subtest: pending: details are recorded text, execution and verification are not claimed
+    ok 1 - pending: details are recorded text, execution and verification are not claimed
+      ---
+      duration_ms: 3425.6206
+      type: 'test'
+      ...
+    # Subtest: verified: evidence and time are shown as stored; verifier identity is not shown; execution still not claimed
+    ok 2 - verified: evidence and time are shown as stored; verifier identity is not shown; execution still not claimed
+      ---
+      duration_ms: 1467.1296
+      type: 'test'
+      ...
+    # Subtest: released: release is only the CLOSED status; its time and actor are not claimed
+    ok 3 - released: release is only the CLOSED status; its time and actor are not claimed
+      ---
+      duration_ms: 1653.2311
+      type: 'test'
+      ...
+    # Subtest: Arabic, RTL, themes and phone widths; the same honest facts for every role
+    ok 4 - Arabic, RTL, themes and phone widths; the same honest facts for every role
+      ---
+      duration_ms: 8465.0407
+      type: 'test'
+      ...
+    1..4
+ok 32 - M3-a LOTO evidence panel: honest facts for pending, verified and released records (EN/AR, phone widths, roles)
+  ---
+  duration_ms: 39467.7503
+  type: 'test'
+  ...
+# Subtest: M3-a manual isolation action: a stale page is refused after a refresh, keeps the entered evidence and never repeats the action; the server answers 409 for a second verify
+ok 33 - M3-a manual isolation action: a stale page is refused after a refresh, keeps the entered evidence and never repeats the action; the server answers 409 for a second verify
+  ---
+  duration_ms: 32458.0164
+  type: 'test'
+  ...
+# (node:8820) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: stale isolation page: older notes are never decided against a newer record; the user reviews first, then decides with the current version
+ok 34 - stale isolation page: older notes are never decided against a newer record; the user reviews first, then decides with the current version
+  ---
+  duration_ms: 32202.6657
+  type: 'test'
+  ...
+# Subtest: isolation release from the page carries the version it was opened with and a double submit decides once
+ok 35 - isolation release from the page carries the version it was opened with and a double submit decides once
+  ---
+  duration_ms: 32946.3634
+  type: 'test'
+  ...
+# (node:20324) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: server-mode task meetings through the browser
+    # Subtest: the supervisor creates a meeting from the assignments page
+    ok 1 - the supervisor creates a meeting from the assignments page
+      ---
+      duration_ms: 3750.262
+      type: 'test'
+      ...
+    # Subtest: the named worker sees the join link and cannot manage the meeting
+    ok 2 - the named worker sees the join link and cannot manage the meeting
+      ---
+      duration_ms: 2020.9748
+      type: 'test'
+      ...
+    # Subtest: removing the meeting cancels it at the provider
+    ok 3 - removing the meeting cancels it at the provider
+      ---
+      duration_ms: 2141.6086
+      type: 'test'
+      ...
+    1..3
+ok 36 - server-mode task meetings through the browser
+  ---
+  duration_ms: 30563.4733
+  type: 'test'
+  ...
+# (node:12068) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: second sign-in step: both pages, both languages and themes, all failure paths
+ok 37 - second sign-in step: both pages, both languages and themes, all failure paths
+  ---
+  duration_ms: 43488.5147
+  type: 'test'
+  ...
+# (node:21700) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: P7-A real Worker/Supervisor journeys on guarded disposable SQL
+    # Subtest: worker filters, server drafts, correction and activation guidance remain distinct after refresh and relogin
+    ok 1 - worker filters, server drafts, correction and activation guidance remain distinct after refresh and relogin
+      ---
+      duration_ms: 6849.4918
+      type: 'test'
+      ...
+    # Subtest: worker report → supervisor queue/acknowledgment → Admin closure uses existing authenticated actions
+    ok 2 - worker report → supervisor queue/acknowledgment → Admin closure uses existing authenticated actions
+      ---
+      duration_ms: 3111.108
+      type: 'test'
+      ...
+    # Subtest: failed release preserves scope inputs, blocks double clicks and never announces a rejected write as success
+    ok 3 - failed release preserves scope inputs, blocks double clicks and never announces a rejected write as success
+      ---
+      duration_ms: 1241.5379
+      type: 'test'
+      ...
+    # Subtest: supervisor navigation, truthful draft counts, keyboard focus and responsive bilingual/themed views
+    ok 4 - supervisor navigation, truthful draft counts, keyboard focus and responsive bilingual/themed views
+      ---
+      duration_ms: 6024.722
+      type: 'test'
+      ...
+    # Subtest: unavailable task/permit reads never look empty; retry and unknown-state display fail closed
+    ok 5 - unavailable task/permit reads never look empty; retry and unknown-state display fail closed
+      ---
+      duration_ms: 4426.8151
+      type: 'test'
+      ...
+    1..5
+ok 38 - P7-A real Worker/Supervisor journeys on guarded disposable SQL
+  ---
+  duration_ms: 47772.7825
+  type: 'test'
+  ...
+# (node:16460) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: P7-B Safety and Admin journeys preserve LEGACY gates and recover safely
+    # Subtest: EN/light desktop and AR/dark phone render review, evidence, controls, and native navigation without overflow
+    ok 1 - EN/light desktop and AR/dark phone render review, evidence, controls, and native navigation without overflow
+      ---
+      duration_ms: 10306.6432
+      type: 'test'
+      ...
+    # Subtest: task recommendation rejects repeated writes, retains inputs on 403/404/409/503 and refreshes before retry
+    ok 2 - task recommendation rejects repeated writes, retains inputs on 403/404/409/503 and refreshes before retry
+      ---
+      duration_ms: 4344.1989
+      type: 'test'
+      ...
+    # Subtest: Safety review conflict keeps rationale and requires reread; successful existing decision advances only to Admin review
+    ok 3 - Safety review conflict keeps rationale and requires reread; successful existing decision advances only to Admin review
+      ---
+      duration_ms: 938.8257
+      type: 'test'
+      ...
+    # Subtest: unavailable task reads are not empty; retry and return hand responsibility back to the assigned supervisor
+    ok 4 - unavailable task reads are not empty; retry and return hand responsibility back to the assigned supervisor
+      ---
+      duration_ms: 729.1672
+      type: 'test'
+      ...
+    # Subtest: Admin approval is separate from activation; pending safety gates disable activation until authoritative recheck
+    ok 5 - Admin approval is separate from activation; pending safety gates disable activation until authoritative recheck
+      ---
+      duration_ms: 2383.3665
+      type: 'test'
+      ...
+    # Subtest: closure inbox locates acknowledged report, records note and closes only through existing endpoint
+    ok 6 - closure inbox locates acknowledged report, records note and closes only through existing endpoint
+      ---
+      duration_ms: 1117.8494
+      type: 'test'
+      ...
+    # Subtest: failed permit reads have retry, never redraw cached actions through filtering; controlled resume preserves existing sequence
+    ok 7 - failed permit reads have retry, never redraw cached actions through filtering; controlled resume preserves existing sequence
+      ---
+      duration_ms: 3092.6374
+      type: 'test'
+      ...
+# P7-B screenshots: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\p7-b\\runs\\run-DLdbYH
+    # Subtest: a completed recommendation stays completed while a second independent task write is pending
+    ok 8 - a completed recommendation stays completed while a second independent task write is pending
+      ---
+      duration_ms: 1819.842
+      type: 'test'
+      ...
+    1..8
+ok 39 - P7-B Safety and Admin journeys preserve LEGACY gates and recover safely
+  ---
+  duration_ms: 56097.2058
+  type: 'test'
+  ...
+# (node:15496) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: P9-B authenticated task-bound draft and recovery coverage
+    # Subtest: D07/D08: Basic save quota failure retains every locked assignment field and cannot advance
+    ok 1 - D07/D08: Basic save quota failure retains every locked assignment field and cannot advance
+      ---
+      duration_ms: 407.9024
+      type: 'test'
+      ...
+    # Subtest: D07: interrupted additional-risk edits require saving; saved values recover without changing fixed baseline
+    ok 2 - D07: interrupted additional-risk edits require saving; saved values recover without changing fixed baseline
+      ---
+      duration_ms: 806.3603
+      type: 'test'
+      ...
+    # Subtest: D09–D17: malformed scoped Basic envelope is explicit and byte-preserving
+    ok 3 - D09–D17: malformed scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1075.369
+      type: 'test'
+      ...
+    # Subtest: D09–D17: array scoped Basic envelope is explicit and byte-preserving
+    ok 4 - D09–D17: array scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1049.5337
+      type: 'test'
+      ...
+    # Subtest: D09–D17: incompatible scoped Basic envelope is explicit and byte-preserving
+    ok 5 - D09–D17: incompatible scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1039.2275
+      type: 'test'
+      ...
+    # Subtest: D09–D17: wrong workflow scoped Basic envelope is explicit and byte-preserving
+    ok 6 - D09–D17: wrong workflow scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1134.2535
+      type: 'test'
+      ...
+    # Subtest: D09–D17: invalid option scoped Basic envelope is explicit and byte-preserving
+    ok 7 - D09–D17: invalid option scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1093.1322
+      type: 'test'
+      ...
+    # Subtest: D09–D17: invalid calendar scoped Basic envelope is explicit and byte-preserving
+    ok 8 - D09–D17: invalid calendar scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1105.8654
+      type: 'test'
+      ...
+    # Subtest: D09–D17: invalid number scoped Basic envelope is explicit and byte-preserving
+    ok 9 - D09–D17: invalid number scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1134.2235
+      type: 'test'
+      ...
+    # Subtest: D09–D17: legacy scoped Basic envelope is explicit and byte-preserving
+    ok 10 - D09–D17: legacy scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1137.4587
+      type: 'test'
+      ...
+    # Subtest: D09–D17: stale scoped Basic envelope is explicit and byte-preserving
+    ok 11 - D09–D17: stale scoped Basic envelope is explicit and byte-preserving
+      ---
+      duration_ms: 1119.59
+      type: 'test'
+      ...
+    # Subtest: D07/D12: task switching shelves the complete old draft; another account never receives it
+    ok 12 - D07/D12: task switching shelves the complete old draft; another account never receives it
+      ---
+      duration_ms: 4789.2441
+      type: 'test'
+      ...
+    # Subtest: D18: real returned-permit correction cannot overwrite another correction context
+    ok 13 - D18: real returned-permit correction cannot overwrite another correction context
+      ---
+      duration_ms: 2427.1492
+      type: 'test'
+      ...
+    # Subtest: D19/D25: invalid risk recovery cannot continue; edits during continuation invalidate the saved snapshot
+    ok 14 - D19/D25: invalid risk recovery cannot continue; edits during continuation invalidate the saved snapshot
+      ---
+      duration_ms: 1710.9715
+      type: 'test'
+      ...
+    # Subtest: D25: a recovered invalid Basic count stays invalid at final submission without unlocking assignment scope
+    ok 15 - D25: a recovered invalid Basic count stays invalid at final submission without unlocking assignment scope
+      ---
+      duration_ms: 1578.1129
+      type: 'test'
+      ...
+    # Subtest: D07: recovery envelope is opt-in, task-bound and preserved across refresh without a server write
+    ok 16 - D07: recovery envelope is opt-in, task-bound and preserved across refresh without a server write
+      ---
+      duration_ms: 1532.5244
+      type: 'test'
+      ...
+    # Subtest: D24: consumed bytes cannot resubmit; newer concurrent recovery and additional-risk data survive actual submission
+    ok 17 - D24: consumed bytes cannot resubmit; newer concurrent recovery and additional-risk data survive actual submission
+      ---
+      duration_ms: 3481.6238
+      type: 'test'
+      ...
+    1..17
+ok 40 - P9-B authenticated task-bound draft and recovery coverage
+  ---
+  duration_ms: 50801.5614
+  type: 'test'
+  ...
+# (node:33472) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: P9-B signed QR responsive and failure acceptance
+    # Subtest: Q06: signed QR en/light/320/reduce: focus, containment and current link
+    ok 1 - Q06: signed QR en/light/320/reduce: focus, containment and current link
+      ---
+      duration_ms: 1268.1145
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/light/320/no-preference: focus, containment and current link
+    ok 2 - Q06: signed QR en/light/320/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1084.3727
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/light/390/reduce: focus, containment and current link
+    ok 3 - Q06: signed QR en/light/390/reduce: focus, containment and current link
+      ---
+      duration_ms: 823.4199
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/light/390/no-preference: focus, containment and current link
+    ok 4 - Q06: signed QR en/light/390/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1086.9359
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/light/768/reduce: focus, containment and current link
+    ok 5 - Q06: signed QR en/light/768/reduce: focus, containment and current link
+      ---
+      duration_ms: 855.9759
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/light/768/no-preference: focus, containment and current link
+    ok 6 - Q06: signed QR en/light/768/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1096.3972
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/dark/320/reduce: focus, containment and current link
+    ok 7 - Q06: signed QR en/dark/320/reduce: focus, containment and current link
+      ---
+      duration_ms: 904.1079
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/dark/320/no-preference: focus, containment and current link
+    ok 8 - Q06: signed QR en/dark/320/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1105.509
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/dark/390/reduce: focus, containment and current link
+    ok 9 - Q06: signed QR en/dark/390/reduce: focus, containment and current link
+      ---
+      duration_ms: 826.7344
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/dark/390/no-preference: focus, containment and current link
+    ok 10 - Q06: signed QR en/dark/390/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1119.3909
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/dark/768/reduce: focus, containment and current link
+    ok 11 - Q06: signed QR en/dark/768/reduce: focus, containment and current link
+      ---
+      duration_ms: 875.0368
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR en/dark/768/no-preference: focus, containment and current link
+    ok 12 - Q06: signed QR en/dark/768/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1088.4922
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/light/320/reduce: focus, containment and current link
+    ok 13 - Q06: signed QR ar/light/320/reduce: focus, containment and current link
+      ---
+      duration_ms: 929.1291
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/light/320/no-preference: focus, containment and current link
+    ok 14 - Q06: signed QR ar/light/320/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1127.8473
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/light/390/reduce: focus, containment and current link
+    ok 15 - Q06: signed QR ar/light/390/reduce: focus, containment and current link
+      ---
+      duration_ms: 828.7415
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/light/390/no-preference: focus, containment and current link
+    ok 16 - Q06: signed QR ar/light/390/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1127.2318
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/light/768/reduce: focus, containment and current link
+    ok 17 - Q06: signed QR ar/light/768/reduce: focus, containment and current link
+      ---
+      duration_ms: 858.2949
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/light/768/no-preference: focus, containment and current link
+    ok 18 - Q06: signed QR ar/light/768/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1102.0444
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/dark/320/reduce: focus, containment and current link
+    ok 19 - Q06: signed QR ar/dark/320/reduce: focus, containment and current link
+      ---
+      duration_ms: 904.9254
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/dark/320/no-preference: focus, containment and current link
+    ok 20 - Q06: signed QR ar/dark/320/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1075.6731
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/dark/390/reduce: focus, containment and current link
+    ok 21 - Q06: signed QR ar/dark/390/reduce: focus, containment and current link
+      ---
+      duration_ms: 863.546
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/dark/390/no-preference: focus, containment and current link
+    ok 22 - Q06: signed QR ar/dark/390/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1110.6124
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/dark/768/reduce: focus, containment and current link
+    ok 23 - Q06: signed QR ar/dark/768/reduce: focus, containment and current link
+      ---
+      duration_ms: 864.2933
+      type: 'test'
+      ...
+    # Subtest: Q06: signed QR ar/dark/768/no-preference: focus, containment and current link
+    ok 24 - Q06: signed QR ar/dark/768/no-preference: focus, containment and current link
+      ---
+      duration_ms: 1104.8632
+      type: 'test'
+      ...
+    # Subtest: Q04: real signature verifies authoritative current state; tamper, unknown and id-only references fail closed
+    ok 25 - Q04: real signature verifies authoritative current state; tamper, unknown and id-only references fail closed
+      ---
+      duration_ms: 1287.3898
+      type: 'test'
+      ...
+    # Subtest: Q04/Q05: unavailable issuance and verification have no signed success or keyboard escape trap
+    ok 26 - Q04/Q05: unavailable issuance and verification have no signed success or keyboard escape trap
+      ---
+      duration_ms: 907.8351
+      type: 'test'
+      ...
+    # Subtest: Q04: expired and future verification response labels stay non-authorizing in both languages
+    ok 27 - Q04: expired and future verification response labels stay non-authorizing in both languages
+      ---
+      duration_ms: 1503.425
+      type: 'test'
+      ...
+# P9-B QR screenshots: C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\p9-b\\qr-cVqZmV
+    # Subtest: Q05: image decoding failure reports presentation failure while keeping the genuine signed link
+    ok 28 - Q05: image decoding failure reports presentation failure while keeping the genuine signed link
+      ---
+      duration_ms: 856.1739
+      type: 'test'
+      ...
+    1..28
+ok 41 - P9-B signed QR responsive and failure acceptance
+  ---
+  duration_ms: 52783.2029
+  type: 'test'
+  ...
+# (node:10116) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: password recovery by email in a real browser
+    # Subtest: the sign-in page offers "Forgot password?" because mail is configured
+    ok 1 - the sign-in page offers "Forgot password?" because mail is configured
+      ---
+      duration_ms: 2054.6851
+      type: 'test'
+      ...
+    # Subtest: asking for a reset gives the same message for a real and an unknown address, and only the real one gets mail
+    ok 2 - asking for a reset gives the same message for a real and an unknown address, and only the real one gets mail
+      ---
+      duration_ms: 477.0028
+      type: 'test'
+      ...
+    # Subtest: the link opens the new-password page, leaves no token in the address, and the new password works
+    ok 3 - the link opens the new-password page, leaves no token in the address, and the new password works
+      ---
+      duration_ms: 2905.9613
+      type: 'test'
+      ...
+    # Subtest: the same link cannot be used again
+    ok 4 - the same link cannot be used again
+      ---
+      duration_ms: 846.9576
+      type: 'test'
+      ...
+    1..4
+ok 42 - password recovery by email in a real browser
+  ---
+  duration_ms: 27368.783
+  type: 'test'
+  ...
+# (node:21776) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: a missed webhook is recovered when the customer returns and by owner reconciliation
+    # Subtest: setup: a company with an issued USD invoice
+    ok 1 - setup: a company with an issued USD invoice
+      ---
+      duration_ms: 630.2817
+      type: 'test'
+      ...
+    # Subtest: the customer pays at the provider but no webhook ever arrives: the invoice stays issued
+    ok 2 - the customer pays at the provider but no webhook ever arrives: the invoice stays issued
+      ---
+      duration_ms: 2670.6769
+      type: 'test'
+      ...
+    # Subtest: returning from the payment page asks the provider and shows Paid
+    ok 3 - returning from the payment page asks the provider and shows Paid
+      ---
+      duration_ms: 465.1015
+      type: 'test'
+      ...
+    # Subtest: owner reconciliation and a late webhook change nothing afterwards
+    ok 4 - owner reconciliation and a late webhook change nothing afterwards
+      ---
+      duration_ms: 81.3008
+      type: 'test'
+      ...
+    1..4
+ok 43 - a missed webhook is recovered when the customer returns and by owner reconciliation
+  ---
+  duration_ms: 27086.6433
+  type: 'test'
+  ...
+# (node:32248) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: P2-A authoritative read-only evidence integrates all workspaces without authorizing work
+    # Subtest: all four roles see authoritative status, existing checks, honest absence and their own working destinations in both languages
+    ok 1 - all four roles see authoritative status, existing checks, honest absence and their own working destinations in both languages
+      ---
+      duration_ms: 9896.8294
+      type: 'test'
+      ...
+    # Subtest: missing/pending/verified/released isolation and expired competency match the original service; gates and stop history remain records
+    ok 2 - missing/pending/verified/released isolation and expired competency match the original service; gates and stop history remain records
+      ---
+      duration_ms: 3666.3464
+      type: 'test'
+      ...
+    # Subtest: API failure, unknown status, stale refresh and session denial never leave permissive or old evidence visible
+    ok 3 - API failure, unknown status, stale refresh and session denial never leave permissive or old evidence visible
+      ---
+      duration_ms: 1858.0071
+      type: 'test'
+      ...
+    # Subtest: returned/rejected detail journeys, both review screens and corrected storage notice keep working
+    ok 4 - returned/rejected detail journeys, both review screens and corrected storage notice keep working
+      ---
+      duration_ms: 10748.7644
+      type: 'test'
+      ...
+    1..4
+ok 44 - P2-A authoritative read-only evidence integrates all workspaces without authorizing work
+  ---
+  duration_ms: 48320.0355
+  type: 'test'
+  ...
+# (node:18024) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S1: an older permit-list response never overwrites a newer one
+ok 45 - S1: an older permit-list response never overwrites a newer one
+  ---
+  duration_ms: 25737.1795
+  type: 'test'
+  ...
+# (node:29740) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: G07-a: getPermit reads one permit, stays current, and never repeats the list download
+ok 46 - G07-a: getPermit reads one permit, stays current, and never repeats the list download
+  ---
+  duration_ms: 24825.6728
+  type: 'test'
+  ...
+# Subtest: G07-a: an older single-permit response never overwrites a newer one
+ok 47 - G07-a: an older single-permit response never overwrites a newer one
+  ---
+  duration_ms: 26317.2535
+  type: 'test'
+  ...
+# (node:37400) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: post-S3 acceptance remediation preserves bilingual operation
+    # Subtest: final report text areas have associated accessible names in EN and AR; Stop Work contrasts in both themes
+    ok 1 - final report text areas have associated accessible names in EN and AR; Stop Work contrasts in both themes
+      ---
+      duration_ms: 3039.53
+      type: 'test'
+      ...
+    # Subtest: invalid and unavailable signed QR errors redraw on language switch, without reload or authorization
+    ok 2 - invalid and unavailable signed QR errors redraw on language switch, without reload or authorization
+      ---
+      duration_ms: 1360.2905
+      type: 'test'
+      ...
+    # Subtest: chart filter scope is explicit, localized and programmatically associated
+    ok 3 - chart filter scope is explicit, localized and programmatically associated
+      ---
+      duration_ms: 1059.7022
+      type: 'test'
+      ...
+    1..3
+ok 48 - post-S3 acceptance remediation preserves bilingual operation
+  ---
+  duration_ms: 29603.5563
+  type: 'test'
+  ...
+# (node:25476) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S4 policy draft APIs work from the authenticated browser without affecting company operation
+ok 49 - S4 policy draft APIs work from the authenticated browser without affecting company operation
+  ---
+  duration_ms: 25223.2596
+  type: 'test'
+  ...
+# (node:9000) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S5 readiness is read-only, bilingual, scoped, resilient and compatible with the pre-S4 database
+    # Subtest: real schema, zero grants and LEGACY are shown with no activation control
+    ok 1 - real schema, zero grants and LEGACY are shown with no activation control
+      ---
+      duration_ms: 928.8989
+      type: 'test'
+      ...
+    # Subtest: Arabic RTL and phone layout keep controls and text readable; refresh works by keyboard
+    ok 2 - Arabic RTL and phone layout keep controls and text readable; refresh works by keyboard
+      ---
+      duration_ms: 611.5023
+      type: 'test'
+      ...
+    # Subtest: API errors and unsupported future DTOs hide the stale result and language switches immediately
+    ok 3 - API errors and unsupported future DTOs hide the stale result and language switches immediately
+      ---
+      duration_ms: 1215.0841
+      type: 'test'
+      ...
+    # Subtest: missing S4/S5 is reported from actual disposable SQL metadata and LEGACY permits still work
+    ok 4 - missing S4/S5 is reported from actual disposable SQL metadata and LEGACY permits still work
+      ---
+      duration_ms: 8319.9793
+      type: 'test'
+      ...
+    1..4
+ok 50 - S5 readiness is read-only, bilingual, scoped, resilient and compatible with the pre-S4 database
+  ---
+  duration_ms: 33092.9765
+  type: 'test'
+  ...
+# (node:29900) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: G07-d: the reports person filter offers accounts beyond the first page
+ok 51 - G07-d: the reports person filter offers accounts beyond the first page
+  ---
+  duration_ms: 23458.1174
+  type: 'test'
+  ...
+# (node:11600) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: report pages for the company Admin and the platform owner
+    # Subtest: the Admin opens the reports page from the sidebar and sees the report list and the permits table
+    ok 1 - the Admin opens the reports page from the sidebar and sees the report list and the permits table
+      ---
+      duration_ms: 658.8008
+      type: 'test'
+      ...
+    # Subtest: filters are sent to the server and kept in the address; clearing restores the list
+    ok 2 - filters are sent to the server and kept in the address; clearing restores the list
+      ---
+      duration_ms: 844.9384
+      type: 'test'
+      ...
+    # Subtest: other reports load, and a server error shows an error with a retry
+    ok 3 - other reports load, and a server error shows an error with a retry
+      ---
+      duration_ms: 1068.1568
+      type: 'test'
+      ...
+    # Subtest: exporting downloads a CSV, is recorded in the audit trail and an unauthenticated request cannot export
+    ok 4 - exporting downloads a CSV, is recorded in the audit trail and an unauthenticated request cannot export
+      ---
+      duration_ms: 543.7267
+      type: 'test'
+      ...
+    # Subtest: Arabic shows right-to-left layout with Arabic titles, headers and controls
+    ok 5 - Arabic shows right-to-left layout with Arabic titles, headers and controls
+      ---
+      duration_ms: 372.6046
+      type: 'test'
+      ...
+    # Subtest: a phone-width screen keeps the page from scrolling sideways and the report list becomes a row
+    ok 6 - a phone-width screen keeps the page from scrolling sideways and the report list becomes a row
+      ---
+      duration_ms: 366.7469
+      type: 'test'
+      ...
+    # Subtest: company staff cannot open the report pages or their data
+    ok 7 - company staff cannot open the report pages or their data
+      ---
+      duration_ms: 3280.4649
+      type: 'test'
+      ...
+    # Subtest: the platform owner has a reports page of their own and cannot read company reports
+    ok 8 - the platform owner has a reports page of their own and cannot read company reports
+      ---
+      duration_ms: 977.8551
+      type: 'test'
+      ...
+    1..8
+ok 52 - report pages for the company Admin and the platform owner
+  ---
+  duration_ms: 35797.2184
+  type: 'test'
+  ...
+# (node:7552) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: background pollers are marked and sessions work end to end with the switch on
+ok 53 - background pollers are marked and sessions work end to end with the switch on
+  ---
+  duration_ms: 27530.959
+  type: 'test'
+  ...
+# (node:31804) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Requests the pages sent on their own (with the pages where seen):
+#   /api/owner/session <= owner.js   [18 page states, e.g. platform-owner/dashboard visible, platform-owner/dashboard hidden, platform-owner/companies visible]
+#   /api/safety/simops/notices <= simops-advisory-notices.js   [1 page states, e.g. safety/notifications visible]
+# Async causes seen on those requests: setInterval, await
+# Subtest: every request a page sends on its own is marked as background, and the activity signal needs real input
+ok 54 - every request a page sends on its own is marked as background, and the activity signal needs real input
+  ---
+  duration_ms: 423762.2753
+  type: 'test'
+  ...
+# (node:13576) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: A1: signed-in pages start with a working skip link in both languages
+ok 55 - A1: signed-in pages start with a working skip link in both languages
+  ---
+  duration_ms: 40643.0318
+  type: 'test'
+  ...
+# (node:25364) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S3-S: supervisor, safety and admin lists render one page, state the true total, and walk without gaps
+ok 56 - S3-S: supervisor, safety and admin lists render one page, state the true total, and walk without gaps
+  ---
+  duration_ms: 110402.2381
+  type: 'test'
+  ...
+# (node:1848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S3 status display remains safe across workspaces, reports, notifications and signed QR
+    # Subtest: Worker Work Assignments renders all proposed and unknown states without offering another permit
+    ok 1 - Worker Work Assignments renders all proposed and unknown states without offering another permit
+      ---
+      duration_ms: 6114.3032
+      type: 'test'
+      ...
+    # Subtest: Worker filtering, sorting, empty search, refresh and details keep unknown states neutral
+    ok 2 - Worker filtering, sorting, empty search, refresh and details keep unknown states neutral
+      ---
+      duration_ms: 2755.9375
+      type: 'test'
+      ...
+    # Subtest: all role dashboards and review screens show the status with no decision action
+    ok 3 - all role dashboards and review screens show the status with no decision action
+      ---
+      duration_ms: 8299.1063
+      type: 'test'
+      ...
+    # Subtest: report labels and unsupported filters persist in English and Arabic, including errors and empty results
+    ok 4 - report labels and unsupported filters persist in English and Arabic, including errors and empty results
+      ---
+      duration_ms: 2860.8697
+      type: 'test'
+      ...
+    # Subtest: a signed QR displays the authoritative code and cannot authorize an unknown or proposed status
+    ok 5 - a signed QR displays the authoritative code and cannot authorize an unknown or proposed status
+      ---
+      duration_ms: 1129.7179
+      type: 'test'
+      ...
+    # Subtest: a permit API failure is visible and never becomes a new-permit action on Work Assignments
+    ok 6 - a permit API failure is visible and never becomes a new-permit action on Work Assignments
+      ---
+      duration_ms: 1526.4062
+      type: 'test'
+      ...
+    # Subtest: a task API failure is recoverable and is never described as an empty assignment list
+    ok 7 - a task API failure is recoverable and is never described as an empty assignment list
+      ---
+      duration_ms: 1579.2153
+      type: 'test'
+      ...
+    # Subtest: sign-in does not finish before the first dashboard response is delivered and rendered
+    ok 8 - sign-in does not finish before the first dashboard response is delivered and rendered
+      ---
+      duration_ms: 1452.8233
+      type: 'test'
+      ...
+    # Subtest: document replacement must be proven for the exact request before a retired interception is classified
+    ok 9 - document replacement must be proven for the exact request before a retired interception is classified
+      ---
+      duration_ms: 236.2979
+      type: 'test'
+      ...
+    # Subtest: AbortController cancellation requires an exact browser event and never counts as delivered fixture data
+    ok 10 - AbortController cancellation requires an exact browser event and never counts as delivered fixture data
+      ---
+      duration_ms: 15.3015
+      type: 'test'
+      ...
+# S3 browser-confirmed cancelled responses (not delivered fixtures): [{"message":"Invalid InterceptionId.","networkId":"18588.4928","fromEpoch":90,"toEpoch":91,"path":"/api/permits/dbcf354e-c660-49e8-9d56-4f4b579f841d","protocolStep":"getResponseBody","responseStatusCode":200,"operation":"goto /worker/tasks/","trace":[{"epoch":87,"path":"/worker/dashboard/"},{"epoch":89,"path":"/worker/tasks/"},{"epoch":90,"path":"/worker/tasks/"}],"loaderReplacedAtFailure":true,"network":{"document":"/worker/tasks/","type":"Fetch","operation":"goto /worker/tasks/","loaderId":"5CBC343D96A2731DCCE6EECA923B3AC0","handled":true}},{"message":"Invalid InterceptionId.","networkId":"18588.5026","fromEpoch":91,"toEpoch":91,"path":"/api/permits/dbcf354e-c660-49e8-9d56-4f4b579f841d","protocolStep":"getResponseBody","responseStatusCode":200,"operation":"goto /worker/tasks/","trace":[{"epoch":87,"path":"/worker/dashboard/"},{"epoch":89,"path":"/worker/tasks/"},{"epoch":90,"path":"/worker/tasks/"}],"loaderReplacedAtFailure":false,"network":{"document":"/worker/tasks/","type":"Fetch","operation":"goto /worker/tasks/","loaderId":"C780D12AD409780FDB2C962B1E320841","handled":true},"evidence":{"canceled":true,"errorText":"net::ERR_ABORTED"}}]
+    1..10
+ok 57 - S3 status display remains safe across workspaces, reports, notifications and signed QR
+  ---
+  duration_ms: 48210.342
+  type: 'test'
+  ...
+# (node:26044) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: M3-b1 display: stored plan values stay as written; the role wording states its provenance (EN/AR, live switch, reopen)
+    # Subtest: worker: stored values and note are identical in English, after switching live to Arabic and back, and after reopening
+    ok 1 - worker: stored values and note are identical in English, after switching live to Arabic and back, and after reopening
+      ---
+      duration_ms: 10673.6652
+      type: 'test'
+      ...
+    # Subtest: safety: stored values and note are identical in English, after switching live to Arabic and back, and after reopening
+    ok 2 - safety: stored values and note are identical in English, after switching live to Arabic and back, and after reopening
+      ---
+      duration_ms: 9080.9364
+      type: 'test'
+      ...
+    # Subtest: the role is shown as the recording rule, localized, never as a stored fact; the name is labelled as the current account name
+    ok 3 - the role is shown as the recording rule, localized, never as a stored fact; the name is labelled as the current account name
+      ---
+      duration_ms: 11084.6077
+      type: 'test'
+      ...
+    1..3
+ok 58 - M3-b1 display: stored plan values stay as written; the role wording states its provenance (EN/AR, live switch, reopen)
+  ---
+  duration_ms: 53547.432
+  type: 'test'
+  ...
+# Subtest: M3-b1 display: conflict feedback and the not-approval disclosure are on screen beside the Record action (desktop and phones, EN/AR, light/dark, keyboard)
+    # Subtest: 1440x800 en light
+    ok 1 - 1440x800 en light
+      ---
+      duration_ms: 14146.5206
+      type: 'test'
+      ...
+    # Subtest: 1440x800 ar dark
+    ok 2 - 1440x800 ar dark
+      ---
+      duration_ms: 12505.4218
+      type: 'test'
+      ...
+    # Subtest: 390x740 en dark
+    ok 3 - 390x740 en dark
+      ---
+      duration_ms: 12601.1689
+      type: 'test'
+      ...
+    # Subtest: 390x740 ar light
+    ok 4 - 390x740 ar light
+      ---
+      duration_ms: 12514.0504
+      type: 'test'
+      ...
+    # Subtest: 320x568 en light
+    ok 5 - 320x568 en light
+      ---
+      duration_ms: 12536.3914
+      type: 'test'
+      ...
+    # Subtest: 320x568 ar dark
+    ok 6 - 320x568 ar dark
+      ---
+      duration_ms: 12513.9837
+      type: 'test'
+      ...
+    # Subtest: 740x360 en light
+    ok 7 - 740x360 en light
+      ---
+      duration_ms: 12510.0593
+      type: 'test'
+      ...
+    1..7
+ok 59 - M3-b1 display: conflict feedback and the not-approval disclosure are on screen beside the Record action (desktop and phones, EN/AR, light/dark, keyboard)
+  ---
+  duration_ms: 112269.7693
+  type: 'test'
+  ...
+# (node:19016) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: M3-b1 availability: switched off - authorised viewers are told, others keep the LEGACY panel, check/failure/retry work and LEGACY actions are unaffected
+    # Subtest: API: only the site Safety Officer and administrators learn the reason
+    ok 1 - API: only the site Safety Officer and administrators learn the reason
+      ---
+      duration_ms: 146.3155
+      type: 'test'
+      ...
+    # Subtest: worker and supervisor: no structured block at all, in either language
+    ok 2 - worker and supervisor: no structured block at all, in either language
+      ---
+      duration_ms: 12790.8292
+      type: 'test'
+      ...
+    # Subtest: safety officer: accurate message at every width, language and theme, distinct from an empty plan
+    ok 3 - safety officer: accurate message at every width, language and theme, distinct from an empty plan
+      ---
+      duration_ms: 31806.9992
+      type: 'test'
+      ...
+    # Subtest: check again from the keyboard: loading, then failure, retry and refusal, with focus kept on the message
+    ok 4 - check again from the keyboard: loading, then failure, retry and refusal, with focus kept on the message
+      ---
+      duration_ms: 8561.2757
+      type: 'test'
+      ...
+    # Subtest: a link to a revision shows the reason and no revision content
+    ok 5 - a link to a revision shows the reason and no revision content
+      ---
+      duration_ms: 2251.0032
+      type: 'test'
+      ...
+    # Subtest: LEGACY verify and release still work
+    ok 6 - LEGACY verify and release still work
+      ---
+      duration_ms: 73.5695
+      type: 'test'
+      ...
+    1..6
+ok 60 - M3-b1 availability: switched off - authorised viewers are told, others keep the LEGACY panel, check/failure/retry work and LEGACY actions are unaffected
+  ---
+  duration_ms: 77882.2512
+  type: 'test'
+  ...
+# Subtest: M3-b1 availability: not installed (database one migration behind) - authorised viewers are told, others keep the LEGACY panel, check/failure/retry work and LEGACY actions are unaffected
+    # Subtest: API: only the site Safety Officer and administrators learn the reason
+    ok 1 - API: only the site Safety Officer and administrators learn the reason
+      ---
+      duration_ms: 334.3657
+      type: 'test'
+      ...
+    # Subtest: worker and supervisor: no structured block at all, in either language
+    ok 2 - worker and supervisor: no structured block at all, in either language
+      ---
+      duration_ms: 12824.2109
+      type: 'test'
+      ...
+    # Subtest: safety officer: accurate message at every width, language and theme, distinct from an empty plan
+    ok 3 - safety officer: accurate message at every width, language and theme, distinct from an empty plan
+      ---
+      duration_ms: 31891.8327
+      type: 'test'
+      ...
+    # Subtest: check again from the keyboard: loading, then failure, retry and refusal, with focus kept on the message
+    ok 4 - check again from the keyboard: loading, then failure, retry and refusal, with focus kept on the message
+      ---
+      duration_ms: 8632.3364
+      type: 'test'
+      ...
+    # Subtest: a link to a revision shows the reason and no revision content
+    ok 5 - a link to a revision shows the reason and no revision content
+      ---
+      duration_ms: 2294.9623
+      type: 'test'
+      ...
+    # Subtest: LEGACY verify and release still work
+    ok 6 - LEGACY verify and release still work
+      ---
+      duration_ms: 66.4246
+      type: 'test'
+      ...
+    1..6
+ok 61 - M3-b1 availability: not installed (database one migration behind) - authorised viewers are told, others keep the LEGACY panel, check/failure/retry work and LEGACY actions are unaffected
+  ---
+  duration_ms: 77490.1342
+  type: 'test'
+  ...
+# Subtest: M3-b1 history: empty state, earlier recorded revisions read exactly and read-only, links, reload, language, keyboard, failures and retained input
+    # Subtest: an empty plan list says so, for every width and look, and is not an availability message
+    ok 1 - an empty plan list says so, for every width and look, and is not an availability message
+      ---
+      duration_ms: 11561.8414
+      type: 'test'
+      ...
+    # Subtest: worker: opens revision 1 from the keyboard; exact stored words, no later or draft points, no names, read-only; focus returns on close
+    ok 2 - worker: opens revision 1 from the keyboard; exact stored words, no later or draft points, no names, read-only; focus returns on close
+      ---
+      duration_ms: 2996.9403
+      type: 'test'
+      ...
+    # Subtest: safety officer: the link survives reload and live language switching; every width, language and theme
+    ok 3 - safety officer: the link survives reload and live language switching; every width, language and theme
+      ---
+      duration_ms: 34159.653
+      type: 'test'
+      ...
+    # Subtest: bad or foreign numbers show no content; loading, failure and retry never substitute the current points
+    ok 4 - bad or foreign numbers show no content; loading, failure and retry never substitute the current points
+      ---
+      duration_ms: 9473.7201
+      type: 'test'
+      ...
+    # Subtest: another worker following the link gets neither the permit evidence nor the revision
+    ok 5 - another worker following the link gets neither the permit evidence nor the revision
+      ---
+      duration_ms: 3796.3878
+      type: 'test'
+      ...
+    # Subtest: a save refused because the plan became unavailable keeps the typed entries and note, and nothing is resent
+    ok 6 - a save refused because the plan became unavailable keeps the typed entries and note, and nothing is resent
+      ---
+      duration_ms: 4037.9034
+      type: 'test'
+      ...
+    1..6
+ok 62 - M3-b1 history: empty state, earlier recorded revisions read exactly and read-only, links, reload, language, keyboard, failures and retained input
+  ---
+  duration_ms: 88717.5676
+  type: 'test'
+  ...
+# (node:24424) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: M3-b1 evidence panel: recorded plan for every role, names and drafts only where decided (EN/AR, phone widths)
+    # Subtest: before anything is recorded: honest empty state, and only the Safety Officer is offered the action
+    ok 1 - before anything is recorded: honest empty state, and only the Safety Officer is offered the action
+      ---
+      duration_ms: 7512.8255
+      type: 'test'
+      ...
+    # Subtest: recorded: revision, points, role; names for the officer and the administrator only; the draft only for the officer
+    ok 2 - recorded: revision, points, role; names for the officer and the administrator only; the draft only for the officer
+      ---
+      duration_ms: 5984.8212
+      type: 'test'
+      ...
+    # Subtest: Arabic (unreviewed), RTL, dark and phone widths without horizontal scroll
+    ok 3 - Arabic (unreviewed), RTL, dark and phone widths without horizontal scroll
+      ---
+      duration_ms: 5878.3847
+      type: 'test'
+      ...
+    1..3
+ok 63 - M3-b1 evidence panel: recorded plan for every role, names and drafts only where decided (EN/AR, phone widths)
+  ---
+  duration_ms: 42150.2055
+  type: 'test'
+  ...
+# Subtest: M3-b1 evidence panel with the feature OFF (the default): the legacy panel is unchanged; only an authorised viewer is told the plan is switched off
+ok 64 - M3-b1 evidence panel with the feature OFF (the default): the legacy panel is unchanged; only an authorised viewer is told the plan is switched off
+  ---
+  duration_ms: 26190.0344
+  type: 'test'
+  ...
+# Subtest: M3-b1 Safety Officer dialog: draft, save, record with confirmation, retained input after 400 and 409, no duplicate record, keyboard and unsaved handling
+    # Subtest: a too-short label is refused, the form stays open with every value retained and the first invalid field focused
+    ok 1 - a too-short label is refused, the form stays open with every value retained and the first invalid field focused
+      ---
+      duration_ms: 165.8934
+      type: 'test'
+      ...
+    # Subtest: save, then another session changes the draft: the page keeps the entries, shows the stale banner and does not retry on its own
+    ok 2 - save, then another session changes the draft: the page keeps the entries, shows the stale banner and does not retry on its own
+      ---
+      duration_ms: 420.6625
+      type: 'test'
+      ...
+    # Subtest: Escape with unsaved changes asks first; keeping returns to the form
+    ok 3 - Escape with unsaved changes asks first; keeping returns to the form
+      ---
+      duration_ms: 9.0438
+      type: 'test'
+      ...
+    # Subtest: record asks for confirmation that says it is not an approval, records once even if clicked twice, and never changes the legacy isolation
+    ok 4 - record asks for confirmation that says it is not an approval, records once even if clicked twice, and never changes the legacy isolation
+      ---
+      duration_ms: 237.3218
+      type: 'test'
+      ...
+    1..4
+ok 65 - M3-b1 Safety Officer dialog: draft, save, record with confirmation, retained input after 400 and 409, no duplicate record, keyboard and unsaved handling
+  ---
+  duration_ms: 26291.8771
+  type: 'test'
+  ...
+# (node:17524) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: admin and safety workspaces against the real server
+    # Subtest: admin permit views: the three sidebar entries are separate views with their own heading, counters and list
+    ok 1 - admin permit views: the three sidebar entries are separate views with their own heading, counters and list
+      ---
+      duration_ms: 3318.0488
+      type: 'test'
+      ...
+    # Subtest: admin cycle: no self-lockout, only real pending approvals, no sample events on the audit page
+    ok 2 - admin cycle: no self-lockout, only real pending approvals, no sample events on the audit page
+      ---
+      duration_ms: 2285.1708
+      type: 'test'
+      ...
+    # Subtest: controlled resume worklist: a stopped permit lists its next step and the stop-work centre headings follow the sidebar
+    ok 3 - controlled resume worklist: a stopped permit lists its next step and the stop-work centre headings follow the sidebar
+      ---
+      duration_ms: 2347.5456
+      type: 'test'
+      ...
+    # Subtest: safety dashboard clarity: counts hazards (not scores), compares before and after, and works on a phone in Arabic and dark mode without changing records
+    ok 4 - safety dashboard clarity: counts hazards (not scores), compares before and after, and works on a phone in Arabic and dark mode without changing records
+      ---
+      duration_ms: 1514.7332
+      type: 'test'
+      ...
+    1..4
+ok 66 - admin and safety workspaces against the real server
+  ---
+  duration_ms: 32451.0605
+  type: 'test'
+  ...
+# (node:32668) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: risk page suggestions are honest when AI is off
+    # Subtest: the card says suggestions are not enabled, never calls fixed text AI, and offers no request button
+    ok 1 - the card says suggestions are not enabled, never calls fixed text AI, and offers no request button
+      ---
+      duration_ms: 14.7002
+      type: 'test'
+      ...
+    # Subtest: the general reminders appear at once (no fake analysis), are labelled as reminders and add editable hazards marked as reminders
+    ok 2 - the general reminders appear at once (no fake analysis), are labelled as reminders and add editable hazards marked as reminders
+      ---
+      duration_ms: 24.396
+      type: 'test'
+      ...
+    # Subtest: Arabic keeps right-to-left layout and the honest wording; phone and dark mode do not overflow
+    ok 3 - Arabic keeps right-to-left layout and the honest wording; phone and dark mode do not overflow
+      ---
+      duration_ms: 579.5529
+      type: 'test'
+      ...
+    # Subtest: the other pages no longer call fixed rules AI, and the manual workflow still works
+    ok 4 - the other pages no longer call fixed rules AI, and the manual workflow still works
+      ---
+      duration_ms: 748.8439
+      type: 'test'
+      ...
+    1..4
+ok 67 - risk page suggestions are honest when AI is off
+  ---
+  duration_ms: 24243.7189
+  type: 'test'
+  ...
+# Subtest: risk page proposals appear, labelled, only when the server enables AI (mock provider)
+    # Subtest: the request control appears and proposals are labelled "Not verified" and added only on click
+    ok 1 - the request control appears and proposals are labelled "Not verified" and added only on click
+      ---
+      duration_ms: 181.7772
+      type: 'test'
+      ...
+    # Subtest: asking changed no permit, and the server recorded the request without its content
+    ok 2 - asking changed no permit, and the server recorded the request without its content
+      ---
+      duration_ms: 120.215
+      type: 'test'
+      ...
+    1..2
+ok 68 - risk page proposals appear, labelled, only when the server enables AI (mock provider)
+  ---
+  duration_ms: 23499.8821
+  type: 'test'
+  ...
+# (node:32192) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: workspace navigation and list context against the real server
+    # Subtest: worker: public information pages keep the session and offer the way back to the workspace
+    ok 1 - worker: public information pages keep the session and offer the way back to the workspace
+      ---
+      duration_ms: 5844.1522
+      type: 'test'
+      ...
+    # Subtest: supervisor: public information pages keep the session and offer the way back to the workspace
+    ok 2 - supervisor: public information pages keep the session and offer the way back to the workspace
+      ---
+      duration_ms: 4260.2157
+      type: 'test'
+      ...
+    # Subtest: safety: public information pages keep the session and offer the way back to the workspace
+    ok 3 - safety: public information pages keep the session and offer the way back to the workspace
+      ---
+      duration_ms: 4145.8175
+      type: 'test'
+      ...
+    # Subtest: admin: public information pages keep the session and offer the way back to the workspace
+    ok 4 - admin: public information pages keep the session and offer the way back to the workspace
+      ---
+      duration_ms: 4012.5079
+      type: 'test'
+      ...
+    # Subtest: a signed-out visitor sees the sign-in entries, and a lingering role preference does not sign anyone in
+    ok 5 - a signed-out visitor sees the sign-in entries, and a lingering role preference does not sign anyone in
+      ---
+      duration_ms: 1046.4602
+      type: 'test'
+      ...
+    # Subtest: a deactivated account loses the workspace entry and the server session
+    ok 6 - a deactivated account loses the workspace entry and the server session
+      ---
+      duration_ms: 1955.9754
+      type: 'test'
+      ...
+    # Subtest: worker lists keep their context: a search with no match offers to clear it and stays on the chosen status; phone Arabic dark no overflow
+    ok 7 - worker lists keep their context: a search with no match offers to clear it and stays on the chosen status; phone Arabic dark no overflow
+      ---
+      duration_ms: 2625.4405
+      type: 'test'
+      ...
+    1..7
+ok 69 - workspace navigation and list context against the real server
+  ---
+  duration_ms: 46003.3738
+  type: 'test'
+  ...
+# (node:35616) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: platform owner and commercial pages against the real server
+    # Subtest: commercial pages: the pricing link, an idempotent demo request, Arabic and a phone layout
+    ok 1 - commercial pages: the pricing link, an idempotent demo request, Arabic and a phone layout
+      ---
+      duration_ms: 2046.9456
+      type: 'test'
+      ...
+    # Subtest: commercial pages: failed saves keep the typed values and say so
+    ok 2 - commercial pages: failed saves keep the typed values and say so
+      ---
+      duration_ms: 507.3011
+      type: 'test'
+      ...
+    # Subtest: commercial pages: the billing page in Arabic, the missing-details message, the request, and isolation from workers
+    ok 3 - commercial pages: the billing page in Arabic, the missing-details message, the request, and isolation from workers
+      ---
+      duration_ms: 3837.6949
+      type: 'test'
+      ...
+    # Subtest: commercial pages: an invoice from the server is shown with its amount and the renewal action appears
+    ok 4 - commercial pages: an invoice from the server is shown with its amount and the renewal action appears
+      ---
+      duration_ms: 2018.7808
+      type: 'test'
+      ...
+    # Subtest: owner cycle: separated from company accounts, every step through the owner forms, bad input and wrong order refused by the server
+    ok 5 - owner cycle: separated from company accounts, every step through the owner forms, bad input and wrong order refused by the server
+      ---
+      duration_ms: 5825.3958
+      type: 'test'
+      ...
+    # Subtest: owner cycle: Arabic dark phone layout, and the mobile menu traps focus, hides the page behind it and returns focus
+    ok 6 - owner cycle: Arabic dark phone layout, and the mobile menu traps focus, hides the page behind it and returns focus
+      ---
+      duration_ms: 906.7018
+      type: 'test'
+      ...
+    # Subtest: owner cycle: the company sees its own result, workers cannot read billing, company records are untouched, and owner code never reaches company pages
+    ok 7 - owner cycle: the company sees its own result, workers cannot read billing, company records are untouched, and owner code never reaches company pages
+      ---
+      duration_ms: 42786.9465
+      type: 'test'
+      ...
+    1..7
+ok 70 - platform owner and commercial pages against the real server
+  ---
+  duration_ms: 81428.8854
+  type: 'test'
+  ...
+# (node:29104) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: stored SIMOPS advisory notices against the real server and its background worker
+    # Subtest: the notice is already there when the page opens; it is explained, linked, advisory, and not kept in the browser
+    ok 1 - the notice is already there when the page opens; it is explained, linked, advisory, and not kept in the browser
+      ---
+      duration_ms: 705.1683
+      type: 'test'
+      ...
+    # Subtest: marking read is stored on the server per recipient and survives a new browser session and cleared storage
+    ok 2 - marking read is stored on the server per recipient and survives a new browser session and cleared storage
+      ---
+      duration_ms: 550.254
+      type: 'test'
+      ...
+    # Subtest: a failed mark-as-read keeps the notice unread and says so
+    ok 3 - a failed mark-as-read keeps the notice unread and says so
+      ---
+      duration_ms: 1325.2335
+      type: 'test'
+      ...
+    # Subtest: an ended pair moves to the history with neutral wording, never "safe"
+    ok 4 - an ended pair moves to the history with neutral wording, never "safe"
+      ---
+      duration_ms: 2557.079
+      type: 'test'
+      ...
+    # Subtest: every state the server can report is shown honestly, including a live check that is labelled as not saved
+    ok 5 - every state the server can report is shown honestly, including a live check that is labelled as not saved
+      ---
+      duration_ms: 596.9866
+      type: 'test'
+      ...
+    # Subtest: errors: a refused role sees nothing, a failure shows no notice, and retry recovers
+    ok 6 - errors: a refused role sees nothing, a failure shows no notice, and retry recovers
+      ---
+      duration_ms: 168.0464
+      type: 'test'
+      ...
+    # Subtest: Arabic RTL, dark theme and phone: translated notices, mirrored, no horizontal overflow
+    ok 7 - Arabic RTL, dark theme and phone: translated notices, mirrored, no horizontal overflow
+      ---
+      duration_ms: 1356.1309
+      type: 'test'
+      ...
+    # Subtest: keyboard: the notice controls are reachable and show a focus ring
+    ok 8 - keyboard: the notice controls are reachable and show a focus ring
+      ---
+      duration_ms: 366.4701
+      type: 'test'
+      ...
+    # Subtest: only a Safety Officer receives stored notices: admin, supervisor and worker are refused and no notice is addressed to them
+    ok 9 - only a Safety Officer receives stored notices: admin, supervisor and worker are refused and no notice is addressed to them
+      ---
+      duration_ms: 31.7955
+      type: 'test'
+      ...
+    1..9
+ok 71 - stored SIMOPS advisory notices against the real server and its background worker
+  ---
+  duration_ms: 34207.0798
+  type: 'test'
+  ...
+# Subtest: with stored notices switched off the page says so and shows only a live check that is not saved
+    # Subtest: real server, real switch: live check labelled as not saved, no read marks, stored endpoint reports it
+    ok 1 - real server, real switch: live check labelled as not saved, no read marks, stored endpoint reports it
+      ---
+      duration_ms: 831.6996
+      type: 'test'
+      ...
+    1..1
+ok 72 - with stored notices switched off the page says so and shows only a live check that is not saved
+  ---
+  duration_ms: 25047.8565
+  type: 'test'
+  ...
+# (node:12456) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: SIMOPS advisory re-evaluation and notices against the real server
+    # Subtest: a changed-data signal keeps the old result only marked outdated, disables the button, and one re-evaluation replaces it
+    ok 1 - a changed-data signal keeps the old result only marked outdated, disables the button, and one re-evaluation replaces it
+      ---
+      duration_ms: 1227.9147
+      type: 'test'
+      ...
+    # Subtest: a burst of change signals causes exactly one re-evaluation
+    ok 2 - a burst of change signals causes exactly one re-evaluation
+      ---
+      duration_ms: 2176.4031
+      type: 'test'
+      ...
+    # Subtest: the cheap freshness check: unchanged data triggers nothing; changed data (a third live permit) triggers one re-evaluation and the result grows
+    ok 3 - the cheap freshness check: unchanged data triggers nothing; changed data (a third live permit) triggers one re-evaluation and the result grows
+      ---
+      duration_ms: 1497.7745
+      type: 'test'
+      ...
+    # Subtest: a failed automatic re-evaluation never leaves the old result on screen; retry recovers
+    ok 4 - a failed automatic re-evaluation never leaves the old result on screen; retry recovers
+      ---
+      duration_ms: 1145.1514
+      type: 'test'
+      ...
+    # Subtest: an older response that arrives after a newer evaluation is dropped, also for automatic runs
+    ok 5 - an older response that arrives after a newer evaluation is dropped, also for automatic runs
+      ---
+      duration_ms: 1597.5817
+      type: 'test'
+      ...
+    # Subtest: the other roles never receive advisory data: freshness and evaluation are refused for worker and supervisor
+    ok 6 - the other roles never receive advisory data: freshness and evaluation are refused for worker and supervisor
+      ---
+      duration_ms: 24.2248
+      type: 'test'
+      ...
+    1..6
+ok 73 - SIMOPS advisory re-evaluation and notices against the real server
+  ---
+  duration_ms: 32655.5467
+  type: 'test'
+  ...
+# (node:3984) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: SIMOPS advisory evaluation panel against the real server
+    # Subtest: panel appears only under SIMOPS and shows an evaluation that explains the overlap without creating any record
+    ok 1 - panel appears only under SIMOPS and shows an evaluation that explains the overlap without creating any record
+      ---
+      duration_ms: 3204.2038
+      type: 'test'
+      ...
+    # Subtest: the existing scan still works and the shown result then re-evaluates itself, so the human-reviewable record appears as context (M2)
+    ok 2 - the existing scan still works and the shown result then re-evaluates itself, so the human-reviewable record appears as context (M2)
+      ---
+      duration_ms: 1131.1183
+      type: 'test'
+      ...
+    # Subtest: errors never leave an old result looking current: 503, 403, network failure, then recovery
+    ok 3 - errors never leave an old result looking current: 503, 403, network failure, then recovery
+      ---
+      duration_ms: 258.4942
+      type: 'test'
+      ...
+    # Subtest: an older response that arrives after a newer evaluation is dropped
+    ok 4 - an older response that arrives after a newer evaluation is dropped
+      ---
+      duration_ms: 3364.3598
+      type: 'test'
+      ...
+    # Subtest: Arabic RTL and dark theme: translated text, mirrored layout, no horizontal overflow on desktop or phone
+    ok 5 - Arabic RTL and dark theme: translated text, mirrored layout, no horizontal overflow on desktop or phone
+      ---
+      duration_ms: 1332.3371
+      type: 'test'
+      ...
+    # Subtest: keyboard: the button is reachable, shows a focus ring and Enter runs the evaluation
+    ok 6 - keyboard: the button is reachable, shows a focus ring and Enter runs the evaluation
+      ---
+      duration_ms: 168.3487
+      type: 'test'
+      ...
+    # Subtest: the other roles never see the panel with data: a worker is refused by the server and the panel only exists on the safety page
+    ok 7 - the other roles never see the panel with data: a worker is refused by the server and the panel only exists on the safety page
+      ---
+      duration_ms: 18.4473
+      type: 'test'
+      ...
+    1..7
+ok 74 - SIMOPS advisory evaluation panel against the real server
+  ---
+  duration_ms: 32349.0481
+  type: 'test'
+  ...
+# (node:16164) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: every navigation destination opens in server mode for its role
+    # Subtest: worker: every destination opens, shows a heading, and raises no error or policy violation
+    ok 1 - worker: every destination opens, shows a heading, and raises no error or policy violation
+      ---
+      duration_ms: 8400.9186
+      type: 'test'
+      ...
+    # Subtest: supervisor: every destination opens, shows a heading, and raises no error or policy violation
+    ok 2 - supervisor: every destination opens, shows a heading, and raises no error or policy violation
+      ---
+      duration_ms: 6802.5594
+      type: 'test'
+      ...
+    # Subtest: safety: every destination opens, shows a heading, and raises no error or policy violation
+    ok 3 - safety: every destination opens, shows a heading, and raises no error or policy violation
+      ---
+      duration_ms: 5835.9527
+      type: 'test'
+      ...
+    # Subtest: admin: every destination opens, shows a heading, and raises no error or policy violation
+    ok 4 - admin: every destination opens, shows a heading, and raises no error or policy violation
+      ---
+      duration_ms: 10740.3596
+      type: 'test'
+      ...
+    # Subtest: a role is refused on another role's workspace by the server
+    ok 5 - a role is refused on another role's workspace by the server
+      ---
+      duration_ms: 4411.2003
+      type: 'test'
+      ...
+    1..5
+ok 75 - every navigation destination opens in server mode for its role
+  ---
+  duration_ms: 61072.0073
+  type: 'test'
+  ...
+# (node:3436) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: supervisor workspace against the real server
+    # Subtest: active supervision: stopped permits are visible, not counted as work in progress, and a work title never runs as markup
+    ok 1 - active supervision: stopped permits are visible, not counted as work in progress, and a work title never runs as markup
+      ---
+      duration_ms: 832.5101
+      type: 'test'
+      ...
+    # Subtest: review: a permit past the supervisor stage is read-only and a forced click changes nothing
+    ok 2 - review: a permit past the supervisor stage is read-only and a forced click changes nothing
+      ---
+      duration_ms: 986.61
+      type: 'test'
+      ...
+    # Subtest: queue: the figures come from the queue, one wording for waiting time
+    ok 3 - queue: the figures come from the queue, one wording for waiting time
+      ---
+      duration_ms: 425.473
+      type: 'test'
+      ...
+    # Subtest: assignments: one card per task with its own permit status and a review action
+    ok 4 - assignments: one card per task with its own permit status and a review action
+      ---
+      duration_ms: 434.6165
+      type: 'test'
+      ...
+    # Subtest: history and notifications say what each permit needs and never invent facts
+    ok 5 - history and notifications say what each permit needs and never invent facts
+      ---
+      duration_ms: 832.6031
+      type: 'test'
+      ...
+    # Subtest: phone, Arabic and dark mode do not overflow; no page errors or policy violations
+    ok 6 - phone, Arabic and dark mode do not overflow; no page errors or policy violations
+      ---
+      duration_ms: 945.8994
+      type: 'test'
+      ...
+    1..6
+ok 76 - supervisor workspace against the real server
+  ---
+  duration_ms: 29861.102
+  type: 'test'
+  ...
+# (node:16044) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: worker workspace layout against the real server
+    # Subtest: no worker page asks for another workspace's files and every stylesheet and script arrives as itself
+    ok 1 - no worker page asks for another workspace's files and every stylesheet and script arrives as itself
+      ---
+      duration_ms: 5365.3248
+      type: 'test'
+      ...
+    # Subtest: work assignments keep the sidebar width and the content beside it: desktop, tablet and phone, English and Arabic
+    ok 2 - work assignments keep the sidebar width and the content beside it: desktop, tablet and phone, English and Arabic
+      ---
+      duration_ms: 8708.676
+      type: 'test'
+      ...
+    # Subtest: a worker with an assigned task sees it listed beside the sidebar
+    ok 3 - a worker with an assigned task sees it listed beside the sidebar
+      ---
+      duration_ms: 1074.4621
+      type: 'test'
+      ...
+    # Subtest: every worker page keeps a sound layout on desktop in English and on a phone in Arabic
+    ok 4 - every worker page keeps a sound layout on desktop in English and on a phone in Arabic
+      ---
+      duration_ms: 16546.0384
+      type: 'test'
+      ...
+    # Subtest: navigation: every worker sidebar destination loads with a sound layout; back, forward and refresh keep it
+    ok 5 - navigation: every worker sidebar destination loads with a sound layout; back, forward and refresh keep it
+      ---
+      duration_ms: 11382.1085
+      type: 'test'
+      ...
+    # Subtest: access control is unchanged: the server still refuses a worker the supervisor files, and a supervisor still receives them
+    ok 6 - access control is unchanged: the server still refuses a worker the supervisor files, and a supervisor still receives them
+      ---
+      duration_ms: 3102.381
+      type: 'test'
+      ...
+    1..6
+ok 77 - worker workspace layout against the real server
+  ---
+  duration_ms: 68231.0236
+  type: 'test'
+  ...
+# (node:9140) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: worker workspace against the real server
+    # Subtest: navigation states: signed-out visitors are sent to sign in, an account without tasks sees an honest empty state
+    ok 1 - navigation states: signed-out visitors are sent to sign in, an account without tasks sees an honest empty state
+      ---
+      duration_ms: 4392.4267
+      type: 'test'
+      ...
+    # Subtest: navigation states: every status filter shows exactly its permits and the counters follow
+    ok 2 - navigation states: every status filter shows exactly its permits and the counters follow
+      ---
+      duration_ms: 4308.9197
+      type: 'test'
+      ...
+    # Subtest: sidebar: every destination once, the cycle first, status shortcuts mark the right item, phone layout in Arabic and dark mode
+    ok 3 - sidebar: every destination once, the cycle first, status shortcuts mark the right item, phone layout in Arabic and dark mode
+      ---
+      duration_ms: 6134.995
+      type: 'test'
+      ...
+    # Subtest: updates: each assignment is an update, one can be marked read and the state survives a reload; other people's records never appear
+    ok 4 - updates: each assignment is an update, one can be marked read and the state survives a reload; other people's records never appear
+      ---
+      duration_ms: 1738.1086
+      type: 'test'
+      ...
+    # Subtest: task scope: a task-driven wizard locks the scope the supervisor set, and a returned or approved permit says what happens next
+    ok 5 - task scope: a task-driven wizard locks the scope the supervisor set, and a returned or approved permit says what happens next
+      ---
+      duration_ms: 1340.3195
+      type: 'test'
+      ...
+    # Subtest: outcomes on a phone in Arabic and dark mode do not overflow, and the page reports no script errors or policy violations
+    ok 6 - outcomes on a phone in Arabic and dark mode do not overflow, and the page reports no script errors or policy violations
+      ---
+      duration_ms: 1037.4028
+      type: 'test'
+      ...
+    1..6
+ok 78 - worker workspace against the real server
+  ---
+  duration_ms: 42897.1945
+  type: 'test'
+  ...
+# (node:11832) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: worker permit details show the stored report and earlier versions of a closed permit (server mode, EN/AR)
+ok 79 - worker permit details show the stored report and earlier versions of a closed permit (server mode, EN/AR)
+  ---
+  duration_ms: 25440.223
+  type: 'test'
+  ...
+# (node:1580) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: S3-R: All my permits renders one page, counts and search cover the whole list, URL state works
+ok 80 - S3-R: All my permits renders one page, counts and search cover the whole list, URL state works
+  ---
+  duration_ms: 42441.5745
+  type: 'test'
+  ...
+# Subtest: S3-R: Work assignments renders one page of tasks and keeps the full count
+ok 81 - S3-R: Work assignments renders one page of tasks and keeps the full count
+  ---
+  duration_ms: 26701.3473
+  type: 'test'
+  ...
+1..81
+# tests 369
+# suites 0
+# pass 369
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4883262.3112

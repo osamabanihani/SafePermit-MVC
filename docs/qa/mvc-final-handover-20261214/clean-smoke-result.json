@@ -1,0 +1,58 @@
+{
+  "startedAt": "2026-12-14T22:27:17.362Z",
+  "environment": {
+    "root": "C:\\Users\\user\\AppData\\Local\\SafePermit\\clean-restore-d6572f7140f7409c9b4534d8eb396538",
+    "repo": "C:\\Users\\user\\AppData\\Local\\SafePermit\\clean-restore-d6572f7140f7409c9b4534d8eb396538\\SafePermit-MVC",
+    "newOperatingSystem": false,
+    "separateSource": true,
+    "separateNugetCache": true,
+    "separateCliHome": true,
+    "originalDatabaseAccess": false
+  },
+  "checks": [
+    {
+      "name": "Guarded independent disposable database",
+      "passed": true
+    },
+    {
+      "name": "Exactly six LEGACY migrations",
+      "passed": true
+    },
+    {
+      "name": "Restored own Git build identity",
+      "passed": true
+    },
+    {
+      "name": "Restored Razor worker sign-in page and dashboard",
+      "passed": true
+    },
+    {
+      "name": "Three ordered approvals and separate activation",
+      "passed": true
+    },
+    {
+      "name": "Normal closure after report acknowledgment",
+      "passed": true
+    },
+    {
+      "name": "Other worker refused",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "database": "SafePermit_T_8f661403",
+  "origin": "http://127.0.0.1:5398",
+  "hostEvidence": "C:\\Users\\user\\Desktop\\SafePermit-MVC\\docs\\qa\\mvc-final-handover-20261214\\clean-hosts\\clean-smoke.cjs-5398-2026-12-14T22-27-27-611Z-f5bbe9.json",
+  "migrations": [
+    "20261106094614_InitialCreate",
+    "20261106105531_AddPermitTypeControlLevel",
+    "20261106143134_AddCompletionReportNotes",
+    "20261106165149_AddOnlinePayments",
+    "20261106185442_AddTaskMeetings",
+    "20261106203634_AddEmailOutbox"
+  ],
+  "codeCommit": "c9da36b776bdf678c349b305f8626c94bb57843e",
+  "permitId": "51ae5230-6646-4abe-8f6b-34ae0d741d94",
+  "disposableDatabaseDropped": true,
+  "finishedAt": "2026-12-14T22:27:45.365Z"
+}

@@ -1,0 +1,178 @@
+{
+  "verdict": "Academic/demonstration handover candidate passed",
+  "codeCommit": "c9da36b776bdf678c349b305f8626c94bb57843e",
+  "twoConsecutiveRounds": true,
+  "automaticRetries": 0,
+  "sourceUnchanged": true,
+  "groups": [
+    {
+      "group": "r1-frontend",
+      "counts": {
+        "tests": 588,
+        "pass": 588,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationMs": 885248
+    },
+    {
+      "group": "r1-server-browser",
+      "counts": {
+        "tests": 369,
+        "pass": 369,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationMs": 4883317
+    },
+    {
+      "group": "r1-backend",
+      "counts": {
+        "fail": 0,
+        "pass": 1001,
+        "skipped": 0,
+        "tests": 1001
+      },
+      "durationMs": 1074078
+    },
+    {
+      "group": "r1-recovery",
+      "counts": {
+        "fail": 0,
+        "pass": 126,
+        "skipped": 0,
+        "tests": 126
+      },
+      "durationMs": 1343
+    },
+    {
+      "group": "r1-e2e-tasks",
+      "counts": {
+        "pass": 13,
+        "fail": 0
+      },
+      "durationMs": 42164
+    },
+    {
+      "group": "r1-e2e-permits",
+      "counts": {
+        "pass": 40,
+        "fail": 0
+      },
+      "durationMs": 105563
+    },
+    {
+      "group": "r1-e2e-server-mode",
+      "counts": {
+        "pass": 42,
+        "fail": 0
+      },
+      "durationMs": 48144
+    },
+    {
+      "group": "r2-frontend",
+      "counts": {
+        "tests": 588,
+        "pass": 588,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationMs": 867288
+    },
+    {
+      "group": "r2-server-browser",
+      "counts": {
+        "tests": 369,
+        "pass": 369,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationMs": 5238362
+    },
+    {
+      "group": "r2-backend",
+      "counts": {
+        "fail": 0,
+        "pass": 1001,
+        "skipped": 0,
+        "tests": 1001
+      },
+      "durationMs": 1187276
+    },
+    {
+      "group": "r2-recovery",
+      "counts": {
+        "fail": 0,
+        "pass": 126,
+        "skipped": 0,
+        "tests": 126
+      },
+      "durationMs": 1382
+    },
+    {
+      "group": "r2-e2e-tasks",
+      "counts": {
+        "pass": 13,
+        "fail": 0
+      },
+      "durationMs": 43282
+    },
+    {
+      "group": "r2-e2e-permits",
+      "counts": {
+        "pass": 40,
+        "fail": 0
+      },
+      "durationMs": 106258
+    },
+    {
+      "group": "r2-e2e-server-mode",
+      "counts": {
+        "pass": 42,
+        "fail": 0
+      },
+      "durationMs": 48502
+    }
+  ],
+  "cleanRestoration": {
+    "passed": true,
+    "newOperatingSystem": false,
+    "sameWindowsHost": true,
+    "freshSource": true,
+    "freshNugetCache": true,
+    "freshCliHome": true,
+    "migrationTarget": "AddEmailOutbox (6)",
+    "disposableDatabase": "SafePermit_T_8f661403",
+    "dropped": true
+  },
+  "originalFilesUnchanged": 1323,
+  "originalDatabaseAccess": false,
+  "limits": [
+    "No second physical machine or fresh operating-system image tested",
+    "No live external providers",
+    "No industrial/HSE certification",
+    "Physical devices, screen reader, Safari/Firefox and independent language acceptance not executed"
+  ],
+  "completedAtAmman": "2026-12-15T01:28:12.684829+03:00",
+  "coverageScope": "SafePermit.Web only; all backend tests executed; Data/installer not instrumented",
+  "coverage": [
+    {
+      "round": "r1",
+      "lineRate": 0.8518000000000001,
+      "branchRate": 0.7757999999999999
+    },
+    {
+      "round": "r2",
+      "lineRate": 0.8523000000000001,
+      "branchRate": 0.7762
+    }
+  ]
+}

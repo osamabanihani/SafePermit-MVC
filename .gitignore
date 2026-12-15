@@ -29,6 +29,14 @@ obj/
 appsettings.Production.json
 deploy/*.env
 *.bak
+*.mdf
+*.ldf
+*.sqlite
+*.sqlite3
+.env
+.env.*
+credentials.json
+LOGIN-ACCOUNTS.txt
 
 # Approver private keys for signing the AI activation record: never commit
 *.private.pem

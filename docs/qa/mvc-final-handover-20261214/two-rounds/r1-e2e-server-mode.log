@@ -1,0 +1,46 @@
+PASS installer creates the first admin
+(node:20624) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS anonymous visitor is redirected from /admin/ to sign-in
+PASS the sign-in page has no demo identity, quick role button or demo notice
+PASS sign-in page explains why
+PASS wrong password shows the generic error and stays on sign-in
+PASS admin signs in and reaches the Admin dashboard
+PASS admin cannot open the worker workspace (sent to own dashboard)
+PASS server identity cookie shows the signed-in name
+PASS Sites & Areas starts empty in server mode (no sample sites)
+PASS a site added in the page is stored by the server
+PASS a duplicate site code is refused by the server and the form stays open
+PASS an area added in the page is stored by the server
+PASS deactivating a site is stored by the server
+PASS the locations survive a page reload (no browser copy needed)
+PASS Permit types start empty in server mode (no sample types)
+PASS a permit type added in the page is stored by the server
+PASS a duplicate permit type code is refused by the server and the form stays open
+PASS deactivating a permit type is stored by the server
+PASS permit types survive a reload with no browser copy
+PASS settings saved in the page are stored by the server
+PASS a default longer than the maximum is refused
+PASS the saved settings are shown after a reload (from the server)
+PASS resetting the settings removes the stored row
+PASS Users page shows only the real accounts in server mode (no sample employees)
+PASS the add-user form has no password field: the server generates the temporary password
+PASS creating an employee in the page shows a one-time temporary password
+PASS the temporary password disappears from the page when dismissed
+PASS the new employee comes from the server (employee ID and department shown)
+PASS a duplicate employee ID is refused and the form stays open
+PASS blocking an employee in the page is stored by the server
+PASS unblock then activate returns the account to ACTIVE
+PASS resetting a password shows a new one-time temporary password
+PASS the protected installer account has no action buttons
+PASS no employee list copy is kept in the browser
+PASS sign-out ends the server session
+PASS after sign-out the admin workspace is closed again
+PASS first login is sent to the password page
+PASS the worker workspace stays closed until the password is changed
+PASS worker sets a password and reaches the Worker dashboard
+PASS worker is kept out of the admin workspace
+PASS worker cannot call the employee API
+PASS no page errors
+dropped SafePermit_E2E_5fdf37f5: true
+42/42 checks passed
