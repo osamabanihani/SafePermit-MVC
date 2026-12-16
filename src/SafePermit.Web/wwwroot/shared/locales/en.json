@@ -3194,10 +3194,6 @@
     "clarity.safety.next": "Review hazards and controls before your decision.",
     "clarity.admin.next": "Check the approval trail before your final decision.",
     "clarity.fixedRule": "Always enforced",
-    "clarity.homeSafety": "Safety guidance and examples",
-    "clarity.homeSafetyHint": "Explore protective equipment and risk examples when you need more detail.",
-    "clarity.homeAi": "Explore an AI simulation",
-    "clarity.homeAiHint": "Optional examples with predefined scenarios; no live AI analysis.",
     "clarity.settingsIntro": "Update support details, defaults for new tasks, and notifications.",
     "clarity.settingsHelp": "What can I change?"
   },

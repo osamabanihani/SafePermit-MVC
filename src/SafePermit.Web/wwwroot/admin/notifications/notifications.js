@@ -37,7 +37,7 @@ function render(){
  if(pager)pager.sync(filter.value);
  const slice=pager?pager.update(matching.length):{start:0,end:matching.length};
  const rows=matching.slice(slice.start,slice.end);
- list.innerHTML=rows.map(n=>'<article class="notification-card '+(!n.read?'is-unread':'')+'" data-id="'+escapeHTML(n.id)+'"><div class="notification-icon">'+(n.type==='approval'?'A':'L')+'</div><div><h3>'+escapeHTML(n.title)+'</h3><p>'+escapeHTML(n.text)+'</p>'+
+ list.innerHTML=rows.map(n=>'<article class="notification-card '+(!n.read?'is-unread':'')+'" data-id="'+escapeHTML(n.id)+'"><div class="notification-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 6 3 8H3c0-2 3-1 3-8M10 21h4"/></svg></div><div><h3>'+escapeHTML(n.title)+'</h3><p>'+escapeHTML(n.text)+'</p>'+
  (!n.read?'<button type="button" class="sp-btn sp-btn--secondary" data-i18n-ignore data-notification-read="'+escapeHTML(n.id)+'" aria-label="'+escapeHTML(pick('Mark notification read: ','تحديد الإشعار كمقروء: ')+n.title)+'">'+pick('Mark as read','تحديد كمقروء')+'</button>':'<span data-i18n-ignore>'+pick('Read','مقروء')+'</span>')+'</div><time>'+escapeHTML(n.time)+'</time></article>').join('')||'<div class="active-empty">'+pick('No notifications in this view.','لا توجد إشعارات في هذا العرض.')+'</div>';
 }
 function saveRead(id){

@@ -326,9 +326,11 @@
       // Role and account status are system words, not personal data: leave them to the language layer.
       if (value && (key === "role" || key === "account_status")) value.removeAttribute("data-i18n-ignore");
     });
-    root.document.querySelectorAll(".profile-identity__badges > span:first-child, .admin-profile-identity__badges > span:first-child").forEach(node => text(node, account.department));
+    root.document.querySelectorAll(".profile-identity__badges > span:first-child, .admin-profile-identity__badges > span:first-child").forEach(node => { text(node, account.department); node.hidden = !account.department; });
     // The header badge must say what the account record says, not a bundled "All Sites".
     text(root.document.getElementById("profileScopeBadge"), account.site);
+    const scope = root.document.getElementById("profileScopeBadge");
+    if (scope) scope.hidden = !account.site;
     for (const id of ["profileAvatarText","sidebarAvatarText","picturePreviewText","profileInitials"]) text(root.document.getElementById(id), initials(name));
     root.document.querySelectorAll("#profileImage,#profileAvatarImage,#sidebarAvatarImage,#picturePreviewImage").forEach(image => {image.removeAttribute("data-i18n-alt");image.alt = name;});
   }

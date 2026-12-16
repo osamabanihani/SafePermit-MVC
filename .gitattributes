@@ -1,0 +1,3 @@
+# Pages carry inline scripts whose hashes the Content-Security-Policy pins: a CRLF checkout blocks them.
+*.cshtml text eol=lf
+tests/fixtures/**/*.html text eol=lf

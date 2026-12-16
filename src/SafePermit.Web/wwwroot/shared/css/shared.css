@@ -1173,3 +1173,6 @@ html[data-theme="dark"] .sp-navbar { border-bottom-color: var(--sp-border); }
 .sp-permit-state--demo { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 18px; border-color: var(--sp-warning); background: color-mix(in srgb, var(--sp-warning) 12%, var(--sp-surface)); }
 .sp-permit-state__badge { padding: 3px 10px; border-radius: var(--radius-control); background: var(--sp-warning); color: #1B1406; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
 .sp-permit-missing .sp-qr-entry { display: none !important; }
+
+/* The hidden attribute always wins: component display rules must not reveal what the page hid. */
+[hidden] { display: none !important; }

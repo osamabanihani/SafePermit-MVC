@@ -285,7 +285,9 @@ test('A2: demonstration mode off (the default) — pages are untouched and the b
       const response = await fetch(host.origin + url, { redirect: 'manual' });
       if (!file) { assert.equal(response.status, 302, 'workspaces are still guarded'); continue; }
       const html = await response.text();
-      const legacy = fs.readFileSync(path.join(repo, 'tests/fixtures/legacy-pages', file), 'utf8');
+      // The home page was deliberately restructured in the MVC copy (fce9723); its approved snapshot is the baseline, as in MvcRenderingTests.
+      const baseline = url === '/' ? 'tests/fixtures/mvc-pages' : 'tests/fixtures/legacy-pages';
+      const legacy = fs.readFileSync(path.join(repo, baseline, file), 'utf8');
       const section = (text, name) => text.match(new RegExp('<' + name + '\\b[^>]*>([\\s\\S]*?)</' + name + '>','i'))[1].replace(/>\s+</g, '><').trim();
       assert.equal(section(html, 'head'), section(legacy, 'head'), url + ' preserves the complete original head through Razor');
       assert.equal(section(html, 'body'), section(legacy, 'body'), url + ' preserves the complete original body through Razor');

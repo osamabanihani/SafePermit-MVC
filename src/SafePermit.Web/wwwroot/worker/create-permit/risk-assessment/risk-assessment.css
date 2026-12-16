@@ -1602,3 +1602,6 @@ html[data-theme="dark"] .risk-control-impact {
 .risk-ai-live[hidden],.risk-ai-message[hidden]{display:none}
 .risk-ai-message{margin:0;font-weight:600}
 .risk-ai-badge{white-space:nowrap}
+
+/* The badge holds words ("Not enabled"), so it grows with them. */
+.risk-ai-badge { width: auto; min-width: 42px; flex-basis: auto; padding-inline: 10px; text-align: center; }

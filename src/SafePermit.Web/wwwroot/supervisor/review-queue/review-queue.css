@@ -694,3 +694,6 @@
     padding-block: 12px;
   }
 }
+
+/* Narrow phones: the card actions wrap instead of being cut off. */
+.queue-mobile-card__bottom { flex-wrap: wrap; }

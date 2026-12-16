@@ -114,3 +114,7 @@ html[data-theme="dark"] .sp-pstatus__index { background: var(--color-text); colo
   text-underline-offset: 3px;
 }
 .sp-pstatus__resolve:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Narrow columns: the role and its state wrap onto two lines instead of overlapping. */
+.sp-pstatus__step { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.sp-pstatus__step-meta { flex-basis: 100%; }
