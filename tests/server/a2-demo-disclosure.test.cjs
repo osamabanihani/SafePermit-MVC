@@ -297,7 +297,7 @@ test('A2: demonstration mode off (the default) — pages are untouched and the b
     // Enabled without the reference of the approved configuration: the host refuses to start instead of guessing.
     const connection = `Server=${process.env.SAFEPERMIT_TEST_SERVER || 'localhost'};Database=${host.database};Integrated Security=True;TrustServerCertificate=True`;
     const configuration = process.env.Configuration ? ['-c', process.env.Configuration] : [];
-    for (const [extra, label] of [[{ Demo__Enabled: 'true' }, 'no reference'], [{ Demo__Enabled: 'true', Demo__ReleaseReference: '   ' }, 'blank reference'], [{ Demo__Enabled: 'maybe', Demo__ReleaseReference: 'x' }, 'not a boolean']]) {
+    for (const [extra, label] of [[{ Demo__Enabled: 'true', Demo__ReleaseReference: '' }, 'no reference'], [{ Demo__Enabled: 'true', Demo__ReleaseReference: '   ' }, 'blank reference'], [{ Demo__Enabled: 'maybe', Demo__ReleaseReference: 'x' }, 'not a boolean']]) {
       const refused = spawnSync('dotnet', ['run', '--no-build', '--no-launch-profile', ...configuration, '--project', 'src/SafePermit.Web'], {
         cwd: repo, encoding: 'utf8', shell: process.platform === 'win32', timeout: 120000,
         env: { ...process.env, ConnectionStrings__SafePermit: connection, ASPNETCORE_ENVIRONMENT: 'Development', ASPNETCORE_URLS: 'http://127.0.0.1:5355', Qr__SigningKey: 'harness-qr-signing-key-0123456789abcdef', ...extra },
