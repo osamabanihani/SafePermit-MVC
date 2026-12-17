@@ -8,7 +8,7 @@
  async function run(button,work){if(busy)return;busy=true;button.disabled=true;button.setAttribute('aria-busy','true');try{await work();}catch(e){error(e);}finally{busy=false;button.disabled=false;button.removeAttribute('aria-busy');}}
  function saved(result){if(!result||!['browser-only','server'].includes(result.delivery)||typeof result.id!=='string')throw Error('INVALID_RESPONSE');if(result.delivery==='browser-only')feedback('Saved in this browser only. It has not been sent and no payment was taken. Reference: '+result.id,'تم الحفظ في هذا المتصفح فقط. لم يُرسل الطلب ولم يُخصم مبلغ. المرجع: '+result.id);else feedback('Request received. Reference: '+result.id,'تم استلام الطلب. المرجع: '+result.id);}
  function formData(form){return Object.fromEntries(new FormData(form));}
- function formatMoney(minor,currency){if(!Number.isSafeInteger(minor)||minor<0)throw Error('INVALID_AMOUNT');const format=new Intl.NumberFormat(ar()?'ar-JO':'en',{style:'currency',currency});return format.format(minor/(10**format.resolvedOptions().maximumFractionDigits));}
+ function formatMoney(minor,currency){if(!Number.isSafeInteger(minor)||minor<0)throw Error('INVALID_AMOUNT');const format=new Intl.NumberFormat(ar()?'ar-JO-u-nu-latn':'en',{style:'currency',currency});return format.format(minor/(10**format.resolvedOptions().maximumFractionDigits));}
  // The order the company follows, with links to where each step happens.
  function billingSteps(){
   const intro=host.querySelector('h1+p');if(!intro)return;
