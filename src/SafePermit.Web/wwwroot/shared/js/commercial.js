@@ -30,7 +30,40 @@
   const box=document.getElementById('invoiceList');box.replaceChildren();
   if(!billing.invoices.length){const e=document.createElement('p');e.className='sp-commercial__empty';e.textContent=say('No invoices yet. An invoice appears here once it is issued.','لا توجد فواتير بعد. ستظهر الفاتورة هنا عند إصدارها.');box.append(e);return;}
   const wrap=document.createElement('div');wrap.className='sp-commercial__table';const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=say('Issued company invoices','فواتير الشركة الصادرة');table.append(caption);const thead=document.createElement('thead'),tr=document.createElement('tr');[say('Invoice','الفاتورة'),say('Due date','الاستحقاق'),say('Amount','المبلغ'),say('Status','الحالة')].concat(billing.invoices.some(i=>i.canPayOnline)?[say('Payment','الدفع')]:[]).forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;tr.append(th);});thead.append(tr);table.append(thead);const tbody=document.createElement('tbody');const states={issued:['Issued','صادرة'],paid:['Paid','مدفوعة'],overdue:['Overdue','متأخرة'],void:['Void','ملغاة']};
-  billing.invoices.forEach(row=>{const tr=document.createElement('tr');const state=states[row.status]||['Unknown','غير معروفة'];[row.number,row.dueDate,formatMoney(row.totalMinor,row.currency),say(...state)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});if(billing.invoices.some(i=>i.canPayOnline)){const td=document.createElement('td');if(row.canPayOnline){const pay=document.createElement('button');pay.type='button';pay.className='sp-btn sp-btn--primary';pay.dataset.payInvoice=row.id;pay.textContent=say('Pay online','ادفع إلكترونيًا');pay.setAttribute('aria-label',say('Pay invoice '+row.number+' online','ادفع الفاتورة '+row.number+' إلكترونيًا'));pay.addEventListener('click',()=>run(pay,async()=>{const started=await repo.startCheckout(row.id);if(!started||typeof started.url!=='string'||!/^https:\/\//.test(started.url))throw Error('INVALID_RESPONSE');feedback('Opening the secure payment page. Your card details are entered there, never on this site.','جارٍ فتح صفحة الدفع الآمنة. تُدخل بيانات البطاقة هناك وليس في هذا الموقع.');root.location.assign(started.url);}));td.append(pay);}tr.append(td);}tbody.append(tr);});table.append(tbody);wrap.append(table);box.append(wrap);
+  billing.invoices.forEach(row=>{const tr=document.createElement('tr');const state=states[row.status]||['Unknown','غير معروفة'];[row.number,row.dueDate,formatMoney(row.totalMinor,row.currency),say(...state)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});if(billing.invoices.some(i=>i.canPayOnline)){const td=document.createElement('td');if(row.canPayOnline){const pay=document.createElement('button');pay.type='button';pay.className='sp-btn sp-btn--primary';pay.dataset.payInvoice=row.id;pay.textContent=say('Pay online','ادفع إلكترونيًا');pay.setAttribute('aria-label',say('Pay invoice '+row.number+' online','ادفع الفاتورة '+row.number+' إلكترونيًا'));pay.addEventListener('click',()=>run(pay,async()=>{const started=await repo.startCheckout(row.id);if(started&&typeof started.clientSecret==='string'){await openEmbeddedPayment(started,row);return;}if(!started||typeof started.url!=='string'||!/^https:\/\//.test(started.url))throw Error('INVALID_RESPONSE');feedback('Opening the secure payment page. Your card details are entered there, never on this site.','جارٍ فتح صفحة الدفع الآمنة. تُدخل بيانات البطاقة هناك وليس في هذا الموقع.');root.location.assign(started.url);}));td.append(pay);}tr.append(td);}tbody.append(tr);});table.append(tbody);wrap.append(table);box.append(wrap);
+ }
+  /* The card form is the payment provider's own iframe mounted in this page: card numbers are typed there and never reach this site. */
+ let embeddedCheckout=null;
+ function loadPaymentScript(){
+  if(root.Stripe)return Promise.resolve(root.Stripe);
+  return new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='https://js.stripe.com/v3/';tag.async=true;tag.onload=()=>root.Stripe?resolve(root.Stripe):reject(Error('PAYMENT_SCRIPT'));tag.onerror=()=>reject(Error('PAYMENT_SCRIPT'));document.head.append(tag);});
+ }
+ async function closeEmbeddedPayment(){
+  const panel=document.getElementById('embeddedPayment');
+  if(embeddedCheckout){try{await embeddedCheckout.destroy();}catch(_){}embeddedCheckout=null;}
+  if(panel)panel.hidden=true;
+ }
+ async function openEmbeddedPayment(started,row){
+  if(!/^pk_(test|live)_[A-Za-z0-9]+$/.test(started.publishableKey||'')||!/^cs_(test|live)_[A-Za-z0-9_]+$/.test(started.clientSecret))throw Error('INVALID_RESPONSE');
+  await closeEmbeddedPayment();
+  let panel=document.getElementById('embeddedPayment');
+  if(!panel){
+   panel=document.createElement('section');panel.id='embeddedPayment';panel.className='sp-commercial__embedded';panel.setAttribute('aria-labelledby','embeddedPaymentTitle');
+   const title=document.createElement('h2');title.id='embeddedPaymentTitle';title.tabIndex=-1;
+   const note=document.createElement('p');note.id='embeddedPaymentNote';
+   const form=document.createElement('div');form.id='embeddedPaymentForm';
+   const cancel=document.createElement('button');cancel.type='button';cancel.id='embeddedPaymentCancel';cancel.className='sp-btn sp-btn--secondary';
+   cancel.addEventListener('click',async()=>{await closeEmbeddedPayment();feedback('Payment cancelled. Nothing was charged.','أُلغيت عملية الدفع. لم يُخصم أي مبلغ.');});
+   panel.append(title,note,form,cancel);
+   document.getElementById('invoiceList').closest('section').after(panel);
+  }
+  panel.querySelector('h2').textContent=say('Pay invoice ','ادفع الفاتورة ')+row.number;
+  panel.querySelector('#embeddedPaymentNote').textContent=say('Enter your card below. The card form belongs to the payment provider, so your card number never reaches SafePermit. The invoice is marked paid only after the provider confirms it.','أدخل بيانات بطاقتك أدناه. نموذج البطاقة تابع لمزوّد الدفع، فلا يصل رقم بطاقتك إلى SafePermit. تُعلَّم الفاتورة مدفوعة بعد تأكيد المزوّد فقط.');
+  panel.querySelector('#embeddedPaymentCancel').textContent=say('Cancel payment','إلغاء الدفع');
+  panel.hidden=false;panel.scrollIntoView({block:'start'});panel.querySelector('h2').focus({preventScroll:true});
+  const Stripe=await loadPaymentScript();
+  embeddedCheckout=await Stripe(started.publishableKey).initEmbeddedCheckout({fetchClientSecret:async()=>started.clientSecret});
+  embeddedCheckout.mount('#embeddedPaymentForm');
  }
  async function init(){
   if(!repo)return;

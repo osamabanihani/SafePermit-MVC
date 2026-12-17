@@ -20,23 +20,25 @@ public static class Hardening
         "sha256-HLEOgmKaeN7DbnZFjrr7olxslMORc9xnsPcXyZ1v+V4=",
     ];
 
-    public static string ContentSecurityPolicy(bool https)
+    /// <summary>stripeEmbedded adds the payment provider's hosts, only for the page that shows the embedded card form (the card fields are the provider's own iframe; card data never reaches this site).</summary>
+    public static string ContentSecurityPolicy(bool https, bool stripeEmbedded = false)
     {
         var scripts = string.Join(' ', InlineScriptHashes.Select(h => $"'{h}'"));
         var parts = new List<string>
         {
             "default-src 'self'",
-            $"script-src 'self' {scripts}",
+            $"script-src 'self' {scripts}{(stripeEmbedded ? " https://js.stripe.com" : "")}",
             "style-src 'self' 'unsafe-inline'", // the pages set inline style attributes; scripts and objects stay locked down
-            "img-src 'self' data:",             // data: carries the generated QR image
+            stripeEmbedded ? "img-src 'self' data: https://*.stripe.com" : "img-src 'self' data:", // data: carries the generated QR image
             "font-src 'self' data:",
-            "connect-src 'self'",
+            stripeEmbedded ? "connect-src 'self' https://api.stripe.com https://checkout.stripe.com" : "connect-src 'self'",
             "media-src 'self'",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
             "frame-ancestors 'none'",
         };
+        if (stripeEmbedded) parts.Add("frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com");
         if (https) parts.Add("upgrade-insecure-requests");
         return string.Join("; ", parts);
     }
@@ -45,6 +47,7 @@ public static class Hardening
     public static IApplicationBuilder UseSecurityHeaders(this IApplicationBuilder app, IConfiguration configuration) => app.Use(async (context, next) =>
     {
         var reportOnly = configuration.GetValue("Security:CspReportOnly", false);
+        var embeddedPayment = context.Request.Path.StartsWithSegments("/admin/subscription") && !string.IsNullOrEmpty(configuration["Payments:Stripe:PublishableKey"]) && !string.IsNullOrEmpty(configuration["Payments:Stripe:SecretKey"]);
         context.Response.OnStarting(() =>
         {
             var headers = context.Response.Headers;
@@ -53,7 +56,7 @@ public static class Hardening
             headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
             headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
             headers["Cross-Origin-Opener-Policy"] = "same-origin";
-            headers[reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy"] = ContentSecurityPolicy(context.Request.IsHttps);
+            headers[reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy"] = ContentSecurityPolicy(context.Request.IsHttps, embeddedPayment);
             // Data behind the API (and the QR check) must never be cached by a browser or a shared proxy.
             if (context.Request.Path.StartsWithSegments("/api") && !headers.ContainsKey("Cache-Control")) headers["Cache-Control"] = "no-store";
             return Task.CompletedTask;

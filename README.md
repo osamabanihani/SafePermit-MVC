@@ -209,6 +209,7 @@ Settings come from configuration only: user secrets in development, environment 
 | `Security:TrustedProxies` / `TrustedNetworks`, `AllowedHosts` | Reverse-proxy and host restrictions. | Warned about outside Development. |
 | `Email:*`, `DataProtection:KeysPath` | SMTP for password-recovery and notification email. | No email is sent. |
 | `Payments:Stripe:*`, `Payments:AllowLiveKeys` | Online payment. Test keys only; a live key is refused unless `AllowLiveKeys` is set on purpose. | Payment stays off. |
+| `Payments:Stripe:PublishableKey` | Optional. With it the card form opens inside the Subscription page (the provider's own iframe; card numbers never reach SafePermit). Without it the customer is sent to the provider's hosted page. Set only together with `SecretKey` and `WebhookSecret`; a live key still needs `AllowLiveKeys`. | Embedded form off. |
 | `Zoom:*` | Task video meetings. | Meetings stay off. |
 | `Ai:Enabled`, `Ai:Provider`, `Ai:EvaluationReference` | AI suggestions. | Off. Leave it off (see below). |
 | `Auth:Mode` | `local` is a legacy browser-test harness mode, rejected outside Development. | Server mode. |

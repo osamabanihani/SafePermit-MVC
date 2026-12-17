@@ -65,3 +65,8 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
 [data-commercial-page="billing"]>section .sp-commercial__form {margin:0;padding:0;border:0;background:transparent;}
 @media (max-width:800px){[data-commercial-page="billing"] .sp-commercial__flow {grid-template-columns:minmax(0,1fr);}}
 [data-commercial-page="billing"]>section .sp-commercial__empty {max-width:none;margin:0;padding:0;border:0;}
+
+/* Embedded card form: one card under the invoices, the provider's iframe fills it. */
+.sp-commercial__embedded {margin:0 0 20px;padding:22px 24px;border:1px solid var(--color-line);border-top:3px solid var(--color-accent-text);border-radius:var(--radius-card);background:var(--color-surface);}
+.sp-commercial__embedded h2 {margin:0 0 8px;}
+.sp-commercial__embedded #embeddedPaymentForm {min-height:200px;margin:16px 0;}

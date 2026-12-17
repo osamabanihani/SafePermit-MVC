@@ -10,7 +10,8 @@ using SafePermit.Data.Entities;
 namespace SafePermit.Web.Commercial;
 
 public sealed record CheckoutRequest(string InvoiceId, string InvoiceNumber, long AmountMinor, string Currency, string CustomerEmail, string SuccessUrl, string CancelUrl, string IdempotencyKey);
-public sealed record CheckoutSessionResult(string SessionId, string Url);
+/// <summary>Url is the provider's hosted page; ClientSecret is set instead when the checkout is embedded in our own page (Payments:Stripe:PublishableKey is configured).</summary>
+public sealed record CheckoutSessionResult(string SessionId, string Url, string? ClientSecret = null);
 
 /// <summary>What the provider says about one checkout session right now (the answer of "retrieve session"; used to reconcile when a webhook was missed).</summary>
 public sealed record ProviderSession(string SessionId, string Status, string PaymentStatus, long? AmountTotal, string? Currency, string? ClientReferenceId, string? PaymentIntent);
@@ -31,6 +32,8 @@ public sealed class StripeGateway(HttpClient http, IConfiguration configuration)
 {
     private string SecretKey => configuration["Payments:Stripe:SecretKey"] ?? "";
     private string Api => (configuration["Payments:Stripe:ApiBase"] ?? "https://api.stripe.com").TrimEnd('/');
+    /// <summary>With a publishable key the checkout is embedded in our page (the card fields are the provider's own iframe); without one the customer is sent to the hosted page.</summary>
+    private bool Embedded => !string.IsNullOrEmpty(configuration["Payments:Stripe:PublishableKey"]);
     public bool Configured => SecretKey.Length > 0 && !string.IsNullOrEmpty(configuration["Payments:Stripe:WebhookSecret"]);
 
     private async Task<JsonDocument> SendAsync(HttpRequestMessage message, CancellationToken cancel)
@@ -55,8 +58,6 @@ public sealed class StripeGateway(HttpClient http, IConfiguration configuration)
             ["mode"] = "payment",
             ["client_reference_id"] = r.InvoiceId,
             ["customer_email"] = r.CustomerEmail,
-            ["success_url"] = r.SuccessUrl,
-            ["cancel_url"] = r.CancelUrl,
             ["line_items[0][quantity]"] = "1",
             ["line_items[0][price_data][currency]"] = r.Currency.ToLowerInvariant(),
             ["line_items[0][price_data][unit_amount]"] = r.AmountMinor.ToString(CultureInfo.InvariantCulture),
@@ -64,10 +65,26 @@ public sealed class StripeGateway(HttpClient http, IConfiguration configuration)
             ["metadata[invoice_id]"] = r.InvoiceId,
             ["payment_intent_data[metadata][invoice_id]"] = r.InvoiceId,
         };
+        if (Embedded)
+        {
+            form["ui_mode"] = "embedded";
+            form["return_url"] = r.SuccessUrl + (r.SuccessUrl.Contains('?') ? "&" : "?") + "session_id={CHECKOUT_SESSION_ID}";
+        }
+        else
+        {
+            form["success_url"] = r.SuccessUrl;
+            form["cancel_url"] = r.CancelUrl;
+        }
         using var message = new HttpRequestMessage(HttpMethod.Post, Api + "/v1/checkout/sessions") { Content = new FormUrlEncodedContent(form) };
         message.Headers.Add("Idempotency-Key", r.IdempotencyKey);
         using var json = await SendAsync(message, cancel);
         var id = Str(json.RootElement, "id"); var url = Str(json.RootElement, "url");
+        if (Embedded)
+        {
+            var secret = Str(json.RootElement, "client_secret");
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(secret) || secret.Length > 1000) throw new CommercialException("PAYMENT_PROVIDER_ERROR", StatusCodes.Status502BadGateway);
+            return new CheckoutSessionResult(id, "", secret);
+        }
         if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(url) || !Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
             throw new CommercialException("PAYMENT_PROVIDER_ERROR", StatusCodes.Status502BadGateway);
         return new CheckoutSessionResult(id, url);
@@ -112,7 +129,11 @@ public static class StripeSignature
     }
 }
 
-public sealed record CheckoutStarted(string Url);
+/// <summary>What the page needs to open the payment: a hosted page address, or a client secret plus the publishable key for the embedded form. Neither is a secret key.</summary>
+public sealed record CheckoutStarted(
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Url,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? ClientSecret = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? PublishableKey = null);
 public sealed record ReconcileSummary(int Checked, int Applied, int Expired, int Unchanged, int Rejected, int Errors);
 
 /// <summary>What one source (a webhook event or a reconciliation) says about a checkout session. Both go through the same checks.</summary>
@@ -159,7 +180,7 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
             if (!await db.PaymentCheckoutSessions.AnyAsync(s => s.ProviderSessionId == result.SessionId, cancel)) throw;
             // The racing request stored the same session first; the user still gets the (same) page.
         }
-        return new CheckoutStarted(result.Url);
+        return result.ClientSecret is null ? new CheckoutStarted(result.Url) : new CheckoutStarted(null, result.ClientSecret, configuration["Payments:Stripe:PublishableKey"]);
     }
 
     // ------------------------------------------------------------------ webhook

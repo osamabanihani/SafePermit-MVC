@@ -49,6 +49,40 @@ public sealed class GatewayTests
     }
 
     [Fact]
+    public async Task Embedded_checkout_asks_for_the_embedded_mode_returns_the_client_secret_and_sends_no_hosted_urls()
+    {
+        var handler = new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.OK, new { id = "cs_test_9", client_secret = "cs_test_9_secret_abc123" })));
+        var gateway = new StripeGateway(new HttpClient(handler), Config(("Payments:Stripe:SecretKey", "sk_test_MOCKKEY"), ("Payments:Stripe:WebhookSecret", "whsec_mock"), ("Payments:Stripe:PublishableKey", "pk_test_MOCK"), ("Payments:Stripe:ApiBase", "https://stripe.mock")));
+        var result = await gateway.CreateCheckoutAsync(Req(), default);
+        Assert.Equal(new CheckoutSessionResult("cs_test_9", "", "cs_test_9_secret_abc123"), result);
+        var form = System.Web.HttpUtility.ParseQueryString(Assert.Single(handler.Calls).Body);
+        Assert.Equal("embedded", form["ui_mode"]);
+        Assert.Equal("https://app/ok?session_id={CHECKOUT_SESSION_ID}", form["return_url"]);
+        Assert.Null(form["success_url"]); Assert.Null(form["cancel_url"]);
+        Assert.Equal("120000", form["line_items[0][price_data][unit_amount]"]); // the amount still comes from the server, never from the page
+        Assert.DoesNotContain("pk_test_MOCK", Assert.Single(handler.Calls).Body); // the publishable key is for the browser only
+
+        foreach (var bad in new object[] { new { id = "cs_1" }, new { id = "", client_secret = "cs_test_1_secret_x" }, new { id = "cs_1", client_secret = new string('x', 1001) } })
+        {
+            var failing = new StripeGateway(new HttpClient(new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.OK, bad)))), Config(("Payments:Stripe:SecretKey", "sk_test_MOCKKEY"), ("Payments:Stripe:WebhookSecret", "whsec_mock"), ("Payments:Stripe:PublishableKey", "pk_test_MOCK"), ("Payments:Stripe:ApiBase", "https://stripe.mock")));
+            Assert.Equal("PAYMENT_PROVIDER_ERROR", (await Assert.ThrowsAsync<CommercialException>(() => failing.CreateCheckoutAsync(Req(), default))).Code);
+        }
+    }
+
+    [Fact]
+    public void The_payment_provider_hosts_are_allowed_only_for_the_embedded_card_page()
+    {
+        var normal = SafePermit.Web.Security.Hardening.ContentSecurityPolicy(true);
+        Assert.DoesNotContain("stripe", normal, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("connect-src 'self';", normal);
+        var embedded = SafePermit.Web.Security.Hardening.ContentSecurityPolicy(true, stripeEmbedded: true);
+        Assert.Contains("script-src 'self'", embedded); Assert.Contains("https://js.stripe.com", embedded);
+        Assert.Contains("frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com", embedded);
+        Assert.DoesNotContain("'unsafe-inline' https://js.stripe.com", embedded); // scripts stay locked down: no inline allowance for them
+        Assert.Contains("frame-ancestors 'none'", embedded); Assert.Contains("object-src 'none'", embedded);
+    }
+
+    [Fact]
     public async Task Stripe_errors_timeouts_and_bad_answers_become_stable_codes_that_leak_nothing()
     {
         var failing = new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.BadRequest, new { error = new { message = "Invalid API Key provided: sk_test_MOCKKEY" } })));

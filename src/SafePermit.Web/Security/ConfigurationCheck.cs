@@ -101,6 +101,18 @@ public static class ConfigurationCheck
             if (!string.IsNullOrEmpty(stripeHook) && !stripeHook.StartsWith("whsec_", StringComparison.Ordinal)) Warn("Payments:Stripe:WebhookSecret", "Stripe webhook secrets start with whsec_.");
         }
         else Warn("Payments:Stripe", "Not configured: online payment is switched off (bank-transfer records still work).");
+        var stripePublishable = c["Payments:Stripe:PublishableKey"];
+        if (!string.IsNullOrEmpty(stripePublishable))
+        {
+            if (string.IsNullOrEmpty(stripeKey)) Error("Payments:Stripe:PublishableKey", "A publishable key only works with the SecretKey and WebhookSecret. Set all three, or leave all empty.");
+            else
+            {
+                if (stripePublishable.StartsWith("pk_live_", StringComparison.Ordinal) && !c.GetValue("Payments:AllowLiveKeys", false))
+                    Error("Payments:Stripe:PublishableKey", "A live publishable key is configured but Payments:AllowLiveKeys is not true. Live payments must be switched on deliberately.");
+                if (!stripePublishable.StartsWith("pk_", StringComparison.Ordinal)) Warn("Payments:Stripe:PublishableKey", "Stripe publishable keys start with pk_.");
+                if (stripePublishable.StartsWith("pk_live_", StringComparison.Ordinal) != stripeKey.StartsWith("sk_live_", StringComparison.Ordinal)) Warn("Payments:Stripe:PublishableKey", "The publishable key and the secret key are not from the same mode (test or live).");
+            }
+        }
 
         var zoom = new[] { "Zoom:AccountId", "Zoom:ClientId", "Zoom:ClientSecret" }.Select(k => string.IsNullOrEmpty(c[k])).ToArray();
         if (zoom.Any(x => x) && zoom.Any(x => !x)) Error("Zoom", "AccountId, ClientId and ClientSecret must all be set, or all left empty to keep video meetings off.");
