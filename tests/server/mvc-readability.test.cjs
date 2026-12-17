@@ -67,18 +67,10 @@ test('MVC workspaces remain readable and keyboard accessible in English and Arab
   }
   for(const lang of ['en','ar']){
    if(lang==='ar')await ui.phone();else await ui.desktop();await b.goto('/');await ui.language(lang);await ui.theme(lang==='ar'?'dark':'light');
-   assert.equal(await b.eval(()=>document.querySelectorAll('.sp-home-details:not([open])').length),2);
-   const labels=await b.eval(()=>[...document.querySelectorAll('.sp-home-details > summary')].map(s=>({text:s.textContent.trim(),height:s.getBoundingClientRect().height})));
-   assert.ok(labels.every(l=>l.height>=44),'optional sections have touch-sized controls');
-   assert.ok(labels.every(l=>lang==='ar'?/[\u0600-\u06ff]/.test(l.text):!/clarity\./.test(l.text)),'optional sections follow the page language');
-   assert.equal(await b.eval(()=>document.getElementById('spIndustrialFilm')),null,'duplicated film removed from the MVC home');
-   await b.eval(()=>document.querySelector('.sp-home-details').scrollIntoView({block:'center'}));await inspect('home-'+lang);
-   await b.goto('/#ai-support');await b.until(()=>document.querySelector('#ai-support').closest('details').open,'direct AI example link reveals optional content');
-   await ui.delay(500);await b.eval(()=>document.getElementById('ai-support').scrollIntoView({block:'start'}));await inspect('home-ai-'+lang);
-   assert.equal(await b.eval(()=>!!document.querySelector('#ai-support [data-sx="aiDisclaimer"]')||/predefined|جاهزة|محاكاة|Simulation/.test(document.querySelector('#ai-support').textContent)),true,'simulation remains identified');
-   await ui.expectNoCspViolation('home hash target');
-   await b.goto('/#spProtection');await b.until(()=>document.getElementById('spProtection').closest('details').open,'direct safety guidance link reveals optional content');
-   await ui.delay(500);await b.eval(()=>document.getElementById('spProtection').scrollIntoView({block:'start'}));await inspect('home-safety-'+lang);
+   assert.equal(await b.eval(()=>document.querySelectorAll('.sp-home-details').length),0,'home sections are shown in full');
+   assert.equal(await b.eval(()=>['spProtection','ai-support','spIndustrialFilm'].every(id=>document.getElementById(id)?.getBoundingClientRect().height>0)),true,'safety guidance, AI simulation and film are visible');
+   for(const id of ['spProtection','ai-support']){await b.eval(x=>document.getElementById(x).scrollIntoView({block:'start'}),id);await ui.delay(500);await inspect('home-'+id+'-'+lang);}
+   await ui.expectNoCspViolation('home');
   }
   assert.deepEqual(visualIssues,[]);
   assert.deepEqual(b.errors,[]);

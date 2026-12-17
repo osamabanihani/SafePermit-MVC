@@ -44,3 +44,29 @@
   .guidance-responsibility { padding: 20px; }
   .guidance-actions { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Full-width layout: intro, four stages as cards, then the human-decision band. */
+.guidance-page .worker-content { max-width: none; }
+.guidance-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.guidance-document { border: 0; background: transparent; }
+.guidance-document__header { border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+.guidance-document p, .guidance-responsibility p { max-width: 90ch; }
+.guidance-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; padding: 0; }
+.guidance-steps li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding: 24px; border: 1px solid var(--color-line); border-top: 3px solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-surface); }
+.guidance-steps li + li { border-top: 3px solid var(--color-accent); }
+.guidance-responsibility { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 20px; }
+.guidance-responsibility > .guidance-symbol { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin: 0; }
+.guidance-responsibility > h2, .guidance-responsibility > p { grid-column: 2; }
+.guidance-responsibility > p { margin-top: 6px; }
+.guidance-responsibility > .guidance-actions { grid-column: 3; grid-row: 1 / span 2; grid-template-columns: repeat(2, auto); margin: 0; padding: 0; border: 0; }
+@media (max-width: 1279px) {
+  .guidance-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guidance-responsibility > .guidance-actions { grid-column: 1 / -1; grid-row: auto; margin-top: 20px; }
+}
+@media (max-width: 700px) {
+  .guidance-steps { grid-template-columns: minmax(0, 1fr); }
+  .guidance-steps li { padding: 20px; }
+  .guidance-responsibility > .guidance-actions { grid-template-columns: minmax(0, 1fr); }
+  .guidance-responsibility > :is(h2, p) { grid-column: 1 / -1; }
+  .guidance-responsibility > .guidance-symbol { grid-row: auto; margin-bottom: 12px; }
+}

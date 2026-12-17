@@ -135,7 +135,9 @@
     const records = element('div', undefined, 'sp-evidence__records');
     data.sections.forEach(section => {
       const details = element('details'); details.dataset.evidenceKind = section.key;
-      const summary = element('summary'); summary.append(element('span', c.sections[section.key]), element('span', section.items.length + ' · ' + c.states[section.state], 'sp-evidence__state')); details.append(summary);
+      const summary = element('summary'); const state = element('span', undefined, 'sp-evidence__state');
+      state.append(element('span', String(section.items.length), 'sp-evidence__count'), ' · ', element('span', c.states[section.state], 'sp-evidence__badge'));
+      summary.append(element('span', c.sections[section.key], 'sp-evidence__title'), state); details.dataset.state = section.state; details.append(summary);
       const content = element('div', undefined, 'sp-evidence__content');
       content.append(element('p', c.owner + ': ' + c.roles[section.responsibleRole]));
       if (!section.items.length) content.append(element('p', c.none));

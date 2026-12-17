@@ -88,3 +88,22 @@ html[lang=ar] .sp-owner-dash__card h2,html[lang=ar] .sp-owner-dash__month{font-f
 }
 
 .sp-owner-dash__swatch:is(.sp-owner-dash__swatch--1,.sp-owner-dash__swatch--2,.sp-owner-dash__swatch--3,.sp-owner-dash__swatch--4){background:var(--color-accent-text)}
+
+/* Owner cycle: five linked stages in the order money moves. */
+.sp-owner-cycle {margin:0 0 30px;}
+.sp-owner-cycle h2 {margin:0;font-size:21px;}
+.sp-owner-cycle__hint {margin:4px 0 14px;font-size:13px;opacity:.8;}
+.sp-owner-cycle__stages {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;}
+.sp-owner-cycle__stages li {display:flex;min-width:0;border:1px solid var(--sp-border);border-top:3px solid var(--sp-border-strong);border-radius:var(--radius-card);background:var(--sp-surface-raised);}
+.sp-owner-cycle__stages li[data-state=action] {border-top-color:var(--color-accent-text,#ff9d52);}
+.sp-owner-cycle__stages li[data-state=waiting] {border-top-style:dashed;border-top-color:var(--color-accent-text,#ff9d52);}
+.sp-owner-cycle__stages a {display:grid;gap:6px;align-content:start;width:100%;padding:16px;color:inherit;text-decoration:none;}
+.sp-owner-cycle__stages a:hover .sp-owner-cycle__name {text-decoration:underline;}
+.sp-owner-cycle__name {font-weight:700;}
+.sp-owner-cycle__stages strong {font-size:30px;line-height:1.3;overflow-wrap:anywhere;}
+.sp-owner-cycle__stages a>span:not(.sp-owner-cycle__name) {font-size:13px;line-height:1.6;opacity:.85;}
+.sp-owner-cycle__next {margin:14px 0 0;padding:14px 18px;border:1px solid var(--sp-border);border-inline-start:3px solid var(--color-accent-text,#ff9d52);border-radius:var(--radius-control);}
+.sp-owner-cycle__next a {color:var(--color-accent-text,#ff9d52);font-weight:700;text-decoration:underline;}
+@media (max-width:1100px){.sp-owner-cycle__stages {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.sp-owner-cycle__stages {grid-template-columns:minmax(0,1fr);}}
+.sp-owner-cycle p {max-width:none;}

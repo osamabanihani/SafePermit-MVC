@@ -11,7 +11,7 @@
 <link href="../../shared/css/shared.css" rel="stylesheet"/>
 <link href="../auth.css?v=13.9.0" rel="stylesheet"/>
 <link href="../worksite/worksite.css?v=13.9.0" rel="stylesheet"/>
-<link href="login.css?v=13.9.0" rel="stylesheet"/>
+<link href="login.css?v=13.14.0" rel="stylesheet"/>
 <link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
 <link rel="stylesheet" href="../../shared/css/i18n.css">
 <link rel="stylesheet" href="../../shared/css/mfa-step.css?v=13.11.0">
@@ -19,9 +19,14 @@
 
 }
 
-<div data-i18n-data-title="auth.login.sign_2" data-title="Sign In" data-variant="secondary" id="shared-navbar">
-</div>
 <main class="auth-main spg spw" id="loginMain">
+<header class="spw-topbar">
+<a class="spw-brand" href="../../" data-i18n-ignore><img src="../../assets/images/logo/logo-mark.png" alt="" width="28" height="28"><span>SafePermit</span></a>
+<div class="spw-tools">
+<button type="button" class="spw-tool" data-sp-language-toggle><span data-sp-language-label>AR</span></button>
+<button type="button" class="spw-tool" data-sp-theme-toggle><span data-sp-theme-icon></span></button>
+</div>
+</header>
 <div class="spg-studio" aria-hidden="true"><i class="spg-studio__key"></i><i class="spg-studio__floor"></i></div>
 <div class="spw-layout">
 <div class="spw-stage">
@@ -106,7 +111,6 @@
 </section>
 </div>
 </main>
-<div id="shared-footer"></div>
 
 @section Scripts {
 <script src="../../shared/js/paths.js?v=13.10.0"></script>

@@ -42,3 +42,9 @@
 
 .admin-server-error { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--color-danger, #b3261e); border-radius: var(--radius-card, 8px); background: var(--color-danger-bg, rgba(179, 38, 30, .08)); color: var(--color-danger-text, #8c1d18); font-size: .92rem; }
 .admin-server-error[hidden] { display: none; }
+
+/* Edit and Activate/Deactivate read as two separate buttons, at opposite ends of the card. */
+.admin-area-item .admin-area-item__actions{gap:16px;justify-content:space-between;flex-wrap:wrap}
+.admin-area-item .admin-area-action{min-height:44px;min-width:96px;padding:0 16px;border:1px solid var(--sp-border-strong);border-radius:var(--radius-control);background:transparent;cursor:pointer}
+.admin-area-item .admin-area-action--warning,.admin-area-item .admin-area-action--success{border-color:currentColor}
+.admin-area-item .admin-area-action:hover{background:var(--sp-surface-raised)}

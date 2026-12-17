@@ -107,3 +107,13 @@ html[dir="rtl"] .spg-demo-note__badge { letter-spacing: 0; }
 @media (max-width: 520px) {
 
 }
+
+/* Sign-in has no site navbar or footer: only the brand (home link), language and theme. */
+main.spw { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100dvh; padding-block: 16px 32px; }
+.spw-topbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(1320px, calc(100% - 48px)); margin: 0 auto auto; }
+main.spw > .spw-layout { margin-block: 0 auto; }
+.spw-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--spg-stage-ink); font-weight: 800; font-size: 18px; text-decoration: none; }
+.spw-tools { display: flex; gap: 8px; }
+.spw-tool { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--spg-stage-line); border-radius: 999px; background: transparent; color: var(--spg-stage-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.spw-tool .sp-icon { width: 20px; height: 20px; }
+.spw-brand:focus-visible, .spw-tool:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }

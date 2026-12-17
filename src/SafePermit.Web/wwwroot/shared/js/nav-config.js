@@ -91,7 +91,7 @@
       { id: "notifications", group: "system", en: "Notifications", ar: "الإشعارات", route: "admin/notifications/", icon: "notifications" },
       { id: "subscription", group: "system", en: "Subscription & invoices", ar: "الاشتراك والفواتير", route: "admin/subscription/", icon: "reports" },
       { id: "settings", group: "system", en: "Settings", ar: "الإعدادات", route: "admin/settings/", icon: "settings" },
-      { id: "ptw-readiness", group: "system", en: "PTW readiness", ar: "جاهزية دورة التصاريح", route: "admin/ptw-readiness/", icon: "settings" },
+      { id: "ptw-readiness", group: "system", en: "PTW readiness", ar: "جاهزية دورة التصاريح", route: "admin/ptw-readiness/", icon: "settings", unlisted: true },
       { id: "ai", group: "system", en: "Review help", ar: "مساعدة المراجعة", route: "admin/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
       { id: "profile", group: "system", en: "Profile", ar: "الملف الشخصي", route: "admin/profile/", icon: "profile" }
     ] }
@@ -114,6 +114,8 @@
     nav.textContent = "";
     let lastGroup = "";
     config.items.forEach(item => {
+      // An unlisted page is reached by its address; its link appears only while it is the open page.
+      if (item.unlisted && !root.location.pathname.includes("/" + item.route)) return;
       if (item.group !== lastGroup) {
         lastGroup = item.group;
         const heading = root.document.createElement("span");

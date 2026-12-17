@@ -790,6 +790,16 @@
     }
     updateActive();
     remember();
+    // The menu scrolls without a visible scrollbar: keep the current page's entry in view, moving only the menu.
+    function revealCurrent() {
+      const current = sidebar.querySelector('.sp-session-nav a[aria-current="page"]');
+      if (!current || !current.getClientRects().length) return;
+      const nav = current.closest(".sp-session-nav");
+      const item = current.getBoundingClientRect(), box = nav.getBoundingClientRect();
+      if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom + 8;
+      else if (item.top < box.top) nav.scrollTop -= box.top - item.top + 8;
+    }
+    [150, 700].forEach(function (delay) { window.setTimeout(revealCurrent, delay); });
     updateLabels();
     syncExpanded();
     syncMobile();

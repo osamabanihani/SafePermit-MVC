@@ -17,14 +17,33 @@
  const requestName=r=>r.payload.company||r.payload.profile?.legalName||say('Company quotation request','طلب عرض سعر لشركة');
  const requestEmail=r=>r.payload.email||r.payload.profile?.billingEmail||'';
  const selected=()=>new URL(location.href).searchParams.get('id');
- const money=r=>{const f=new Intl.NumberFormat(arabic()?'ar-JO':'en',{style:'currency',currency:r.currency});return f.format(r.totalMinor/10**f.resolvedOptions().maximumFractionDigits);};
- const day=v=>v?new Intl.DateTimeFormat(arabic()?'ar-JO':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(v.length===10?v+'T00:00:00Z':v)):say('Not set','غير محدد');
+ const money=r=>{const f=new Intl.NumberFormat(arabic()?'ar-JO-u-nu-latn':'en',{style:'currency',currency:r.currency});return f.format(r.totalMinor/10**f.resolvedOptions().maximumFractionDigits);};
+ const day=v=>v?new Intl.DateTimeFormat(arabic()?'ar-JO-u-nu-latn':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(v.length===10?v+'T00:00:00Z':v)):say('Not set','غير محدد');
  function show(en,ar,error=false){message={en,ar,error};feedback.textContent=say(en,ar);feedback.dataset.error=String(error);feedback.focus();}
  function error(e){
   const map={IDEMPOTENCY_CONFLICT:['This request was already sent with different details. Reload and try again.','أُرسل هذا الطلب سابقًا بتفاصيل مختلفة. أعد التحميل وحاول مجددًا.'],OWNER_REQUIRED:['Owner session ended or a company session is active. Leave this preview and reopen through owner access.','انتهت جلسة المالك أو توجد جلسة شركة. اخرج من المعاينة وادخل مجددًا من مدخل المالك.'],COMPANY_SESSION_ACTIVE:['Sign out from the company workspace first. A company Admin session does not grant owner access. No company session was changed.','سجّل الخروج من مساحة الشركة أولًا. جلسة أدمن الشركة لا تمنح دخول المالك. لم نغيّر جلسة شركتك.'],CONTACT_FIRST:['Record contact with this lead before creating the customer record.','وثّق التواصل مع صاحب الطلب قبل إنشاء سجل العميل.'],ALREADY_EXISTS:['This record already exists. Refresh the list instead of creating a duplicate.','السجل موجود مسبقًا. حدّث القائمة بدل إنشاء نسخة مكررة.'],ALREADY_LINKED:['This company or company billing account is already linked. No change was made.','الشركة أو حساب الفوترة مرتبط مسبقًا. لم يتم التغيير.'],INVALID_TRANSITION:['This action is no longer available for the current state. Refresh and review the record.','الإجراء غير متاح للحالة الحالية. حدّث الصفحة وراجع السجل.'],QUOTE_EXPIRED:['The quotation validity ended. Prepare a new quotation; do not record an expired acceptance.','انتهت صلاحية العرض. جهّز عرضًا جديدًا بدل توثيق قبول عرض منتهٍ.'],ACCEPT_QUOTE_FIRST:['Record the customer’s acceptance before creating the agreement.','وثّق قبول العميل قبل إنشاء الاتفاق.'],AGREEMENT_OVERLAP:['This company already has an agreement covering these dates. Choose a non-overlapping renewal period.','للشركة اتفاق يغطي هذه المدة. اختر فترة تجديد غير متداخلة.'],PAYMENT_FIRST:['Record payment against the invoice before confirming setup.','وثّق التحصيل على الفاتورة قبل تأكيد التجهيز.'],DUPLICATE_REFERENCE:['This transfer reference is already recorded. Do not record it twice.','مرجع التحويل موثّق مسبقًا. لا تسجّله مرتين.'],DATE_INVALID:['Review the dates: validity and invoice due date cannot be past, payment cannot be future, and setup must be within the agreement period.','راجع التواريخ: صلاحية العرض والاستحقاق لا تكون بالماضي، والتحصيل لا يكون بالمستقبل، والتجهيز ضمن فترة الاتفاق.'],INVALID_INPUT:['Check the required fields, amount precision and evidence length. Keep your inputs and retry.','تحقّق من الحقول المطلوبة ودقة المبلغ وطول التوثيق، ثم حاول مجددًا.']};
   const m=map[e.code]||['Could not save or load these records. Inputs are retained. Check storage or connection, then retry. Damaged records were not reset.','تعذّر حفظ أو تحميل السجلات. المدخلات محفوظة بالصفحة. تحقّق من التخزين أو الاتصال وحاول مجددًا. لم تُمسح السجلات التالفة.'];show(...m,true);
  }
  function translate(){const sidebar=document.getElementById('ownerSidebar');if(sidebar)sidebar.setAttribute('aria-label',say('Platform owner navigation','التنقل في مساحة مالك المنصة'));['ownerMenuClose','ownerBackdrop'].forEach(id=>document.getElementById(id)?.setAttribute('aria-label',say('Close navigation','إغلاق التنقل')));document.querySelectorAll('[data-owner-en]').forEach(n=>n.textContent=arabic()?n.dataset.ownerAr:n.dataset.ownerEn);if(message){feedback.textContent=say(message.en,message.ar);}if(data&&!busy){const values=[...content.querySelectorAll('form')].map(f=>({id:f.id,dirty:f.dataset.dirty,fields:[...f.elements].filter(n=>n.name).map(n=>({name:n.name,value:n.value,checked:n.checked,error:n.dataset.ownerErrorId?n.validationMessage:null}))}));render();values.forEach(v=>{const f=document.getElementById(v.id);if(f){f.dataset.dirty=v.dirty||'false';v.fields.forEach(p=>{const n=f.elements[p.name];if(n){n.value=p.value;if(n.type==='checkbox')n.checked=p.checked;if(p.error)applyFieldErrors(f,{fieldErrors:{[p.name]:p.error}},false);}});}});}}
+  /* Every commercial page opens with where it sits in the cycle and what it holds now. */
+ const CYCLE=[['requests','Requests','الطلبات'],['companies','Customers','العملاء'],['quotes','Quotations','العروض'],['subscriptions','Agreements','الاتفاقات'],['invoices','Invoices','الفواتير']];
+ const PURPOSE={requests:['Contact each new request and record what happened.','تواصل مع كل طلب جديد ووثّق ما حدث.'],companies:['The customers you are dealing with commercially.','العملاء الذين تتعامل معهم تجاريًا.'],quotes:['Prepare a quotation, then record the customer’s answer.','جهّز عرض السعر ثم وثّق رد العميل.'],subscriptions:['Agreements made from accepted quotations.','الاتفاقات الناتجة عن العروض المقبولة.'],invoices:['Invoices for your agreements and the transfers received.','فواتير الاتفاقات والتحويلات المستلمة.']};
+ function overview(current){
+  const by=(list,status)=>list.filter(x=>x.status===status).length,leads=status=>data.requests.filter(r=>leadState(r.id)===status).length;
+  const tiles={
+   requests:()=>[['New','جديدة',leads('new')],['Contacted','تم التواصل',leads('contacted')],['Demonstrated','اكتمل العرض',leads('demo-done')],['Closed','مغلقة',leads('closed')]],
+   companies:()=>[['Customers','العملاء',data.companies.length],['With a quotation','لديهم عرض سعر',data.companies.filter(c=>data.quotes.some(q=>q.companyId===c.id)).length],['With an agreement','لديهم اتفاق',data.companies.filter(c=>data.subscriptions.some(x=>x.companyId===c.id)).length]],
+   quotes:()=>[['Not sent','لم تُرسل',by(data.quotes,'draft')],['Awaiting reply','بانتظار الرد',by(data.quotes,'sent')],['Accepted','مقبولة',by(data.quotes,'accepted')],['Declined','مرفوضة',by(data.quotes,'declined')]],
+   subscriptions:()=>[['Awaiting payment','بانتظار التحصيل',by(data.subscriptions,'pending-payment')],['Awaiting setup','بانتظار التجهيز',by(data.subscriptions,'paid-awaiting-setup')],['Active','فعّالة',by(data.subscriptions,'active')]],
+   invoices:()=>[['Unpaid','غير مدفوعة',by(data.invoices,'issued')],['Paid','مدفوعة',by(data.invoices,'paid')],['Transfers recorded','تحويلات مسجلة',data.payments.length]]
+  };
+  if(!tiles[current])return;
+  const box=E('div',undefined,'sp-owner__overview'),trail=E('nav',undefined,'sp-owner__cycle'),stats=E('dl',undefined,'sp-owner__stats');
+  trail.setAttribute('aria-label',say('Commercial cycle','الدورة التجارية'));
+  CYCLE.forEach(([key,en,ar])=>{const a=E('a',say(en,ar));a.href='../'+key+'/';if(key===current)a.setAttribute('aria-current','step');trail.append(a);});
+  tiles[current]().forEach(([en,ar,count])=>{const tile=E('div');tile.append(E('dt',say(en,ar)),E('dd',String(count)));stats.append(tile);});
+  box.append(trail,E('p',say(...PURPOSE[current]),'sp-owner__purpose'),stats);content.prepend(box);
+ }
  function section(title){const s=E('section',undefined,'sp-owner__section');s.append(E('h2',title));content.append(s);return s;}
  let ownerSecurity = null;
  function profileView() {
@@ -36,7 +55,7 @@
   const expiresAt = typeof data.expiresAt === 'string' || typeof data.expiresAt === 'number'
    ? new Date(data.expiresAt) : null;
   const expiry = expiresAt && Number.isFinite(expiresAt.getTime())
-   ? new Intl.DateTimeFormat(arabic() ? 'ar-JO' : 'en', {dateStyle: 'medium', timeStyle: 'short'}).format(expiresAt)
+   ? new Intl.DateTimeFormat(arabic() ? 'ar-JO-u-nu-latn' : 'en', {dateStyle: 'medium', timeStyle: 'short'}).format(expiresAt)
    : missing;
   const panel = section(say('Account information', 'معلومات الحساب'));
   panel.classList.add('sp-owner__profile');
@@ -232,7 +251,7 @@
  }
  function dashboard(){SafePermitOwnerDashboard.mount(content,data);}
 
- function render(){if(!data||!content)return;tableSeq=0;content.replaceChildren();({dashboard,profile:profileView,requests:requestView,companies:companiesView,quotes:quotesView,subscriptions:subscriptionsView,invoices:invoicesView,audit(){const s=section(say('Commercial events · local append-only history','الأحداث التجارية · سجل محلي متتابع'));table(s,[say('Time','الوقت'),say('Event','الحدث'),say('Record reference','مرجع السجل'),say('Evidence / note','التوثيق والملاحظة')],data.audit.slice().reverse().map(e=>[day(e.at),events[e.type]?say(...events[e.type]):e.type,e.entityId,e.note]));}}[view]||dashboard)();}
+ function render(){if(!data||!content)return;tableSeq=0;content.replaceChildren();({dashboard,profile:profileView,requests:requestView,companies:companiesView,quotes:quotesView,subscriptions:subscriptionsView,invoices:invoicesView,audit(){const s=section(say('Commercial events · local append-only history','الأحداث التجارية · سجل محلي متتابع'));table(s,[say('Time','الوقت'),say('Event','الحدث'),say('Record reference','مرجع السجل'),say('Evidence / note','التوثيق والملاحظة')],data.audit.slice().reverse().map(e=>[day(e.at),events[e.type]?say(...events[e.type]):e.type,e.entityId,e.note]));}}[view]||dashboard)();overview(view);}
  function bindOwnerDrawer(){
   const sidebar=document.getElementById('ownerSidebar'),open=document.getElementById('ownerMenuOpen'),close=document.getElementById('ownerMenuClose'),backdrop=document.getElementById('ownerBackdrop'),main=document.getElementById('ownerMain');if(!sidebar)return;
   const media=matchMedia('(max-width:820px)');let expanded=false;

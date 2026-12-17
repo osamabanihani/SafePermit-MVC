@@ -58,7 +58,7 @@ test('Admin filters and task editor locale preserve authoritative state and unse
       assert.deepEqual(await states(), ['Stopped']);
     });
     await t.test('task hazard copy changes language without replacing or clearing fields', async () => {
-      await b.signIn(people.supervisor); await language('en'); await b.goto('/supervisor/assignments/');
+      await b.signIn(people.supervisor); await language('en'); await b.goto('/supervisor/assignments/#taskEditorTitle'); // the planning form is its own tab
       await b.until(() => !!document.querySelector('#taskForm [data-k=controls]'), 'task hazard editor');
       await b.eval(() => {
         const row = document.querySelector('#taskForm .sp-th__row');

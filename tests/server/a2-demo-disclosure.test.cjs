@@ -153,7 +153,7 @@ test('A2: demonstration mode on — every page carries the disclosure', { timeou
       await look('/auth/login/', { name: 'login-en-light-desktop' }); await look('/auth/login/', { language: 'ar', theme: 'dark', phone: true, name: 'login-ar-dark-phone' });
       done('public pages');
       // The public navigation bar starts below the notice and is still pinned to the top of the window once the notice has scrolled away.
-      for (const [url, phone] of [['/about/', false], ['/', true], ['/auth/login/', false]]) {
+      for (const [url, phone] of [['/about/', false], ['/', true]]) {
         if (phone) await ui.phone(); else await ui.desktop();
         await prefer('en', 'light'); await b.goto(url); await settle();
         const bar = () => { const n = document.querySelector('[data-sp-demo-disclosure]').getBoundingClientRect(), r = document.querySelector('#shared-navbar .sp-navbar').getBoundingClientRect(); return { notice: Math.round(n.bottom), bar: Math.round(r.top), height: Math.round(r.height) }; };
@@ -285,8 +285,8 @@ test('A2: demonstration mode off (the default) — pages are untouched and the b
       const response = await fetch(host.origin + url, { redirect: 'manual' });
       if (!file) { assert.equal(response.status, 302, 'workspaces are still guarded'); continue; }
       const html = await response.text();
-      // The home page was deliberately restructured in the MVC copy (fce9723); its approved snapshot is the baseline, as in MvcRenderingTests.
-      const baseline = url === '/' ? 'tests/fixtures/mvc-pages' : 'tests/fixtures/legacy-pages';
+      // The home and sign-in pages differ on purpose in the MVC copy; their approved snapshots are the baseline, as in MvcRenderingTests.
+      const baseline = url === '/' || url === '/auth/login/' ? 'tests/fixtures/mvc-pages' : 'tests/fixtures/legacy-pages';
       const legacy = fs.readFileSync(path.join(repo, baseline, file), 'utf8');
       const section = (text, name) => text.match(new RegExp('<' + name + '\\b[^>]*>([\\s\\S]*?)</' + name + '>','i'))[1].replace(/>\s+</g, '><').trim();
       assert.equal(section(html, 'head'), section(legacy, 'head'), url + ' preserves the complete original head through Razor');

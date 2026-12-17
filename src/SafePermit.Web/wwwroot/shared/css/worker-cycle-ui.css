@@ -47,3 +47,50 @@
  .sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card>.sp-qr-entry,
  .sp-worker-cycle.sp-refined .permits-panel .permit-mobile-card>.sp-context-track{margin-top:10px;margin-inline-end:6px}
 }
+
+/* Permit details: a compact stop-work band under the header, and a full-width final report. */
+.sp-worker-cycle.sp-refined .details-content>.sp-worker-stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-template-rows:auto 1fr;gap:6px 32px;margin-block:16px;padding:20px 24px;border-inline-start:5px solid var(--color-accent)}
+.sp-worker-cycle.sp-refined .details-content>.sp-worker-stop>:is(h2,p){grid-column:1;margin:0}
+.sp-worker-cycle.sp-refined .details-content>.sp-worker-stop>form{grid-column:2;grid-row:1/span 2}
+.sp-worker-cycle.sp-refined .details-content :is(.sp-cr__summary,.sp-cr>p){max-width:none}
+.sp-worker-cycle.sp-refined .details-content>:is(.sp-journey,.sp-cr,.sp-worker-next-step){margin-block:16px}
+@media(max-width:900px){
+ .sp-worker-cycle.sp-refined .details-content>.sp-worker-stop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:16px 14px}
+ .sp-worker-cycle.sp-refined .details-content>.sp-worker-stop>form{grid-column:1;grid-row:auto;margin-top:8px}
+}
+
+/* Permit details layout: full width, equal cards, compact header. */
+.sp-worker-cycle.sp-refined .details-content{width:100%;max-width:none}
+.sp-worker-cycle.sp-refined .details-content>:is(.details-hero,.sp-worker-stop,.sp-journey,.sp-cr,.sp-worker-next-step,.sp-pstatus,.sp-evidence){margin-block:16px 0;border-radius:var(--radius-card)}
+.sp-worker-cycle.sp-refined .details-content>.details-grid{margin-top:16px}
+.sp-worker-cycle.sp-refined .details-content>:is(.sp-journey,.sp-cr,.sp-evidence){padding:22px 24px}
+.sp-worker-cycle.sp-refined .details-content :is(.sp-cr h2,.sp-evidence h2,.sp-worker-stop h2,.sp-journey-summary>strong){font-size:1.2rem;line-height:1.45}
+.sp-worker-cycle.sp-refined .details-content>.details-hero{padding:22px 24px;gap:24px}
+.sp-worker-cycle.sp-refined .details-hero h1{font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.2;letter-spacing:-.02em}
+.sp-worker-cycle.sp-refined .details-hero__status{grid-auto-flow:column;grid-auto-columns:minmax(150px,max-content);min-width:0;flex-shrink:0}
+.sp-worker-cycle.sp-refined .details-content>.sp-worker-stop{padding:18px 24px}
+.sp-worker-cycle.sp-refined .details-content>.sp-worker-stop textarea{min-height:76px}
+
+/* Final report: two question cards per row, the title inside its card, answers as touch-sized choices. */
+.sp-worker-cycle.sp-refined .details-content .sp-cr__form{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:none;align-items:stretch}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__form>*{grid-column:auto;min-width:0}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__form>:is(.sp-cr__field:first-child,fieldset:last-of-type,.sp-btn,.sp-cr__feedback,.sp-cr__actions){grid-column:1/-1}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__field{padding:16px 18px;background:transparent;border-radius:var(--radius-card)}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__field>legend{float:inline-start;width:100%;margin:0 0 10px;padding:0;font-size:1rem}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__field>legend+*{clear:both}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__choices{gap:8px}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__field :is(textarea,label:has(>textarea)){max-width:none;width:100%}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__choice{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;padding:6px 14px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg)}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__choice input{margin:0;flex:0 0 auto;align-self:center;position:static}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__choice:has(input:checked){border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 12%,var(--sp-surface))}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__choice:has(input:focus-visible){outline:2px solid var(--color-focus);outline-offset:2px}
+.sp-worker-cycle.sp-refined .details-content .sp-cr__form>.sp-btn{justify-self:end;min-width:260px}
+
+@media(max-width:900px){
+ .sp-worker-cycle.sp-refined .details-content .sp-cr__form{grid-template-columns:minmax(0,1fr)}
+ .sp-worker-cycle.sp-refined .details-content>.details-hero{flex-direction:column;padding:18px 16px}
+ .sp-worker-cycle.sp-refined .details-hero__status{grid-auto-flow:row;grid-auto-columns:auto;width:100%}
+ .sp-worker-cycle.sp-refined .details-content>:is(.sp-journey,.sp-cr,.sp-evidence){padding:16px 14px}
+ .sp-worker-cycle.sp-refined .details-content .sp-cr__field{padding:14px 12px}
+ .sp-worker-cycle.sp-refined .details-content .sp-cr__form>.sp-btn{justify-self:stretch;min-width:0}
+}

@@ -67,3 +67,25 @@
 @media (max-width: 480px) { .sp-plan__points dl > div { grid-template-columns: 1fr; } }
 /* Short screens: one scrolling dialog; the messages stay directly above the actions in the same flow. */
 @media (max-height: 640px) { .sp-plan__dialog { display: block; overflow: auto; } .sp-plan__body { overflow: visible; } }
+
+/* Record groups as tiles: name, how many records, and a state badge. An opened tile takes the full row. */
+.sp-evidence .sp-evidence__records { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.sp-evidence .sp-evidence__records > details { --tone: var(--sp-text-soft); min-width: 0; border: 1px solid var(--sp-border); border-block-start: 4px solid var(--tone); border-radius: var(--radius-card); }
+.sp-evidence .sp-evidence__records > details[data-state="RECORDED"] { --tone: var(--color-accent); }
+.sp-evidence .sp-evidence__records > details[data-state="VERIFIED"] { --tone: var(--color-success, #2e8b57); }
+.sp-evidence .sp-evidence__records > details[data-state="PENDING"] { --tone: var(--color-warning, #c98a1b); }
+.sp-evidence .sp-evidence__records > details[data-state="FAILED"] { --tone: var(--sp-danger); }
+.sp-evidence .sp-evidence__records summary { display: flex; flex-direction: column; gap: 12px; min-height: 112px; padding: 16px; list-style: none; }
+.sp-evidence .sp-evidence__records summary::-webkit-details-marker { display: none; }
+.sp-evidence__title { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; line-height: 1.45; }
+.sp-evidence__title::after { content: "+"; flex: 0 0 auto; font-size: 1.25rem; line-height: 1; color: var(--sp-text-soft); }
+.sp-evidence details[open] .sp-evidence__title::after { content: "\2212"; }
+.sp-evidence .sp-evidence__records .sp-evidence__state { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: auto 0 0; font-size: 0; }
+.sp-evidence__count { font-size: 1.75rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--sp-text); }
+.sp-evidence__badge { padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--tone, currentColor) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--tone, currentColor) 12%, transparent); font-size: .8125rem; font-weight: 600; line-height: 1.5; color: var(--sp-text); }
+.sp-evidence .sp-evidence__records > details[open] { grid-column: 1 / -1; }
+.sp-evidence .sp-evidence__records > details[open] > summary { min-height: 0; border-block-end: 1px solid var(--sp-border); }
+.sp-evidence .sp-evidence__records > details[open] .sp-evidence__state { justify-content: flex-start; }
+.sp-evidence .sp-evidence__records .sp-evidence__content { padding: 4px 16px 16px; }
+@media (min-width: 1400px) { .sp-evidence .sp-evidence__records { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.sp-evidence__facts + a.sp-btn { margin-block-end: 16px; }

@@ -74,7 +74,7 @@
     if (!workspace || !anchor || !/\/(permit-details|review-permit)\//.test(root.location.pathname)) return;
     const id = new URLSearchParams(root.location.search).get('id');
     let host = root.document.getElementById('permitJourney');
-    if (!host) { host = element('section', null, 'sp-journey'); host.id = 'permitJourney'; host.setAttribute('aria-label', pick('Current next step', 'الخطوة التالية الحالية')); anchor.before(host); }
+    if (!host) { host = element('section', null, 'sp-journey'); host.id = 'permitJourney'; host.setAttribute('aria-label', pick('Current next step', 'الخطوة التالية الحالية')); ((workspace === 'worker' && root.document.getElementById('workerCompletionReport')) || anchor).before(host); }
     host.setAttribute('aria-label', pick('Current next step', 'الخطوة التالية الحالية'));
     host.hidden = false; host.replaceChildren();
     if (root.SafePermitData?.permitsAvailable === false) {

@@ -162,7 +162,7 @@
       for (const c of report.columns) { const th = E('th', labelOf(c)); th.scope = 'col'; if (c.type === 'number') th.className = 'is-number'; hr.append(th); }
       thead.append(hr);
       const tbody = E('tbody');
-      for (const row of report.rows) { const tr = E('tr'); row.forEach((v, i) => { const c = report.columns[i], value = report.id === 'permits' && c.key === 'status' ? root.SafePermitStatusDisplay.label(v) : cell(v, c.type), td = E('td', value); if (report.id === 'permits' && c.key === 'status') td.className = 'sp-report__permit-status'; if (c.type === 'number') td.className = 'is-number'; tr.append(td); }); tbody.append(tr); }
+      for (const row of report.rows) { const tr = E('tr'); row.forEach((v, i) => { const c = report.columns[i], value = report.id === 'permits' && c.key === 'status' ? root.SafePermitStatusDisplay.label(v) : cell(v, c.type), td = E('td', value); if (report.id === 'permits' && c.key === 'status') td.className = 'sp-report__permit-status'; if (c.type === 'number') td.className = 'is-number'; if (c.type === 'datetime' || c.type === 'date') td.className = 'is-date'; tr.append(td); }); tbody.append(tr); }
       t.append(cap, thead, tbody); wrap.append(t); return wrap;
     }
 

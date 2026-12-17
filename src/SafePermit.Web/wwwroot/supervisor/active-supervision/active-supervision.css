@@ -749,3 +749,19 @@
     padding-block: 12px;
   }
 }
+
+/* One text size per level, rows centred, columns that keep their proportions, actions together at the row end. */
+@media(min-width:901px){
+ .active-table{width:100%;border-collapse:collapse}
+ .active-table th{padding:14px 18px;text-align:start;white-space:nowrap}
+ .active-table td{padding:18px;vertical-align:middle;font-size:.9375rem;line-height:1.5}
+ .active-table td strong{display:block;font-size:.9375rem}
+ .active-table td :is(small,span:not([class*="risk"]):not([class*="wait"]):not([class*="status"])){font-size:.875rem}
+ .active-table :is(th,td):nth-child(1){width:18%}
+ .active-table :is(th,td):nth-child(3){width:20%}
+ .active-table :is(th,td):last-child{width:1%;text-align:end;white-space:nowrap}
+ .active-table td:last-child>*{margin-inline-start:8px;vertical-align:middle}
+ .active-table td:last-child :is(a,button){min-height:40px;font-size:.875rem}
+ .active-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--sp-text) 3%,transparent)}
+ .active-table tbody tr:hover{background:color-mix(in srgb,var(--color-accent) 7%,transparent)}
+}

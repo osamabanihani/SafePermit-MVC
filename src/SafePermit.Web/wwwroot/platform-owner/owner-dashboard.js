@@ -47,7 +47,7 @@
  /* Keep the page height steady while the dashboard is rebuilt so the scroll position and focus do not jump. */
  function holdHeight(host){const h=host.offsetHeight;if(h){host.style.minHeight=h+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{host.style.minHeight='';}));}}
  function mount(host,data){
-  const ar=document.documentElement.lang==='ar',say=(en,arabic)=>ar?arabic:en,locale=ar?'ar-JO':'en-GB';
+  const ar=document.documentElement.lang==='ar',say=(en,arabic)=>ar?arabic:en,locale=ar?'ar-JO-u-nu-latn':'en-GB';
   const number=n=>new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(n);
   const money=n=>new Intl.NumberFormat(locale,{style:'currency',currency:state.currency}).format(n/10**digits(state.currency));
   const date=d=>new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
@@ -94,9 +94,46 @@
    const ends=E('div',undefined,'sp-owner-dash__axis');ends.append(E('span',date(buckets[0].start)),E('span',date(buckets.at(-1).end)));parent.append(ends,readout);
   }
 
+  /* The owner's cycle as it stands now (all periods): what each stage holds and what waits on whom. */
+  function cycle(){
+   const companyRequests=new Set(data.companies.map(c=>c.requestId)),lead=id=>data.leadEvents.filter(e=>e.requestId===id).at(-1)?.status||'new';
+   const open=data.requests.filter(r=>!companyRequests.has(r.id)&&lead(r.id)!=='closed');
+   const fresh=open.filter(r=>lead(r.id)==='new').length,followUp=open.length-fresh;
+   const quotes=s=>data.quotes.filter(q=>q.status===s),subscribed=new Set(data.subscriptions.map(s=>s.quoteId));
+   const toAgree=quotes('accepted').filter(q=>!subscribed.has(q.id)).length,toSetUp=data.subscriptions.filter(s=>s.status==='paid-awaiting-setup').length;
+   const invoiced=new Set(data.invoices.map(i=>i.subscriptionId)),toInvoice=data.subscriptions.filter(s=>s.status==='pending-payment'&&!invoiced.has(s.id)).length;
+   const unpaid=data.invoices.filter(i=>i.status==='issued').length,received=data.payments.filter(p=>p.currency===state.currency);
+   const task=(count,en,arabic,mine)=>({count,en,arabic,mine});
+   const stages=[
+    ['requests/','Requests','الطلبات',data.requests.length,[task(fresh,'new, contact them','جديد بانتظار تواصلك',true),task(followUp,'to follow up','بحاجة متابعة',true)]],
+    ['quotes/','Quotations','عروض الأسعار',data.quotes.length,[task(quotes('draft').length,'prepared, not sent','مجهز ولم يُرسل',true),task(quotes('sent').length,'awaiting the customer','بانتظار رد العميل',false)]],
+    ['subscriptions/','Agreements','الاتفاقات',data.subscriptions.length,[task(toAgree,'accepted quotation to record','عرض مقبول بلا اتفاق',true),task(toSetUp,'awaiting setup record','بانتظار توثيق التجهيز',true)]],
+    ['invoices/','Invoices','الفواتير',data.invoices.length,[task(toInvoice,'to prepare','بحاجة إصدار',true),task(unpaid,'unpaid','غير مدفوعة',false)]],
+    ['reports/','Collection','التحصيل',null,[]]
+   ];
+   const section=E('section',undefined,'sp-owner-cycle'),list=E('ol',undefined,'sp-owner-cycle__stages');
+   section.setAttribute('aria-label',say('Your commercial cycle now','دورتك التجارية الآن'));
+   section.append(E('h2',say('Your commercial cycle now','دورتك التجارية الآن')),E('p',say('From the first request to the money received. All records, not only the reporting period.','من أول طلب حتى استلام المبلغ. كل السجلات، وليس فترة التقرير فقط.'),'sp-owner-cycle__hint'),list);
+   stages.forEach(([href,en,arabic,total,tasks])=>{
+    const waiting=tasks.filter(t=>t.count),li=E('li'),link=E('a');link.href='../'+href;
+    li.dataset.state=waiting.some(t=>t.mine)?'action':waiting.length?'waiting':'clear';
+    link.append(E('span',say(en,arabic),'sp-owner-cycle__name'),E('strong',total===null?money(received.reduce((a,p)=>a+p.totalMinor,0)):number(total)));
+    if(total===null)link.append(E('span',say(received.length+' transfers recorded','التحويلات المسجلة: '+number(received.length))));
+    else if(waiting.length)waiting.forEach(t=>link.append(E('span',number(t.count)+' '+say(t.en,t.arabic))));
+    else link.append(E('span',say('Nothing waiting','لا شيء معلّق')));
+    li.append(link);list.append(li);
+   });
+   /* Money nearest to collection comes first. */
+   const next=[...stages].reverse().flatMap(([href,en,arabic,,tasks])=>tasks.filter(t=>t.count&&t.mine).map(t=>({href,en,arabic,t})))[0];
+   const note=E('p',undefined,'sp-owner-cycle__next');note.append(E('strong',say('Your next step: ','خطوتك التالية: ')));
+   if(next){const go=E('a',say(next.en,next.arabic)+' · '+number(next.t.count)+' '+say(next.t.en,next.t.arabic));go.href='../'+next.href;note.append(go);}
+   else note.append(E('span',data.requests.length?say('Nothing is waiting for you.','لا يوجد إجراء بانتظارك.'):say('No records yet. The cycle starts when a demo or quotation request arrives.','لا توجد سجلات بعد. تبدأ الدورة عند وصول طلب تجربة أو عرض سعر.')));
+   section.append(note);return section;
+  }
   function draw(focus){
    stopCounting();holdHeight(host);host.replaceChildren();const m=model(data,state),dashboard=E('div',undefined,'sp-owner-dash');
    if(!reduced())dashboard.classList.add(entered?'is-updating':'is-entering');
+   dashboard.append(cycle());
    const toolbar=E('div',undefined,'sp-owner-dash__toolbar'),intro=E('div');
    intro.append(E('p',say('A clear view of your commercial cycle','صورة واضحة لدورتك التجارية')),E('p',say(`Reporting period ${dateYear(m.start)} – ${dateYear(m.end)}. UTC calendar days, both ends included.`,`فترة التقرير ${dateYear(m.start)} – ${dateYear(m.end)}. أيام تقويمية بتوقيت UTC، شاملة الطرفين.`),'sp-owner-dash__period'));toolbar.append(intro);
    const controls=E('div',undefined,'sp-owner-dash__controls');

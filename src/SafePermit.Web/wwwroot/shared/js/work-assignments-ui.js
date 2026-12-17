@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const api=window.SafePermitAssignments;
-  let user=null,sessionError=null,editing=null,beginEdit=()=>{},view=new URLSearchParams(location.search).get('view')||'all',query='',supervisorReady=false,refreshing=false;
+  let user=null,sessionError=null,editing=null,beginEdit=()=>{},view=new URLSearchParams(location.search).get('view')||'all',reportsPage=location.pathname.includes('/supervisor/')&&view==='reports',query='',supervisorReady=false,refreshing=false;
   try{user=SafePermitAccounts.sessionAccount();}catch(error){sessionError=error;}
   const worker=location.pathname.includes('/worker/'),feedback=document.getElementById('taskFeedback'),list=document.getElementById('taskList');
   const pick=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
@@ -55,8 +55,17 @@
   function language(){
     const mobile=document.querySelector('.active-mobile-top > span');if(mobile)mobile.textContent=pick(worker?'Worker workspace':'Supervisor workspace',worker?'مساحة العامل':'مساحة المشرف');
     document.getElementById('taskPageTitle').textContent=pick(worker?'My work assignments':'Work assignments',worker?'مهام العمل المكلّف بها':'تكليفات العمل');
+    const reportTitle=reportsPage?pick('Final report review','مراجعة تقارير الإنجاز'):'';if(reportsPage)document.getElementById('taskPageTitle').textContent=reportTitle;
     document.getElementById('taskPageDescription').textContent=pick(worker?'Prepare a separate permit for each assigned task. A task or submitted permit does not authorize starting work.':'Assign named workers to a task. Each worker prepares a separate permit before work can begin.',worker?'جهّز تصريحك المستقل لكل مهمة. التكليف أو إرسال الطلب لا يسمحان ببدء العمل.':'حدد عمال المهمة بالاسم. كل عامل يجهّز تصريحًا مستقلًا قبل بدء العمل.');
+    if(reportsPage)document.getElementById('taskPageDescription').textContent=pick('Read each worker’s final report, then acknowledge it or return it for clarification.','اقرأ التقرير النهائي لكل عامل، ثم أكّد استلامه أو أعده للتوضيح.');
     document.getElementById('taskEditorTitle').textContent=editing?pick('Edit work scope','تعديل نطاق العمل'):pick('Assign work','تكليف بعمل');document.getElementById('taskListTitle').textContent=pick('Assignments','التكليفات');
+    // Headings that split the long planning form into steps, in the order the supervisor fills it.
+    if(!worker)for(const [field,en,ar] of [['title','Task','المهمة'],['siteId','Place and time','المكان والوقت'],['description','Work scope','نطاق العمل']]){
+      const form=document.getElementById('taskForm');let heading=form.querySelector('[data-step="'+field+'"]');
+      if(!heading){heading=node('h3');heading.className='sp-task-step';heading.dataset.step=field;form.elements[field].closest('label').before(heading);}
+      heading.textContent=pick(en,ar);
+    }
+    if(reportsPage)document.getElementById('taskListTitle').textContent=pick('Final reports','تقارير الإنجاز');
     const labels={title:['Task title','عنوان المهمة'],permitType:['Work type','نوع العمل'],siteId:['Site','الموقع'],areaId:['Work area','منطقة العمل'],startDate:['Start date','تاريخ البداية'],startTime:['Start time','وقت البداية'],endDate:['End date','تاريخ النهاية'],endTime:['End time','وقت النهاية'],description:['Work scope','نطاق العمل']};
     Object.entries(labels).forEach(([name,values])=>{const input=document.querySelector('#taskForm [name="'+name+'"]');if(input?.parentElement.firstChild)input.parentElement.firstChild.textContent=pick(...values);});
     document.getElementById('taskWorkers').closest('fieldset').querySelector('legend').textContent=pick('Assign named workers','تحديد العمال بالاسم');
@@ -195,6 +204,41 @@
     return section;
   }
   // The supervisor's view of one task: what it is, when and where, and where each named worker's own permit stands.
+  // The report queue is its own view: one row per submitted report with the answers that decide how urgently to read it.
+  function reportQueue(entries){
+    const rows=entries.flatMap(({task})=>task.workers.map(w=>({task,w,permit:fullPermit(api.workerPermit(task,w))})).filter(r=>reportState(r.permit)).map(r=>({...r,report:r.permit.completionReport||{}})));
+    // Waiting reports first, oldest at the top; answered ones follow, newest at the top.
+    const waiting=r=>reportState(r.permit)==='submitted',sentAt=r=>String(r.report.submittedAt||'');
+    rows.sort((a,b)=>waiting(b)-waiting(a)||(waiting(a)?sentAt(a).localeCompare(sentAt(b)):sentAt(b).localeCompare(sentAt(a))));
+    const incident=r=>(r.report.incident?.level||'none')!=='none',partial=r=>r.report.workCompleted!=='yes';
+    const wrap=node('div');wrap.className='sp-report-queue';
+    const stats=node('dl');stats.className='sp-report-stats';
+    for(const [value,en,ar,warn] of [[rows.filter(waiting).length,'Reports waiting for you','تقارير بانتظارك',false],[rows.filter(incident).length,'With an incident or near miss','فيها حادث أو شبه حادث',true],[rows.filter(partial).length,'Work not finished','العمل لم يكتمل',true]]){
+      const box=node('div');if(warn&&value)box.dataset.warn='';box.append(node('dt',pick(en,ar)),node('dd',String(value)));stats.append(box);
+    }
+    const table=node('table');table.className='sp-report-table';
+    const head=node('tr');for(const [en,ar] of [['Worker','العامل'],['Task and permit','المهمة والتصريح'],['Work','العمل'],['Incident','الحوادث'],['Site','الموقع بعد العمل'],['Sent','وقت الإرسال'],['Your decision','قرارك'],['','']]){const th=node('th',pick(en,ar));th.scope='col';head.append(th);}
+    const thead=node('thead');thead.append(head);const tbody=node('tbody');
+    rows.forEach(({task,w,permit,report})=>{
+      const tr=node('tr');
+      const cell=(label,...children)=>{const td=node('td');td.dataset.label=label;td.append(...children);tr.append(td);return td;};
+      const badge=(text,tone)=>{const span=node('span',text);span.className='sp-report-badge';span.dataset.tone=tone;return span;};
+      const name=node('strong',w.name);name.setAttribute('data-i18n-ignore','');cell(pick('Worker','العامل'),name);
+      const title=node('strong',task.title),where=node('small',permit.id+' · '+task.site+' · '+task.area);title.setAttribute('data-i18n-ignore','');where.setAttribute('data-i18n-ignore','');
+      cell(pick('Task and permit','المهمة والتصريح'),title,where);
+      cell(pick('Work','العمل'),report.workCompleted==='yes'?badge(pick('Completed','اكتمل'),'ok'):badge(pick('Not finished','لم يكتمل'),'warn'));
+      const level=report.incident?.level||'none';
+      cell(pick('Incident','الحوادث'),level==='incident'?badge(pick('Incident','حادث'),'danger'):level==='near-miss'?badge(pick('Near miss','شبه حادث'),'warn'):badge(pick('None','لا يوجد'),'ok'));
+      cell(pick('Site','الموقع بعد العمل'),report.siteSafe?badge(pick('Left safe','تُرك آمنًا'),'ok'):badge(pick('Not confirmed','غير مؤكد'),'danger'));
+      const sent=Date.parse(report.submittedAt);
+      cell(pick('Sent','وقت الإرسال'),node('span',Number.isFinite(sent)?new Date(sent).toLocaleString(document.documentElement.lang==='ar'?'ar-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'}):'—'));
+      const state=reportState(permit);
+      cell(pick('Your decision','قرارك'),state==='submitted'?badge(pick('Waiting','بانتظارك'),'warn'):state==='acknowledged'?badge(pick('Acknowledged','تم الاستلام'),'ok'):badge(pick('Returned','أُعيد للتوضيح'),'danger'));
+      const open=node('a',state==='submitted'?pick('Review final report','مراجعة التقرير النهائي'):pick('Open report','فتح التقرير'));open.className='sp-btn sp-btn--'+(state==='submitted'?'primary':'secondary');open.href='../permit-details/?id='+encodeURIComponent(permit.id)+'#supervisorCompletionReport';
+      cell('',open);tbody.append(tr);
+    });
+    table.append(thead,tbody);wrap.append(stats,table);return wrap;
+  }
   function supervisorTask(task){
     // Workers whose permit waits for this supervisor come first, then those who have submitted, then those who have not.
     const rank=r=>r.permit?.status==='Pending Supervisor Review'?0:r.permit?1:2;
@@ -287,7 +331,7 @@
       bar.append(searchLabel,search,chips);list.before(bar);
     }
     bar.querySelector('input').placeholder=pick('Search by task, location or worker','ابحث بالمهمة أو الموقع أو العامل');
-    bar.querySelector('.sp-task-search-label').textContent=pick('Search assignments','البحث في التكليفات');
+    bar.querySelector('.sp-task-search-label').textContent=reportsPage?pick('Search reports','البحث في التقارير'):pick('Search assignments','البحث في التكليفات');
     bar.querySelector('.sp-task-filters').setAttribute('aria-label',pick('Filter assignments','تصفية التكليفات'));
     bar.querySelector('input').setAttribute('aria-label',bar.querySelector('input').placeholder);
     bar.querySelectorAll('.sp-task-filter').forEach(chip=>{
@@ -306,7 +350,7 @@
       if(document.getElementById('taskToolbar'))document.getElementById('taskToolbar').hidden=true;
       list.replaceChildren();feedback.dataset.state='error';
       message(pick('Work assignments could not be loaded. Retry the server request.','تعذر تحميل تكليفات العمل. أعد محاولة الطلب من الخادم.'),true);
-      const retry=node('button',pick('Refresh assignments','تحديث التكليفات'));retry.type='button';retry.className='sp-btn sp-btn--secondary';
+      const retry=node('button',pick(reportsPage?'Refresh reports':'Refresh assignments',reportsPage?'تحديث التقارير':'تحديث التكليفات'));retry.type='button';retry.className='sp-btn sp-btn--secondary';
       retry.addEventListener('click',refreshTasks);
       feedback.append(retry);return;
     }
@@ -328,9 +372,11 @@
     const counts=Object.fromEntries([['all',grouped.length],...GROUPS.map(([key])=>[key,0])]);grouped.forEach(g=>{counts[g.group]++;});
     toolbar(counts);
     document.getElementById('taskToolbar').hidden=false;
+    document.querySelector('.sp-task-filters').hidden=reportsPage;
     const haystack=task=>[task.title,task.description,task.site,task.area,...task.workers.map(w=>w.name)].join(' ').toLowerCase();
-    const shown=grouped.filter(g=>(view==='all'||g.group===view)&&(!query||haystack(g.task).includes(query)));
-    if(!shown.length){list.append(node('p',pick('No assignments match. Clear the search or choose another filter.','لا توجد تكليفات مطابقة. امسح البحث أو اختر فلترًا آخر.')));const clear=node('button',pick('Clear search and filters','مسح البحث والفلاتر'));clear.type='button';clear.className='sp-btn sp-btn--secondary';clear.addEventListener('click',()=>{query='';view='all';document.querySelector('#taskToolbar input').value='';render();});list.append(clear);return;}
+    const shown=grouped.filter(g=>(reportsPage?g.task.workers.some(w=>reportState(api.workerPermit(g.task,w))):view==='all'||g.group===view)&&(!query||haystack(g.task).includes(query)));
+    if(!shown.length){list.append(node('p',reportsPage?(query?pick('No report matches this search.','لا يوجد تقرير يطابق البحث.'):pick('No final reports have been sent to you yet.','لم يصلك أي تقرير إنجاز بعد.')):pick('No assignments match. Clear the search or choose another filter.','لا توجد تكليفات مطابقة. امسح البحث أو اختر فلترًا آخر.')));const clear=node('button',pick('Clear search and filters','مسح البحث والفلاتر'));clear.type='button';clear.className='sp-btn sp-btn--secondary';clear.addEventListener('click',()=>{query='';if(!reportsPage)view='all';document.querySelector('#taskToolbar input').value='';render();});if(!reportsPage||query)list.append(clear);return;}
+    if(reportsPage){list.append(reportQueue(shown));return;}
     if(!pager&&window.SafePermitPager)pager=SafePermitPager.mount({host:list.parentElement,after:list,size:50,nounEn:'assignments',scrollTo:document.getElementById('taskListTitle')||list,onPage:()=>render()});
     if(worker){
       const slice=pager?pager.update(shown.length):{start:0,end:shown.length};
@@ -352,7 +398,7 @@
       section.append(heading,...rows.map(g=>supervisorTask(g.task)));list.append(section);
     });
   }
-  language();document.addEventListener('safepermit:languagechange',()=>{language();pageActions.setAttribute('aria-label',pick('Assignment page actions','إجراءات صفحة التكليفات'));refresh.textContent=pick('Refresh assignments','تحديث التكليفات');pageActions.querySelectorAll('a').forEach(a=>{a.textContent=a.hash==='#taskListTitle'?pick('View assignments','عرض التكليفات'):pick('Plan a task','تخطيط مهمة');});try{render();}catch(error){message(error.message,true);}});
+  language();document.addEventListener('safepermit:languagechange',()=>{language();pageActions.setAttribute('aria-label',pick('Assignment page actions','إجراءات صفحة التكليفات'));refresh.textContent=pick(reportsPage?'Refresh reports':'Refresh assignments',reportsPage?'تحديث التقارير':'تحديث التكليفات');pageActions.querySelectorAll('a').forEach(a=>{a.textContent=a.hash==='#taskListTitle'?pick('View assignments','عرض التكليفات'):pick('Plan a task','تخطيط مهمة');});try{render();}catch(error){message(error.message,true);}});
   document.getElementById('taskEditor').hidden=worker;
   if(!accessState())return;
   async function initializeSupervisor(){
@@ -405,11 +451,12 @@
       // Edit mode: the same form changes the scope of an existing task; its workers stay as they are.
       const submitButton=form.querySelector('[type=submit]'),workersGroup=target.closest('fieldset');let cancelEdit=null;
       function endEdit(){
+        history.replaceState(null,'','#taskListTitle');showPane();
         editing=null;form.reset();area.replaceChildren(new Option(pick('Select site first','اختر الموقع أولًا'),''));area.disabled=true;
         workersGroup.hidden=false;hazardField.hidden=false;cancelEdit?.remove();cancelEdit=null;language();
       }
       beginEdit=task=>{
-        editing=task;form.reset();
+        editing=task;form.reset();history.replaceState(null,'','#taskEditorTitle');showPane();
         ['title','permitType','startDate','startTime','endDate','endTime','description'].forEach(key=>{form.elements[key].value=key==='title'?task.title:task[key];});
         site.value=task.siteId;site.dispatchEvent(new Event('change'));area.value=task.areaId;
         workersGroup.hidden=true;hazardField.hidden=true;language();
@@ -422,10 +469,18 @@
     supervisorReady=true;
   }
   (async()=>{try{await api.ready;render();await initializeSupervisor();}catch(error){message(requestError(error),true);document.getElementById('taskEditor').hidden=true;const retry=node('button',pick('Retry loading assignments','إعادة تحميل التكليفات'));retry.type='button';retry.className='sp-btn sp-btn--secondary';retry.addEventListener('click',refreshTasks);feedback.append(retry);}})();
+  // One thing at a time: the address hash picks the assignment list (default) or the planning form. The report queue has neither tab.
+  function showPane(){
+    if(worker)return;
+    const form=!reportsPage&&location.hash==='#taskEditorTitle';document.querySelector('.active-content')?.setAttribute('data-pane',reportsPage?'reports':form?'form':'list');
+    document.querySelectorAll('.sp-task-page-actions a').forEach(a=>{if(a.hash===(form?'#taskEditorTitle':'#taskListTitle'))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  window.addEventListener('hashchange',showPane);
   const pageActions=node('nav');pageActions.className='sp-task-page-actions';pageActions.setAttribute('aria-label',pick('Assignment page actions','إجراءات صفحة التكليفات'));
-  const refresh=node('button',pick('Refresh assignments','تحديث التكليفات'));refresh.type='button';refresh.className='sp-btn sp-btn--secondary';refresh.addEventListener('click',refreshTasks);pageActions.append(refresh);
+  const refresh=node('button',pick(reportsPage?'Refresh reports':'Refresh assignments',reportsPage?'تحديث التقارير':'تحديث التكليفات'));refresh.type='button';refresh.className='sp-btn sp-btn--secondary';refresh.addEventListener('click',refreshTasks);pageActions.append(refresh);
   if(!worker){for(const [id,en,ar] of [['taskListTitle','View assignments','عرض التكليفات'],['taskEditorTitle','Plan a task','تخطيط مهمة']]){const link=node('a',pick(en,ar));link.href='#'+id;link.className='sp-btn sp-btn--secondary';pageActions.append(link);document.getElementById(id).tabIndex=-1;}}
   document.querySelector('.active-header').append(pageActions);
+  showPane();
   window.addEventListener('storage',()=>{try{render();}catch(error){message(error.message,true);}});
   window.addEventListener('safepermit:permits-updated',()=>{try{render();}catch(error){message(error.message,true);}});
 })();

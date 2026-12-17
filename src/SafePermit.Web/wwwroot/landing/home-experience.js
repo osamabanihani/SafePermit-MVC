@@ -17,11 +17,6 @@
   /* ---------------- copy ---------------- */
   const copy = {
     en: {
-      readingSafety: "Safety guidance and examples",
-      readingSafetyHint: "Explore protective equipment and risk examples when you need more detail.",
-      readingAi: "Explore an AI simulation",
-      readingAiHint: "Optional examples with predefined scenarios; no live AI analysis.",
-
       purposeLead: "Good work begins with a clear decision to proceed.",
       purposeBody: "Scope, hazards, safety checks and approvals stay together in one permit record, so every role decides with the full picture.",
       purposeSteps: "From planning to work", stepPlan: "Plan", stepCheck: "Check", stepApprove: "Approve", stepWork: "Work", aboutPlatform: "Meet SafePermit",
@@ -108,11 +103,6 @@
       finalTitle: "LET'S GET TO SAFER WORK.", enterPlatform: "Enter SafePermit"
     },
     ar: {
-      readingSafety: "إرشادات السلامة والأمثلة",
-      readingSafetyHint: "اطّلع على أمثلة معدات الوقاية والمخاطر عند الحاجة إلى تفاصيل إضافية.",
-      readingAi: "جرّب محاكاة للمساعد الذكي",
-      readingAiHint: "أمثلة اختيارية بسيناريوهات جاهزة؛ لا يجري تحليل فعلي بالذكاء الاصطناعي.",
-
       purposeLead: "العمل الجيد يبدأ بقرار واضح يسمح بالمضيّ قدمًا.",
       purposeBody: "يجتمع نطاق العمل والمخاطر وفحوص السلامة والاعتمادات في سجل تصريح واحد، ليتخذ كل دور قراره بصورة كاملة.",
       purposeSteps: "من التخطيط إلى التنفيذ", stepPlan: "خطّط", stepCheck: "افحص", stepApprove: "اعتمد", stepWork: "نفّذ", aboutPlatform: "تعرّف على SafePermit",

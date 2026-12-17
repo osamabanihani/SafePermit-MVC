@@ -175,3 +175,105 @@ html[dir=rtl] .sp-task-group[data-group=review] .sp-task-group__title{box-shadow
 .sp-task-meeting__form label{grid-row:1}
 .sp-task-meeting__form .sp-btn{grid-column:1/-1;grid-row:2;justify-self:start;min-height:44px;padding-inline:20px}
 @media (max-width:760px){.sp-task-meeting__form{grid-template-columns:1fr}.sp-task-meeting__form label,.sp-task-meeting__form .sp-btn{grid-row:auto}.sp-task-meeting__form .sp-btn{justify-self:stretch}}
+
+/* Worker assignment cards: one card per task, facts in a row, next step in its own box, actions underneath. */
+.sp-task-records:has(.sp-worker-task){background:var(--sp-bg)}
+.sp-worker-task.sp-task-record{grid-template-columns:minmax(0,1fr);gap:0;margin:28px 16px;padding:22px 24px;border:1px solid var(--sp-border);border-inline-start:5px solid var(--color-accent);border-radius:var(--radius-card);background:var(--sp-surface);box-shadow:0 6px 18px rgb(0 0 0 / .16)}
+.sp-worker-task.sp-task-record:last-child{border-bottom:1px solid var(--sp-border);margin-bottom:16px}
+.sp-worker-task.sp-task-record>*{grid-column:1;grid-row:auto;min-width:0}
+.sp-worker-task.sp-task-record .sp-worker-task__header{justify-content:flex-start;flex-wrap:wrap;gap:8px 14px;margin-bottom:6px}
+.sp-worker-task.sp-task-record .sp-worker-task__description{grid-column:1;grid-row:auto;margin-bottom:14px}
+.sp-worker-task.sp-task-record .sp-worker-task__details{grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,2fr);gap:12px 24px;max-width:none}
+.sp-worker-task.sp-task-record .sp-worker-task__details>div:last-child{grid-column:auto}
+.sp-worker-task.sp-task-record .sp-worker-task__details dt{margin-bottom:2px}
+.sp-worker-task.sp-task-record .sp-worker-task__details dd{display:flex;flex-wrap:wrap;gap:2px 24px}
+.sp-worker-task.sp-task-record .sp-worker-task__details dd>span{justify-content:flex-start;gap:8px;max-width:none;margin:0;padding:0;border:0}
+.sp-worker-task .sp-journey-summary{margin-top:14px;padding:12px 16px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg)}
+.sp-worker-task .sp-journey-summary>strong{font-size:1rem}
+.sp-worker-task .sp-journey-summary>p{max-width:110ch;font-size:.9375rem}
+.sp-worker-task.sp-task-record .sp-worker-task__footer{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:0;border:0}
+.sp-worker-task__footer .sp-worker-task__reference{order:2;text-align:start}
+.sp-worker-task__footer .sp-worker-task__actions{display:flex;flex-wrap:wrap}
+.sp-worker-task.sp-task-record .sp-worker-task__actions :is(a,button){width:auto;min-height:44px;padding-inline:20px}
+@media(max-width:1000px){.sp-worker-task.sp-task-record .sp-worker-task__details{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-worker-task.sp-task-record .sp-worker-task__details>div:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+ .sp-worker-task.sp-task-record{margin:20px 10px;padding:16px 14px}
+ .sp-worker-task.sp-task-record .sp-worker-task__details dd>span{grid-template-columns:minmax(0,1fr);gap:0;width:100%;margin-bottom:6px}
+ .sp-worker-task.sp-task-record .sp-worker-task__details{grid-template-columns:minmax(0,1fr)}
+ .sp-worker-task.sp-task-record .sp-worker-task__footer{flex-direction:column;align-items:stretch}
+ .sp-worker-task__footer .sp-worker-task__reference{order:0}
+ .sp-worker-task__footer .sp-worker-task__actions{flex-direction:column}
+ .sp-worker-task.sp-task-record .sp-worker-task__actions :is(a,button){width:100%}
+}
+
+/* Supervisor assignments: the list and the planning form are two tabs; the report queue is a page of its own. */
+.active-content[data-pane] .sp-task-page-actions a[aria-current="true"]{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 16%,transparent)}
+.active-content[data-pane="list"] .sp-task-editor,.active-content[data-pane="reports"] .sp-task-editor,.active-content[data-pane="reports"] .sp-task-page-actions a,.active-content[data-pane="form"] .sp-task-records{display:none}
+
+/* Supervisor planning form: four columns, so date and time pairs share one row. */
+@media(min-width:1200px){
+ .active-content[data-pane] .sp-task-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .active-content[data-pane] .sp-task-fields>label:has([name="title"],[name="permitType"],[name="siteId"],[name="areaId"]){grid-column:span 2}
+}
+
+/* Supervisor list: every task is its own card, and its workers sit side by side with their actions in a row. */
+.sp-task-records:has(.sp-supervisor-task){background:transparent;border:0}
+.sp-task-records .sp-supervisor-task{margin:0 0 18px;padding:20px 22px;border:1px solid var(--sp-border);border-inline-start:5px solid var(--color-accent);border-radius:var(--radius-card);background:var(--sp-surface)}
+.sp-task-records .sp-task-group>h3{margin:22px 0 12px}
+.sp-task-records .sp-assignees__list{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.sp-task-records .sp-supervisor-task .sp-assignee__side{flex:1 1 auto;margin-inline-start:auto;justify-content:flex-end}
+.sp-task-records .sp-supervisor-task .sp-assignee__who{flex:1 1 220px}
+.sp-task-records .sp-supervisor-task .sp-task-meeting{justify-items:start;align-items:flex-start;text-align:start}
+
+/* The two views read as tabs, set apart from the refresh action; the chosen one is filled. */
+.active-content[data-pane="list"] .sp-task-page-actions a[aria-current="true"],.active-content[data-pane="form"] .sp-task-page-actions a[aria-current="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent,#111c24)}
+.active-content[data-pane] .sp-task-page-actions button{margin-inline-end:16px}
+
+/* Planning form as numbered steps, each in its own box. */
+.active-content[data-pane] .sp-task-editor{padding:0;border:0;background:transparent}
+.active-content[data-pane] .sp-task-editor>h2{margin:0 0 14px}
+.active-content[data-pane] #taskForm{display:grid;gap:16px;counter-reset:task-step}
+.active-content[data-pane] #taskForm .sp-task-fields{margin:0;padding:20px 22px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface);row-gap:16px}
+.active-content[data-pane] .sp-task-step{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0;font-size:1.1rem}
+.active-content[data-pane] .sp-task-step:not(:first-child){margin-block-start:10px;padding-block-start:20px;border-block-start:1px solid var(--sp-border)}
+.active-content[data-pane] #taskForm>fieldset{margin:0;padding:20px 22px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface);min-width:0}
+.active-content[data-pane] #taskForm>fieldset>legend{float:inline-start;width:100%;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:0;font-size:1.1rem;font-weight:700}
+.active-content[data-pane] #taskForm>fieldset>legend+*{clear:both}
+.active-content[data-pane] .sp-task-step::before,.active-content[data-pane] #taskForm>fieldset>legend::before{counter-increment:task-step;content:counter(task-step);display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--color-accent);color:var(--color-on-accent,#111c24);font-size:.875rem;font-weight:800}
+.active-content[data-pane] #taskForm>fieldset[hidden]{display:none}
+.active-content[data-pane] #taskForm>button[type="submit"]{justify-self:end;min-width:240px;min-height:48px}
+@media(max-width:700px){
+ .active-content[data-pane] #taskForm .sp-task-fields,.active-content[data-pane] #taskForm>fieldset{padding:14px 12px}
+ .active-content[data-pane] #taskForm>button[type="submit"]{justify-self:stretch;min-width:0}
+}
+
+/* Final report review: figures on top, then one table row per report. */
+.active-content[data-pane="reports"] .sp-task-records{background:transparent;border:0;padding:0}
+.sp-report-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.sp-report-stats>div{padding:16px 20px;border:1px solid var(--sp-border);border-block-start:4px solid var(--color-accent);border-radius:var(--radius-card);background:var(--sp-surface)}
+.sp-report-stats>div[data-warn]{border-block-start-color:var(--sp-danger)}
+.sp-report-stats dt{font-size:.875rem;color:var(--sp-text-soft)}
+.sp-report-stats dd{margin:6px 0 0;font-size:2rem;font-weight:800;line-height:1.1}
+.sp-report-table{width:100%;border-collapse:collapse;border:1px solid var(--sp-border);background:var(--sp-surface)}
+.sp-report-table th{padding:14px 16px;text-align:start;font-size:.8125rem;color:var(--sp-text-soft);border-block-end:2px solid var(--sp-border);white-space:nowrap}
+.sp-report-table td{padding:16px;vertical-align:middle;text-align:start;border-block-end:1px solid var(--sp-border)}
+.sp-report-table td strong,.sp-report-table td small{display:block}
+.sp-report-table td small{margin-block-start:4px;color:var(--sp-text-soft);font-size:.8125rem}
+.sp-report-table td:last-child{width:1%;white-space:nowrap;text-align:end}
+.sp-report-badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--sp-border);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.sp-report-badge[data-tone="ok"]{background:var(--sp-success-bg);color:var(--sp-success)}
+.sp-report-badge[data-tone="warn"]{background:var(--sp-warning-bg);color:var(--sp-warning)}
+.sp-report-badge[data-tone="danger"]{background:var(--sp-danger-bg);color:var(--sp-danger)}
+@media(max-width:1100px){
+ .sp-report-stats{grid-template-columns:minmax(0,1fr)}
+ .sp-report-table,.sp-report-table tbody,.sp-report-table tr,.sp-report-table td{display:block}
+ .sp-report-table{border:0;background:transparent}
+ .sp-report-table thead{display:none}
+ .sp-report-table tr{margin-block-end:14px;padding:8px 14px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface)}
+ .sp-report-table td{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0}
+ .sp-report-table td::before{content:attr(data-label);font-size:.8125rem;color:var(--sp-text-soft);flex:0 0 auto}
+ .sp-report-table td:nth-child(2){flex-wrap:wrap}
+ .sp-report-table td:last-child{width:auto;border:0}
+ .sp-report-table td:last-child>a{flex:1;justify-content:center;text-align:center}
+}
+.sp-report-table td:last-child a.sp-btn--secondary{background:transparent;border:1px solid var(--sp-border);color:var(--sp-text)}

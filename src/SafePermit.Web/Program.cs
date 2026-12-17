@@ -209,7 +209,8 @@ if (demoDisclosure.Enabled)
 
 // Canonical directory URLs preserve the existing relative asset and navigation links.
 app.UseMvcPageCanonicalUrls();
-app.UseStaticFiles();
+// Assets keep stable addresses, so the browser must ask whether its copy is current (a 304 when it is).
+app.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-cache" });
 
 if (!databaseConfigured)
 {
