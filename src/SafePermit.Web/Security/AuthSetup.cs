@@ -160,6 +160,8 @@ public static class AuthSetup
         services.AddScoped<SafePermit.Web.Commercial.CommercialService>();
         services.AddScoped<SafePermit.Web.Reports.ReportService>();
         services.AddScoped<SafePermit.Web.Commercial.PaymentService>();
+        services.AddHttpClient<SafePermit.Web.Commercial.ICliqGateway, SafePermit.Web.Commercial.JoPaccGateway>(c => c.Timeout = TimeSpan.FromSeconds(configuration.GetValue("JoPacc:TimeoutSeconds", 30)));
+        services.AddScoped<SafePermit.Web.Commercial.CliqService>();
         services.AddHttpClient<SafePermit.Web.Commercial.IPaymentGateway, SafePermit.Web.Commercial.StripeGateway>(c => c.Timeout = TimeSpan.FromSeconds(configuration.GetValue("Payments:Stripe:TimeoutSeconds", 20)));
         services.AddHostedService<SafePermit.Web.Commercial.PaymentReconciliationService>();
         services.AddHostedService<SafePermit.Web.Permits.PermitExpiryService>();

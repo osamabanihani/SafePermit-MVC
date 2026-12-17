@@ -335,7 +335,7 @@ public sealed class CommercialService(SafePermitDbContext db)
 
     public static string BillingKeyOf(string userId) => "account:" + userId;
 
-    public async Task<object> GetBillingAsync(string ownerKey, Func<string, bool> canPayOnline, CancellationToken cancel)
+    public async Task<object> GetBillingAsync(string ownerKey, Func<string, bool> canPayOnline, CancellationToken cancel, Func<string, bool>? canPayCliq = null)
     {
         var profile = await db.CommercialBillingProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.OwnerKey == ownerKey, cancel);
         var customer = await db.CommercialCustomers.AsNoTracking().SingleOrDefaultAsync(c => c.BillingKey == ownerKey, cancel);
@@ -346,9 +346,9 @@ public sealed class CommercialService(SafePermitDbContext db)
             if (agreements.FirstOrDefault() is { } latest) subscription = new { includedSites = latest.Quotation.Sites, renewalDate = Day(latest.EndDate), status = Slug(latest.Status) };
             var ids = agreements.Select(a => a.Id).ToList();
             invoices = (await db.Invoices.AsNoTracking().Where(i => ids.Contains(i.AgreementId)).OrderByDescending(i => i.IssuedAt).ToListAsync(cancel))
-                .Select(i => (object)new { id = i.Id, number = i.Number, dueDate = Day(i.DueDate), totalMinor = i.TotalMinor, currency = i.Currency, status = Slug(i.Status), canPayOnline = i.Status == "ISSUED" && canPayOnline(i.Currency) }).ToList();
+                .Select(i => (object)new { id = i.Id, number = i.Number, dueDate = Day(i.DueDate), totalMinor = i.TotalMinor, currency = i.Currency, status = Slug(i.Status), canPayOnline = i.Status == "ISSUED" && canPayOnline(i.Currency), canPayCliq = i.Status == "ISSUED" && canPayCliq?.Invoke(i.Currency) == true }).ToList();
         }
-        return new { subscription, invoices, onlinePayments = canPayOnline("USD"), profile = profile is null ? null : new { legalName = profile.LegalName, billingEmail = profile.BillingEmail, address = profile.Address ?? "" } };
+        return new { subscription, invoices, onlinePayments = canPayOnline("USD"), cliqPayments = canPayCliq?.Invoke("JOD") == true, profile = profile is null ? null : new { legalName = profile.LegalName, billingEmail = profile.BillingEmail, address = profile.Address ?? "" } };
     }
 
     public async Task<object> SaveProfileAsync(string ownerKey, BillingProfileInput input, CancellationToken cancel)

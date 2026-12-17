@@ -48,6 +48,42 @@ public sealed class GatewayTests
         Assert.DoesNotContain("card", call.Body, StringComparison.OrdinalIgnoreCase); // no card fields are ever sent from here
     }
 
+    private static JoPaccGateway JoPacc(MockHandler handler, string environment = "Sandbox") => new(new HttpClient(handler), Config(("JoPacc:BaseUrl", "https://jopacc.mock"), ("JoPacc:InitiationPath", "/gateway/PIS%20x/v0.4.3/PIS/initiation"), ("JoPacc:Environment", environment)));
+
+    [Fact]
+    public async Task JoPacc_request_sends_a_cliq_instruction_with_the_server_amount_and_reads_the_ids()
+    {
+        var handler = new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.OK, new { messageId = "m-1", totalResult = "ACCEPTED", instructionsInfo = new[] { new { instructionId = "i-1" } } })));
+        var result = await JoPacc(handler).InitiateAsync(new CliqRequest("SPREF1", 50000, "JOD", "SafePermit invoice INV-1"), default);
+        Assert.Equal(new CliqRequestResult("m-1", "ACCEPTED", "i-1"), result);
+        var call = Assert.Single(handler.Calls);
+        Assert.Equal("https://jopacc.mock/gateway/PIS x/v0.4.3/PIS/initiation", call.Url);
+        Assert.True(call.Headers.ContainsKey("x-interactions-id")); Assert.True(call.Headers.ContainsKey("x-idempotency-key"));
+        using var body = JsonDocument.Parse(call.Body);
+        Assert.Equal("DOMESTIC.CLIQ", body.RootElement.GetProperty("groupHeader").GetProperty("paymentMethod").GetString());
+        Assert.Equal("50.000", body.RootElement.GetProperty("groupHeader").GetProperty("totalTrxAmount").GetProperty("amount").GetString());
+        Assert.Equal("SPREF1", body.RootElement.GetProperty("instructionsInfo")[0].GetProperty("identifications").GetProperty("endToEnd").GetString());
+    }
+
+    [Fact]
+    public async Task JoPacc_status_errors_and_bad_answers_become_stable_codes_and_only_the_sandbox_is_allowed()
+    {
+        var ok = new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.OK, new { totalResult = "ACCEPTED" })));
+        Assert.Equal("ACCEPTED", await JoPacc(ok).GetStatusAsync("m 1", default));
+        Assert.EndsWith("/PIS/initiation/m 1", Assert.Single(ok.Calls).Url);
+
+        var failing = new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.BadRequest, new { error = "secret detail" })));
+        var error = await Assert.ThrowsAsync<CommercialException>(() => JoPacc(failing).InitiateAsync(new CliqRequest("R", 1000, "JOD", "d"), default));
+        Assert.Equal(("PAYMENT_PROVIDER_ERROR", 502), (error.Code, error.Status)); Assert.DoesNotContain("secret detail", error.ToString());
+        var slow = new MockHandler((_, _) => throw new TaskCanceledException("timed out"));
+        Assert.Equal("PAYMENT_PROVIDER_TIMEOUT", (await Assert.ThrowsAsync<CommercialException>(() => JoPacc(slow).GetStatusAsync("m", default))).Code);
+        var noIds = new MockHandler((_, _) => Task.FromResult(Json(HttpStatusCode.OK, new { totalResult = "ACCEPTED" })));
+        Assert.Equal("PAYMENT_PROVIDER_ERROR", (await Assert.ThrowsAsync<CommercialException>(() => JoPacc(noIds).InitiateAsync(new CliqRequest("R", 1000, "JOD", "d"), default))).Code);
+
+        Assert.True(JoPacc(ok).Configured);
+        Assert.False(JoPacc(ok, "Production").Configured);
+    }
+
     [Fact]
     public async Task Embedded_checkout_asks_for_the_embedded_mode_returns_the_client_secret_and_sends_no_hosted_urls()
     {

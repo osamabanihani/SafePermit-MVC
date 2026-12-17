@@ -49,6 +49,8 @@ public class AppFixture : WebApplicationFactory<Program>, IAsyncLifetime
             // Stripe itself is never called from tests: a fake gateway opens "checkout sessions" and the tests post webhooks signed with the fixture secret.
             foreach (var d in services.Where(d => d.ServiceType == typeof(SafePermit.Web.Commercial.IPaymentGateway)).ToList()) services.Remove(d);
             services.AddSingleton<SafePermit.Web.Commercial.IPaymentGateway, FakePaymentGateway>();
+            foreach (var d in services.Where(d => d.ServiceType == typeof(SafePermit.Web.Commercial.ICliqGateway)).ToList()) services.Remove(d);
+            services.AddSingleton<SafePermit.Web.Commercial.ICliqGateway, FakeCliqGateway>();
             foreach (var d in services.Where(d => d.ServiceType == typeof(SafePermit.Web.Email.IEmailSender)).ToList()) services.Remove(d);
             services.AddSingleton<SafePermit.Web.Email.IEmailSender, FakeEmailSender>();
             foreach (var d in services.Where(d => d.ServiceType == typeof(SafePermit.Web.Controllers.IMeetingGateway)).ToList()) services.Remove(d);
@@ -209,6 +211,19 @@ public sealed class AppCollection : ICollectionFixture<AppFixture>;
 
 /// <summary>A second throwaway database that no other test touches, for checks that need an empty installation.</summary>
 public sealed class EmptyDatabaseFixture : AppFixture;
+
+/// <summary>MOCK: a stand-in for the JoPACC sandbox. It remembers what was asked for and answers like a request that was only accepted, never settled.</summary>
+public sealed class FakeCliqGateway : SafePermit.Web.Commercial.ICliqGateway
+{
+    public bool Configured => true;
+    public static readonly System.Collections.Concurrent.ConcurrentBag<SafePermit.Web.Commercial.CliqRequest> Requests = [];
+    public Task<SafePermit.Web.Commercial.CliqRequestResult> InitiateAsync(SafePermit.Web.Commercial.CliqRequest request, CancellationToken cancel)
+    {
+        Requests.Add(request);
+        return Task.FromResult(new SafePermit.Web.Commercial.CliqRequestResult("msg-" + Guid.NewGuid().ToString("N"), "ACCEPTED", "ins-1"));
+    }
+    public Task<string> GetStatusAsync(string messageId, CancellationToken cancel) => Task.FromResult("ACCEPTED");
+}
 
 /// <summary>A stand-in for the payment provider: opens a fake hosted checkout and remembers what was asked for.</summary>
 public sealed class FakePaymentGateway : SafePermit.Web.Commercial.IPaymentGateway

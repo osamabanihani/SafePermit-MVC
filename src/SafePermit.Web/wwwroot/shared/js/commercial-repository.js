@@ -22,7 +22,9 @@
    saveBillingProfile(input){return call('PUT','billing/profile',{legalName:String(input.legalName||'').trim(),billingEmail:String(input.billingEmail||'').trim(),address:String(input.address||'').trim()});},
    requestInvoice(input,key){return call('POST','billing/requests',{kind:input.kind},cleanToken(key));},
    startCheckout(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/checkout');},
-   refreshInvoice(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/refresh');}
+   refreshInvoice(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/refresh');},
+   startCliq(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/cliq');},
+   cliqStatus(invoiceId,messageId){return call('GET','billing/invoices/'+encodeURIComponent(invoiceId)+'/cliq/'+encodeURIComponent(messageId));}
   });
   return;
  }

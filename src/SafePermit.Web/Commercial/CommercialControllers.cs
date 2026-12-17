@@ -132,7 +132,7 @@ public sealed class OwnerController(CommercialService commercial, UserManager<Us
 /// <summary>The public demo request, the company Admin billing page, and the payment provider webhook.</summary>
 [ApiController]
 [AutoValidateAntiforgeryToken]
-public sealed class BillingController(CommercialService commercial, PaymentService payments, IConfiguration configuration) : CommercialControllerBase
+public sealed class BillingController(CommercialService commercial, PaymentService payments, CliqService cliq, IConfiguration configuration) : CommercialControllerBase
 {
     [HttpPost("api/commercial/demo-requests")]
     [AllowAnonymous]
@@ -141,7 +141,7 @@ public sealed class BillingController(CommercialService commercial, PaymentServi
 
     [HttpGet("api/billing")]
     [Authorize(Policy = Policies.Admin)]
-    public Task<IActionResult> Billing(CancellationToken cancel) => RunAsync(() => commercial.GetBillingAsync(CommercialService.BillingKeyOf(UserId), payments.CanPayOnline, cancel));
+    public Task<IActionResult> Billing(CancellationToken cancel) => RunAsync(() => commercial.GetBillingAsync(CommercialService.BillingKeyOf(UserId), payments.CanPayOnline, cancel, cliq.CanPay));
 
     [HttpPut("api/billing/profile")]
     [Authorize(Policy = Policies.Admin)]
@@ -150,6 +150,15 @@ public sealed class BillingController(CommercialService commercial, PaymentServi
     [HttpPost("api/billing/requests")]
     [Authorize(Policy = Policies.Admin)]
     public Task<IActionResult> RequestInvoice([FromBody] BillingRequestInput input, CancellationToken cancel) => RunAsync(async () => (object)await commercial.RequestInvoiceAsync(CommercialService.BillingKeyOf(UserId), input, Key, cancel));
+
+    /// <summary>Sends a CliQ payment request (JoPACC sandbox). It never marks the invoice paid.</summary>
+    [HttpPost("api/billing/invoices/{id}/cliq")]
+    [Authorize(Policy = Policies.Admin)]
+    public Task<IActionResult> CliqStart(string id, CancellationToken cancel) => RunAsync(async () => (object)await cliq.StartAsync(CommercialService.BillingKeyOf(UserId), id, "account:" + UserId, cancel));
+
+    [HttpGet("api/billing/invoices/{id}/cliq/{messageId}")]
+    [Authorize(Policy = Policies.Admin)]
+    public Task<IActionResult> CliqStatus(string id, string messageId, CancellationToken cancel) => RunAsync(() => cliq.StatusAsync(CommercialService.BillingKeyOf(UserId), id, messageId, cancel));
 
     [HttpPost("api/billing/invoices/{id}/checkout")]
     [Authorize(Policy = Policies.Admin)]

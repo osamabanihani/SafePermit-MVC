@@ -101,6 +101,13 @@ public static class ConfigurationCheck
             if (!string.IsNullOrEmpty(stripeHook) && !stripeHook.StartsWith("whsec_", StringComparison.Ordinal)) Warn("Payments:Stripe:WebhookSecret", "Stripe webhook secrets start with whsec_.");
         }
         else Warn("Payments:Stripe", "Not configured: online payment is switched off (bank-transfer records still work).");
+        if (!string.IsNullOrEmpty(c["JoPacc:BaseUrl"]))
+        {
+            if (!string.Equals(c["JoPacc:Environment"], "Sandbox", StringComparison.OrdinalIgnoreCase)) Error("JoPacc:Environment", "Only the JoPACC Sandbox is supported. CliQ payment stays off until settlement confirmation is built and approved.");
+            if (!SafePermit.Web.Commercial.JoPaccGateway.SafeAddress(c["JoPacc:BaseUrl"]!)) Error("JoPacc:BaseUrl", "Must be an https:// address.");
+            if (string.IsNullOrEmpty(c["JoPacc:InitiationPath"])) Error("JoPacc:InitiationPath", "Required when JoPacc:BaseUrl is set.");
+        }
+
         var stripePublishable = c["Payments:Stripe:PublishableKey"];
         if (!string.IsNullOrEmpty(stripePublishable))
         {
