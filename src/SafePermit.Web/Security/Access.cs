@@ -26,6 +26,9 @@ public static class Policies
     /// <summary>The platform owner of the commercial workspace. A company Admin is never a platform owner.</summary>
     public const string PlatformOwner = "PlatformOwner";
 
+    /// <summary>The usage assistant: any signed-in role, the platform owner included, after the first-login password change.</summary>
+    public const string Assistant = "Assistant";
+
     public static string? ForWorkspace(string name) => name switch
     {
         "worker" => Worker,

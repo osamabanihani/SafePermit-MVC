@@ -60,22 +60,11 @@ public sealed class PermitsController(SafePermitDbContext db, AccessContext acce
     }
 
     /// <summary>The permits the caller may see, before any filter, order or page. List and Page share this one definition of scope, so a page can never reach
-    /// a record the full list would not show. A Safety Officer sees every permit at their sites except other people's drafts; company-wide (scope null) means every site.</summary>
+    /// a record the full list would not show. The rule itself is <see cref="RecordScope"/>.</summary>
     private async Task<(IQueryable<Permit>? Rows, IActionResult? Denied)> ScopedPermitsAsync(CancellationToken cancel)
     {
-        var me = UserId;
-        var safety = await access.SiteScopeAsync(me, RoleKeys.SafetyOfficer, cancel);
-        var admin = await IsAdminAsync(me, cancel);
-        var supervises = await access.SiteScopeAsync(me, RoleKeys.Supervisor, cancel) is not { Count: 0 };
-        var works = await access.SiteScopeAsync(me, RoleKeys.Worker, cancel) is not { Count: 0 };
-        if (!admin && safety is { Count: 0 } && !supervises && !works) return (null, Denied());
-        var safetyOn = safety is not { Count: 0 }; var safetyAll = safety is null; var safetySites = safety?.ToList() ?? [];
-        var rows = db.Permits.AsNoTracking().Where(p =>
-                admin
-                || (works && p.RequestedById == me)
-                || (supervises && p.SupervisorId == me)
-                || (safetyOn && p.Status != PermitStatus.Draft && (safetyAll || safetySites.Contains(p.SiteId))));
-        return (rows, null);
+        var rows = await RecordScope.PermitsAsync(db, access, UserId, cancel);
+        return rows is null ? (null, Denied()) : (rows, null);
     }
 
     /// <summary>A bounded page of the same permits List returns. Scope first, then the search term, then the status, then the order, then the page: the total and the

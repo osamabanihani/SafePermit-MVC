@@ -1,6 +1,9 @@
 @inject IConfiguration Configuration
 @{
     var disclosure = DemoDisclosureSettings.From(Configuration);
+    // The usage assistant is offered on signed-in workspace pages only, and only when the installation enables it.
+    var assistant = Configuration.GetValue("Assistant:Enabled", false)
+        && new[] { "/worker/", "/supervisor/", "/safety/", "/admin/", "/platform-owner/" }.Any(p => Model.Page.Route.StartsWith(p, StringComparison.Ordinal));
 }
 <!DOCTYPE html>
 <html @Model.HtmlAttributes>
@@ -10,6 +13,10 @@
 {
     <link rel="stylesheet" href="/shared/css/demo-disclosure.css">
 }
+@if (assistant)
+{
+    <link rel="stylesheet" href="/shared/css/assistant-widget.css">
+}
 </head>
 <!body @Model.BodyAttributes>
 @if (disclosure.Enabled)
@@ -18,5 +25,9 @@
 }
 @RenderBody()
 @await RenderSectionAsync("Scripts", required: false)
+@if (assistant)
+{
+    <script src="/shared/js/assistant-widget.js" defer></script>
+}
 </!body>
 </html>

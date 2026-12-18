@@ -1,0 +1,38 @@
+/* Usage assistant: a button in the bottom corner and a native modal dialog. Uses the shared theme variables. */
+body.sp-has-assistant { padding-bottom: 72px; }
+
+.sp-assistant-open {
+  position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 900;
+  min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-round, 999px);
+  background: var(--color-primary, #ff7a1a); color: var(--color-on-primary, #101828);
+  font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+.sp-assistant {
+  width: min(420px, calc(100vw - 24px)); height: min(620px, calc(100dvh - 24px));
+  padding: 0; margin: auto; margin-inline-end: 12px; margin-bottom: 12px;
+  border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-card, 4px);
+  background: var(--sp-surface, #fff); color: var(--sp-text, #101828);
+}
+.sp-assistant[open] { display: flex; flex-direction: column; }
+.sp-assistant::backdrop { background: rgba(8, 15, 30, .5); }
+.sp-assistant__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 0; }
+.sp-assistant__head h2 { margin: 0; font-size: 1.05rem; }
+.sp-assistant__close { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font-size: 1.6rem; cursor: pointer; }
+.sp-assistant__note { margin: 0; padding: 4px 16px 8px; font-size: .8rem; opacity: .8; border-bottom: 1px solid var(--sp-line, #d0d5dd); }
+.sp-assistant__log { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.sp-assistant__msg { max-width: 90%; padding: 8px 12px; border-radius: var(--radius-card, 4px); border: 1px solid var(--sp-line, #d0d5dd); overflow-wrap: anywhere; }
+.sp-assistant__msg p { margin: 0; white-space: pre-wrap; color: inherit; }
+.sp-assistant__msg--user { align-self: flex-end; background: rgba(255, 122, 26, .16); }
+.sp-assistant__msg--assistant { align-self: flex-start; }
+.sp-assistant__record { display: flex; flex-direction: column; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--sp-line, #d0d5dd); font-size: .85rem; }
+.sp-assistant__source { margin-top: 6px; font-size: .85rem; }
+.sp-assistant a { color: inherit; font-weight: 700; text-decoration: underline; }
+.sp-assistant__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; }
+.sp-assistant__chips button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-round, 999px); background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+.sp-assistant__form { display: flex; gap: 8px; padding: 12px 16px; }
+.sp-assistant__form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: transparent; color: inherit; font: inherit; }
+.sp-assistant__send { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-control, 2px); background: var(--color-primary, #ff7a1a); color: var(--color-on-primary, #101828); font: inherit; font-weight: 700; cursor: pointer; }
+.sp-assistant__send:disabled { opacity: .6; cursor: progress; }
+
+@media print { .sp-assistant-open, .sp-assistant { display: none !important; } }

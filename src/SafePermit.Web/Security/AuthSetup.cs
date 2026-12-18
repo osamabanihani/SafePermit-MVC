@@ -152,6 +152,7 @@ public static class AuthSetup
         services.AddScoped<SafePermit.Web.Email.EmailDispatcher>();
         services.AddHostedService<SafePermit.Web.Email.EmailDispatchService>();
         SafePermit.Web.Ai.AiServiceExtensions.AddAiFoundation(services, configuration, environment);
+        SafePermit.Web.Assistant.AssistantServiceExtensions.AddAssistant(services, configuration, environment);
         // Reset tokens are data-protection tokens: they must survive restarts and be valid on every instance, so the key ring can be kept in a shared folder.
         var protection = services.AddDataProtection().SetApplicationName("SafePermit");
         if (configuration["DataProtection:KeysPath"] is { Length: > 0 } keysPath) protection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
@@ -177,6 +178,7 @@ public static class AuthSetup
             .AddPolicy(Policies.SafetyOfficer, p => p.AddRequirements(new AccessRequirement([RoleKeys.SafetyOfficer])))
             // Admin is company-wide only: a grant limited to one site never makes someone an Admin.
             .AddPolicy(Policies.Admin, p => p.AddRequirements(new AccessRequirement([RoleKeys.Admin, RoleKeys.SystemAdmin], companyWideOnly: true)))
+            .AddPolicy(Policies.Assistant, p => p.AddRequirements(new AccessRequirement([RoleKeys.Worker, RoleKeys.Supervisor, RoleKeys.SafetyOfficer, RoleKeys.Admin, RoleKeys.SystemAdmin, RoleKeys.PlatformOwner])))
             .AddPolicy(Policies.PlatformOwner, p => p.AddRequirements(new AccessRequirement([RoleKeys.PlatformOwner], companyWideOnly: true)))
             .AddPolicy(Policies.AnyRole, p => p.AddRequirements(new AccessRequirement([RoleKeys.Worker, RoleKeys.Supervisor, RoleKeys.SafetyOfficer, RoleKeys.Admin, RoleKeys.SystemAdmin])))
             .AddPolicy(Policies.SiteAdmin, p => p.AddRequirements(new AccessRequirement([RoleKeys.Admin, RoleKeys.SystemAdmin], companyWideOnly: true, permission: PermissionKeys.SiteManage)))

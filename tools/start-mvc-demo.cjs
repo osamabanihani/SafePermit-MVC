@@ -26,7 +26,9 @@ deps.foreground = (command, args, { env }) => {
   const result = spawnSync(dotnet, [application], {
     cwd: path.dirname(application), windowsHide: true, stdio: 'inherit',
     // The owner requested hiding the presentation banner in this MVC copy.
-    env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: origin, PublicBaseUrl: origin, Demo__Enabled: 'false' }
+    env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: origin, PublicBaseUrl: origin, Demo__Enabled: 'false',
+      // The local usage assistant (Ollama) is opt-in: set SAFEPERMIT_ASSISTANT=1 before starting.
+      ...(process.env.SAFEPERMIT_ASSISTANT === '1' ? { Assistant__Enabled: 'true' } : {}) }
   });
   if (result.error) throw result.error;
   return result.status ?? 1;

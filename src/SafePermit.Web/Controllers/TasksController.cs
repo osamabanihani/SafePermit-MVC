@@ -64,23 +64,10 @@ public sealed class TasksController(SafePermitDbContext db, AccessContext access
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] string? queue, CancellationToken cancel)
     {
-        var tasks = db.Tasks.AsNoTracking().AsQueryable();
-        if (queue == "safety")
-        {
-            var scope = await access.SiteScopeAsync(UserId, RoleKeys.SafetyOfficer, cancel);
-            if (scope is { Count: 0 }) return Denied();
-            tasks = tasks.Where(t => t.Stage == "AWAITING_SAFETY");
-            if (scope is not null) tasks = tasks.Where(t => scope.Contains(t.SiteId));
-        }
-        else
-        {
-            var supervisorScope = await access.SiteScopeAsync(UserId, RoleKeys.Supervisor, cancel);
-            var isWorker = (await access.SiteScopeAsync(UserId, RoleKeys.Worker, cancel)) is not { Count: 0 };
-            var isSupervisor = supervisorScope is not { Count: 0 };
-            if (!isWorker && !isSupervisor) return Denied();
-            var me = UserId;
-            tasks = tasks.Where(t => (isSupervisor && t.SupervisorId == me) || (isWorker && t.Stage == "RELEASED" && db.TaskWorkers.Any(w => w.TaskId == t.Id && w.WorkerId == me)));
-        }
+        var tasks = queue == "safety"
+            ? await SafePermit.Web.Permits.RecordScope.SafetyQueueAsync(db, access, UserId, cancel)
+            : await SafePermit.Web.Permits.RecordScope.OwnTasksAsync(db, access, UserId, cancel);
+        if (tasks is null) return Denied();
         var rows = await tasks.OrderByDescending(t => t.CreatedAt).ToListAsync(cancel);
         var views = new List<TaskView>();
         foreach (var task in rows) views.Add(await ViewAsync(task, cancel));

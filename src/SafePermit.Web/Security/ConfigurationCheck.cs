@@ -48,6 +48,9 @@ public static class ConfigurationCheck
         if (demo.Problem is not null) Error(demo.Problem.StartsWith("Demo:Enabled must", StringComparison.Ordinal) ? "Demo:Enabled" : "Demo:ReleaseReference", demo.Problem);
         else if (demo.Enabled && production) Warn("Demo:Enabled", "Demonstration mode is on: every page carries the demonstration notice. Do not use this host for real work authorization.");
 
+        if (c.GetValue("Assistant:Enabled", false) && !SafePermit.Web.Assistant.AssistantOptions.IsLocal(c["Assistant:OllamaUrl"] ?? new SafePermit.Web.Assistant.AssistantOptions().OllamaUrl))
+            Error("Assistant:OllamaUrl", "The assistant uses a local model only: give a loopback address such as http://127.0.0.1:11434.");
+
         // AI foundation: off by default; switching it on needs a recorded evaluation sign-off, a provider that exists, and never the mock in production.
         var aiProvider = (c["Ai:Provider"] ?? "disabled").Trim().ToLowerInvariant();
         if (aiProvider is not ("disabled" or "mock" or "openai" or "anthropic" or "gemini" or "selfhosted")) Error("Ai:Provider", "Unknown provider. Use disabled, mock, openai, anthropic, gemini or selfhosted.");
