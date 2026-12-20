@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+using Microsoft.Extensions.Options;
 using System.Text;
 
 namespace SafePermit.Web.Assistant;
@@ -5,15 +7,19 @@ namespace SafePermit.Web.Assistant;
 public sealed record AssistantSource(string Title, string Url);
 
 /// <summary>One record the account may see, described by the server. The model never decides what is in this list.</summary>
-public sealed record AssistantRecord(string Kind, string Number, string Title, string Status, string NextStep, string? Url, bool WaitingForYou = false);
+public sealed record AssistantRecord(string Kind, string Number, string Title, string Status, string NextStep, string? Url, bool WaitingForYou = false, string? Reason = null, IReadOnlyList<RecordEvent>? Events = null);
+
+/// <summary>What the server read for one question. <c>Totals</c> is null when the account has no permit list at all.</summary>
+public sealed record AssistantFound(IReadOnlyList<AssistantRecord> Records, IReadOnlyList<(string Status, int Count)>? Totals);
 
 public sealed record AssistantQuestion(string Question, string Language, string? Page, IReadOnlyList<ChatMessage> History);
 
 /// <summary><c>Kind</c>: OK, BLOCKED (fixed safety answer) or UNAVAILABLE.</summary>
-public sealed record AssistantAnswer(string Kind, string Answer, IReadOnlyList<AssistantSource> Sources, IReadOnlyList<AssistantRecord> Records);
+public sealed record AssistantAnswer(string Kind, string Answer, IReadOnlyList<AssistantSource> Sources, IReadOnlyList<AssistantRecord> Records,
+    IReadOnlyList<AssistantDownload>? Downloads = null, IReadOnlyList<AssistantAction>? Actions = null);
 
 /// <summary>Builds the prompt from the guide (and the records it is given), asks the local model and checks what comes back.</summary>
-public sealed class AssistantService(AssistantGuide guide, OllamaClient model)
+public sealed partial class AssistantService(AssistantGuide guide, OllamaClient model, IOptions<AssistantOptions> options)
 {
     private const int MaxAnswer = 2000;
 
@@ -25,35 +31,119 @@ public sealed class AssistantService(AssistantGuide guide, OllamaClient model)
         _ => "The assistant is not available right now. Check that Ollama is running, then try again. You can keep using the system as usual.",
     };
 
-    public async Task<AssistantAnswer> AskAsync(AssistantQuestion question, IReadOnlySet<string> roles, IReadOnlyList<AssistantRecord> records, CancellationToken cancel)
+    public async Task<AssistantAnswer> AskAsync(AssistantQuestion question, IReadOnlySet<string> roles, AssistantFound found, ReportAccess reports,
+        AssistantAnswer? prepared, CancellationToken cancel)
     {
         var language = question.Language;
+        var records = found.Records;
         if (AssistantSafety.AsksForClearance(question.Question))
             return new("BLOCKED", Fixed("BLOCKED", language), [], records);
+
+        if (AssistantReports.Asks(question.Question))
+            return AssistantReports.Answer(question.Question, language, reports, DateOnly.FromDateTime(DateTime.UtcNow));
+
+        // A command was recognised and prepared by the server; the model has no part in it.
+        if (prepared is not null) return prepared;
 
         // "What is waiting for me?" is a matter of record, so the server answers it itself: a small model gets it wrong.
         if (AssistantRecords.AsksWhatIsWaiting(question.Question))
         {
             var mine = records.Where(r => r.WaitingForYou).ToList();
-            return new("OK", Waiting(mine, language), [], mine);
+            return Written(Waiting(mine, language), mine);
         }
 
-        var entries = guide.Select(question.Question, language, roles, question.Page);
+        // Other questions of record (where is it, how many, why was it sent back) are the server's to answer too: at once, and exactly.
+        if (OfRecord(question.Question, found, language) is { } answered) return answered;
+
+        var previous = question.History.LastOrDefault(m => m.Role == "user")?.Content;
+        var matches = await guide.SelectAsync(question.Question, previous, language, roles, question.Page, model, options.Value.EmbeddingModel, cancel);
+        var entries = matches.Select(m => m.Entry).ToList();
         var messages = new List<ChatMessage> { new("system", SystemPrompt(language, entries, records)) };
         messages.AddRange(question.History.Where(m => m.Role is "user" or "assistant").TakeLast(6));
         messages.Add(new("user", question.Question));
 
         var reply = await model.ChatAsync(messages, cancel);
         if (string.IsNullOrWhiteSpace(reply)) return new("UNAVAILABLE", Fixed("UNAVAILABLE", language), [], records);
+        // The local model sometimes slides into Chinese mid-answer. It is asked once more, and told so; if it does it again,
+        // only what came before is kept.
+        if (OtherScript().IsMatch(reply))
+        {
+            messages[0] = new(messages[0].Role, messages[0].Content + (language == "ar" ? "\nاكتب بالعربية فقط، دون أي حرف صيني." : "\nWrite in English only, with no Chinese characters."));
+            reply = BeforeOtherScript(await model.ChatAsync(messages, cancel) ?? reply);
+            if (reply.Length == 0)
+                return new("UNAVAILABLE", language == "ar" ? "تعذّرت صياغة إجابة واضحة. أعد صياغة سؤالك." : "I could not word a clear answer. Put your question another way.", [], records);
+        }
         if (AssistantSafety.ReadsAsClearance(reply)) return new("BLOCKED", Fixed("BLOCKED", language), [], records);
 
         // Links come from the server only: the model cites entry ids, and any address it writes itself is removed.
         var used = entries.Where(e => e.Url is not null && reply.Contains($"[{e.Id}]", StringComparison.OrdinalIgnoreCase))
             .Select(e => new AssistantSource(e.Title.For(language), e.Url!)).DistinctBy(s => s.Url).Take(3).ToList();
+        // A small model often forgets to cite. The page of the best entry the question itself names is offered anyway.
+        if (used.Count == 0 && matches.FirstOrDefault() is { Named: true, Entry.Url: { } url } best) used.Add(new(best.Entry.Title.For(language), url));
+        reply = reply.Replace("**", "");
+        // An id written where a name belongs ("the [id] section") becomes that name, so no sentence is left with a hole in it.
+        foreach (var entry in guide.Entries)
+            reply = Regex.Replace(reply, $@"((?:قسم|صفحة|section|page)\s*)\[{Regex.Escape(entry.Id)}\]|\[{Regex.Escape(entry.Id)}\](?=\s*(?:section|page))",
+                m => m.Groups[1].Value + (language == "ar" ? "«" + entry.Title.For(language) + "»" : "\"" + entry.Title.For(language) + "\""));
         foreach (var entry in guide.Entries) reply = reply.Replace($"[{entry.Id}]", "", StringComparison.OrdinalIgnoreCase);
         reply = AssistantSafety.RemoveAddresses(reply).Trim();
         if (reply.Length > MaxAnswer) reply = reply[..MaxAnswer] + "…";
         return new("OK", reply, used, records);
+    }
+
+    // Chinese, Japanese and Korean letters and their punctuation: neither of the two languages answered in uses them.
+    [GeneratedRegex(@"[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]")]
+    private static partial Regex OtherScript();
+
+    /// <summary>The whole sentences that came before the first such letter; nothing if there is none.</summary>
+    private static string BeforeOtherScript(string reply)
+    {
+        var at = OtherScript().Match(reply);
+        if (!at.Success) return reply;
+        var end = reply.LastIndexOfAny(['.', '!', '?', '؟', '\n'], at.Index);
+        return end < 0 ? "" : reply[..(end + 1)].Trim();
+    }
+
+    private static AssistantAnswer? OfRecord(string question, AssistantFound found, string language)
+    {
+        var intent = AssistantRecords.Intent(question);
+        if (intent == RecordIntent.None || found.Totals is null) return null;
+        var ar = language == "ar";
+        var number = AssistantRecords.NumberIn(question);
+        var permits = found.Records.Where(r => r.Kind == "permit").ToList();
+        if (number is not null) permits = [.. permits.Where(r => r.Number == number)];
+        AssistantAnswer Say(string text, IReadOnlyList<AssistantRecord> cards) => Written(text, cards);
+        if (number is not null && permits.Count == 0)
+            return Say(ar ? "لا أجد تصريحًا بهذا الرقم ضمن ما يحق لك رؤيته." : "I find no permit with that number among those you may see.", []);
+        switch (intent)
+        {
+            case RecordIntent.Count:
+                var total = found.Totals.Sum(t => t.Count);
+                var count = new StringBuilder(ar ? $"عدد التصاريح غير المنتهية الظاهرة لك: {total}" : $"Permits you can see that are not finished: {total}");
+                foreach (var (status, n) in found.Totals) count.Append('\n').Append("• ").Append(status).Append(": ").Append(n);
+                return Say(count.ToString(), permits);
+            case RecordIntent.Reason:
+                var sentBack = permits.Where(r => r.Reason is not null).ToList();
+                if (sentBack.Count == 0) return Say(ar ? "لا يوجد بين تصاريحك ما هو مُعاد أو مرفوض." : "None of your permits is returned or rejected.", []);
+                return Say(string.Join('\n', sentBack.Select(r => $"{r.Number} «{r.Title}»: {r.Status}."))
+                           + (ar ? "\nسبب المراجع كما كتبه على البطاقة أدناه." : "\nThe reviewer's reason, as written, is on the card below."), sentBack);
+            default:
+                if (permits.Count == 0) return Say(ar ? "لا توجد الآن تصاريح غير منتهية." : "You have no unfinished permits right now.", []);
+                var list = new StringBuilder(ar ? "هذه التصاريح وأين وصلت:" : "Here is where the permits stand:");
+                foreach (var r in permits) list.Append('\n').Append("• ").Append(r.Number).Append(" «").Append(r.Title).Append("»: ").Append(r.Status).Append(ar ? "، التالي: " : ". Next: ").Append(r.NextStep);
+                return Say(list.ToString(), permits);
+        }
+    }
+
+    /// <summary>
+    /// An answer the server writes itself. A title is a person's own words: one that reads as a clearance stays on its card and out of the
+    /// assistant's sentence, as a model's answer saying the same would be thrown away.
+    /// </summary>
+    private static AssistantAnswer Written(string text, IReadOnlyList<AssistantRecord> cards)
+    {
+        foreach (var r in cards)
+            if (AssistantSafety.ReadsAsClearance(r.Title)) text = text.Replace($" «{r.Title}»", "");
+        return new("OK", text, [], cards);
     }
 
     private static string Waiting(IReadOnlyList<AssistantRecord> mine, string language)
@@ -72,6 +162,11 @@ public sealed class AssistantService(AssistantGuide guide, OllamaClient model)
             .AppendLine(language == "ar" ? "Answer only in simple, clear Arabic." : "Answer only in simple, clear English.")
             .AppendLine("Rules:")
             .AppendLine("- Explain how to use the system, using only the GUIDE and RECORDS below. If they do not answer the question, say you do not know.")
+            .AppendLine("- The user may write colloquial Arabic. Answer the question first, in one or two sentences. Add numbered steps only when the user asks how to do something.")
+            .AppendLine("- Write button and menu names exactly as the GUIDE writes them, and add no step the GUIDE does not have.")
+            .AppendLine("- A follow-up such as \"and then?\" asks what happens after what you last described: say what comes next, do not repeat it.")
+            .AppendLine("- If the GUIDE covers the question, never begin by saying you do not know. If it does not, say only that, with no steps.")
+            .AppendLine("- Put cited ids at the very end of the answer, never inside a sentence.")
             .AppendLine("- Never say work is safe or may start. Never approve, activate or change anything; you cannot.")
             .AppendLine("- Never rate a risk. Never invent a page, button, record, number or status.")
             .AppendLine("- Keep it short: at most 6 sentences or a short numbered list.")

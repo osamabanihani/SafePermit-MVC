@@ -10,9 +10,13 @@ namespace SafePermit.Web.Assistant;
 
 /// <summary>
 /// "My records" for the assistant: read through <see cref="RecordScope"/>, so it shows nothing the account's own lists would not. Only the
-/// number (permits), title, status and next step are read; descriptions, people and safety evidence are not. The server words status and
-/// next step, and the page shows them as they are beside whatever the model writes.
+/// number (permits), title, status and next step are read, and for a returned or rejected permit the reviewer's reason, which the page shows
+/// and the model is never given. Descriptions, people and safety evidence are not read here (who decided what is <see cref="AssistantMonitor"/>'s,
+/// and never reaches the model either). The server words status and next step, and the page shows them as they are beside whatever the model writes.
 /// </summary>
+public enum RecordIntent { None, Status, Count, Reason }
+
+/// <summary>See the type above.</summary>
 public sealed partial class AssistantRecords(SafePermitDbContext db, AccessContext access)
 {
     private const int MaxPermits = 6;
@@ -30,16 +34,44 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
     [GeneratedRegex(@"مهم|مهام|\btasks?\b")]
     private static partial Regex AboutTasks();
 
+    [GeneratedRegex(@"(ليش|لماذا|سبب|\bwhy\b).{0,40}(رجع|ارجع|اعيد|اعاد|معاد|رفض|انرفض|return|reject|sent back)")]
+    private static partial Regex WhySentBack();
+
+    [GeneratedRegex(@"(كم|عدد) (عندي |لي )?(تصريح|تصاريح)|\bhow many( of my)? permits\b")]
+    private static partial Regex HowMany();
+
+    [GeneratedRegex(@"(وين|اين) (صار |وصل |اصبح )?(تصريحي|تصاريحي)|(تصريحي|تصاريحي) (وين|اين)|حاله (تصريحي|تصاريحي)|شو صار (ب|في |مع |ع )?(تصريحي|تصاريحي)|\bwhere (is|are) my permits?\b|\bstatus of my permits?\b|^(اعرض |ورجيني |show )?(تصاريحي|my permits)\W*$")]
+    private static partial Regex WhereAreThey();
+
+    [GeneratedRegex(@"حاله|وين|اين|وصل|\bstatus\b|\bwhere\b")]
+    private static partial Regex StatusWord();
+
+    public static string? NumberIn(string question) => Number().Match(question) is { Success: true } m ? m.Value.ToUpperInvariant() : null;
+
+    /// <summary>A question the records answer by themselves.</summary>
+    public static RecordIntent Intent(string question)
+    {
+        var asked = ArabicText.Normalize(question);
+        var aboutPermit = NumberIn(question) is not null || asked.Contains("تصريح", StringComparison.Ordinal) || asked.Contains("تصاريح", StringComparison.Ordinal) || asked.Contains("permit", StringComparison.Ordinal);
+        if (aboutPermit && WhySentBack().IsMatch(asked)) return RecordIntent.Reason;
+        if (HowMany().IsMatch(asked)) return RecordIntent.Count;
+        if (WhereAreThey().IsMatch(asked) || (NumberIn(question) is not null && StatusWord().IsMatch(asked))) return RecordIntent.Status;
+        return RecordIntent.None;
+    }
+
     public static bool AsksWhatIsWaiting(string question) => WaitingForMe().IsMatch(ArabicText.Normalize(question));
 
-    public async Task<IReadOnlyList<AssistantRecord>> ForAsync(string userId, string question, string language, CancellationToken cancel)
+    public async Task<AssistantFound> ForAsync(string userId, string question, string language, CancellationToken cancel)
     {
-        var number = Number().Match(question) is { Success: true } m ? m.Value.ToUpperInvariant() : null;
+        var number = NumberIn(question);
+        var intent = Intent(question);
         var asked = ArabicText.Normalize(question);
         var waiting = WaitingForMe().IsMatch(asked);
-        if (number is null && !waiting && !Personal().IsMatch(asked)) return [];
+        if (number is null && !waiting && intent == RecordIntent.None && !Personal().IsMatch(asked)) return new([], null);
         var ar = language == "ar";
         var found = new List<AssistantRecord>();
+        List<(string Status, int Count)>? totals = null;
+        var whySentBack = intent == RecordIntent.Reason;
 
         var admin = await access.SiteScopeAsync(userId, RoleKeys.Admin, cancel) is null || await access.SiteScopeAsync(userId, RoleKeys.SystemAdmin, cancel) is null;
         var safety = await access.SiteScopeAsync(userId, RoleKeys.SafetyOfficer, cancel) is not { Count: 0 };
@@ -50,7 +82,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
             string[] finished = [PermitStatus.Closed, PermitStatus.Cancelled, PermitStatus.Expired, PermitStatus.Rejected];
             // What this account has to act on comes first, then the other live permits, newest first. A permit asked for by number is shown whatever its state.
             var rows = await permits
-                .Where(p => p.PermitNumber == number || !finished.Contains(p.Status))
+                .Where(p => p.PermitNumber == number || !finished.Contains(p.Status) || (whySentBack && p.Status == PermitStatus.Rejected))
                 .OrderByDescending(p => p.PermitNumber == number)
                 .ThenByDescending(p => (p.RequestedById == userId && (p.Status == PermitStatus.Draft || p.Status == PermitStatus.Returned))
                                        || (supervisor && p.SupervisorId == userId && p.Status == PermitStatus.PendingSupervisor)
@@ -60,18 +92,27 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
                 .Take(MaxPermits)
                 .Select(p => new { p.Id, p.PermitNumber, p.Title, p.Status, p.SupervisorId, p.RequestedById })
                 .ToListAsync(cancel);
+            var byStatus = await permits.Where(p => !finished.Contains(p.Status)).GroupBy(p => p.Status).Select(g => new { g.Key, Count = g.Count() }).ToListAsync(cancel);
+            totals = [.. byStatus.OrderBy(g => g.Key).Select(g => (Status(g.Key, ar), g.Count))];
+            var sentBack = rows.Where(p => p.Status == PermitStatus.Returned || p.Status == PermitStatus.Rejected).Select(p => p.Id).ToList();
+            var decisions = sentBack.Count == 0 ? [] : await db.PermitApprovals.AsNoTracking()
+                .Where(a => sentBack.Contains(a.PermitId) && (a.Decision == "RETURNED" || a.Decision == "REJECTED"))
+                .OrderByDescending(a => a.DecidedAt).Select(a => new { a.PermitId, a.Comments, a.RejectionReason }).ToListAsync(cancel);
             foreach (var p in rows)
             {
-                var url = p.RequestedById == userId ? "/worker/permit-details/?id=" + p.Id
-                    : supervisor && p.SupervisorId == userId ? (p.Status == PermitStatus.PendingSupervisor ? "/supervisor/review-permit/?id=" : "/supervisor/permit-details/?id=") + p.Id
-                    : admin ? "/admin/review-permit/?id=" + p.Id
-                    : safety ? (p.Status == PermitStatus.PendingSafety ? "/safety/review-permit/?id=" : "/safety/permit-details/?id=") + p.Id
-                    : null;
+                string? reason = null;
+                if (sentBack.Contains(p.Id))
+                {
+                    var last = decisions.FirstOrDefault(d => d.PermitId == p.Id);
+                    var written = string.IsNullOrWhiteSpace(last?.RejectionReason) ? last?.Comments : last.RejectionReason;
+                    reason = string.IsNullOrWhiteSpace(written) ? (ar ? "لم يُكتب سبب" : "No reason was written") : written.Length > 500 ? written[..500] + "…" : written;
+                }
+                var url = PermitUrl(p.Id, p.Status, p.RequestedById, p.SupervisorId, userId, supervisor, admin, safety);
                 var yours = (p.RequestedById == userId && (p.Status == PermitStatus.Draft || p.Status == PermitStatus.Returned))
                             || (supervisor && p.SupervisorId == userId && p.Status == PermitStatus.PendingSupervisor)
                             || (safety && p.Status == PermitStatus.PendingSafety)
                             || (admin && (p.Status == PermitStatus.PendingAdmin || p.Status == PermitStatus.Approved));
-                found.Add(new("permit", p.PermitNumber, p.Title, Status(p.Status, ar), Next(p.Status, ar), url, yours));
+                found.Add(new("permit", p.PermitNumber, p.Title, Status(p.Status, ar), Next(p.Status, ar), url, yours, reason));
             }
         }
 
@@ -88,7 +129,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
             if (await RecordScope.SafetyQueueAsync(db, access, userId, cancel) is { } queue)
                 await AddTasksAsync(queue, "/safety/review-queue/", false, queue);
         }
-        return found;
+        return new(found, totals);
 
         async Task AddTasksAsync(IQueryable<WorkTask> tasks, string url, bool asSupervisor, IQueryable<WorkTask> yours)
         {
@@ -99,7 +140,15 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         }
     }
 
-    private static string Status(string status, bool ar) => status switch
+    /// <summary>The page where this account reads that permit.</summary>
+    internal static string? PermitUrl(string id, string status, string requestedById, string? supervisorId, string userId, bool supervisor, bool admin, bool safety) =>
+        requestedById == userId ? "/worker/permit-details/?id=" + id
+        : supervisor && supervisorId == userId ? (status == PermitStatus.PendingSupervisor ? "/supervisor/review-permit/?id=" : "/supervisor/permit-details/?id=") + id
+        : admin ? "/admin/review-permit/?id=" + id
+        : safety ? (status == PermitStatus.PendingSafety ? "/safety/review-permit/?id=" : "/safety/permit-details/?id=") + id
+        : null;
+
+    internal static string Status(string status, bool ar) => status switch
     {
         PermitStatus.Draft => ar ? "مسودة" : "Draft",
         PermitStatus.PendingSupervisor => ar ? "بانتظار مراجعة المشرف" : "Pending supervisor review",
@@ -116,7 +165,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         _ => ar ? "حالة غير معروفة" : "Unknown",
     };
 
-    private static string Next(string status, bool ar) => status switch
+    internal static string Next(string status, bool ar) => status switch
     {
         PermitStatus.Draft => ar ? "يكمله العامل ويرسله" : "The worker completes and submits it",
         PermitStatus.PendingSupervisor => ar ? "قرار المشرف" : "Supervisor's decision",

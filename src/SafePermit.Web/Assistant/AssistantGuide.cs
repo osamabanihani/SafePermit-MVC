@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 
 namespace SafePermit.Web.Assistant;
@@ -12,6 +13,9 @@ public sealed record GuideEntry(string Id, IReadOnlyList<string> Roles, string? 
 
 public sealed record GuideSuggestion(IReadOnlyList<string> Roles, GuideText Question);
 
+/// <summary>A chosen entry; <c>Named</c> is true when the question uses one of its own words.</summary>
+public sealed record GuideMatch(GuideEntry Entry, bool Named);
+
 public sealed record GuideFile(IReadOnlyList<GuideEntry> Entries, IReadOnlyList<GuideSuggestion> Suggestions);
 
 /// <summary>
@@ -23,6 +27,7 @@ public sealed class AssistantGuide
     private const int MaxEntries = 6;
     private const int MaxCharacters = 5000;
     private readonly GuideFile _file;
+    private readonly ConcurrentDictionary<string, float[][]> _vectors = new();
 
     public AssistantGuide(string path) =>
         _file = JsonSerializer.Deserialize<GuideFile>(File.ReadAllText(path), new JsonSerializerOptions(JsonSerializerDefaults.Web))
@@ -35,23 +40,64 @@ public sealed class AssistantGuide
     public IReadOnlyList<string> Suggestions(IReadOnlySet<string> roles, string language) =>
         [.. _file.Suggestions.Where(s => Applies(s.Roles, roles)).OrderBy(s => s.Roles.Contains("*")).Select(s => s.Question.For(language)).Take(4)];
 
-    /// <summary>The entries this account may be told about that best match the question; the current page breaks ties.</summary>
-    public IReadOnlyList<GuideEntry> Select(string question, string language, IReadOnlySet<string> roles, string? page)
+    /// <summary>
+    /// The entries this account may be told about that best match the question. Keywords count first; meaning, when an embedding model is
+    /// there, finds what other words ask for. An earlier question gives a follow-up its subject, and the current page breaks ties.
+    /// </summary>
+    public async Task<IReadOnlyList<GuideMatch>> SelectAsync(string question, string? previous, string language, IReadOnlySet<string> roles, string? page,
+        OllamaClient model, string embeddingModel, CancellationToken cancel)
     {
         var asked = ArabicText.Normalize(question);
-        var scored = _file.Entries.Where(e => Applies(e.Roles, roles))
-            .Select(e => (Entry: e, Score: e.Keywords.Count(k => asked.Contains(ArabicText.Normalize(k), StringComparison.Ordinal)) * 10
-                                           + (e.Url is not null && page is not null && page.StartsWith(e.Url, StringComparison.OrdinalIgnoreCase) ? 1 : 0)))
+        var before = ArabicText.Normalize(previous ?? "");
+        var meaning = await MeaningAsync(previous is null ? question : question + "\n" + previous, language, model, embeddingModel, cancel);
+        var scored = _file.Entries.Select((e, i) => (Entry: e, Index: i)).Where(x => Applies(x.Entry.Roles, roles))
+            .Select(x =>
+            {
+                var hits = x.Entry.Keywords.Count(k => asked.Contains(ArabicText.Normalize(k), StringComparison.Ordinal));
+                var earlier = x.Entry.Keywords.Count(k => before.Contains(ArabicText.Normalize(k), StringComparison.Ordinal));
+                var here = x.Entry.Url is not null && page is not null && page.StartsWith(x.Entry.Url, StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+                return (x.Entry, Named: hits > 0, Score: hits * 10 + earlier * 4 + here + (meaning is null ? 0 : meaning[x.Index] * 30));
+            })
             .OrderByDescending(x => x.Score).ToList();
-        var chosen = new List<GuideEntry>();
+        var chosen = new List<GuideMatch>();
         var length = 0;
-        foreach (var (entry, _) in scored)
+        foreach (var (entry, named, _) in scored)
         {
             var size = entry.Text.For(language).Length + entry.Title.For(language).Length;
             if (chosen.Count == MaxEntries || length + size > MaxCharacters) break;
-            chosen.Add(entry);
+            chosen.Add(new(entry, named));
             length += size;
         }
         return chosen;
+    }
+
+    /// <summary>Embeds the guide ahead of the first question. Never throws.</summary>
+    public async Task WarmAsync(string language, OllamaClient model, string embeddingModel)
+    {
+        try { await MeaningAsync(language, language, model, embeddingModel, CancellationToken.None); }
+        catch (Exception e) when (e is OperationCanceledException or ObjectDisposedException) { }
+    }
+
+    /// <summary>How close each entry's text is to the question (cosine), or null without an embedding model. The guide is embedded once.</summary>
+    private async Task<double[]?> MeaningAsync(string question, string language, OllamaClient model, string embeddingModel, CancellationToken cancel)
+    {
+        if (embeddingModel.Length == 0) return null;
+        var asked = await model.EmbedAsync([question], cancel);
+        if (asked is null) return null;
+        var key = embeddingModel + "|" + language;
+        if (!_vectors.TryGetValue(key, out var known))
+        {
+            known = await model.EmbedAsync([.. _file.Entries.Select(e => e.Title.For(language) + ". " + e.Text.For(language))], cancel);
+            if (known is null) return null;
+            _vectors[key] = known;
+        }
+        return [.. known.Select(v => Cosine(asked[0], v))];
+    }
+
+    private static double Cosine(float[] a, float[] b)
+    {
+        double dot = 0, left = 0, right = 0;
+        for (var i = 0; i < Math.Min(a.Length, b.Length); i++) { dot += a[i] * b[i]; left += a[i] * a[i]; right += b[i] * b[i]; }
+        return left == 0 || right == 0 ? 0 : dot / Math.Sqrt(left * right);
     }
 }

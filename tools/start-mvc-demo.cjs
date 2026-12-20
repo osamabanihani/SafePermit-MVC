@@ -28,7 +28,7 @@ deps.foreground = (command, args, { env }) => {
     // The owner requested hiding the presentation banner in this MVC copy.
     env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: origin, PublicBaseUrl: origin, Demo__Enabled: 'false',
       // The local usage assistant (Ollama) is opt-in: set SAFEPERMIT_ASSISTANT=1 before starting.
-      ...(process.env.SAFEPERMIT_ASSISTANT === '1' ? { Assistant__Enabled: 'true' } : {}) }
+      ...(process.env.SAFEPERMIT_ASSISTANT === '1' ? { Assistant__Enabled: 'true', Assistant__VoiceInput: 'true' } : {}) }
   });
   if (result.error) throw result.error;
   return result.status ?? 1;

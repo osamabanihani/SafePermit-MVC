@@ -9,6 +9,15 @@ public sealed class AssistantOptions
     public bool Enabled { get; set; }
     public string OllamaUrl { get; set; } = "http://127.0.0.1:11434";
     public string Model { get; set; } = "qwen2.5:7b";
+    /// <summary>How long Ollama keeps the model in memory after a question, so the next one does not wait for it to load.</summary>
+    public string KeepAlive { get; set; } = "30m";
+
+    /// <summary>A local embedding model used to find guide entries by meaning. Empty, or not installed, means keywords only.</summary>
+    public string EmbeddingModel { get; set; } = "embeddinggemma:300m";
+
+    /// <summary>Lets the page use the browser's speech recognition, which sends the sound to the browser's own provider. Off unless switched on.</summary>
+    public bool VoiceInput { get; set; }
+
     public int TimeoutSeconds { get; set; } = 120;
     public int ContextTokens { get; set; } = 8192;
     public int RequestsPerMinute { get; set; } = 10;

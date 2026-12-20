@@ -1,38 +1,168 @@
 /* Usage assistant: a button in the bottom corner and a native modal dialog. Uses the shared theme variables. */
-body.sp-has-assistant { padding-bottom: 72px; }
+body.sp-has-assistant { padding-bottom: 104px; }
 
-.sp-assistant-open {
-  position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 900;
-  min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-round, 999px);
-  background: var(--color-primary, #ff7a1a); color: var(--color-on-primary, #101828);
-  font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+button.sp-assistant-open {
+  position: fixed; inset-inline-end: 12px; bottom: 12px; z-index: 900;
+  display: block; width: 84px; height: 84px; min-height: 0; padding: 0; border: 0; border-radius: var(--radius-card, 4px);
+  background: none; box-shadow: none; color: inherit; font: inherit; cursor: pointer;
+}
+button.sp-assistant-open:hover, button.sp-assistant-open:active { background: none; }
+/* The pages give every focused control an !important ring, so putting it away needs the same. */
+button.sp-assistant-open.is-quiet:focus { outline: 0 !important; }
+button.sp-assistant-open:focus-visible:not(.is-quiet) { outline: 3px solid var(--color-accent, #ff9b51); outline-offset: 2px; }
+/* The shadow the helmet casts below itself. */
+button.sp-assistant-open::after {
+  content: ""; position: absolute; inset-inline: 16%; bottom: 4px; height: 10px; border-radius: var(--radius-round, 999px);
+  background: radial-gradient(closest-side, rgba(16, 29, 38, .4), rgba(16, 29, 38, 0)); pointer-events: none;
 }
 
-.sp-assistant {
-  width: min(420px, calc(100vw - 24px)); height: min(620px, calc(100dvh - 24px));
-  padding: 0; margin: auto; margin-inline-end: 12px; margin-bottom: 12px;
+.sp-helmet {
+  display: block; width: 100%; height: 100%;
+  background: url("../../assets/images/assistant/helmet-turn.webp") no-repeat; background-size: 400% 400%; background-position: 33.333% 0;
+}
+.sp-assistant-open .sp-helmet { position: relative; z-index: 1; filter: drop-shadow(0 4px 6px rgba(16, 29, 38, .3)); transition: scale .2s; }
+.sp-assistant-open:hover .sp-helmet, .sp-assistant-open:focus-visible:not(.is-quiet) .sp-helmet { scale: 1.12; }
+
+/* Motion: it floats; until first opened it also turns. Pointing at it, or waiting for an answer, turns it. */
+.sp-assistant-open .sp-helmet { animation: sp-float 3.2s ease-in-out infinite; }
+.sp-assistant-open.is-new .sp-helmet { animation: sp-float 3.2s ease-in-out infinite, sp-turn 3.6s step-end infinite; }
+.sp-assistant-open:hover .sp-helmet, .sp-assistant-open:focus-visible:not(.is-quiet) .sp-helmet { animation: sp-turn 1.8s step-end infinite; }
+.sp-assistant.is-thinking .sp-helmet { animation: sp-turn 1.2s step-end infinite; }
+
+@keyframes sp-float { 50% { transform: translateY(-5px); } }
+@keyframes sp-turn {
+  0% { background-position: 33.333% 0; }
+  6.25% { background-position: 66.667% 0; }
+  12.5% { background-position: 100% 0; }
+  18.75% { background-position: 0 33.333%; }
+  25% { background-position: 33.333% 33.333%; }
+  31.25% { background-position: 66.667% 33.333%; }
+  37.5% { background-position: 100% 33.333%; }
+  43.75% { background-position: 0 66.667%; }
+  50% { background-position: 33.333% 66.667%; }
+  56.25% { background-position: 66.667% 66.667%; }
+  62.5% { background-position: 100% 66.667%; }
+  68.75% { background-position: 0 100%; }
+  75% { background-position: 33.333% 100%; }
+  81.25% { background-position: 66.667% 100%; }
+  87.5% { background-position: 100% 100%; }
+  93.75% { background-position: 0 0; }
+}
+
+/* The words: a speech bubble above the character. It stays readable to assistive technology while hidden. */
+.sp-assistant__hint {
+  position: absolute; bottom: calc(100% + 8px); inset-inline-end: 0; padding: 8px 12px; white-space: nowrap; pointer-events: none;
   border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-card, 4px);
-  background: var(--sp-surface, #fff); color: var(--sp-text, #101828);
+  background: var(--sp-surface, #fff); color: var(--sp-text, #101828); font-weight: 700; font-size: .9rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18); opacity: 0; transition: opacity .2s;
+}
+.sp-assistant-open:hover .sp-assistant__hint, .sp-assistant-open:focus-visible:not(.is-quiet) .sp-assistant__hint { opacity: 1; }
+.sp-assistant-open.is-new .sp-assistant__hint { animation: sp-greet 7s ease 1.5s 1; }
+@keyframes sp-greet { 8%, 85% { opacity: 1; } }
+
+.sp-assistant {
+  width: min(420px, calc(100vw - 24px)); height: min(660px, calc(100dvh - 24px)); max-height: none;
+  padding: 0; margin: auto; margin-inline-end: 12px; margin-bottom: 12px; overflow: hidden;
+  border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-card, 4px);
+  background: var(--sp-surface, #fff); color: var(--sp-text, #101828); box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
 }
 .sp-assistant[open] { display: flex; flex-direction: column; }
 .sp-assistant::backdrop { background: rgba(8, 15, 30, .5); }
-.sp-assistant__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 0; }
-.sp-assistant__head h2 { margin: 0; font-size: 1.05rem; }
-.sp-assistant__close { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font-size: 1.6rem; cursor: pointer; }
-.sp-assistant__note { margin: 0; padding: 4px 16px 8px; font-size: .8rem; opacity: .8; border-bottom: 1px solid var(--sp-line, #d0d5dd); }
-.sp-assistant__log { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
-.sp-assistant__msg { max-width: 90%; padding: 8px 12px; border-radius: var(--radius-card, 4px); border: 1px solid var(--sp-line, #d0d5dd); overflow-wrap: anywhere; }
-.sp-assistant__msg p { margin: 0; white-space: pre-wrap; color: inherit; }
-.sp-assistant__msg--user { align-self: flex-end; background: rgba(255, 122, 26, .16); }
-.sp-assistant__msg--assistant { align-self: flex-start; }
-.sp-assistant__record { display: flex; flex-direction: column; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--sp-line, #d0d5dd); font-size: .85rem; }
-.sp-assistant__source { margin-top: 6px; font-size: .85rem; }
-.sp-assistant a { color: inherit; font-weight: 700; text-decoration: underline; }
-.sp-assistant__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; }
-.sp-assistant__chips button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-round, 999px); background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
-.sp-assistant__form { display: flex; gap: 8px; padding: 12px 16px; }
-.sp-assistant__form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: transparent; color: inherit; font: inherit; }
-.sp-assistant__send { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-control, 2px); background: var(--color-primary, #ff7a1a); color: var(--color-on-primary, #101828); font: inherit; font-weight: 700; cursor: pointer; }
-.sp-assistant__send:disabled { opacity: .6; cursor: progress; }
 
+/* The head is the site's ink with its orange line, in both themes. */
+.sp-assistant__head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; border-bottom: 3px solid var(--color-accent, #ff9b51); background: var(--color-ink, #101d26); color: #fff; }
+.sp-assistant__head .sp-helmet { width: 48px; height: 48px; flex: none; }
+.sp-assistant__who { flex: 1; min-width: 0; }
+.sp-assistant__head h2 { margin: 0; color: #fff; font-size: 1.05rem; line-height: 1.3; }
+.sp-assistant__note { margin: 2px 0 0; color: #c3ccd2; font-size: .75rem; line-height: 1.45; }
+.sp-assistant__close { flex: none; align-self: flex-start; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; margin: -6px; margin-inline-start: 0; padding: 0; border: 0; border-radius: var(--radius-control, 2px); background: transparent; color: #fff; cursor: pointer; }
+.sp-assistant__close:hover { background: rgba(255, 255, 255, .12); }
+.sp-assistant svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sp-assistant button:focus-visible, .sp-assistant a:focus-visible, .sp-assistant__auto input:focus-visible { outline: 3px solid var(--color-accent, #ff9b51); outline-offset: 2px; }
+
+/* Before the first question: a greeting and what can be asked. */
+.sp-assistant__log:empty, .sp-assistant__log:not(:empty) ~ .sp-assistant__welcome { display: none; }
+.sp-assistant__welcome { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 12px 20px; text-align: center; }
+.sp-assistant__welcome .sp-helmet { flex: none; width: 96px; height: 96px; margin-top: auto; animation: sp-turn 3.6s step-end infinite; }
+.sp-assistant__hello { margin: 10px 0 4px; font-size: 1.15rem; font-weight: 800; color: inherit; }
+.sp-assistant__welcome-hint { margin: 0 0 auto; max-width: 30ch; font-size: .85rem; opacity: .75; color: inherit; }
+.sp-assistant__chips { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 0 12px; }
+.sp-assistant__chips button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-card, 4px); background: rgba(127, 140, 150, .08); color: inherit; font: inherit; font-size: .9rem; text-align: start; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.sp-assistant__chips button::after { content: ""; flex: none; width: 14px; height: 14px; background: var(--color-accent, #ff9b51); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.sp-assistant[dir="rtl"] .sp-assistant__chips button::after { transform: scaleX(-1); }
+.sp-assistant__chips button:hover { border-color: var(--color-accent, #ff9b51); background: rgba(255, 155, 81, .14); }
+
+/* The conversation. */
+.sp-assistant__log { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.sp-assistant__msg { flex: none; max-width: 88%; padding: 10px 12px; border-radius: var(--radius-card, 4px); border: 1px solid var(--sp-line, #d0d5dd); overflow-wrap: anywhere; line-height: 1.6; font-size: .92rem; animation: sp-arrive .2s ease-out; }
+.sp-assistant__msg p { margin: 0; white-space: pre-wrap; color: inherit; }
+.sp-assistant__msg--user { align-self: flex-end; border-color: transparent; background: var(--color-accent, #ff9b51); color: var(--color-ink, #101d26); }
+.sp-assistant__msg--assistant { display: flex; flex-direction: column; align-self: flex-start; background: rgba(127, 140, 150, .1); }
+.sp-assistant__msg.is-waiting p { animation: sp-wait 1.1s ease-in-out infinite; }
+.sp-assistant__record { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: var(--sp-surface, #fff); font-size: .82rem; }
+.sp-assistant__event { display: flex; flex-direction: column; margin-top: 4px; padding-inline-start: 8px; border-inline-start: 2px solid var(--sp-line, #d0d5dd); overflow-wrap: anywhere; }
+.sp-assistant__event > * { align-self: flex-start; }
+.sp-assistant__source { margin-top: 8px; font-size: .85rem; }
+.sp-assistant__download { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: var(--sp-surface, #fff); }
+.sp-assistant__file { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; font-size: .85rem; font-weight: 700; }
+.sp-assistant__file small { font-weight: 400; font-size: .76rem; opacity: .75; }
+.sp-assistant__download button { flex: none; min-height: 36px; padding: 4px 12px; border: 0; border-radius: var(--radius-control, 2px); background: var(--color-accent, #ff9b51); color: var(--color-ink, #101d26); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.sp-assistant__download button:disabled { opacity: .6; cursor: progress; }
+.sp-assistant__file-state { flex-basis: 100%; font-size: .76rem; }
+.sp-assistant__file-state:empty { display: none; }
+.sp-assistant a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sp-assistant__read { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-top: 8px; padding: 2px 10px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-round, 999px); background: transparent; color: inherit; font: inherit; font-size: .78rem; cursor: pointer; }
+.sp-assistant__read::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2.500-9a8 8 0 0 1 0 12'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2.500-9a8 8 0 0 1 0 12'/%3E%3C/svg%3E") center / contain no-repeat; }
+.sp-assistant__read:hover { border-color: var(--color-accent, #ff9b51); }
+@keyframes sp-arrive { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sp-wait { 50% { opacity: .35; } }
+
+/* Where the question is written. */
+.sp-assistant__foot { flex: none; padding: 8px 12px 10px; }
+.sp-assistant__form { display: flex; align-items: center; gap: 4px; margin: 0; padding: 4px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-card, 4px); background: rgba(127, 140, 150, .08); }
+.sp-assistant__form:focus-within { border-color: var(--color-accent, #ff9b51); box-shadow: 0 0 0 2px var(--color-accent, #ff9b51); }
+.sp-assistant__form input { flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 0 10px; border: 0; background: transparent; color: inherit; font: inherit; }
+/* The box around it shows the focus, so the page-wide field ring would be a second one inside it. */
+.sp-assistant .sp-assistant__form input, .sp-assistant .sp-assistant__form input:focus, .sp-assistant .sp-assistant__form input:focus-visible { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+.sp-assistant__mic, .sp-assistant__send { flex: none; display: grid; place-items: center; width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: var(--radius-control, 2px); cursor: pointer; }
+.sp-assistant__mic { background: transparent; color: inherit; }
+.sp-assistant__mic:hover { background: rgba(127, 140, 150, .18); }
+.sp-assistant__mic[aria-pressed="true"] { background: var(--color-danger, #b54747); color: #fff; animation: sp-wait 1.1s ease-in-out infinite; }
+.sp-assistant__send { background: var(--color-accent, #ff9b51); color: var(--color-ink, #101d26); }
+.sp-assistant__send:disabled { opacity: .6; cursor: progress; }
+.sp-assistant[dir="rtl"] .sp-assistant__send svg { transform: scaleX(-1); }
+.sp-assistant__auto { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 4px; font-size: .8rem; cursor: pointer; }
+.sp-assistant__auto input { appearance: none; flex: none; width: 34px; height: 20px; min-height: 0; margin: 0; padding: 2px; border: 0; border-radius: var(--radius-round, 999px); background: rgba(127, 140, 150, .45); cursor: pointer; transition: background-color .15s; }
+.sp-assistant__auto input::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: margin .15s; }
+.sp-assistant__auto input:checked { background: var(--color-accent, #ff9b51); }
+.sp-assistant__auto input:checked::before { margin-inline-start: 14px; }
+.sp-assistant__voice-note, .sp-assistant__no-voice { margin: 0; font-size: .7rem; line-height: 1.45; opacity: .7; color: inherit; }
+.sp-assistant__voice-note { padding-top: 6px; text-align: center; }
+.sp-assistant__no-voice { padding-bottom: 6px; }
+
+@media (max-width: 480px) {
+  body.sp-has-assistant { padding-bottom: 84px; }
+  button.sp-assistant-open { inset-inline-end: 8px; bottom: 8px; width: 64px; height: 64px; }
+  .sp-assistant { width: calc(100vw - 16px); height: calc(100dvh - 16px); margin: 8px auto; }
+  .sp-assistant__welcome .sp-helmet { width: 72px; height: 72px; }
+  .sp-assistant__head { gap: 8px; padding: 10px 10px 8px; }
+  .sp-assistant__head .sp-helmet { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-assistant-open .sp-helmet, .sp-assistant .sp-helmet, .sp-assistant__msg, .sp-assistant__msg p, .sp-assistant__mic, .sp-assistant__auto input, .sp-assistant__auto input::before { animation: none !important; transition: none !important; }
+  .sp-assistant-open.is-new .sp-assistant__hint { opacity: 1; }
+}
+
+.sp-assistant [hidden] { display: none !important; }
 @media print { .sp-assistant-open, .sp-assistant { display: none !important; } }
+
+/* A prepared operation: what will be opened or added, and the one button that does it. */
+.sp-assistant__action { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 8px; padding: 10px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: var(--sp-surface, #fff); font-size: .85rem; }
+.sp-assistant__action-title { font-weight: 700; overflow-wrap: anywhere; }
+.sp-assistant__action-value { overflow-wrap: anywhere; }
+.sp-assistant__action label { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: .78rem; font-weight: 700; }
+.sp-assistant__action input, .sp-assistant__action select { width: 100%; min-width: 0; min-height: 36px; padding: 4px 8px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: var(--sp-surface, #fff); color: inherit; font: inherit; font-weight: 400; }
+.sp-assistant__action .sp-assistant__go { min-height: 40px; padding: 4px 12px; border: 0; border-radius: var(--radius-control, 2px); background: var(--color-accent, #ff9b51); color: var(--color-ink, #101d26); font: inherit; font-weight: 700; cursor: pointer; }
+.sp-assistant__action .sp-assistant__go:disabled { opacity: .55; cursor: not-allowed; }
+.sp-assistant-filled { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--color-accent, #ff9b51); border-radius: var(--radius-control, 2px); grid-column: 1 / -1; font-size: .9rem; }

@@ -1,578 +1,1322 @@
 {
- "entries": [
-  {
-   "id": "task-to-permit",
-   "roles": [
-    "WORKER"
-   ],
-   "url": "/worker/tasks/",
-   "title": {
-    "en": "Start a permit from a task",
-    "ar": "بدء تصريح من مهمة"
-   },
-   "text": {
-    "en": "A supervisor assigns you to a task. Open \"My tasks\", choose the released task and create your own permit. Each named worker prepares a separate permit. Without a released task you cannot create a permit.",
-    "ar": "المشرف يكلّفك بمهمة. افتح «مهامي»، اختر المهمة المحررة وأنشئ تصريحك. كل عامل مكلّف يعدّ تصريحًا منفصلًا. بدون مهمة محررة لا يمكن إنشاء تصريح."
-   },
-   "keywords": [
-    "permit",
-    "create",
-    "task",
-    "new",
-    "تصريح",
-    "انشئ",
-    "اقدم",
-    "مهمه",
-    "جديد"
-   ]
-  },
-  {
-   "id": "create-permit",
-   "roles": [
-    "WORKER"
-   ],
-   "url": "/worker/create-permit/",
-   "title": {
-    "en": "Fill in and submit a permit",
-    "ar": "تعبئة التصريح وإرساله"
-   },
-   "text": {
-    "en": "Four steps: basic information, risk assessment, safety checklist, then Review and Submit. Run the automated check on the last step and fix what it flags. A draft is saved, so you can come back to it.",
-    "ar": "أربع خطوات: المعلومات الأساسية، تقييم المخاطر، قائمة التحقق، ثم المراجعة والإرسال. شغّل الفحص الآلي في الخطوة الأخيرة وأصلح ما يظهره. تُحفظ المسودة ويمكنك العودة إليها."
-   },
-   "keywords": [
-    "submit",
-    "send",
-    "steps",
-    "draft",
-    "checklist",
-    "ارسل",
-    "ارسال",
-    "خطوات",
-    "مسوده",
-    "قائمه",
-    "اقدم",
-    "تصريح"
-   ]
-  },
-  {
-   "id": "risk",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "Risk scores",
-    "ar": "درجات الخطر"
-   },
-   "text": {
-    "en": "Each hazard needs a likelihood and severity from 1 to 5 before and after controls. Scores run from 1 to 25: 1 to 4 Low, 5 to 9 Medium, 10 to 16 High, 17 to 25 Critical. The score after controls must be below 10 and lower than the starting score. Controls need at least 10 characters.",
-    "ar": "لكل خطر احتمال وشدة من 1 إلى 5 قبل الضوابط وبعدها. الدرجة من 1 إلى 25: من 1 إلى 4 منخفض، 5 إلى 9 متوسط، 10 إلى 16 مرتفع، 17 إلى 25 حرج. يجب أن تكون الدرجة بعد الضوابط أقل من 10 وأقل من درجة البداية. وصف الضوابط 10 أحرف على الأقل."
-   },
-   "keywords": [
-    "risk",
-    "hazard",
-    "score",
-    "control",
-    "residual",
-    "خطر",
-    "مخاطر",
-    "درجه",
-    "ضوابط",
-    "متبقي",
-    "تقييم"
-   ]
-  },
-  {
-   "id": "track",
-   "roles": [
-    "WORKER"
-   ],
-   "url": "/worker/permits/",
-   "title": {
-    "en": "Follow your permits",
-    "ar": "متابعة تصاريحك"
-   },
-   "text": {
-    "en": "\"My permits\" lists your permits and their status. Open a permit to see each decision, the reviewer and the reason. \"Approval tracking\" shows where it is in the review order.",
-    "ar": "صفحة «تصاريحي» تعرض تصاريحك وحالتها. افتح التصريح لترى كل قرار ومن راجعه وسببه. «تتبع الموافقات» يبين أين وصل في ترتيب المراجعة."
-   },
-   "keywords": [
-    "status",
-    "track",
-    "where",
-    "my permit",
-    "حاله",
-    "تصريحي",
-    "تصاريحي",
-    "وين",
-    "اين",
-    "متابعه",
-    "تتبع"
-   ]
-  },
-  {
-   "id": "review-order",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "Review order",
-    "ar": "ترتيب المراجعة"
-   },
-   "text": {
-    "en": "A submitted permit is reviewed in this order: supervisor, then safety officer, then administrator. No role skips another. Each reviewer may approve, return for correction or reject, with a reason. After a correction and resubmission the review starts again from the supervisor.",
-    "ar": "التصريح المرسل يُراجع بالترتيب: المشرف ثم مسؤول السلامة ثم الإداري، ولا يتخطى دورٌ دورًا. كل مراجع يوافق أو يعيده للتصحيح أو يرفضه مع ذكر السبب. بعد التصحيح وإعادة الإرسال تبدأ المراجعة من المشرف من جديد."
-   },
-   "keywords": [
-    "review",
-    "approve",
-    "return",
-    "reject",
-    "correction",
-    "order",
-    "مراجعه",
-    "موافقه",
-    "اعاده",
-    "اعيد",
-    "رفض",
-    "تصحيح",
-    "ترتيب",
-    "يعتمد"
-   ]
-  },
-  {
-   "id": "approved-active",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "Approved is not Active",
-    "ar": "معتمد لا يعني نشطًا"
-   },
-   "text": {
-    "en": "Approved means the three reviews are complete. Work is not allowed yet: an administrator activates the permit, and activation checks the schedule, approvals, risk, checklist and safety blockers again. Only an Active permit inside its time window is authorised. A permit whose end time has passed becomes Expired.",
-    "ar": "«معتمد» يعني أن المراجعات الثلاث اكتملت، ولا يبدأ العمل بعد: الإداري يفعّل التصريح، والتفعيل يعيد فحص المواعيد والموافقات والمخاطر وقائمة التحقق وموانع السلامة. التصريح «النشط» ضمن وقته وحده مصرّح. التصريح الذي انتهى وقته يصبح «منتهيًا»."
-   },
-   "keywords": [
-    "approved",
-    "active",
-    "activate",
-    "expired",
-    "difference",
-    "معتمد",
-    "نشط",
-    "تفعيل",
-    "افعل",
-    "منتهي",
-    "فرق",
-    "صلاحيه"
-   ]
-  },
-  {
-   "id": "stop-work",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "Stop work and resume",
-    "ar": "إيقاف العمل واستئنافه"
-   },
-   "text": {
-    "en": "Stop unsafe work immediately. A worker then opens the Active permit's details page, writes the reason under \"Unsafe conditions? Stop work\" and presses \"Stop work and report\"; the supervisor and safety officer see it. This freezes the permit and opens a case. Closing the case does not resume work: a resume request and a safety officer decision are needed, and the permit goes back to safety review, never straight to Active.",
-    "ar": "أوقف العمل غير الآمن فورًا. ثم يفتح العامل صفحة تفاصيل تصريحه «النشط»، ويكتب السبب تحت «ظروف غير آمنة؟ أوقف العمل» ويضغط «إيقاف العمل وتسجيل بلاغ»، ويراه المشرف ومسؤول السلامة. يتجمّد التصريح وتُفتح حالة. إغلاق الحالة لا يستأنف العمل: يلزم طلب استئناف وقرار من مسؤول السلامة، ويعود التصريح إلى مراجعة السلامة وليس إلى «نشط» مباشرة."
-   },
-   "keywords": [
-    "stop",
-    "resume",
-    "danger",
-    "emergency",
-    "ايقاف",
-    "اوقف",
-    "استئناف",
-    "متوقف",
-    "خطير",
-    "طوارئ"
-   ]
-  },
-  {
-   "id": "report-close",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "Final report and closure",
-    "ar": "التقرير النهائي والإغلاق"
-   },
-   "text": {
-    "en": "When the work ends, the worker sends the final report from the permit page. The supervisor reviews it. An administrator closes the permit, with a note of at least 10 characters.",
-    "ar": "عند انتهاء العمل يرسل العامل التقرير النهائي من صفحة التصريح، ويراجعه المشرف، ثم يغلق الإداري التصريح مع ملاحظة من 10 أحرف على الأقل."
-   },
-   "keywords": [
-    "report",
-    "close",
-    "finish",
-    "done",
-    "تقرير",
-    "اغلاق",
-    "اغلق",
-    "انتهاء",
-    "انهاء",
-    "خلص"
-   ]
-  },
-  {
-   "id": "qr",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "QR code",
-    "ar": "رمز QR"
-   },
-   "text": {
-    "en": "The permit QR code opens a public check page showing the number, status, whether it is authorised, the time window, work type, site and area. It confirms a record only; it does not replace on-site checks.",
-    "ar": "رمز QR للتصريح يفتح صفحة تحقق عامة تعرض الرقم والحالة وهل هو مصرّح ونافذة الوقت ونوع العمل والموقع والمنطقة. هو يتحقق من السجل فقط ولا يغني عن الفحص الميداني."
-   },
-   "keywords": [
-    "qr",
-    "verify",
-    "scan",
-    "رمز",
-    "تحقق",
-    "مسح"
-   ]
-  },
-  {
-   "id": "supervisor-tasks",
-   "roles": [
-    "SITE_SUPERVISOR"
-   ],
-   "url": "/supervisor/assignments/",
-   "title": {
-    "en": "Assign work to workers",
-    "ar": "تكليف العمال بمهمة"
-   },
-   "text": {
-    "en": "In \"Assignments\" create a task: title, description, work type, site, area, times, named workers and planned hazards. It goes to the safety officer first. When recommended, release it so the workers see it. A returned task is corrected and resent.",
-    "ar": "من «التكليفات» أنشئ مهمة: العنوان والوصف ونوع العمل والموقع والمنطقة والمواعيد والعمال المكلفين والمخاطر المخططة. تذهب أولًا لمسؤول السلامة. بعد توصيته حرّرها ليراها العمال. المهمة المعادة تُصحَّح ويعاد إرسالها."
-   },
-   "keywords": [
-    "task",
-    "assign",
-    "worker",
-    "release",
-    "مهمه",
-    "تكليف",
-    "اكلف",
-    "عامل",
-    "عمال",
-    "تحرير"
-   ]
-  },
-  {
-   "id": "supervisor-review",
-   "roles": [
-    "SITE_SUPERVISOR"
-   ],
-   "url": "/supervisor/review-queue/",
-   "title": {
-    "en": "Review permits (supervisor)",
-    "ar": "مراجعة التصاريح للمشرف"
-   },
-   "text": {
-    "en": "Open the review queue, open a permit, check the scope, team, schedule, risk and checklist, then approve, return for correction with a reason, or reject. \"Active supervision\" lists live work.",
-    "ar": "افتح قائمة المراجعة ثم التصريح، وتحقق من النطاق والفريق والمواعيد والمخاطر وقائمة التحقق، ثم وافق أو أعده للتصحيح مع السبب أو ارفضه. «الإشراف النشط» يعرض الأعمال الجارية."
-   },
-   "keywords": [
-    "review",
-    "queue",
-    "approve",
-    "return",
-    "reject",
-    "مراجعه",
-    "قائمه",
-    "اوافق",
-    "اعيد",
-    "ارفض",
-    "تصحيح"
-   ]
-  },
-  {
-   "id": "safety-review",
-   "roles": [
-    "SAFETY_MANAGER"
-   ],
-   "url": "/safety/review-queue/",
-   "title": {
-    "en": "Safety review",
-    "ar": "مراجعة السلامة"
-   },
-   "text": {
-    "en": "The review queue holds tasks awaiting your recommendation and permits awaiting safety review. Check hazards, controls and the checklist, then approve, return with a reason, or reject.",
-    "ar": "قائمة المراجعة تحوي المهام التي تنتظر توصيتك والتصاريح التي تنتظر مراجعة السلامة. تحقق من المخاطر والضوابط وقائمة التحقق ثم وافق أو أعد مع السبب أو ارفض."
-   },
-   "keywords": [
-    "review",
-    "queue",
-    "recommend",
-    "مراجعه",
-    "قائمه",
-    "توصيه",
-    "اوافق",
-    "اعيد",
-    "مهمه"
-   ]
-  },
-  {
-   "id": "safety-control",
-   "roles": [
-    "SAFETY_MANAGER"
-   ],
-   "url": "/safety/controlled-resume/",
-   "title": {
-    "en": "Resume decisions and risk command",
-    "ar": "قرارات الاستئناف ومركز المخاطر"
-   },
-   "text": {
-    "en": "\"Controlled resume\" lists stopped permits and resume requests for your decision. \"Risk command center\" holds incidents, actions and conflicts between jobs.",
-    "ar": "«الاستئناف المنضبط» يعرض التصاريح المتوقفة وطلبات الاستئناف لتقرر فيها. «مركز المخاطر» يضم الحوادث والإجراءات وتعارضات الأعمال."
-   },
-   "keywords": [
-    "resume",
-    "incident",
-    "conflict",
-    "action",
-    "استئناف",
-    "حادث",
-    "حوادث",
-    "تعارض",
-    "اجراء"
-   ]
-  },
-  {
-   "id": "admin-permits",
-   "roles": [
-    "ORG_ADMIN",
-    "SYSTEM_ADMIN"
-   ],
-   "url": "/admin/pending-permits/",
-   "title": {
-    "en": "Final approval and activation",
-    "ar": "الاعتماد النهائي والتفعيل"
-   },
-   "text": {
-    "en": "\"Pending permits\" holds permits awaiting final approval. After approval, activate from \"Active permits\"; activation is refused if any condition no longer holds. Closure and cancellation are also the administrator's.",
-    "ar": "«التصاريح المعلقة» تضم ما ينتظر الاعتماد النهائي. بعد الاعتماد فعّل التصريح من «التصاريح النشطة»، ويُرفض التفعيل إن لم يعد أي شرط متحققًا. الإغلاق والإلغاء من صلاحية الإداري أيضًا."
-   },
-   "keywords": [
-    "approve",
-    "activate",
-    "pending",
-    "final",
-    "close",
-    "cancel",
-    "اعتماد",
-    "اعتمد",
-    "تفعيل",
-    "افعل",
-    "معلق",
-    "الغاء",
-    "اغلق"
-   ]
-  },
-  {
-   "id": "admin-organization",
-   "roles": [
-    "ORG_ADMIN",
-    "SYSTEM_ADMIN"
-   ],
-   "url": "/admin/users/",
-   "title": {
-    "en": "Users, sites and permit types",
-    "ar": "المستخدمون والمواقع وأنواع التصاريح"
-   },
-   "text": {
-    "en": "Add employees and roles in \"Users & roles\", sites and areas in \"Sites & areas\", work types in \"Permit types\", and company options in \"Settings\". \"Reports\" and the audit log show history.",
-    "ar": "أضف الموظفين وأدوارهم من «المستخدمون والأدوار»، والمواقع والمناطق من «المواقع والمناطق»، وأنواع العمل من «أنواع التصاريح»، وخيارات الشركة من «الإعدادات». التقارير وسجل التدقيق تعرض ما جرى."
-   },
-   "keywords": [
-    "user",
-    "employee",
-    "role",
-    "site",
-    "area",
-    "type",
-    "settings",
-    "report",
-    "audit",
-    "مستخدم",
-    "موظف",
-    "دور",
-    "موقع",
-    "مواقع",
-    "منطقه",
-    "نوع",
-    "اعدادات",
-    "تقارير",
-    "تدقيق",
-    "اضيف"
-   ]
-  },
-  {
-   "id": "owner",
-   "roles": [
-    "PLATFORM_OWNER"
-   ],
-   "url": "/platform-owner/",
-   "title": {
-    "en": "Platform owner workspace",
-    "ar": "مساحة مالك المنصة"
-   },
-   "text": {
-    "en": "The platform owner manages the commercial side: subscribing companies, plans, invoices and payments. It does not open company permits.",
-    "ar": "مالك المنصة يدير الجانب التجاري: الشركات المشتركة والباقات والفواتير والمدفوعات، ولا يفتح تصاريح الشركات."
-   },
-   "keywords": [
-    "company",
-    "plan",
-    "invoice",
-    "payment",
-    "subscription",
-    "شركه",
-    "شركات",
-    "باقه",
-    "فاتوره",
-    "دفع",
-    "اشتراك"
-   ]
-  },
-  {
-   "id": "account",
-   "roles": [
-    "*"
-   ],
-   "url": null,
-   "title": {
-    "en": "Account, language and theme",
-    "ar": "الحساب واللغة والمظهر"
-   },
-   "text": {
-    "en": "Open \"Profile\" from the side menu for your details and security. The language and light or dark theme switches are in the page header. If you forget your password use \"Forgot password\" on the sign-in page.",
-    "ar": "افتح «الملف الشخصي» من القائمة الجانبية لبياناتك وأمانك. زرّا اللغة والمظهر الفاتح أو الداكن في أعلى الصفحة. إن نسيت كلمة المرور استخدم «نسيت كلمة المرور» في صفحة الدخول."
-   },
-   "keywords": [
-    "password",
-    "language",
-    "theme",
-    "profile",
-    "account",
-    "كلمه",
-    "مرور",
-    "لغه",
-    "مظهر",
-    "حساب",
-    "ملف"
-   ]
-  }
- ],
- "suggestions": [
-  {
-   "roles": [
-    "WORKER"
-   ],
-   "question": {
-    "en": "How do I create a permit?",
-    "ar": "كيف أقدّم تصريحًا؟"
-   }
-  },
-  {
-   "roles": [
-    "WORKER"
-   ],
-   "question": {
-    "en": "Where is my permit now?",
-    "ar": "وين وصل تصريحي؟"
-   }
-  },
-  {
-   "roles": [
-    "SITE_SUPERVISOR"
-   ],
-   "question": {
-    "en": "How do I assign a task to workers?",
-    "ar": "كيف أكلّف العمال بمهمة؟"
-   }
-  },
-  {
-   "roles": [
-    "SITE_SUPERVISOR"
-   ],
-   "question": {
-    "en": "How do I return a permit for correction?",
-    "ar": "كيف أعيد تصريحًا للتصحيح؟"
-   }
-  },
-  {
-   "roles": [
-    "SAFETY_MANAGER"
-   ],
-   "question": {
-    "en": "When can stopped work resume?",
-    "ar": "متى يُستأنف العمل بعد الإيقاف؟"
-   }
-  },
-  {
-   "roles": [
-    "SAFETY_MANAGER"
-   ],
-   "question": {
-    "en": "What is waiting for my review?",
-    "ar": "ماذا ينتظر مراجعتي؟"
-   }
-  },
-  {
-   "roles": [
-    "ORG_ADMIN",
-    "SYSTEM_ADMIN"
-   ],
-   "question": {
-    "en": "What is the difference between Approved and Active?",
-    "ar": "ما الفرق بين معتمد ونشط؟"
-   }
-  },
-  {
-   "roles": [
-    "ORG_ADMIN",
-    "SYSTEM_ADMIN"
-   ],
-   "question": {
-    "en": "How do I add an employee?",
-    "ar": "كيف أضيف موظفًا؟"
-   }
-  },
-  {
-   "roles": [
-    "PLATFORM_OWNER"
-   ],
-   "question": {
-    "en": "Where do I see company invoices?",
-    "ar": "أين أرى فواتير الشركات؟"
-   }
-  },
-  {
-   "roles": [
-    "*"
-   ],
-   "question": {
-    "en": "How are risk scores calculated?",
-    "ar": "كيف تُحسب درجة الخطر؟"
-   }
-  }
- ]
+  "entries": [
+    {
+      "id": "task-to-permit",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/tasks/",
+      "title": {
+        "en": "Start a permit from a task",
+        "ar": "بدء تصريح من مهمة"
+      },
+      "text": {
+        "en": "Your supervisor assigns you a task. Open \"My tasks\", choose the released task and press \"Create permit\". Each assigned worker prepares a separate permit. Without a released task no permit can be created.",
+        "ar": "المشرف يكلّفك بمهمة. افتح «مهامي»، اختر المهمة المحررة واضغط «إنشاء تصريح». كل عامل مكلّف يعدّ تصريحًا منفصلًا. بدون مهمة محررة لا يمكن إنشاء تصريح."
+      },
+      "keywords": [
+        "permit",
+        "create",
+        "task",
+        "new",
+        "تصريح",
+        "انشئ",
+        "اقدم",
+        "مهمه",
+        "جديد"
+      ]
+    },
+    {
+      "id": "create-permit",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/tasks/",
+      "title": {
+        "en": "Fill in and submit a permit",
+        "ar": "تعبئة التصريح وإرساله"
+      },
+      "text": {
+        "en": "Four steps: basic information, risk assessment, safety checklist, then Review and Submit. Run the automated check on the last step and fix what it flags. A draft is saved, so you can come back to it.",
+        "ar": "أربع خطوات: المعلومات الأساسية، تقييم المخاطر، قائمة التحقق، ثم المراجعة والإرسال. شغّل الفحص الآلي في الخطوة الأخيرة وأصلح ما يظهره. تُحفظ المسودة ويمكنك العودة إليها."
+      },
+      "keywords": [
+        "submit",
+        "send",
+        "steps",
+        "draft",
+        "checklist",
+        "ارسل",
+        "ارسال",
+        "خطوات",
+        "مسوده",
+        "قائمه",
+        "اقدم",
+        "تصريح"
+      ]
+    },
+    {
+      "id": "risk",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Risk scores",
+        "ar": "درجات الخطر"
+      },
+      "text": {
+        "en": "Each hazard needs a likelihood and severity from 1 to 5 before and after controls. Scores run from 1 to 25: 1 to 4 Low, 5 to 9 Medium, 10 to 16 High, 17 to 25 Critical. The score after controls must be below 10 and lower than the starting score. Controls need at least 10 characters.",
+        "ar": "لكل خطر احتمال وشدة من 1 إلى 5 قبل الضوابط وبعدها. الدرجة من 1 إلى 25: من 1 إلى 4 منخفض، 5 إلى 9 متوسط، 10 إلى 16 مرتفع، 17 إلى 25 حرج. يجب أن تكون الدرجة بعد الضوابط أقل من 10 وأقل من درجة البداية. وصف الضوابط 10 أحرف على الأقل."
+      },
+      "keywords": [
+        "risk",
+        "hazard",
+        "score",
+        "control",
+        "residual",
+        "خطر",
+        "مخاطر",
+        "درجه",
+        "ضوابط",
+        "متبقي",
+        "تقييم"
+      ]
+    },
+    {
+      "id": "track",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/permits/",
+      "title": {
+        "en": "Follow your permits",
+        "ar": "متابعة تصاريحك"
+      },
+      "text": {
+        "en": "\"My permits\" lists your permits and their status. Open a permit to see each decision, the reviewer and the reason. \"Approval tracking\" shows where it is in the review order.",
+        "ar": "صفحة «تصاريحي» تعرض تصاريحك وحالتها. افتح التصريح لترى كل قرار ومن راجعه وسببه. «تتبع الموافقات» يبين أين وصل في ترتيب المراجعة."
+      },
+      "keywords": [
+        "status",
+        "track",
+        "where",
+        "my permit",
+        "حاله",
+        "تصريحي",
+        "تصاريحي",
+        "وين",
+        "اين",
+        "متابعه",
+        "تتبع"
+      ]
+    },
+    {
+      "id": "review-order",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Review order",
+        "ar": "ترتيب المراجعة"
+      },
+      "text": {
+        "en": "A submitted permit is reviewed in this order: supervisor, then safety officer, then administrator. No role skips another. Each reviewer may approve, return for correction or reject, with a reason. After a correction and resubmission the review starts again from the supervisor. After the administrator approves, the permit is Approved; it must still be activated before any work.",
+        "ar": "بعد إرسال التصريح تبدأ مراجعته بالترتيب: المشرف ثم مسؤول السلامة ثم الإداري، ولا يتخطى دورٌ دورًا. كل مراجع يوافق أو يعيده للتصحيح أو يرفضه مع ذكر السبب. بعد التصحيح وإعادة الإرسال تبدأ المراجعة من المشرف من جديد. بعد موافقة الإداري يصبح «معتمدًا»، ويلزم تفعيله قبل أي عمل."
+      },
+      "keywords": [
+        "review",
+        "approve",
+        "return",
+        "reject",
+        "correction",
+        "order",
+        "مراجعه",
+        "موافقه",
+        "اعاده",
+        "اعيد",
+        "رفض",
+        "تصحيح",
+        "ترتيب",
+        "يعتمد",
+        "happens next",
+        "after sending",
+        "after i send",
+        "وبعدين",
+        "شو بصير",
+        "بعد الارسال",
+        "ماذا بعد"
+      ]
+    },
+    {
+      "id": "approved-active",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Approved is not Active",
+        "ar": "معتمد لا يعني نشطًا"
+      },
+      "text": {
+        "en": "Approved means the three reviews are complete. Work is not allowed yet: an administrator activates the permit, and activation checks the schedule, approvals, risk, checklist and safety blockers again. Only an Active permit inside its time window is authorised. A permit whose end time has passed becomes Expired.",
+        "ar": "«معتمد» يعني أن المراجعات الثلاث اكتملت، ولا يبدأ العمل بعد: الإداري يفعّل التصريح، والتفعيل يعيد فحص المواعيد والموافقات والمخاطر وقائمة التحقق وموانع السلامة. التصريح «النشط» ضمن وقته وحده مصرّح. التصريح الذي انتهى وقته يصبح «منتهيًا»."
+      },
+      "keywords": [
+        "approved",
+        "active",
+        "activate",
+        "expired",
+        "difference",
+        "معتمد",
+        "نشط",
+        "تفعيل",
+        "افعل",
+        "منتهي",
+        "فرق",
+        "صلاحيه"
+      ]
+    },
+    {
+      "id": "stop-work",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Stop work and resume",
+        "ar": "إيقاف العمل واستئنافه"
+      },
+      "text": {
+        "en": "Stop unsafe work immediately. A worker then opens the Active permit's details page, writes the reason under \"Unsafe conditions? Stop work\" and presses \"Stop work and report\"; the supervisor and safety officer see it. This freezes the permit and opens a case. Closing the case does not resume work: a resume request and a safety officer decision are needed, and the permit goes back to safety review, never straight to Active. After that it still needs the administrator approval and a new activation before any work.",
+        "ar": "أوقف العمل غير الآمن فورًا. ثم يفتح العامل صفحة تفاصيل تصريحه «النشط»، ويكتب السبب تحت «ظروف غير آمنة؟ أوقف العمل» ويضغط «إيقاف العمل وتسجيل بلاغ»، ويراه المشرف ومسؤول السلامة. يتجمّد التصريح وتُفتح حالة. إغلاق الحالة لا يستأنف العمل: يلزم طلب استئناف وقرار من مسؤول السلامة، ويعود التصريح إلى مراجعة السلامة وليس إلى «نشط» مباشرة. وبعدها يحتاج موافقة الإداري ثم تفعيلًا جديدًا قبل أي عمل."
+      },
+      "keywords": [
+        "stop",
+        "resume",
+        "danger",
+        "emergency",
+        "ايقاف",
+        "اوقف",
+        "استئناف",
+        "متوقف",
+        "خطير",
+        "طوارئ"
+      ]
+    },
+    {
+      "id": "report-close",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Final report and closure",
+        "ar": "التقرير النهائي والإغلاق"
+      },
+      "text": {
+        "en": "When the work ends, the worker sends the final report from the permit page. The supervisor reviews it. An administrator closes the permit, with a note of at least 10 characters.",
+        "ar": "عند انتهاء العمل يرسل العامل التقرير النهائي من صفحة التصريح، ويراجعه المشرف، ثم يغلق الإداري التصريح مع ملاحظة من 10 أحرف على الأقل."
+      },
+      "keywords": [
+        "report",
+        "close",
+        "finish",
+        "done",
+        "تقرير",
+        "اغلاق",
+        "اغلق",
+        "انتهاء",
+        "انهاء",
+        "خلص"
+      ]
+    },
+    {
+      "id": "qr",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "QR code",
+        "ar": "رمز QR"
+      },
+      "text": {
+        "en": "The permit QR code opens a public check page showing the number, status, whether it is authorised, the time window, work type, site and area. It confirms a record only; it does not replace on-site checks.",
+        "ar": "رمز QR للتصريح يفتح صفحة تحقق عامة تعرض الرقم والحالة وهل هو مصرّح ونافذة الوقت ونوع العمل والموقع والمنطقة. هو يتحقق من السجل فقط ولا يغني عن الفحص الميداني."
+      },
+      "keywords": [
+        "qr",
+        "verify",
+        "scan",
+        "رمز",
+        "تحقق",
+        "مسح"
+      ]
+    },
+    {
+      "id": "supervisor-tasks",
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "url": "/supervisor/assignments/",
+      "title": {
+        "en": "Assign work to workers",
+        "ar": "تكليف العمال بمهمة"
+      },
+      "text": {
+        "en": "Open \"Assignments\", fill the task: title, description, work type, site, area, times, assigned workers and planned risks, then press \"Send assignment\". It goes to the safety officer first. After the recommendation you release it so the workers see it. A returned task is corrected and sent again.",
+        "ar": "افتح «التكليفات» واملأ المهمة: العنوان والوصف ونوع العمل والموقع والمنطقة والمواعيد والعمال المكلفين والمخاطر المخططة، ثم أرسل التكليف. تذهب أولًا لمسؤول السلامة. بعد توصيته تحرّرها ليراها العمال. المهمة المعادة تُصحَّح ويعاد إرسالها."
+      },
+      "keywords": [
+        "task",
+        "assign",
+        "worker",
+        "release",
+        "مهمه",
+        "تكليف",
+        "اكلف",
+        "عامل",
+        "عمال",
+        "تحرير"
+      ]
+    },
+    {
+      "id": "supervisor-review",
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "url": "/supervisor/review-queue/",
+      "title": {
+        "en": "Review permits (supervisor)",
+        "ar": "مراجعة التصاريح للمشرف"
+      },
+      "text": {
+        "en": "Open the review queue, open a permit, check the scope, team, schedule, risk and checklist, then approve, return for correction with a reason, or reject. \"Active supervision\" lists live work.",
+        "ar": "افتح قائمة المراجعة ثم التصريح، وتحقق من النطاق والفريق والمواعيد والمخاطر وقائمة التحقق، ثم وافق أو أعده للتصحيح مع السبب أو ارفضه. «الإشراف النشط» يعرض الأعمال الجارية."
+      },
+      "keywords": [
+        "review",
+        "queue",
+        "approve",
+        "return",
+        "reject",
+        "مراجعه",
+        "قائمه",
+        "اوافق",
+        "اعيد",
+        "ارفض",
+        "تصحيح"
+      ]
+    },
+    {
+      "id": "safety-review",
+      "roles": [
+        "SAFETY_MANAGER"
+      ],
+      "url": "/safety/review-queue/",
+      "title": {
+        "en": "Safety review",
+        "ar": "مراجعة السلامة"
+      },
+      "text": {
+        "en": "The review queue holds tasks awaiting your recommendation and permits awaiting safety review. Check hazards, controls and the checklist, then approve, return with a reason, or reject.",
+        "ar": "قائمة المراجعة تحوي المهام التي تنتظر توصيتك والتصاريح التي تنتظر مراجعة السلامة. تحقق من المخاطر والضوابط وقائمة التحقق ثم وافق أو أعد مع السبب أو ارفض."
+      },
+      "keywords": [
+        "review",
+        "queue",
+        "recommend",
+        "مراجعه",
+        "قائمه",
+        "توصيه",
+        "اوافق",
+        "اعيد",
+        "مهمه"
+      ]
+    },
+    {
+      "id": "safety-control",
+      "roles": [
+        "SAFETY_MANAGER"
+      ],
+      "url": "/safety/controlled-resume/",
+      "title": {
+        "en": "Resume decisions and risk command",
+        "ar": "قرارات الاستئناف ومركز قيادة السلامة والمخاطر"
+      },
+      "text": {
+        "en": "\"Controlled resume\" lists stopped permits and resume requests for your decision. \"Risk command center\" holds incidents, actions and conflicts between jobs. An approved resume sends the permit back to safety review, then administrator approval and activation, before any work.",
+        "ar": "«الاستئناف المنضبط» يعرض التصاريح المتوقفة وطلبات الاستئناف لتقرر فيها. «مركز قيادة السلامة والمخاطر» يضم الحوادث والإجراءات وتعارضات الأعمال. قرار الموافقة على الاستئناف يعيد التصريح إلى مراجعة السلامة، ثم موافقة الإداري ثم التفعيل قبل أي عمل."
+      },
+      "keywords": [
+        "resume",
+        "incident",
+        "conflict",
+        "action",
+        "استئناف",
+        "حادث",
+        "حوادث",
+        "تعارض",
+        "اجراء"
+      ]
+    },
+    {
+      "id": "admin-permits",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/pending-permits/",
+      "title": {
+        "en": "Final approval and activation",
+        "ar": "الاعتماد النهائي والتفعيل"
+      },
+      "text": {
+        "en": "\"Pending permits\" holds permits awaiting final approval. After approval, activate from \"Active permits\"; activation is refused if any condition no longer holds. Closure and cancellation are also the administrator's.",
+        "ar": "«التصاريح المعلقة» تضم ما ينتظر الاعتماد النهائي. بعد الاعتماد فعّل التصريح من «التصاريح النشطة»، ويُرفض التفعيل إن لم يعد أي شرط متحققًا. الإغلاق والإلغاء من صلاحية الإداري أيضًا."
+      },
+      "keywords": [
+        "approve",
+        "activate",
+        "pending",
+        "final",
+        "close",
+        "cancel",
+        "اعتماد",
+        "اعتمد",
+        "تفعيل",
+        "افعل",
+        "معلق",
+        "الغاء",
+        "اغلق"
+      ]
+    },
+    {
+      "id": "admin-organization",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/users/",
+      "title": {
+        "en": "Users and roles",
+        "ar": "المستخدمون والأدوار"
+      },
+      "text": {
+        "en": "Open \"Users & roles\". Press \"Add User\", fill name, email and role, press \"Generate password\" if you want one made for you, then \"Save User\". The account status can be changed from the same page.",
+        "ar": "افتح «المستخدمون والأدوار». اضغط «إضافة مستخدم» واملأ الاسم والبريد والدور، واضغط «توليد كلمة مرور» إن أردت، ثم «حفظ المستخدم». وتغيّر حالة الحساب من الصفحة نفسها."
+      },
+      "keywords": [
+        "user",
+        "employee",
+        "account",
+        "role",
+        "add",
+        "staff",
+        "مستخدم",
+        "موظف",
+        "حساب",
+        "دور",
+        "اضيف",
+        "اضافه"
+      ]
+    },
+    {
+      "id": "owner",
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "url": "/platform-owner/",
+      "title": {
+        "en": "Platform owner workspace",
+        "ar": "مساحة مالك المنصة"
+      },
+      "text": {
+        "en": "The platform owner manages the commercial side: subscribing companies, plans, invoices and payments. It does not open company permits.",
+        "ar": "مالك المنصة يدير الجانب التجاري: الشركات المشتركة والباقات والفواتير والمدفوعات، ولا يفتح تصاريح الشركات."
+      },
+      "keywords": [
+        "company",
+        "plan",
+        "invoice",
+        "payment",
+        "subscription",
+        "شركه",
+        "شركات",
+        "باقه",
+        "فاتوره",
+        "دفع",
+        "اشتراك"
+      ]
+    },
+    {
+      "id": "account",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Your profile",
+        "ar": "الملف الشخصي"
+      },
+      "text": {
+        "en": "Open \"Profile\" from the side menu to see your details. To change them press \"Edit Profile\", then \"Save Changes\".",
+        "ar": "افتح «الملف الشخصي» من القائمة الجانبية لترى بياناتك. لتعديلها اضغط «تعديل الملف الشخصي» ثم «حفظ التغييرات»."
+      },
+      "keywords": [
+        "profile",
+        "my details",
+        "photo",
+        "الملف",
+        "بياناتي",
+        "صوره"
+      ]
+    },
+    {
+      "id": "statuses",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "What each permit status means",
+        "ar": "معنى حالات التصريح"
+      },
+      "text": {
+        "en": "Draft: saved, not sent. Pending Supervisor Review, Pending Safety Review, Pending Admin Approval: waiting at that step. Returned: correct it and send again. Rejected: ended. Approved: reviewed but not activated, no work yet. Active: the only status that authorizes work, inside its time window. Stopped: frozen after a stop-work. Expired: its time passed. Closed: finished.",
+        "ar": "مسودة: محفوظ ولم يُرسل. بانتظار مراجعة المشرف أو السلامة أو موافقة الإداري: ينتظر تلك الخطوة. مُعاد: صحّحه وأعد إرساله. مرفوض: انتهى. معتمد: اكتملت مراجعاته ولم يُفعّل، ولا عمل بعد. نشط: الحالة الوحيدة التي تصرّح بالعمل، ضمن وقتها. موقوف: مجمّد بعد إيقاف العمل. منتهي: مضى وقته. مغلق: اكتمل."
+      },
+      "keywords": [
+        "status",
+        "statuses",
+        "mean",
+        "meaning",
+        "returned",
+        "rejected",
+        "closed",
+        "draft",
+        "حاله",
+        "حالات",
+        "يعني",
+        "معني",
+        "معاد",
+        "مرفوض",
+        "مغلق",
+        "مسوده"
+      ]
+    },
+    {
+      "id": "roles",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Who does what",
+        "ar": "من يعمل ماذا"
+      },
+      "text": {
+        "en": "Worker: prepares and submits their own permit and the final report, and may stop their own active work. Supervisor: assigns tasks, reviews first, supervises active work and reviews final reports. Safety officer: reviews second and decides on resuming stopped work. Administrator: final approval, activation, closure, users and sites.",
+        "ar": "العامل: يعدّ تصريحه ويرسله ويقدّم التقرير النهائي، وله إيقاف عمله النشط. المشرف: يكلّف بالمهام ويراجع أولًا ويشرف على العمل النشط ويراجع التقارير النهائية. مسؤول السلامة: يراجع ثانيًا ويقرر استئناف العمل الموقوف. الإداري: الموافقة النهائية والتفعيل والإغلاق والمستخدمون والمواقع."
+      },
+      "keywords": [
+        "who",
+        "role",
+        "responsib",
+        "مين",
+        "من يقوم",
+        "دور",
+        "ادوار",
+        "مسؤوليه",
+        "صلاحيه"
+      ]
+    },
+    {
+      "id": "expired",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Expired permits",
+        "ar": "التصريح المنتهي"
+      },
+      "text": {
+        "en": "When the planned end time passes, an Approved, Active or Stopped permit becomes Expired. An expired permit cannot be activated or worked under, and its time cannot be extended. New work needs a new task and permit with new times.",
+        "ar": "عند مضي وقت الانتهاء يصبح التصريح المعتمد أو النشط أو الموقوف «منتهيًا». لا يُفعّل التصريح المنتهي ولا يُعمل به ولا يُمدَّد وقته. العمل الجديد يحتاج مهمة وتصريحًا جديدين بمواعيد جديدة."
+      },
+      "keywords": [
+        "expired",
+        "expire",
+        "extend",
+        "renew",
+        "time passed",
+        "منتهي",
+        "انتهي",
+        "انتهت",
+        "تمديد",
+        "امدد",
+        "تجديد",
+        "خلص وقت"
+      ]
+    },
+    {
+      "id": "notifications",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Notifications",
+        "ar": "الإشعارات"
+      },
+      "text": {
+        "en": "Open \"Notifications\" from the side menu to see what changed on your permits and tasks. \"Mark all as read\" clears the unread count.",
+        "ar": "افتح «الإشعارات» من القائمة الجانبية لترى ما تغيّر على تصاريحك ومهامك. «تعيين الكل كمقروء» يصفّر عدد غير المقروء."
+      },
+      "keywords": [
+        "notification",
+        "alert",
+        "unread",
+        "اشعار",
+        "تنبيه",
+        "غير مقروء"
+      ]
+    },
+    {
+      "id": "password",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Password",
+        "ar": "كلمة المرور"
+      },
+      "text": {
+        "en": "Forgot it: on the sign-in page press \"Forgot password?\" and follow the steps, or ask your administrator. To change it: open your Profile, section \"Security & Access\".",
+        "ar": "إذا نسيتها: في صفحة الدخول اضغط «نسيت كلمة المرور؟» واتبع الخطوات، أو اطلب من الإداري. لتغييرها: افتح «الملف الشخصي»، قسم «الأمان والوصول»."
+      },
+      "keywords": [
+        "password",
+        "forgot",
+        "sign in",
+        "login",
+        "كلمه المرور",
+        "كلمه السر",
+        "الباسورد",
+        "نسيت",
+        "دخول"
+      ]
+    },
+    {
+      "id": "worker-lists",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/permits/",
+      "title": {
+        "en": "Your permit lists",
+        "ar": "قوائم تصاريحك"
+      },
+      "text": {
+        "en": "The side menu has: All my permits, Drafts, Approval tracking, Needs correction, Rejected, Awaiting activation, Active work and Stopped work.",
+        "ar": "في القائمة الجانبية: «كل تصاريحي»، «المسودات»، «تتبع الموافقات»، «مطلوب تصحيح»، «المرفوضة»، «بانتظار التفعيل»، «العمل النشط»، «أعمال تم إيقافها»."
+      },
+      "keywords": [
+        "list",
+        "menu",
+        "where",
+        "find",
+        "active work",
+        "awaiting",
+        "قائمه",
+        "وين",
+        "الاقي",
+        "النشط",
+        "بانتظار التفعيل"
+      ]
+    },
+    {
+      "id": "returned-fix",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/permits/?status=returned",
+      "title": {
+        "en": "Correct a returned permit",
+        "ar": "تصحيح تصريح مُعاد"
+      },
+      "text": {
+        "en": "Open \"Needs correction\", open the permit and read the reviewer's reason, edit what they asked for, then send it again. The review starts again from the supervisor.",
+        "ar": "افتح «مطلوب تصحيح»، ثم التصريح واقرأ سبب المراجع، عدّل المطلوب ثم أعد إرساله. تبدأ المراجعة من المشرف من جديد."
+      },
+      "keywords": [
+        "returned",
+        "correction",
+        "fix",
+        "edit",
+        "resubmit",
+        "why",
+        "رجع",
+        "مرجع",
+        "معاد",
+        "تصحيح",
+        "اصلح",
+        "اعدل",
+        "تعديل",
+        "ليش"
+      ]
+    },
+    {
+      "id": "drafts",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/permits/?status=draft",
+      "title": {
+        "en": "Drafts",
+        "ar": "المسودات"
+      },
+      "text": {
+        "en": "A permit you started but did not send is kept under \"Drafts\". Open it there to continue and send it.",
+        "ar": "التصريح الذي بدأته ولم ترسله يبقى في «المسودات». افتحه من هناك لتكمله وترسله."
+      },
+      "keywords": [
+        "draft",
+        "continue",
+        "save",
+        "unfinished",
+        "مسوده",
+        "مسودات",
+        "اكمل",
+        "حفظ"
+      ]
+    },
+    {
+      "id": "final-report",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/permits/?status=active",
+      "title": {
+        "en": "Send the final work report",
+        "ar": "إرسال التقرير النهائي"
+      },
+      "text": {
+        "en": "When the work ends, open the permit and use \"Final work report\": say whether the work was completed, whether the controls worked, any incident or unplanned hazard, and confirm the site was left safe, then press \"Submit final report\". The supervisor reviews it.",
+        "ar": "عند انتهاء العمل افتح التصريح واستخدم «التقرير النهائي للعمل»: حدد هل اكتمل العمل وهل عملت الإجراءات وأي حادث أو خطر غير مخطط، وأكّد أن الموقع تُرك آمنًا، ثم اضغط «إرسال التقرير النهائي». يراجعه المشرف."
+      },
+      "keywords": [
+        "final report",
+        "report",
+        "finish",
+        "completed",
+        "done",
+        "تقرير",
+        "خلصت",
+        "انهيت",
+        "انهاء",
+        "اكتمل"
+      ]
+    },
+    {
+      "id": "safety-guidance",
+      "roles": [
+        "WORKER"
+      ],
+      "url": "/worker/safety-guidance/",
+      "title": {
+        "en": "Safety guidance page",
+        "ar": "إرشادات السلامة"
+      },
+      "text": {
+        "en": "\"Safety guidance\" in the side menu explains how safety review works in SafePermit. It does not replace your site procedures.",
+        "ar": "«إرشادات السلامة» في القائمة الجانبية تشرح كيف تعمل مراجعة السلامة في SafePermit. لا تغني عن إجراءات موقعك."
+      },
+      "keywords": [
+        "guidance",
+        "safety rules",
+        "ppe",
+        "ارشادات",
+        "تعليمات",
+        "وقايه"
+      ]
+    },
+    {
+      "id": "supervisor-active",
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "url": "/supervisor/active-supervision/",
+      "title": {
+        "en": "Work running now",
+        "ar": "الأعمال الجارية الآن"
+      },
+      "text": {
+        "en": "\"Active supervision\" lists the permits that are running under you now.",
+        "ar": "«الإشراف النشط» يعرض التصاريح الجارية الآن تحت إشرافك."
+      },
+      "keywords": [
+        "active",
+        "running",
+        "now",
+        "supervision",
+        "النشط",
+        "نشطه",
+        "شغاله",
+        "الجاريه",
+        "هلا",
+        "الان",
+        "اشراف"
+      ]
+    },
+    {
+      "id": "supervisor-history",
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "url": "/supervisor/history/",
+      "title": {
+        "en": "Permits you reviewed",
+        "ar": "التصاريح التي راجعتها"
+      },
+      "text": {
+        "en": "\"Reviewed permits\" keeps your past decisions; \"Returned permits\" shows those you sent back.",
+        "ar": "«تصاريح تمت مراجعتها» تحفظ قراراتك السابقة، و«تصاريح مُعادة» تعرض ما أعدته."
+      },
+      "keywords": [
+        "history",
+        "previous",
+        "reviewed",
+        "decided",
+        "سجل",
+        "سابقه",
+        "راجعتها",
+        "اعدتها"
+      ]
+    },
+    {
+      "id": "supervisor-reports",
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "url": "/supervisor/assignments/?view=reports",
+      "title": {
+        "en": "Review final reports",
+        "ar": "مراجعة تقارير الإنجاز"
+      },
+      "text": {
+        "en": "\"Final report review\" lists reports workers sent. Read the report, then acknowledge it, or write what the worker must clarify.",
+        "ar": "«مراجعة تقارير الإنجاز» تعرض التقارير التي أرسلها العمال. اقرأ التقرير ثم أقرّه، أو اكتب ما على العامل توضيحه."
+      },
+      "keywords": [
+        "final report",
+        "report",
+        "acknowledge",
+        "completion",
+        "تقرير",
+        "تقارير",
+        "انجاز",
+        "اقرار"
+      ]
+    },
+    {
+      "id": "safety-history",
+      "roles": [
+        "SAFETY_MANAGER"
+      ],
+      "url": "/safety/history/",
+      "title": {
+        "en": "Safety review history",
+        "ar": "سجل مراجعات السلامة"
+      },
+      "text": {
+        "en": "\"Review history\" shows the permits you have already decided and what you decided.",
+        "ar": "«سجل المراجعات» يعرض التصاريح التي سبق أن قررت فيها وقرارك."
+      },
+      "keywords": [
+        "history",
+        "previous",
+        "reviewed",
+        "سجل",
+        "تاريخ",
+        "سابقه",
+        "راجعتها"
+      ]
+    },
+    {
+      "id": "safety-command",
+      "roles": [
+        "SAFETY_MANAGER"
+      ],
+      "url": "/safety/risk-command-center/",
+      "title": {
+        "en": "Risk command center",
+        "ar": "مركز قيادة السلامة والمخاطر"
+      },
+      "text": {
+        "en": "The center holds: permit safety gates, risk register, live risk map, SIMOPS conflicts, digital LOTO, safety passports, Stop-Work center and incidents. Open a section from the side menu. No sensor or IoT feed is connected.",
+        "ar": "المركز يضم: بوابات سلامة التصاريح، سجل المخاطر، خريطة المخاطر، تعارضات SIMOPS، LOTO الرقمي، جوازات السلامة، مركز إيقاف العمل، والحوادث. افتح القسم من القائمة الجانبية. لا توجد أجهزة استشعار متصلة."
+      },
+      "keywords": [
+        "risk register",
+        "simops",
+        "loto",
+        "isolation",
+        "passport",
+        "incident",
+        "map",
+        "gate",
+        "سجل المخاطر",
+        "تعارض",
+        "عزل",
+        "جواز",
+        "حادث",
+        "حوادث",
+        "خريطه",
+        "بوابات"
+      ]
+    },
+    {
+      "id": "admin-sites",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/sites-areas/",
+      "title": {
+        "en": "Sites and areas",
+        "ar": "المواقع والمناطق"
+      },
+      "text": {
+        "en": "Open \"Sites & areas\". Press \"Add Site\", fill the form and press \"Save Site\". Then add its areas with \"Add Area\".",
+        "ar": "افتح «المواقع والمناطق». اضغط «إضافة موقع» واملأ النموذج ثم «حفظ الموقع». بعدها أضف مناطقه من «إضافة منطقة»."
+      },
+      "keywords": [
+        "site",
+        "area",
+        "location",
+        "موقع",
+        "مواقع",
+        "منطقه",
+        "مناطق"
+      ]
+    },
+    {
+      "id": "admin-permit-types",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/permit-types/",
+      "title": {
+        "en": "Permit types",
+        "ar": "أنواع التصاريح"
+      },
+      "text": {
+        "en": "Open \"Permit types\" and press \"Add Permit Type\", fill the form and save it.",
+        "ar": "افتح «أنواع التصاريح» واضغط «إضافة نوع تصريح»، املأ النموذج واحفظه."
+      },
+      "keywords": [
+        "permit type",
+        "work type",
+        "نوع",
+        "انواع"
+      ]
+    },
+    {
+      "id": "admin-control",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/active-permits/",
+      "title": {
+        "en": "Permit control: activate, close, stopped",
+        "ar": "التحكم بالتصاريح: التفعيل والإغلاق"
+      },
+      "text": {
+        "en": "\"Permit control\" is where you activate Approved permits (\"Activation checks\"), close finished ones (\"Final reports & closure\") and see stopped ones. Resuming stopped work is the safety officer's decision, not yours.",
+        "ar": "«التحكم بالتصاريح» مكان تفعيل المعتمدة («فحوص التفعيل») وإغلاق المنتهية أعمالها («التقارير النهائية والإغلاق») ورؤية الموقوفة. استئناف العمل الموقوف قرار مسؤول السلامة وليس قرارك."
+      },
+      "keywords": [
+        "activate",
+        "activation",
+        "close",
+        "closure",
+        "stopped",
+        "تفعيل",
+        "افعل",
+        "اغلاق",
+        "اغلق",
+        "موقوف"
+      ]
+    },
+    {
+      "id": "admin-reports",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/reports-audit/",
+      "title": {
+        "en": "Reports and audit trail",
+        "ar": "التقارير وسجل التدقيق"
+      },
+      "text": {
+        "en": "\"Reports & Audit\" shows decisions, activity by role and the audit trail; \"Export Audit CSV\" downloads it. \"Reports\" has the operational reports.",
+        "ar": "«التقارير والتدقيق» تعرض القرارات والنشاط حسب الدور وسجل التدقيق، و«تصدير التدقيق CSV» ينزّله. و«التقارير» فيها التقارير التشغيلية."
+      },
+      "keywords": [
+        "report",
+        "audit",
+        "export",
+        "csv",
+        "statistics",
+        "تقارير",
+        "تقرير",
+        "تدقيق",
+        "تصدير",
+        "احصائيات",
+        "سجل"
+      ]
+    },
+    {
+      "id": "admin-settings",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/settings/",
+      "title": {
+        "en": "Company settings",
+        "ar": "إعدادات الشركة"
+      },
+      "text": {
+        "en": "\"Settings\" holds the support contact, permit defaults, activation and closure options and notification preferences. Press \"Save Settings\" after changing them.",
+        "ar": "«الإعدادات» فيها جهة الدعم وافتراضيات التصاريح وخيارات التفعيل والإغلاق وتفضيلات الإشعارات. احفظ بعد التغيير."
+      },
+      "keywords": [
+        "setting",
+        "preference",
+        "default",
+        "support",
+        "اعدادات",
+        "الاعدادات",
+        "دعم",
+        "افتراضي"
+      ]
+    },
+    {
+      "id": "admin-subscription",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/subscription/",
+      "title": {
+        "en": "Subscription and invoices",
+        "ar": "الاشتراك والفواتير"
+      },
+      "text": {
+        "en": "\"Subscription\" shows the company agreement and invoices, lets you save billing details and ask for a quotation or a renewal invoice. Payment options appear on an open invoice when the installation enables them.",
+        "ar": "«الاشتراك» يعرض اتفاقية الشركة والفواتير، ويتيح حفظ بيانات الفوترة وطلب عرض سعر أو فاتورة تجديد. خيارات الدفع تظهر على الفاتورة المفتوحة إذا كانت مفعّلة."
+      },
+      "keywords": [
+        "subscription",
+        "invoice",
+        "pay",
+        "payment",
+        "renew",
+        "quotation",
+        "اشتراك",
+        "فاتوره",
+        "فواتير",
+        "دفع",
+        "ادفع",
+        "تجديد",
+        "عرض سعر"
+      ]
+    },
+    {
+      "id": "admin-messages",
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "url": "/admin/messages/",
+      "title": {
+        "en": "Contact messages",
+        "ar": "الرسائل الواردة"
+      },
+      "text": {
+        "en": "\"Messages\" lists messages sent from the contact page. Choose one to read it.",
+        "ar": "«الرسائل» تعرض الرسائل المرسلة من صفحة التواصل. اختر رسالة لقراءتها."
+      },
+      "keywords": [
+        "message",
+        "contact",
+        "inbox",
+        "رساله",
+        "رسائل",
+        "تواصل"
+      ]
+    },
+    {
+      "id": "owner-companies",
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "url": "/platform-owner/companies/",
+      "title": {
+        "en": "Customer companies",
+        "ar": "الشركات العميلة"
+      },
+      "text": {
+        "en": "\"Customer companies\" lists the subscribed companies and their records.",
+        "ar": "صفحة الشركات تعرض الشركات المشتركة وسجلاتها."
+      },
+      "keywords": [
+        "company",
+        "companies",
+        "customer",
+        "شركه",
+        "شركات",
+        "عميل",
+        "عملاء"
+      ]
+    },
+    {
+      "id": "owner-requests",
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "url": "/platform-owner/requests/",
+      "title": {
+        "en": "Demo and quotation requests",
+        "ar": "طلبات العرض والتسعير"
+      },
+      "text": {
+        "en": "\"Demo & quotation requests\" holds what visitors asked for from the public pages.",
+        "ar": "صفحة الطلبات فيها ما طلبه الزوار من الصفحات العامة: عرض تجريبي أو عرض سعر."
+      },
+      "keywords": [
+        "request",
+        "demo",
+        "lead",
+        "طلب",
+        "طلبات",
+        "تجريبي"
+      ]
+    },
+    {
+      "id": "owner-quotes",
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "url": "/platform-owner/quotes/",
+      "title": {
+        "en": "Quotations",
+        "ar": "عروض الأسعار"
+      },
+      "text": {
+        "en": "\"Quotations\" lists the price offers made to companies.",
+        "ar": "صفحة عروض الأسعار تعرض العروض المقدمة للشركات."
+      },
+      "keywords": [
+        "quote",
+        "quotation",
+        "price",
+        "offer",
+        "عرض سعر",
+        "عروض",
+        "سعر",
+        "اسعار"
+      ]
+    },
+    {
+      "id": "owner-invoices",
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "url": "/platform-owner/invoices/",
+      "title": {
+        "en": "Invoices and collection",
+        "ar": "الفواتير والتحصيل"
+      },
+      "text": {
+        "en": "\"Invoices & collection\" shows company invoices and whether they were paid.",
+        "ar": "صفحة الفواتير والتحصيل تعرض فواتير الشركات وهل دُفعت."
+      },
+      "keywords": [
+        "invoice",
+        "payment",
+        "collect",
+        "paid",
+        "فاتوره",
+        "فواتير",
+        "دفع",
+        "تحصيل",
+        "مدفوع"
+      ]
+    },
+    {
+      "id": "owner-agreements",
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "url": "/platform-owner/subscriptions/",
+      "title": {
+        "en": "Company agreements",
+        "ar": "اتفاقيات الشركات"
+      },
+      "text": {
+        "en": "\"Company agreements\" lists each company's plan and period.",
+        "ar": "صفحة الاشتراكات تعرض باقة كل شركة ومدتها."
+      },
+      "keywords": [
+        "subscription",
+        "agreement",
+        "plan",
+        "renew",
+        "اشتراك",
+        "اتفاقيه",
+        "باقه",
+        "تجديد"
+      ]
+    },
+    {
+      "id": "language",
+      "roles": [
+        "*"
+      ],
+      "url": null,
+      "title": {
+        "en": "Language and dark mode",
+        "ar": "اللغة والوضع الداكن"
+      },
+      "text": {
+        "en": "To change the language press the EN / AR button at the top of the page or in the menu. The light or dark theme button is next to it. There is nothing to save.",
+        "ar": "لتغيير اللغة اضغط زر EN / AR في أعلى الصفحة أو في القائمة. وزر المظهر الفاتح أو الداكن بجانبه. لا حاجة إلى حفظ."
+      },
+      "keywords": [
+        "language",
+        "theme",
+        "dark",
+        "arabic",
+        "english",
+        "لغه",
+        "اللغه",
+        "عربي",
+        "انجليزي",
+        "مظهر",
+        "داكن",
+        "ليلي"
+      ]
+    }
+  ],
+  "suggestions": [
+    { "roles": ["ORG_ADMIN","SYSTEM_ADMIN"], "question": { "en": "Download the permits report for this month", "ar": "نزّل تقرير التصاريح هذا الشهر" } },
+    { "roles": ["PLATFORM_OWNER"], "question": { "en": "Download the invoices report", "ar": "نزّل تقرير الفواتير" } },
+    {
+      "roles": [
+        "WORKER"
+      ],
+      "question": {
+        "en": "How do I create a permit?",
+        "ar": "كيف أقدّم تصريحًا؟"
+      }
+    },
+    {
+      "roles": [
+        "WORKER"
+      ],
+      "question": {
+        "en": "Where is my permit now?",
+        "ar": "وين وصل تصريحي؟"
+      }
+    },
+    {
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "question": {
+        "en": "How do I assign a task to workers?",
+        "ar": "كيف أكلّف العمال بمهمة؟"
+      }
+    },
+    {
+      "roles": [
+        "SITE_SUPERVISOR"
+      ],
+      "question": {
+        "en": "How do I return a permit for correction?",
+        "ar": "كيف أعيد تصريحًا للتصحيح؟"
+      }
+    },
+    {
+      "roles": [
+        "SAFETY_MANAGER"
+      ],
+      "question": {
+        "en": "When can stopped work resume?",
+        "ar": "متى يُستأنف العمل بعد الإيقاف؟"
+      }
+    },
+    {
+      "roles": [
+        "SAFETY_MANAGER"
+      ],
+      "question": {
+        "en": "What is waiting for my review?",
+        "ar": "ماذا ينتظر مراجعتي؟"
+      }
+    },
+    {
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "question": {
+        "en": "Which permits are stopped?",
+        "ar": "شو التصاريح الموقوفة؟"
+      }
+    },
+    {
+      "roles": [
+        "ORG_ADMIN",
+        "SYSTEM_ADMIN"
+      ],
+      "question": {
+        "en": "How do I add an employee?",
+        "ar": "كيف أضيف موظفًا؟"
+      }
+    },
+    {
+      "roles": [
+        "PLATFORM_OWNER"
+      ],
+      "question": {
+        "en": "Where do I see company invoices?",
+        "ar": "أين أرى فواتير الشركات؟"
+      }
+    },
+    { "roles": ["WORKER"], "question": { "en": "Prepare my permit", "ar": "جهّز تصريحي" } },
+    { "roles": ["SITE_SUPERVISOR"], "question": { "en": "Create a new task", "ar": "اعمل مهمة جديدة" } },
+    { "roles": ["ORG_ADMIN","SYSTEM_ADMIN"], "question": { "en": "Add a new site", "ar": "أضف موقعًا جديدًا" } },
+    { "roles": ["WORKER"], "question": { "en": "When does my permit end?", "ar": "متى بينتهي تصريحي؟" } },
+    { "roles": ["SITE_SUPERVISOR","SAFETY_MANAGER"], "question": { "en": "Which permits are stopped?", "ar": "شو التصاريح الموقوفة؟" } },
+    {
+      "roles": [
+        "*"
+      ],
+      "question": {
+        "en": "How are risk scores calculated?",
+        "ar": "كيف تُحسب درجة الخطر؟"
+      }
+    }
+  ]
 }

@@ -32,6 +32,8 @@
         "Demo__ReleaseReference": "MVC-20261213",
         "Ai__Enabled": "false",
         "Ai__Provider": "disabled",
+        "Assistant__Enabled": "true",
+        "Assistant__VoiceInput": "true",
         "Payments__Stripe__SecretKey": "",
         "Payments__Stripe__WebhookSecret": "",
         "Payments__AllowLiveKeys": "false",

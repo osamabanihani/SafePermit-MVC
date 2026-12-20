@@ -48,13 +48,16 @@ public static class Hardening
     {
         var reportOnly = configuration.GetValue("Security:CspReportOnly", false);
         var embeddedPayment = context.Request.Path.StartsWithSegments("/admin/subscription") && !string.IsNullOrEmpty(configuration["Payments:Stripe:PublishableKey"]) && !string.IsNullOrEmpty(configuration["Payments:Stripe:SecretKey"]);
+        // The microphone stays closed unless the assistant's voice input is switched on, and then only the signed-in pages may ask for it.
+        var voice = configuration.GetValue("Assistant:Enabled", false) && configuration.GetValue("Assistant:VoiceInput", false)
+                    && WorkspacePages.WorkspaceOf(context.Request.Path) is not null;
         context.Response.OnStarting(() =>
         {
             var headers = context.Response.Headers;
             headers["X-Content-Type-Options"] = "nosniff";
             headers["X-Frame-Options"] = "DENY";
             headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-            headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
+            headers["Permissions-Policy"] = $"camera=(), microphone={(voice ? "(self)" : "()")}, geolocation=(), payment=(), usb=()";
             headers["Cross-Origin-Opener-Policy"] = "same-origin";
             headers[reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy"] = ContentSecurityPolicy(context.Request.IsHttps, embeddedPayment);
             // Data behind the API (and the QR check) must never be cached by a browser or a shared proxy.

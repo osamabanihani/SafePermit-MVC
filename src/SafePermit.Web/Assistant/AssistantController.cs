@@ -20,7 +20,7 @@ public sealed record AssistantChatRequest(
     [StringLength(200)] string? Page,
     [MaxLength(6)] IReadOnlyList<AssistantTurn>? History);
 
-public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Suggestions);
+public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Suggestions, bool VoiceInput = false);
 
 /// <summary>
 /// The usage assistant. It reads and explains; it has no way to change anything. The account's roles are read from the database, never taken
@@ -31,18 +31,37 @@ public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Sug
 [AutoValidateAntiforgeryToken]
 [Authorize(Policy = Policies.Assistant)]
 public sealed class AssistantController(IOptions<AssistantOptions> options, AssistantService assistant, AssistantGuide guide, AssistantRateLimiter limiter,
-    AccessContext access, AuditWriter audit, SafePermitDbContext db, AssistantRecords records) : ControllerBase
+    AccessContext access, AuditWriter audit, SafePermitDbContext db, AssistantRecords records, OllamaClient model,
+    IAuthorizationService authorization, AssistantActions actions, AssistantMonitor monitor) : ControllerBase
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     private async Task<IReadOnlySet<string>> RolesAsync(CancellationToken cancel) =>
         (await access.GrantsAsync(UserId, cancel)).Select(g => g.RoleKey).ToHashSet();
 
+    // The same policies as the export endpoints, so no button is offered that would be refused.
+    private async Task<ReportAccess> ReportsAsync()
+    {
+        if ((await authorization.AuthorizeAsync(User, null, Policies.Admin)).Succeeded) return ReportAccess.Company;
+        if ((await authorization.AuthorizeAsync(User, null, Policies.PlatformOwner)).Succeeded) return ReportAccess.Owner;
+        return ReportAccess.None;
+    }
+
+    private async Task<ActionAccess> ActionsAsync() => new(
+        (await authorization.AuthorizeAsync(User, null, Policies.SiteAdmin)).Succeeded,
+        (await authorization.AuthorizeAsync(User, null, Policies.SettingsAdmin)).Succeeded,
+        (await authorization.AuthorizeAsync(User, null, Policies.UserAdmin)).Succeeded);
+
     [HttpGet("status")]
-    public async Task<IActionResult> Status([FromQuery] string? language, CancellationToken cancel) =>
-        Ok(options.Value.Enabled
-            ? new AssistantStatusView(true, guide.Suggestions(await RolesAsync(cancel), language == "ar" ? "ar" : "en"))
-            : new AssistantStatusView(false, []));
+    public async Task<IActionResult> Status([FromQuery] string? language, CancellationToken cancel)
+    {
+        if (!options.Value.Enabled) return Ok(new AssistantStatusView(false, []));
+        var spoken = language == "ar" ? "ar" : "en";
+        // The panel has just opened: have the model in memory, and the guide embedded, before the question is typed.
+        _ = model.WarmAsync();
+        _ = guide.WarmAsync(spoken, model, options.Value.EmbeddingModel);
+        return Ok(new AssistantStatusView(true, guide.Suggestions(await RolesAsync(cancel), spoken), options.Value.VoiceInput));
+    }
 
     [HttpPost("chat")]
     public async Task<IActionResult> Chat([FromBody] AssistantChatRequest request, CancellationToken cancel)
@@ -54,7 +73,15 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
         var question = new AssistantQuestion(request.Question, request.Language, request.Page,
             [.. (request.History ?? []).Select(t => new ChatMessage(t.Role, t.Content))]);
         var found = await records.ForAsync(UserId, request.Question, request.Language, cancel);
-        var answer = await assistant.AskAsync(question, await RolesAsync(cancel), found, cancel);
+        var reports = AssistantReports.Asks(request.Question) ? await ReportsAsync() : ReportAccess.None;
+        var roles = await RolesAsync(cancel);
+        var command = new AssistantCommand(request.Question);
+        var prepared = command.Op == AssistantOp.None ? null
+            : await actions.PrepareAsync(command, request.Question, request.Language, UserId, roles, await ActionsAsync(), found, cancel);
+        // What is stopped, what ends soon, who decided: the records answer these.
+        if (prepared is null && AssistantMonitor.Read(request.Question) is { Intent: not MonitorIntent.None } watch)
+            prepared = await monitor.AnswerAsync(watch, request.Question, request.Language, UserId, cancel);
+        var answer = await assistant.AskAsync(question, roles, found, reports, prepared, cancel);
 
         audit.Add("ASSISTANT_ASKED", UserId, "assistant", "none",
             JsonSerializer.Serialize(new { answer.Kind, options.Value.Model, Records = answer.Records.Count, Ms = (int)Stopwatch.GetElapsedTime(started).TotalMilliseconds }));
@@ -82,6 +109,8 @@ public static class AssistantServiceExtensions
         services.AddSingleton<AssistantRateLimiter>();
         services.AddScoped<AssistantService>();
         services.AddScoped<AssistantRecords>();
+        services.AddScoped<AssistantActions>();
+        services.AddScoped<AssistantMonitor>();
         return services;
     }
 }
