@@ -359,8 +359,11 @@
       dialog.close();
       const target = new URL(action.url, location.href);
       // Only the part after "#" differs: no new page will read the entry, so it is filled where we are.
-      const stays = target.pathname === location.pathname && target.search === location.search;
-      location.assign(target.href);
+      // A review page is the same page whenever it shows the same permit, whatever else its address carries.
+      const same = (url) => action.form === "return" ? url.searchParams.get("id") : url.search;
+      const stays = target.pathname === location.pathname && same(target) === same(new URL(location.href));
+      // The very same address would reload the page, and the entry would be lost with the page that read it.
+      if (!stays || target.hash) location.assign(target.href);
       if (stays && action.form) document.dispatchEvent(new CustomEvent("safepermit:assistant-prefill"));
     });
     card.append(button);
@@ -420,7 +423,7 @@
     waiting.classList.add("is-waiting");
     try {
       const language = ar() ? "ar" : "en";
-      const answer = await api("POST", "chat", { question, language, page: location.pathname.slice(0, 200), history: history.slice(-6) });
+      const answer = await api("POST", "chat", { question, language, page: location.pathname.slice(0, 200), history: history.slice(-6), permitId: reviewed || undefined });
       waiting.firstChild.textContent = answer.answer;
       extras(waiting, answer);
       offerReading(waiting, answer.answer, language);
@@ -457,6 +460,21 @@
         return chip;
       }));
     } catch (_) { /* Suggestions are optional; a question can still be typed. */ }
+  }
+
+  // On a review page, one press asks for the permit on screen to be checked. It decides nothing and submits nothing.
+  const review = /^\/(supervisor|safety|admin)\/review-permit\/?$/i.test(location.pathname);
+  const reviewed = review ? (new URLSearchParams(location.search).get("id") || "").slice(0, 64) : "";
+  const field = reviewed ? document.querySelector("textarea#reviewComment, textarea#safetyComment, textarea#adminComment") : null;
+  if (field) {
+    const check = el("button", "sp-assistant-check");
+    check.type = "button";
+    check.setAttribute("data-i18n-ignore", "");
+    const name = function () { check.textContent = t("Check this permit with the assistant", "افحص هذا التصريح بالمساعد"); };
+    name();
+    new MutationObserver(name).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    check.addEventListener("click", function () { open.click(); ask(t("Check this permit", "افحص هذا التصريح")); });
+    field.parentElement.before(check);
   }
 
   // It calls for attention only until it has been opened once in this tab; after that it just floats.

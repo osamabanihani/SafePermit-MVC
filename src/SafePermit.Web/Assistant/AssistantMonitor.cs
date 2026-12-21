@@ -98,7 +98,7 @@ public sealed partial class AssistantMonitor(SafePermitDbContext db, AccessConte
         var worker = await access.SiteScopeAsync(userId, RoleKeys.Worker, cancel) is not { Count: 0 };
 
         AssistantRecord Card(Row p, IReadOnlyList<RecordEvent>? events = null) => new("permit", p.PermitNumber, p.Title, AssistantRecords.Status(p.Status, ar),
-            AssistantRecords.Next(p.Status, ar), AssistantRecords.PermitUrl(p.Id, p.Status, p.RequestedById, p.SupervisorId, userId, supervisor, admin, safety), false, null, events);
+            AssistantRecords.Next(p.Status, ar), AssistantRecords.PermitUrl(p.PermitNumber, p.Status, p.RequestedById, p.SupervisorId, userId, supervisor, admin, safety), false, null, events);
         AssistantAnswer Say(string text, IReadOnlyList<AssistantRecord> cards, string? page = null) =>
             new("OK", text, page is null ? [] : [new(T("Open the list", "افتح القائمة"), page)], cards);
 

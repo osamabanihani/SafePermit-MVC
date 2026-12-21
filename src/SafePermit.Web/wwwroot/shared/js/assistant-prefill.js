@@ -14,11 +14,12 @@
   }
 
   // Pages build their forms after their data arrives.
-  function when(ready, act) {
+  function when(ready, act, gaveUp) {
     let tries = 150;
     (function again() {
       if (ready()) act();
       else if (--tries > 0) setTimeout(again, 100);
+      else if (gaveUp) gaveUp();
     })();
   }
 
@@ -82,10 +83,42 @@
     });
   }
 
+  // A drafted reason for returning a permit: "Return" is chosen and the draft written. The reviewer edits it and submits, or not.
+  function returnReason(values) {
+    const box = () => document.querySelector("textarea#reviewComment, textarea#safetyComment, textarea#adminComment");
+    const choice = () => document.querySelector("input[type=radio][value=return]:is([name=decision], [name=safetyDecision], [name=adminDecision])");
+    // The page has finished loading this permit: its number is on screen and a decision can be chosen.
+    when(() => box() && choice() && !choice().disabled && !box().disabled && document.querySelector("main")?.textContent.includes(values.number), () => {
+      const comment = box(), form = comment.parentElement;
+      if (comment.value.trim()) {
+        note(form, t("You already wrote a comment, so the assistant left it as it is. The draft is in the assistant.",
+          "كتبت تعليقًا من قبل، فتركه المساعد كما هو. المسودة موجودة في المساعد."));
+        return;
+      }
+      choice().click();
+      const draft = values.comment.slice(0, comment.maxLength > 0 ? comment.maxLength : 500);
+      set(comment, draft);
+      note(form, t("Draft reason from the assistant. Edit it, then submit the decision yourself.", "مسودة سبب من المساعد. عدّلها ثم أرسل القرار بنفسك."));
+      // A reason for returning must not end up recorded as an approval or rejection note.
+      document.querySelectorAll("input[type=radio][name=" + choice().name + "]").forEach((radio) => radio.addEventListener("change", () => {
+        if (radio.value !== "return" && radio.checked && comment.value === draft) {
+          comment.value = "";
+          comment.dispatchEvent(new Event("input", { bubbles: true }));
+          form.querySelector(".sp-assistant-filled")?.remove();
+        }
+      }));
+      comment.focus();
+    }, () => {
+      const place = box()?.parentElement || document.querySelector("main");
+      if (place) note(place, t("The assistant could not place the draft: this permit may not be waiting for your decision now.", "تعذّر وضع المسودة: قد لا يكون هذا التصريح بانتظار قرارك الآن."));
+    });
+  }
+
   function fill() {
     const entry = take();
     if (!entry) return;
-    if (entry.form === "task") task(entry.values);
+    if (entry.form === "return") returnReason(entry.values);
+    else if (entry.form === "task") task(entry.values);
     else if (entry.form === "user") modal("addUserButton", "userForm", entry.values,
       t("The assistant filled these fields from your request. Choose the role and site, then save yourself.", "عبّأ المساعد هذه الحقول من طلبك. اختر الدور والموقع ثم احفظ بنفسك."));
     else if (entry.form === "permitType") modal("addPermitTypeButton", "permitTypeForm", entry.values,

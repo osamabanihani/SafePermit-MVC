@@ -18,7 +18,8 @@ public sealed record AssistantChatRequest(
     [Required, StringLength(500, MinimumLength = 1)] string Question,
     [Required, RegularExpression("^(ar|en)$")] string Language,
     [StringLength(200)] string? Page,
-    [MaxLength(6)] IReadOnlyList<AssistantTurn>? History);
+    [MaxLength(6)] IReadOnlyList<AssistantTurn>? History,
+    [StringLength(64)] string? PermitId = null);
 
 public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Suggestions, bool VoiceInput = false);
 
@@ -32,7 +33,7 @@ public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Sug
 [Authorize(Policy = Policies.Assistant)]
 public sealed class AssistantController(IOptions<AssistantOptions> options, AssistantService assistant, AssistantGuide guide, AssistantRateLimiter limiter,
     AccessContext access, AuditWriter audit, SafePermitDbContext db, AssistantRecords records, OllamaClient model,
-    IAuthorizationService authorization, AssistantActions actions, AssistantMonitor monitor) : ControllerBase
+    IAuthorizationService authorization, AssistantActions actions, AssistantMonitor monitor, AssistantCheck check) : ControllerBase
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -76,7 +77,10 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
         var reports = AssistantReports.Asks(request.Question) ? await ReportsAsync() : ReportAccess.None;
         var roles = await RolesAsync(cancel);
         var command = new AssistantCommand(request.Question);
-        var prepared = command.Op == AssistantOp.None ? null
+        // "Check the permit" is answered from the records, before anything that would read the words as an operation.
+        var prepared = AssistantCheck.Asks(request.Question)
+            ? await check.AnswerAsync(request.Question, request.PermitId, request.Language, UserId, cancel)
+            : command.Op == AssistantOp.None ? null
             : await actions.PrepareAsync(command, request.Question, request.Language, UserId, roles, await ActionsAsync(), found, cancel);
         // What is stopped, what ends soon, who decided: the records answer these.
         if (prepared is null && AssistantMonitor.Read(request.Question) is { Intent: not MonitorIntent.None } watch)
@@ -111,6 +115,7 @@ public static class AssistantServiceExtensions
         services.AddScoped<AssistantRecords>();
         services.AddScoped<AssistantActions>();
         services.AddScoped<AssistantMonitor>();
+        services.AddScoped<AssistantCheck>();
         return services;
     }
 }

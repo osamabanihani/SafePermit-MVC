@@ -107,7 +107,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
                     var written = string.IsNullOrWhiteSpace(last?.RejectionReason) ? last?.Comments : last.RejectionReason;
                     reason = string.IsNullOrWhiteSpace(written) ? (ar ? "لم يُكتب سبب" : "No reason was written") : written.Length > 500 ? written[..500] + "…" : written;
                 }
-                var url = PermitUrl(p.Id, p.Status, p.RequestedById, p.SupervisorId, userId, supervisor, admin, safety);
+                var url = PermitUrl(p.PermitNumber, p.Status, p.RequestedById, p.SupervisorId, userId, supervisor, admin, safety);
                 var yours = (p.RequestedById == userId && (p.Status == PermitStatus.Draft || p.Status == PermitStatus.Returned))
                             || (supervisor && p.SupervisorId == userId && p.Status == PermitStatus.PendingSupervisor)
                             || (safety && p.Status == PermitStatus.PendingSafety)
@@ -140,12 +140,12 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         }
     }
 
-    /// <summary>The page where this account reads that permit.</summary>
-    internal static string? PermitUrl(string id, string status, string requestedById, string? supervisorId, string userId, bool supervisor, bool admin, bool safety) =>
-        requestedById == userId ? "/worker/permit-details/?id=" + id
-        : supervisor && supervisorId == userId ? (status == PermitStatus.PendingSupervisor ? "/supervisor/review-permit/?id=" : "/supervisor/permit-details/?id=") + id
-        : admin ? "/admin/review-permit/?id=" + id
-        : safety ? (status == PermitStatus.PendingSafety ? "/safety/review-permit/?id=" : "/safety/permit-details/?id=") + id
+    /// <summary>The page where this account reads that permit. Pages know a permit by its number, not its database id.</summary>
+    internal static string? PermitUrl(string number, string status, string requestedById, string? supervisorId, string userId, bool supervisor, bool admin, bool safety) =>
+        requestedById == userId ? "/worker/permit-details/?id=" + number
+        : supervisor && supervisorId == userId ? (status == PermitStatus.PendingSupervisor ? "/supervisor/review-permit/?id=" : "/supervisor/permit-details/?id=") + number
+        : admin ? "/admin/review-permit/?id=" + number
+        : safety ? (status == PermitStatus.PendingSafety ? "/safety/review-permit/?id=" : "/safety/permit-details/?id=") + number
         : null;
 
     internal static string Status(string status, bool ar) => status switch
