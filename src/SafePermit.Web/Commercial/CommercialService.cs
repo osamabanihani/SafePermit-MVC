@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using SafePermit.Data;
 using SafePermit.Data.Entities;
+using SafePermit.Data.ReferenceData;
 
 namespace SafePermit.Web.Commercial;
 
@@ -27,9 +28,9 @@ public sealed record AgreementInput(string QuoteId, string StartDate, string End
 public sealed record InvoiceInput(string SubscriptionId, string DueDate);
 public sealed record TransferInput(string InvoiceId, string Reference, string Note, string PaidDate);
 public sealed record SetupInput(string SubscriptionId, string Note);
-public sealed record DemoRequestInput(string Company, string Name, string Email, string? Phone, string? Needs, int Sites, int People, bool Consent);
+public sealed record DemoRequestInput(string Company, string Name, string Email, string? Phone, string? Needs, int Sites, int People, bool Consent, string? Plan = null);
 public sealed record BillingProfileInput(string LegalName, string BillingEmail, string? Address);
-public sealed record BillingRequestInput(string Kind);
+public sealed record BillingRequestInput(string Kind, string? Plan = null);
 
 /// <summary>
 /// The commercial workspace on the server: requests, customers, quotations, agreements, invoices and payments, each transition validated here (never in the
@@ -61,6 +62,17 @@ public sealed class CommercialService(SafePermitDbContext db)
         v is not null && Regex.IsMatch(v, @"^\d{4}-\d{2}-\d{2}$") && DateOnly.TryParseExact(v, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : throw CommercialException.Invalid();
 
     private static int Count(int v, int max) => v >= 1 && v <= max ? v : throw CommercialException.Invalid();
+
+    // The package a company asked about. It is a note on the request, never a price or a permission: the quotation alone decides sites, users and amount.
+    private static readonly string[] Plans = ["essential", "business", "enterprise"];
+    private const string PlanPrefix = "Plan: ";
+    private static string? PlanOf(string? v) => string.IsNullOrEmpty(v) ? null : Plans.Contains(v) ? v : throw CommercialException.Invalid();
+    private static string? WithPlan(string? plan, string needs)
+    {
+        var text = plan is null ? needs : needs.Length == 0 ? PlanPrefix + plan : PlanPrefix + plan + "\n" + needs;
+        return text.Length == 0 ? null : text.Length <= 1200 ? text : throw CommercialException.Invalid();
+    }
+    private static string? RequestedPlan(string? needs) => needs is not null && needs.StartsWith(PlanPrefix, StringComparison.Ordinal) && Plans.FirstOrDefault(p => needs[PlanPrefix.Length..].Split('\n')[0] == p) is { } plan ? plan : null;
 
     /// <summary>Converts a decimal string exactly to integer minor units (JOD has 3 decimals, USD 2; different currencies are never mixed).</summary>
     public static long MinorUnits(string? value, string currency)
@@ -316,7 +328,7 @@ public sealed class CommercialService(SafePermitDbContext db)
 
     private static object RequestView(CommercialRequest r) => r.Kind == "DEMO"
         ? new { id = r.Id, owner = r.OwnerKey ?? "public", kind = "demo", payload = (object)new { company = r.CompanyName, name = r.ContactName, email = r.Email, phone = r.Phone ?? "", needs = r.Needs ?? "", sites = r.Sites, people = r.People, consent = true }, createdAt = Stamp(r.CreatedAt) }
-        : new { id = r.Id, owner = r.OwnerKey!, kind = r.Kind.ToLowerInvariant(), payload = (object)new { profile = new { legalName = r.CompanyName, billingEmail = r.Email, address = r.Address ?? "" } }, createdAt = Stamp(r.CreatedAt) };
+        : new { id = r.Id, owner = r.OwnerKey!, kind = r.Kind.ToLowerInvariant(), payload = (object)new { profile = new { legalName = r.CompanyName, billingEmail = r.Email, address = r.Address ?? "" }, plan = RequestedPlan(r.Needs) ?? "" }, createdAt = Stamp(r.CreatedAt) };
 
     // ------------------------------------------------------------------ public demo request and the company Admin's billing page
 
@@ -326,7 +338,7 @@ public sealed class CommercialService(SafePermitDbContext db)
         var request = new CommercialRequest
         {
             Kind = "DEMO", CompanyName = Text(input.Company, 120), ContactName = Text(input.Name, 80), Email = EmailOf(input.Email),
-            Phone = Text(input.Phone, 30, 0) is { Length: > 0 } phone ? phone : null, Needs = Text(input.Needs, 1200, 0) is { Length: > 0 } needs ? needs : null,
+            Phone = Text(input.Phone, 30, 0) is { Length: > 0 } phone ? phone : null, Needs = WithPlan(PlanOf(input.Plan), Text(input.Needs, 1200, 0)),
             Sites = Count(input.Sites, 10000), People = Count(input.People, 100000), Consent = true,
         };
         db.CommercialRequests.Add(request);
@@ -335,21 +347,76 @@ public sealed class CommercialService(SafePermitDbContext db)
 
     public static string BillingKeyOf(string userId) => "account:" + userId;
 
+    /// <summary>
+    /// The company Admin's billing page: only what belongs to the customer linked to this account. Money and limits come from the recorded quotation, so a later
+    /// price change never rewrites an existing agreement or invoice. The payment state of an unpaid invoice is derived from what the server has stored; it is
+    /// information for the reader and never settles anything.
+    /// </summary>
     public async Task<object> GetBillingAsync(string ownerKey, Func<string, bool> canPayOnline, CancellationToken cancel, Func<string, bool>? canPayCliq = null)
     {
         var profile = await db.CommercialBillingProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.OwnerKey == ownerKey, cancel);
         var customer = await db.CommercialCustomers.AsNoTracking().SingleOrDefaultAsync(c => c.BillingKey == ownerKey, cancel);
-        object? subscription = null; var invoices = new List<object>();
+        object? subscription = null, upcoming = null; var invoices = new List<object>(); var quotes = new List<object>();
         if (customer is not null)
         {
             var agreements = await db.Agreements.AsNoTracking().Include(a => a.Quotation).Where(a => a.CustomerId == customer.Id).OrderByDescending(a => a.StartDate).ToListAsync(cancel);
-            if (agreements.FirstOrDefault() is { } latest) subscription = new { includedSites = latest.Quotation.Sites, renewalDate = Day(latest.EndDate), status = Slug(latest.Status) };
-            var ids = agreements.Select(a => a.Id).ToList();
-            invoices = (await db.Invoices.AsNoTracking().Where(i => ids.Contains(i.AgreementId)).OrderByDescending(i => i.IssuedAt).ToListAsync(cancel))
-                .Select(i => (object)new { id = i.Id, number = i.Number, dueDate = Day(i.DueDate), totalMinor = i.TotalMinor, currency = i.Currency, status = Slug(i.Status), canPayOnline = i.Status == "ISSUED" && canPayOnline(i.Currency), canPayCliq = i.Status == "ISSUED" && canPayCliq?.Invoke(i.Currency) == true }).ToList();
+            // The agreement running today comes first; a renewal recorded ahead of time is shown beside it, not instead of it.
+            var current = agreements.FirstOrDefault(a => a.StartDate <= Today && a.EndDate > Today) ?? agreements.FirstOrDefault();
+            if (current is not null) subscription = SubscriptionView(current);
+            if (agreements.LastOrDefault(a => a != current && a.StartDate > Today) is { } next) upcoming = SubscriptionView(next);
+            var byAgreement = agreements.ToDictionary(a => a.Id);
+            var ids = byAgreement.Keys.ToList();
+            var rows = await db.Invoices.AsNoTracking().Where(i => ids.Contains(i.AgreementId)).OrderByDescending(i => i.IssuedAt).ToListAsync(cancel);
+            var invoiceIds = rows.Select(i => i.Id).ToList();
+            var payments = await db.Payments.AsNoTracking().Where(p => invoiceIds.Contains(p.InvoiceId)).ToDictionaryAsync(p => p.InvoiceId, cancel);
+            var sessions = await db.PaymentCheckoutSessions.AsNoTracking().Where(s => invoiceIds.Contains(s.InvoiceId)).ToListAsync(cancel);
+            var events = await db.CommercialAuditEvents.AsNoTracking().Where(e => invoiceIds.Contains(e.EntityId) && (e.EventType == "ONLINE_PAYMENT_REJECTED" || e.EventType == "CLIQ_REQUEST_SENT")).Select(e => new { e.EntityId, e.EventType }).ToListAsync(cancel);
+            invoices = rows.Select(i =>
+            {
+                var agreement = byAgreement[i.AgreementId];
+                var payment = payments.GetValueOrDefault(i.Id);
+                var latest = sessions.Where(s => s.InvoiceId == i.Id).MaxBy(s => s.CreatedAt);
+                var review = events.Any(e => e.EntityId == i.Id && e.EventType == "ONLINE_PAYMENT_REJECTED");
+                // A hosted checkout page lives 24 hours at the provider; after that an unfinished one is treated as not completed.
+                var state = i.Status == "PAID" ? "paid"
+                    : review ? "under-review"
+                    : latest is { Status: "OPEN" } && latest.CreatedAt > DateTime.UtcNow.AddHours(-24) ? "awaiting-confirmation"
+                    : events.Any(e => e.EntityId == i.Id && e.EventType == "CLIQ_REQUEST_SENT") ? "transfer-requested"
+                    : latest is not null ? "not-completed"
+                    : "awaiting";
+                return (object)new
+                {
+                    id = i.Id, number = i.Number, issuedAt = Stamp(i.IssuedAt), dueDate = Day(i.DueDate), totalMinor = i.TotalMinor, currency = i.Currency, status = Slug(i.Status),
+                    paymentState = state, overdue = i.Status == "ISSUED" && i.DueDate < Today, review,
+                    startDate = Day(agreement.StartDate), endDate = Day(agreement.EndDate), sites = agreement.Quotation.Sites, users = agreement.Quotation.Users, scope = agreement.Quotation.Scope,
+                    payment = payment is null ? null : new { method = Slug(payment.Method), reference = payment.Reference, paidDate = Day(payment.PaidDate), recordedAt = Stamp(payment.RecordedAt) },
+                    canPayOnline = i.Status == "ISSUED" && canPayOnline(i.Currency), canPayCliq = i.Status == "ISSUED" && canPayCliq?.Invoke(i.Currency) == true,
+                };
+            }).ToList();
+            quotes = (await db.Quotations.AsNoTracking().Where(q => q.CustomerId == customer.Id && q.Status != "DRAFT").OrderByDescending(q => q.CreatedAt).ToListAsync(cancel))
+                .Select(q => (object)new { id = q.Id, status = Slug(q.Status), totalMinor = q.TotalMinor, currency = q.Currency, sites = q.Sites, users = q.Users, validUntil = Day(q.ValidUntil), scope = q.Scope, createdAt = Stamp(q.CreatedAt) }).ToList();
         }
-        return new { subscription, invoices, onlinePayments = canPayOnline("USD"), cliqPayments = canPayCliq?.Invoke("JOD") == true, profile = profile is null ? null : new { legalName = profile.LegalName, billingEmail = profile.BillingEmail, address = profile.Address ?? "" } };
+        var requests = (await db.CommercialRequests.AsNoTracking().Where(r => r.OwnerKey == ownerKey && r.Kind != "DEMO").OrderByDescending(r => r.CreatedAt).Take(5).ToListAsync(cancel))
+            .Select(r => new { id = r.Id, kind = r.Kind.ToLowerInvariant(), plan = RequestedPlan(r.Needs) ?? "", createdAt = Stamp(r.CreatedAt) }).ToList();
+        // What is registered in this installation today, shown beside the agreement limits. Nothing is blocked when a limit is exceeded.
+        var usage = new
+        {
+            sites = await db.Sites.CountAsync(s => s.Status == "ACTIVE", cancel),
+            users = await db.Users.CountAsync(u => u.DeletedAt == null && u.Status == "ACTIVE"
+                && !db.UserRoles.Any(ur => ur.UserId == u.Id && db.Roles.Any(r => r.Id == ur.RoleId && r.Key == RoleKeys.PlatformOwner)), cancel),
+        };
+        return new
+        {
+            subscription, upcoming, quotes, invoices, requests, usage, onlinePayments = canPayOnline("USD"), cliqPayments = canPayCliq?.Invoke("JOD") == true,
+            profile = profile is null ? null : new { legalName = profile.LegalName, billingEmail = profile.BillingEmail, address = profile.Address ?? "" },
+        };
     }
+
+    private static object SubscriptionView(Agreement a) => new
+    {
+        includedSites = a.Quotation.Sites, includedUsers = a.Quotation.Users, startDate = Day(a.StartDate), renewalDate = Day(a.EndDate), status = Slug(a.Status),
+        totalMinor = a.Quotation.TotalMinor, currency = a.Quotation.Currency, scope = a.Quotation.Scope,
+    };
 
     public async Task<object> SaveProfileAsync(string ownerKey, BillingProfileInput input, CancellationToken cancel)
     {
@@ -365,13 +432,14 @@ public sealed class CommercialService(SafePermitDbContext db)
     {
         var kind = (input.Kind ?? "").ToUpperInvariant();
         if (kind is not ("QUOTATION" or "RENEWAL")) throw CommercialException.Invalid();
+        var plan = PlanOf(input.Plan);
         if (kind == "RENEWAL")
         {
             var active = await (from a in db.Agreements join c in db.CommercialCustomers on a.CustomerId equals c.Id where c.BillingKey == ownerKey && a.Status == "ACTIVE" select a.Id).AnyAsync(cancel);
             if (!active) throw new CommercialException("SUBSCRIPTION_REQUIRED");
         }
         var profile = await db.CommercialBillingProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.OwnerKey == ownerKey, cancel) ?? throw new CommercialException("BILLING_DETAILS_REQUIRED");
-        var request = new CommercialRequest { Kind = kind, OwnerKey = ownerKey, CompanyName = profile.LegalName, Email = profile.BillingEmail, Address = profile.Address };
+        var request = new CommercialRequest { Kind = kind, OwnerKey = ownerKey, CompanyName = profile.LegalName, Email = profile.BillingEmail, Address = profile.Address, Needs = WithPlan(plan, "") };
         db.CommercialRequests.Add(request);
         return new { id = request.Id, delivery = "server", status = "received" };
     }, cancel);

@@ -132,6 +132,13 @@ test('server-mode owner sign-in, billing page and online payment', { timeout: 90
 
     await t.test('Pay online opens the provider checkout with the invoice amount; nothing is paid by opening it', async () => {
       await b.eval(() => document.querySelector('[data-pay-invoice]').click());
+      // The amount, term and scope are shown first; no payment page is asked for until the Admin confirms.
+      await b.until(() => !!document.getElementById('confirmPayment'), 'payment summary');
+      const summary = await b.eval(() => document.getElementById('paymentReview').innerText);
+      assert.match(summary, /\$1,200\.00/); assert.match(summary, /Annual SafePermit licence for three sites\./);
+      await delay(500);
+      assert.equal(stripe.sessions.length, 0, 'reviewing opens no checkout');
+      await b.eval(() => document.getElementById('confirmPayment').click());
       for (let i = 0; i < 60 && stripe.sessions.length === 0; i++) await delay(250);
       assert.equal(stripe.sessions.length, 1, 'one checkout session was requested from the provider');
       const asked = stripe.sessions[0];

@@ -3,6 +3,7 @@
   "dir": "ltr",
   "name": "English",
   "strings": {
+    "commercial.pricing": "Plans",
     "rolesPage.title": "Four roles. One clear responsibility at every stage.",
     "rolesPage.intro": "Know who prepares the permit, who reviews it, and who makes the final decision. Each role contributes to the same traceable record.",
     "rolesPage.worker": "Worker",

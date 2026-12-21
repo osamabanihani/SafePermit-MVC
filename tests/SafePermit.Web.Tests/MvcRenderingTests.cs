@@ -80,7 +80,7 @@ public sealed class MvcRenderingTests
         Assert.Equal(74, PageCatalog.All.Count);
         // Approved MVC copy/layout changes have their own expectations. Keep the
         // original prototype frozen, and continue comparing every head and script.
-        var refreshedPages = new HashSet<string> { "/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/" };
+        var refreshedPages = new HashSet<string> { "/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/", "/pricing/", "/request-demo/", "/admin/subscription/" };
         foreach (var page in PageCatalog.All)
         {
             var refreshed = Path.Combine(Root(), "tests/fixtures/mvc-pages", page.Alias.TrimStart('/'));

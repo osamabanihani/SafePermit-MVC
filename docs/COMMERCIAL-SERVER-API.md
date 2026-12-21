@@ -29,8 +29,20 @@ Invoice records are mailed only when the platform owner asks (`POST /api/owner/i
 ## Not done
 Tax invoices, refund policy, JOD online payment, real Stripe keys and a live end-to-end test against Stripe.
 
+## Plans, billing view and payment states (2026-12-21)
+- Three plan keys, `essential`, `business`, `enterprise`, are optional on `POST /api/commercial/demo-requests` (`plan`) and `POST /api/billing/requests` (`plan`). An unknown key is `400 INVALID_INPUT`. No new column: the key is stored as a first line `Plan: <key>` of the request's `needs` text and returned as `plan`. A plan has no price, limit or permission in the system; price, sites, users and scope are written in the quotation.
+- `GET /api/billing` also returns `subscription` (the agreement running today, else the latest; included sites and users, start and renewal date, status, total, scope), `upcoming`, `quotes` (drafts excluded), `requests` (last five), `usage` (active sites and accounts counted now; shown beside the limits, nothing is enforced) and, on each invoice, the term, limits, scope, recorded payment, `overdue`, `review` and `paymentState`.
+- `paymentState`: `paid`, `under-review` (a provider notice did not match), `awaiting-confirmation` (an open checkout under 24 hours), `transfer-requested` (CliQ), `not-completed`, `awaiting`. It describes payment only; company setup and activation are separate, later records.
+- `checkout.session.async_payment_failed` closes the checkout like `checkout.session.expired`.
+- The checkout URL must be HTTPS. Plain HTTP is accepted only for a loopback page when `Payments:Stripe:ApiBase` is itself loopback (tests and the local trial).
+- Editing or re-quoting never changes an issued quotation, agreement or invoice.
+- Not supported: instalments or monthly billing, refunds, cancellation, grace period, automatic renewal or charging, receipt upload, invoice document download.
+
+## Local trial with a simulated provider
+After `dotnet build src/SafePermit.Web -c Release`, run `node tools/commercial-trial.cjs`. It starts the real host on `http://127.0.0.1:5495` with a throwaway database and a **simulated** payment page on port 5496 (no money, card or provider account), prints sample accounts and drops the database on Enter or Ctrl+C. The sample figures are not prices. Use a private window.
+
 ## Tests
-xUnit `CommercialTests` (14) and `Configuration=Release node --test tests/server/commercial-payments.test.cjs`.
+xUnit `CommercialTests` and `Configuration=Release node --test tests/server/commercial-payments.test.cjs tests/server/payment-recovery.test.cjs`.
 
 # Permit QR codes (phase 8)
 - `GET /api/permits/{id}/qr` (anyone who may see the permit) returns the QR as SVG plus its link `/permit-verify/?t=<permit id>.<signature>`. The signature is HMAC-SHA256 with the server key `Qr:SigningKey` (32+ characters, server configuration only); without it the feature answers `503 QR_NOT_CONFIGURED`.

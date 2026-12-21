@@ -17,10 +17,10 @@
   }
   const cleanToken=v=>{if(typeof v!=='string'||!/^[a-zA-Z0-9-]{16,100}$/.test(v))throw Object.assign(Error('INVALID_INPUT'),{code:'INVALID_INPUT'});return v;};
   root.SafePermitCommercialRepository=Object.freeze({mode:'server',
-   submitDemo(input,key){return call('POST','commercial/demo-requests',{company:String(input.company||'').trim(),name:String(input.name||'').trim(),email:String(input.email||'').trim(),phone:String(input.phone||'').trim(),needs:String(input.needs||'').trim(),sites:Number(input.sites),people:Number(input.people),consent:input.consent===true},cleanToken(key));},
+   submitDemo(input,key){return call('POST','commercial/demo-requests',{company:String(input.company||'').trim(),name:String(input.name||'').trim(),email:String(input.email||'').trim(),phone:String(input.phone||'').trim(),needs:String(input.needs||'').trim(),sites:Number(input.sites),people:Number(input.people),consent:input.consent===true,plan:input.plan||null},cleanToken(key));},
    getBilling(){return call('GET','billing');},
    saveBillingProfile(input){return call('PUT','billing/profile',{legalName:String(input.legalName||'').trim(),billingEmail:String(input.billingEmail||'').trim(),address:String(input.address||'').trim()});},
-   requestInvoice(input,key){return call('POST','billing/requests',{kind:input.kind},cleanToken(key));},
+   requestInvoice(input,key){return call('POST','billing/requests',{kind:input.kind,plan:input.plan||null},cleanToken(key));},
    startCheckout(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/checkout');},
    refreshInvoice(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/refresh');},
    startCliq(invoiceId){return call('POST','billing/invoices/'+encodeURIComponent(invoiceId)+'/cliq');},

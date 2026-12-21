@@ -13,7 +13,7 @@
  function normalize(input){const d=object(input),out={};
   out.requests=rows(d,'requests',r=>{const p=object(r.payload),kind=choice(r.kind,['demo','quotation','renewal']);let payload;
    if(kind==='demo')payload={company:str(p.company,120),name:str(p.name,80),email:str(p.email,100),phone:str(p.phone||'',30,0),needs:str(p.needs||'',1200,0),sites:integer(p.sites,10000),people:integer(p.people,100000),consent:p.consent===true?true:invalid()};
-   else {const q=object(p.profile);payload={profile:{legalName:str(q.legalName,120),billingEmail:str(q.billingEmail,100),address:str(q.address||'',300,0)}};}
+   else {const q=object(p.profile);payload={profile:{legalName:str(q.legalName,120),billingEmail:str(q.billingEmail,100),address:str(q.address||'',300,0)},plan:choice(p.plan||'',['','essential','business','enterprise'])};}
    return {id:id(r.id),owner:str(r.owner,300),kind,payload,createdAt:time(r.createdAt)};
   });
   out.companies=rows(d,'companies',r=>({id:id(r.id),requestId:id(r.requestId),name:str(r.name,120),email:str(r.email,100),billingKey:r.billingKey===null?null:str(r.billingKey,300),createdAt:time(r.createdAt)}));

@@ -85,10 +85,14 @@ public sealed class StripeGateway(HttpClient http, IConfiguration configuration)
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(secret) || secret.Length > 1000) throw new CommercialException("PAYMENT_PROVIDER_ERROR", StatusCodes.Status502BadGateway);
             return new CheckoutSessionResult(id, "", secret);
         }
-        if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(url) || !Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+        if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(url) || !Uri.TryCreate(url, UriKind.Absolute, out var uri) || !IsPaymentPage(uri))
             throw new CommercialException("PAYMENT_PROVIDER_ERROR", StatusCodes.Status502BadGateway);
         return new CheckoutSessionResult(id, url);
     }
+
+    /// <summary>A payment page must be https. The one exception is a local stand-in: when the configured API itself is on this machine (tests and the trial tool), a loopback page is accepted.</summary>
+    private bool IsPaymentPage(Uri page) => page.Scheme == Uri.UriSchemeHttps
+        || (page.Scheme == Uri.UriSchemeHttp && page.IsLoopback && Uri.TryCreate(Api, UriKind.Absolute, out var api) && api.IsLoopback);
 
     public async Task<ProviderSession> GetCheckoutAsync(string sessionId, CancellationToken cancel)
     {
@@ -210,7 +214,7 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
                 var result = type switch
                 {
                     "checkout.session.completed" or "checkout.session.async_payment_succeeded" => await ApplyPaidAsync(facts, Actor, cancel),
-                    "checkout.session.expired" => await ApplyExpiredAsync(facts.SessionId, cancel),
+                    "checkout.session.expired" or "checkout.session.async_payment_failed" => await ApplyExpiredAsync(facts.SessionId, cancel),
                     _ => ("IGNORED", (string?)"Event type is not used."),
                 };
                 db.PaymentWebhookEvents.Add(new PaymentWebhookEvent { Id = eventId, EventType = type, Outcome = result.Item1, Detail = result.Item2 });

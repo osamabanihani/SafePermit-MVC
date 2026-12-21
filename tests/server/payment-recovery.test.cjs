@@ -60,6 +60,9 @@ test('a missed webhook is recovered when the customer returns and by owner recon
       await b.goto('/admin/subscription/');
       await b.until(() => !!document.querySelector('[data-pay-invoice]'), 'pay online button');
       await b.eval(() => document.querySelector('[data-pay-invoice]').click());
+      await b.until(() => !!document.getElementById('confirmPayment'), 'payment summary');
+      assert.equal(stripe.sessions.size, 0, 'reviewing opens no checkout');
+      await b.eval(() => document.getElementById('confirmPayment').click());
       for (let i = 0; i < 40 && stripe.sessions.size === 0; i++) await delay(250);
       assert.equal(stripe.sessions.size, 1);
       const session = [...stripe.sessions.values()][0];
