@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using SafePermit.Data;
@@ -20,7 +21,7 @@ public enum RecordIntent { None, Status, Count, Reason }
 public sealed partial class AssistantRecords(SafePermitDbContext db, AccessContext access)
 {
     private const int MaxPermits = 6;
-    private const int MaxTasks = 4;
+    internal const int MaxTasks = 4;
 
     [GeneratedRegex(@"تصاريحي|تصريحي|مهامي|مهمتي|ينتظر|تنتظر|بانتظار|عندي|(وين|اين) (صار|وصل)|حاله (ال)?(تصريح|مهمه)|\bmy (permits?|tasks?)\b|\bwaiting\b|\bpending\b|\bstatus of\b")]
     private static partial Regex Personal();
@@ -59,6 +60,13 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         return RecordIntent.None;
     }
 
+    /// <summary>The permits this account has to act on: one rule for "what is waiting for me", the order of the cards and the weekly summary.</summary>
+    internal static Expression<Func<Permit, bool>> Yours(string userId, bool supervisor, bool admin, bool safety) => p =>
+        (p.RequestedById == userId && (p.Status == PermitStatus.Draft || p.Status == PermitStatus.Returned))
+        || (supervisor && p.SupervisorId == userId && p.Status == PermitStatus.PendingSupervisor)
+        || (safety && p.Status == PermitStatus.PendingSafety)
+        || (admin && (p.Status == PermitStatus.PendingAdmin || p.Status == PermitStatus.Approved));
+
     public static bool AsksWhatIsWaiting(string question) => WaitingForMe().IsMatch(ArabicText.Normalize(question));
 
     public async Task<AssistantFound> ForAsync(string userId, string question, string language, CancellationToken cancel)
@@ -80,14 +88,12 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         if (await RecordScope.PermitsAsync(db, access, userId, cancel) is { } permits)
         {
             string[] finished = [PermitStatus.Closed, PermitStatus.Cancelled, PermitStatus.Expired, PermitStatus.Rejected];
+            var isYours = Yours(userId, supervisor, admin, safety).Compile();
             // What this account has to act on comes first, then the other live permits, newest first. A permit asked for by number is shown whatever its state.
             var rows = await permits
                 .Where(p => p.PermitNumber == number || !finished.Contains(p.Status) || (whySentBack && p.Status == PermitStatus.Rejected))
                 .OrderByDescending(p => p.PermitNumber == number)
-                .ThenByDescending(p => (p.RequestedById == userId && (p.Status == PermitStatus.Draft || p.Status == PermitStatus.Returned))
-                                       || (supervisor && p.SupervisorId == userId && p.Status == PermitStatus.PendingSupervisor)
-                                       || (safety && p.Status == PermitStatus.PendingSafety)
-                                       || (admin && (p.Status == PermitStatus.PendingAdmin || p.Status == PermitStatus.Approved)))
+                .ThenByDescending(Yours(userId, supervisor, admin, safety))
                 .ThenByDescending(p => p.CreatedAt)
                 .Take(MaxPermits)
                 .Select(p => new { p.Id, p.PermitNumber, p.Title, p.Status, p.SupervisorId, p.RequestedById })
@@ -108,10 +114,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
                     reason = string.IsNullOrWhiteSpace(written) ? (ar ? "لم يُكتب سبب" : "No reason was written") : written.Length > 500 ? written[..500] + "…" : written;
                 }
                 var url = PermitUrl(p.PermitNumber, p.Status, p.RequestedById, p.SupervisorId, userId, supervisor, admin, safety);
-                var yours = (p.RequestedById == userId && (p.Status == PermitStatus.Draft || p.Status == PermitStatus.Returned))
-                            || (supervisor && p.SupervisorId == userId && p.Status == PermitStatus.PendingSupervisor)
-                            || (safety && p.Status == PermitStatus.PendingSafety)
-                            || (admin && (p.Status == PermitStatus.PendingAdmin || p.Status == PermitStatus.Approved));
+                var yours = isYours(new Permit { Status = p.Status, RequestedById = p.RequestedById, SupervisorId = p.SupervisorId });
                 found.Add(new("permit", p.PermitNumber, p.Title, Status(p.Status, ar), Next(p.Status, ar), url, yours, reason));
             }
         }

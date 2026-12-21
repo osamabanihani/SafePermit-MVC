@@ -1309,6 +1309,7 @@
     { "roles": ["ORG_ADMIN","SYSTEM_ADMIN"], "question": { "en": "Add a new site", "ar": "أضف موقعًا جديدًا" } },
     { "roles": ["WORKER"], "question": { "en": "When does my permit end?", "ar": "متى بينتهي تصريحي؟" } },
     { "roles": ["SITE_SUPERVISOR","SAFETY_MANAGER"], "question": { "en": "Which permits are stopped?", "ar": "شو التصاريح الموقوفة؟" } },
+    { "roles": ["WORKER", "SITE_SUPERVISOR", "SAFETY_MANAGER", "ORG_ADMIN", "SYSTEM_ADMIN"], "question": { "en": "This week's summary", "ar": "ملخص هذا الأسبوع" } },
     {
       "roles": [
         "*"

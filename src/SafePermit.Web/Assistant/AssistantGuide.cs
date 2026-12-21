@@ -38,7 +38,7 @@ public sealed class AssistantGuide
     private static bool Applies(IReadOnlyList<string> roles, IReadOnlySet<string> mine) => roles.Any(r => r == "*" || mine.Contains(r));
 
     public IReadOnlyList<string> Suggestions(IReadOnlySet<string> roles, string language) =>
-        [.. _file.Suggestions.Where(s => Applies(s.Roles, roles)).OrderBy(s => s.Roles.Contains("*")).Select(s => s.Question.For(language)).Take(4)];
+        [.. _file.Suggestions.Where(s => Applies(s.Roles, roles)).OrderBy(s => s.Roles.Contains("*")).Select(s => s.Question.For(language)).Take(5)];
 
     /// <summary>
     /// The entries this account may be told about that best match the question. Keywords count first; meaning, when an embedding model is

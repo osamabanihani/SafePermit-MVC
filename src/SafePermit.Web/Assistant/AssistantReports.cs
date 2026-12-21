@@ -64,7 +64,8 @@ public static partial class AssistantReports
     public static bool Asks(string question)
     {
         var asked = Plain(question);
-        return !Explaining().IsMatch(asked) && !FinalReport().IsMatch(asked) && (Want().IsMatch(asked) || (Fetch().IsMatch(asked) && Document().IsMatch(asked)));
+        // "The weekly report" with no file asked for is the summary of the week.
+        return !AssistantSummary.Asks(question) && !Explaining().IsMatch(asked) && !FinalReport().IsMatch(asked) && (Want().IsMatch(asked) || (Fetch().IsMatch(asked) && Document().IsMatch(asked)));
     }
 
     public static AssistantAnswer Answer(string question, string language, ReportAccess access, DateOnly today)
@@ -107,7 +108,7 @@ public static partial class AssistantReports
     }
 
     // Kept left to right inside Arabic text, or the parts of the date are shown in reverse order.
-    private static string Isolated(DateOnly day) => "\u2066" + day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "\u2069";
+    internal static string Isolated(DateOnly day) => "\u2066" + day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "\u2069";
 
     private static AssistantSource PageSource(ReportAccess access, bool ar) => new(ar ? "صفحة التقارير" : "Reports page", access.Page!);
 
