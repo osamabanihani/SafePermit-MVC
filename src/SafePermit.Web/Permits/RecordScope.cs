@@ -12,6 +12,13 @@ namespace SafePermit.Web.Permits;
 /// </summary>
 public static class RecordScope
 {
+    /// <summary>The sites whose safety records an account oversees: a Safety Officer's own, every site (null) for a company Admin, none for others.</summary>
+    public static async Task<IReadOnlySet<string>?> OversightSitesAsync(AccessContext access, string userId, CancellationToken cancel)
+    {
+        if (await access.SiteScopeAsync(userId, RoleKeys.Admin, cancel) is null || await access.SiteScopeAsync(userId, RoleKeys.SystemAdmin, cancel) is null) return null;
+        return await access.SiteScopeAsync(userId, RoleKeys.SafetyOfficer, cancel);
+    }
+
     /// <summary>A Safety Officer sees every permit at their sites except other people's drafts; company-wide (scope null) means every site.</summary>
     public static async Task<IQueryable<Permit>?> PermitsAsync(SafePermitDbContext db, AccessContext access, string userId, CancellationToken cancel)
     {

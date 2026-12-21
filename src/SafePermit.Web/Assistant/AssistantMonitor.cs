@@ -15,7 +15,7 @@ public enum MonitorIntent { None, Stopped, Ending, Decisions }
 public sealed record MonitorQuestion(MonitorIntent Intent, int Hours = 4, bool When = false);
 
 /// <summary>One dated step of a permit's record. <c>At</c> is UTC, and the page shows it in the reader's own time.</summary>
-public sealed record RecordEvent(string Label, string? By, string? At, string? Note = null);
+public sealed record RecordEvent(string Label, string? By, string? At, string? Note = null, string? Url = null);
 
 /// <summary>
 /// Monitoring and audit questions, answered from the records without the model. It reads through <see cref="RecordScope"/> and names only

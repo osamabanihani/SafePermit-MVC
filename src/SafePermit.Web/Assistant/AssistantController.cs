@@ -34,7 +34,7 @@ public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Sug
 public sealed class AssistantController(IOptions<AssistantOptions> options, AssistantService assistant, AssistantGuide guide, AssistantRateLimiter limiter,
     AccessContext access, AuditWriter audit, SafePermitDbContext db, AssistantRecords records, OllamaClient model,
     IAuthorizationService authorization, AssistantActions actions, AssistantMonitor monitor, AssistantCheck check,
-    AssistantSummary summary) : ControllerBase
+    AssistantSummary summary, AssistantWarnings warnings) : ControllerBase
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -65,6 +65,15 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
         return Ok(new AssistantStatusView(true, guide.Suggestions(await RolesAsync(cancel), spoken), options.Value.VoiceInput));
     }
 
+    /// <summary>The number shown on the assistant's button. Only the number: the warnings themselves are asked for in the chat.</summary>
+    [HttpGet("warnings")]
+    public async Task<IActionResult> Warnings(CancellationToken cancel)
+    {
+        if (!options.Value.Enabled) return StatusCode(503, new ErrorResponse("ASSISTANT_DISABLED", "The assistant is not enabled on this installation."));
+        return await warnings.CountAsync(UserId, cancel) is { } count ? Ok(new { count })
+            : StatusCode(403, new ErrorResponse("FORBIDDEN", "Early warnings are for those who oversee the work."));
+    }
+
     [HttpPost("chat")]
     public async Task<IActionResult> Chat([FromBody] AssistantChatRequest request, CancellationToken cancel)
     {
@@ -79,7 +88,8 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
         var roles = await RolesAsync(cancel);
         var command = new AssistantCommand(request.Question);
         // "Check the permit" is answered from the records, before anything that would read the words as an operation.
-        var prepared = AssistantSummary.Asks(request.Question) ? await summary.AnswerAsync(request.Language, UserId, cancel)
+        var prepared = AssistantWarnings.Asks(request.Question) ? await warnings.AnswerAsync(request.Language, UserId, cancel)
+            : AssistantSummary.Asks(request.Question) ? await summary.AnswerAsync(request.Language, UserId, cancel)
             : AssistantCheck.Asks(request.Question) ? await check.AnswerAsync(request.Question, request.PermitId, request.Language, UserId, cancel)
             : command.Op == AssistantOp.None ? null
             : await actions.PrepareAsync(command, request.Question, request.Language, UserId, roles, await ActionsAsync(), found, cancel);
@@ -116,7 +126,7 @@ public static class AssistantServiceExtensions
         services.AddScoped<AssistantRecords>();
         services.AddScoped<AssistantActions>();
         services.AddScoped<AssistantMonitor>();
-        services.AddScoped<AssistantCheck>().AddScoped<AssistantSummary>();
+        services.AddScoped<AssistantCheck>().AddScoped<AssistantSummary>().AddScoped<AssistantWarnings>();
         return services;
     }
 }

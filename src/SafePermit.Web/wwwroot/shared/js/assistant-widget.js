@@ -1,5 +1,6 @@
-/* The usage assistant panel. Loaded only on workspace pages when the installation enables it. Nothing is requested until the
- * button is pressed; the conversation lives in this page's memory only. All text from the model or from records is set with textContent. */
+/* The usage assistant panel. Loaded only on workspace pages when the installation enables it. Until the button is pressed the
+ * only request is the number of early warnings, on the pages of those who oversee work. The conversation lives in this page's
+ * memory only. All text from the model or from records is set with textContent. */
 (function () {
   "use strict";
   const history = [];
@@ -46,7 +47,15 @@
   close.append(icon("M6 6l12 12M18 6 6 18"));
   const head = el("div", "sp-assistant__head");
   const openLabel = el("span", "sp-assistant__hint");
-  open.append(helmet(), openLabel);
+  // How many early warnings there are. The number is for the eye; the button's name says it in words.
+  const badge = el("span", "sp-assistant-open__count");
+  badge.setAttribute("aria-hidden", "true");
+  badge.hidden = true;
+  open.append(helmet(), badge, openLabel);
+  const alerts = el("button", "sp-assistant__warnings");
+  alerts.type = "button";
+  alerts.hidden = true;
+  let warnings = 0;
   const note = el("p", "sp-assistant__note");
   const who = el("div", "sp-assistant__who");
   who.append(title, note);
@@ -180,11 +189,16 @@
   form.append(input, mic, send);
   const foot = el("div", "sp-assistant__foot");
   foot.append(auto, noVoice, form, voiceNote);
-  dialog.append(head, log, welcome, chips, foot);
+  dialog.append(head, log, welcome, alerts, chips, foot);
   if (synth) synth.getVoices(); // Asks the browser to load its voice list before the first answer.
 
   function labels() {
-    openLabel.textContent = t("Smart assistant", "المساعد الذكي");
+    openLabel.textContent = t("Smart assistant", "المساعد الذكي")
+      + (warnings ? t(" — early warnings: ", " — تنبيهات مبكرة: ") + warnings : "");
+    badge.textContent = warnings ? String(warnings) : "";   // a hidden "0" would still be part of the button's text
+    badge.hidden = !warnings;
+    alerts.textContent = t("Show early warnings", "اعرض التنبيهات المبكرة") + " (" + warnings + ")";
+    alerts.hidden = !warnings || log.childElementCount > 0;
     title.textContent = t("SafePermit assistant", "مساعد SafePermit");
     close.setAttribute("aria-label", t("Close", "إغلاق"));
     note.textContent = t("Explains how to use the system. It can be wrong, and it cannot approve or change anything.",
@@ -373,7 +387,9 @@
   /* One dated step of a permit's record: what happened, who and when (in the reader's own time zone), and the reason as written. */
   function recordEvent(event) {
     const line = el("div", "sp-assistant__event");
-    line.append(el("strong", null, event.label));
+    const name = el("strong");
+    name.append(event.url ? link(event.url, event.label) : event.label);
+    line.append(name);
     if (event.by) { const who = el("span", "sp-assistant__who", event.by); who.dir = "auto"; line.append(who); }
     if (event.at) {
       const when = el("time", null, new Date(event.at).toLocaleString(document.documentElement.lang === "ar" ? "ar-JO-u-nu-latn" : "en-US",
@@ -416,6 +432,7 @@
     dialog.classList.add("is-thinking");
     send.disabled = true;
     chips.replaceChildren();
+    alerts.hidden = true;
     deaf();
     quiet();
     say("user", question);
@@ -507,7 +524,14 @@
   if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", offerVoices);
   document.addEventListener("safepermit:languagechange", function () { deaf(); quiet(); labels(); if (dialog.open) suggest(); });
 
+  alerts.addEventListener("click", function () { input.focus(); ask(t("Show early warnings", "اعرض التنبيهات المبكرة")); });
+
   labels();
   document.body.append(open, dialog);
   document.body.classList.add("sp-has-assistant");
+
+  // Only the pages of those who oversee work ask; the server still decides who is told.
+  if (/^\/(supervisor|safety|admin)\//i.test(location.pathname)) {
+    api("GET", "warnings").then(function (found) { warnings = found.count; labels(); }).catch(function () { /* No number is shown. */ });
+  }
 })();

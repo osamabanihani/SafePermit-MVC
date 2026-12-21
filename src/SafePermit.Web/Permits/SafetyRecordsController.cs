@@ -307,9 +307,8 @@ public sealed class SafetyRecordsController(SafePermitDbContext db, AccessContex
     private async Task<Visibility?> VisibleAsync(CancellationToken cancel)
     {
         var me = UserId;
-        var admin = await access.SiteScopeAsync(me, RoleKeys.Admin, cancel) is null || await access.SiteScopeAsync(me, RoleKeys.SystemAdmin, cancel) is null;
-        var scope = await access.SiteScopeAsync(me, RoleKeys.SafetyOfficer, cancel);
-        if (admin || scope is null) return new Visibility(true, [], []);
+        var scope = await RecordScope.OversightSitesAsync(access, me, cancel);
+        if (scope is null) return new Visibility(true, [], []);
         if (scope.Count > 0) return new Visibility(false, scope.ToList(), []);
         var permitIds = await db.Permits.AsNoTracking().Where(p => p.RequestedById == me || p.SupervisorId == me).Select(p => p.Id).ToListAsync(cancel);
         return permitIds.Count == 0 && await access.SiteScopeAsync(me, RoleKeys.Worker, cancel) is { Count: 0 } && await access.SiteScopeAsync(me, RoleKeys.Supervisor, cancel) is { Count: 0 } ? null : new Visibility(false, [], permitIds);
