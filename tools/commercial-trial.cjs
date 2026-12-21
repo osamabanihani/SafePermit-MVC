@@ -56,7 +56,7 @@ ${button('paid', 'Simulate a successful payment — محاكاة دفع ناجح
 <a href="${escape(s.cancel)}">Back without paying — رجوع دون دفع</a>`);
     });
   });
-  return new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve({ close: () => new Promise(r => { server.closeAllConnections(); server.close(r); }) })); });
+  return new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve({ sessions, close: () => new Promise(r => { server.closeAllConnections(); server.close(r); }) })); });
 }
 
 /** Starts the provider and a host on its own database, then takes one sample company as far as an unpaid invoice through the real API rules. */
@@ -85,7 +85,7 @@ async function startTrial({ appPort = APP_PORT, providerPort = PROVIDER_PORT, se
       const agreement = await post(ownerApi, '/api/owner/agreements', { quoteId: quote.id, startDate: day(-1), endDate: day(365) });
       invoice = await post(ownerApi, '/api/owner/invoices', { subscriptionId: agreement.id, dueDate: day(14) });
     }
-    return { host, owner, world, ownerApi, invoice, post, async stop() { try { await host.stop(); } finally { await provider.close(); } } };
+    return { host, owner, world, ownerApi, invoice, post, provider, async stop() { try { await host.stop(); } finally { await provider.close(); } } };
   } catch (error) {
     if (host) await host.stop().catch(stopError => console.error(stopError.message));
     await provider.close();

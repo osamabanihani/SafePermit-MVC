@@ -69,6 +69,8 @@ public sealed class CommercialService(SafePermitDbContext db)
     private static string? PlanOf(string? v) => string.IsNullOrEmpty(v) ? null : Plans.Contains(v) ? v : throw CommercialException.Invalid();
     private static string? WithPlan(string? plan, string needs)
     {
+        // A note that itself begins with a plan line, sent without choosing a plan, is marked so it cannot pass for the package the form carried.
+        if (plan is null && needs.StartsWith(PlanPrefix, StringComparison.Ordinal)) needs = PlanPrefix + "none\n" + needs;
         var text = plan is null ? needs : needs.Length == 0 ? PlanPrefix + plan : PlanPrefix + plan + "\n" + needs;
         return text.Length == 0 ? null : text.Length <= 1200 ? text : throw CommercialException.Invalid();
     }
@@ -360,8 +362,8 @@ public sealed class CommercialService(SafePermitDbContext db)
         if (customer is not null)
         {
             var agreements = await db.Agreements.AsNoTracking().Include(a => a.Quotation).Where(a => a.CustomerId == customer.Id).OrderByDescending(a => a.StartDate).ToListAsync(cancel);
-            // The agreement running today comes first; a renewal recorded ahead of time is shown beside it, not instead of it.
-            var current = agreements.FirstOrDefault(a => a.StartDate <= Today && a.EndDate > Today) ?? agreements.FirstOrDefault();
+            // The agreement running today comes first, else the most recent one that ended, else the nearest future one; a renewal recorded ahead of time is shown beside it, not instead of it.
+            var current = agreements.FirstOrDefault(a => a.StartDate <= Today && a.EndDate > Today) ?? agreements.FirstOrDefault(a => a.EndDate <= Today) ?? agreements.LastOrDefault();
             if (current is not null) subscription = SubscriptionView(current);
             if (agreements.LastOrDefault(a => a != current && a.StartDate > Today) is { } next) upcoming = SubscriptionView(next);
             var byAgreement = agreements.ToDictionary(a => a.Id);

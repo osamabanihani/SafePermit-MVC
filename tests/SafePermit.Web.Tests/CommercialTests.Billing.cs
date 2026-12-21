@@ -1,5 +1,8 @@
 using System.Net;
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using SafePermit.Data;
 
 namespace SafePermit.Web.Tests;
 
@@ -114,5 +117,66 @@ public sealed partial class CommercialTests
         var snapshot = await JsonAsync(await owner.GetAsync("/api/owner/commercial-snapshot"));
         var mine = snapshot.GetProperty("requests").EnumerateArray().Single(r => r.GetProperty("id").GetString() == demo.GetProperty("id").GetString());
         Assert.Equal("Plan: business\nTwo warehouses.", mine.GetProperty("payload").GetProperty("needs").GetString());
+    }
+
+    /// <summary>A renewal recorded ahead of time: the quotation, its two decisions and an agreement starting on the given day.</summary>
+    private static async Task<string> AgreementFromAsync(HttpClient owner, string companyId, int startOffset, int endOffset)
+    {
+        var quote = await OkAsync(owner, "/api/owner/quotes", new { companyId, currency = "USD", total = "300.00", sites = 5, users = 80, validUntil = Day(30), scope = "A renewal recorded ahead of time." });
+        var quoteId = quote.GetProperty("id").GetString()!;
+        await OkAsync(owner, "/api/owner/quote-decisions", new { quoteId, status = "sent", note = "Sent by email to the finance contact." });
+        await OkAsync(owner, "/api/owner/quote-decisions", new { quoteId, status = "accepted", note = "Accepted in writing by the finance contact." });
+        return (await OkAsync(owner, "/api/owner/agreements", new { quoteId, startDate = Day(startOffset), endDate = Day(endOffset) })).GetProperty("id").GetString()!;
+    }
+
+    [Fact]
+    public async Task An_ended_agreement_with_an_unpaid_invoice_past_its_date_is_reported_as_ended_and_overdue_and_the_nearest_next_agreement_is_beside_it()
+    {
+        var (owner, admin, _, invoiceId, agreementId, companyId) = await IssuedInvoiceAsync();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<SafePermitDbContext>();
+            await db.Agreements.Where(a => a.Id == agreementId).ExecuteUpdateAsync(u => u.SetProperty(a => a.StartDate, DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-400))).SetProperty(a => a.EndDate, DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-35))));
+            await db.Invoices.Where(i => i.Id == invoiceId).ExecuteUpdateAsync(u => u.SetProperty(i => i.DueDate, DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-20))));
+        }
+        var billing = await BillingAsync(admin);
+        Assert.Equal(Day(-35), billing.GetProperty("subscription").GetProperty("renewalDate").GetString());
+        Assert.Equal(JsonValueKind.Null, billing.GetProperty("upcoming").ValueKind);
+        var row = billing.GetProperty("invoices")[0];
+        Assert.True(row.GetProperty("overdue").GetBoolean());
+        Assert.Equal("awaiting", State(row)); // late is a date fact; it changes no payment state and blocks nothing
+
+        // Two renewals recorded ahead of time: the nearer one is the "next" agreement, the later one is not.
+        await AgreementFromAsync(owner, companyId, 300, 665);
+        await AgreementFromAsync(owner, companyId, 5, 300);
+        billing = await BillingAsync(admin);
+        Assert.Equal(Day(-35), billing.GetProperty("subscription").GetProperty("renewalDate").GetString()); // still the agreement that ended, not a future one
+        Assert.Equal(Day(5), billing.GetProperty("upcoming").GetProperty("startDate").GetString());
+    }
+
+    [Fact]
+    public async Task With_a_running_agreement_a_future_one_never_replaces_it()
+    {
+        var (owner, admin, _, _, _, companyId) = await IssuedInvoiceAsync();
+        await AgreementFromAsync(owner, companyId, 365, 730);
+        var billing = await BillingAsync(admin);
+        Assert.Equal(Day(365), billing.GetProperty("subscription").GetProperty("renewalDate").GetString());
+        Assert.Equal(Day(365), billing.GetProperty("upcoming").GetProperty("startDate").GetString());
+    }
+
+    [Fact]
+    public async Task A_note_that_starts_with_a_plan_line_is_not_taken_for_the_chosen_plan_and_the_longest_allowed_note_still_fits()
+    {
+        var anonymous = app.NewClient();
+        async Task<HttpResponseMessage> Send(string company, string needs, string? plan) => await SendAsync(anonymous, HttpMethod.Post, "/api/commercial/demo-requests",
+            new { company, name = "Sam Visitor", email = "sam@example.test", phone = "", needs, sites = 2, people = 20, consent = true, plan }, Id());
+        Assert.Equal(HttpStatusCode.OK, (await Send("Typed Plan Co", "Plan: enterprise\nI am sure", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await Send("Longest Note Co", new string('x', 1180), "enterprise")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await Send("Too Long Co", new string('x', 1200), "enterprise")).StatusCode);
+        var owner = await OwnerAsync();
+        var requests = (await JsonAsync(await owner.GetAsync("/api/owner/commercial-snapshot"))).GetProperty("requests").EnumerateArray().ToList();
+        string Needs(string company) => requests.First(r => r.GetProperty("payload").TryGetProperty("company", out var name) && name.GetString() == company).GetProperty("payload").GetProperty("needs").GetString()!;
+        Assert.StartsWith("Plan: none\nPlan: enterprise\n", Needs("Typed Plan Co"));
+        Assert.StartsWith("Plan: enterprise\n", Needs("Longest Note Co"));
     }
 }

@@ -17,7 +17,7 @@
  const requestName=r=>r.payload.company||r.payload.profile?.legalName||say('Company quotation request','طلب عرض سعر لشركة');
  const requestEmail=r=>r.payload.email||r.payload.profile?.billingEmail||'';
  const selected=()=>new URL(location.href).searchParams.get('id');
- const money=r=>{const f=new Intl.NumberFormat(arabic()?'ar-JO-u-nu-latn':'en',{style:'currency',currency:r.currency});return f.format(r.totalMinor/10**f.resolvedOptions().maximumFractionDigits);};
+ const money=r=>{const f=new Intl.NumberFormat(arabic()?'ar-JO-u-nu-latn':'en',{style:'currency',currency:r.currency,currencyDisplay:arabic()?'code':'symbol'});return f.format(r.totalMinor/10**f.resolvedOptions().maximumFractionDigits).replace(/[\u200e\u200f]/g,'');};
  const day=v=>v?new Intl.DateTimeFormat(arabic()?'ar-JO-u-nu-latn':'en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(v.length===10?v+'T00:00:00Z':v)):say('Not set','غير محدد');
  function show(en,ar,error=false){message={en,ar,error};feedback.textContent=say(en,ar);feedback.dataset.error=String(error);feedback.focus();}
  function error(e){
