@@ -45,6 +45,76 @@ public sealed partial class PermitsApiTests
         Assert.Equal(HttpStatusCode.OK, (await f.Safety.GetAsync($"/api/permits/{id}")).StatusCode); // the officer of that site still can
     }
 
+    private async Task<(Flow A, string IdA, string IdB, string ConflictId)> RecordedConflictAsync()
+    {
+        var a = await ReleasedTaskAsync();
+        var b = await ReleasedTaskAsync(sharedScope: a.Scope);
+        var idA = await SubmittedAsync(a); var idB = await SubmittedAsync(b);
+        Assert.Equal(HttpStatusCode.OK, (await a.Safety.PostJsonAsync("/api/safety/records/conflicts/scan")).StatusCode);
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<SafePermitDbContext>();
+        return (a, idA, idB, (await db.SimopsConflicts.SingleAsync(c => (c.PermitAId == idA && c.PermitBId == idB) || (c.PermitAId == idB && c.PermitBId == idA))).Id);
+    }
+
+    [Theory]
+    [InlineData("Controlled")]
+    [InlineData("Verified")]
+    [InlineData("Resolved")]
+    [InlineData("Closed")]
+    public async Task Every_status_that_clears_a_SIMOPS_conflict_needs_written_evidence_and_names_the_reviewer(string status)
+    {
+        var (a, idA, idB, conflict) = await RecordedConflictAsync();
+        foreach (var evidence in new[] { "", "too short" })
+            Assert.Equal("EVIDENCE_REQUIRED", await (await a.Safety.PutJsonAsync($"/api/safety/records/conflicts/{conflict}", new { title = "SIMOPS", permitId = idA, otherPermitId = idB, controls = evidence, status })).ErrorCodeAsync());
+        Assert.Equal(HttpStatusCode.Conflict, (await a.Supervisor.PostJsonAsync($"/api/permits/{idA}/decision", new { decision = "approve" })).StatusCode); // still blocked
+
+        Assert.Equal(HttpStatusCode.OK, (await a.Safety.PutJsonAsync($"/api/safety/records/conflicts/{conflict}", new { title = "SIMOPS", permitId = idA, otherPermitId = idB, controls = "Welding first, valve change after 14:00", status })).StatusCode);
+        using (var scope = app.Services.CreateScope())
+        {
+            var row = await scope.ServiceProvider.GetRequiredService<SafePermitDbContext>().SimopsConflicts.AsNoTracking().SingleAsync(c => c.Id == conflict);
+            Assert.Equal(a.SafetyUser.Id, row.ReviewedById);
+            Assert.NotNull(row.ReviewedAt);
+        }
+        Assert.Equal(HttpStatusCode.OK, (await a.Supervisor.PostJsonAsync($"/api/permits/{idA}/decision", new { decision = "approve" })).StatusCode);
+    }
+
+    [Fact]
+    public async Task A_safety_officer_limited_to_one_site_cannot_change_another_sites_records_even_with_the_record_id()
+    {
+        var (a, idA, _, conflict) = await RecordedConflictAsync();
+        string Due(int days) => DateTime.UtcNow.AddDays(days).ToString("yyyy-MM-dd");
+        async Task<string> New(string kind, object body) => (await SafetyOk(await Record(a.Safety, kind, body))).GetProperty("id").GetString()!;
+        string siteName;
+        using (var scope = app.Services.CreateScope()) siteName = (await scope.ServiceProvider.GetRequiredService<SafePermitDbContext>().Sites.SingleAsync(s => s.Id == a.Scope.SiteId)).Name;
+        var records = new Dictionary<string, string>
+        {
+            ["conflicts"] = conflict,
+            ["risks"] = await New("risks", new { title = "Hot surface", permitId = idA, severity = 5, likelihood = 5, residualLikelihood = 3, controls = "Guarding", status = "Open" }),
+            ["zones"] = await New("zones", new { title = "Tank farm", site = siteName, severity = 4, likelihood = 4, controls = "Watch", status = "Open" }),
+            ["indicators"] = await New("indicators", new { title = "Repeated findings", site = siteName, controls = "Pattern noted", status = "Open" }),
+            ["passports"] = await New("passports", new { title = "Wael Worker", permitId = idA, owner = a.WorkerUser.Email, due = Due(60), controls = "Course certificate", status = "Pending" }),
+            ["incidents"] = await New("incidents", new { title = "Near miss", permitId = idA, controls = "A tool fell", status = "Open" }),
+            ["actions"] = await New("actions", new { title = "Issue lanyards", site = siteName, owner = a.SupervisorUser.Email, due = Due(7), controls = "Issue lanyards", status = "Open" }),
+        };
+
+        var own = await ReleasedTaskAsync();                                // a permit at the other officer's own site
+        var ownPermit = await SubmittedAsync(own);
+        var (scoped, _) = await SignInAtSiteAsync(RoleKeys.SafetyOfficer, own.Scope.SiteId, "iso-id");
+        foreach (var (kind, id) in records)
+            foreach (var permitId in new[] { null, ownPermit })             // without a permit, and naming a permit the officer may use
+            {
+                var refused = await scoped.PutJsonAsync($"/api/safety/records/{kind}/{id}", new { title = "Taken over", permitId, owner = a.WorkerUser.Email, due = Due(90), severity = 1, likelihood = 1, residualLikelihood = 1, controls = "Settled from another site", status = "In Review" });
+                Assert.True(refused.StatusCode == HttpStatusCode.NotFound, $"{kind} permit={permitId is not null}: {(int)refused.StatusCode}");
+            }
+        foreach (var (kind, id) in records)
+            Assert.NotEqual("Taken over", (await Json(await a.Safety.GetAsync($"/api/safety/records/{kind}"))).EnumerateArray().First(r => r.GetProperty("id").GetString() == id).GetProperty("title").GetString());
+        Assert.Equal(HttpStatusCode.Conflict, (await a.Supervisor.PostJsonAsync($"/api/permits/{idA}/decision", new { decision = "approve" })).StatusCode); // the blockers are still there
+
+        // Recording a conflict needs both permits inside the officer's sites, whichever is named first.
+        foreach (var (first, second) in new[] { (ownPermit, idA), (idA, ownPermit) })
+            Assert.Equal("SITE_NOT_IN_SCOPE", await (await Record(scoped, "conflicts", new { title = "Across sites", permitId = first, otherPermitId = second, controls = "", status = "Open" })).ErrorCodeAsync());
+    }
+
     [Fact]
     public async Task A_supervisor_limited_to_one_site_cannot_review_or_report_on_another_sites_permit()
     {

@@ -119,7 +119,7 @@ test('QA: company Admin subscription page, state by state', { timeout: 1200000 }
       await b.goto('/admin/subscription/');
       await waitBilling(b);
       assert.equal(await b.eval(() => document.getElementById('billingLoadError').hidden), true, 'no load error');
-      assert.match(await text(b, '#subscriptionStatus'), /No connected agreement/);
+      assert.match(await text(b, '#subscriptionStatus'), /^No agreement yet$/);
       assert.match(await text(b, '#subscriptionNote'), /no subscription yet/i);
       assert.equal(await b.eval(() => document.getElementById('requestRenewal').hidden), true, 'renewal is hidden without an active agreement');
       const done = await b.eval(() => [...document.querySelectorAll('.sp-commercial__flow li')].map(li => li.dataset.done));
@@ -169,7 +169,7 @@ test('QA: company Admin subscription page, state by state', { timeout: 1200000 }
       await waitBilling(b);
       assert.match(await text(b, '#subscriptionAmount'), /100\.00/);
       assert.match(await text(b, '#subscriptionSites'), /^2 · \d+ registered now/);
-      assert.match(await text(b, '#subscriptionStatus'), /Awaiting payment record/);
+      assert.match(await text(b, '#subscriptionStatus'), /^Awaiting payment$/);
       assert.match(await text(b, '#subscriptionPayment'), /awaiting payment/i);
       assert.match(await text(b, '#subscriptionSetup'), /after payment is confirmed/i);
       assert.equal(await b.eval(() => document.getElementById('requestRenewal').hidden), true, 'renewal waits for an active agreement');
@@ -214,7 +214,9 @@ test('QA: company Admin subscription page, state by state', { timeout: 1200000 }
       assert.equal(state.status, 'issued'); assert.equal(state.payment, null);
       assert.equal(state.paymentState, 'awaiting-confirmation', 'the open checkout is still waiting at the provider');
       assert.ok(await b.eval(() => !!document.querySelector('[data-check-invoice]')), 'a status check is offered while a checkout is open');
-      assert.match(await text(b, '#invoiceList'), /waiting for the provider/i);
+      // The customer just cancelled, so the list says what happened and does not claim the provider is about to confirm.
+      assert.match(await text(b, '#invoiceList'), /payment page opened, not yet confirmed/i);
+      assert.doesNotMatch(await text(b, '#invoiceList'), /waiting for the provider/i);
     });
     await t.test('a failed payment ends as "not completed", never as paid', async () => {
       await b.goto('/admin/subscription/');

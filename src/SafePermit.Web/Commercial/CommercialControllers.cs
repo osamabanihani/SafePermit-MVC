@@ -141,7 +141,7 @@ public sealed class BillingController(CommercialService commercial, PaymentServi
 
     [HttpGet("api/billing")]
     [Authorize(Policy = Policies.Admin)]
-    public Task<IActionResult> Billing(CancellationToken cancel) => RunAsync(() => commercial.GetBillingAsync(CommercialService.BillingKeyOf(UserId), payments.CanPayOnline, cancel, cliq.CanPay));
+    public Task<IActionResult> Billing(CancellationToken cancel) => RunAsync(() => commercial.GetBillingAsync(CommercialService.BillingKeyOf(UserId), payments.CanPayOnline, cancel, cliq.CanPay, payments.ActiveProviderName));
 
     [HttpPut("api/billing/profile")]
     [Authorize(Policy = Policies.Admin)]
@@ -191,6 +191,28 @@ public sealed class BillingController(CommercialService commercial, PaymentServi
             PaymentService.WebhookResult.NotConfigured => StatusCode(StatusCodes.Status503ServiceUnavailable, new ErrorResponse("PAYMENTS_NOT_CONFIGURED", "Online payments are not configured.")),
             PaymentService.WebhookResult.BadSignature => BadRequest(new ErrorResponse("BAD_SIGNATURE", "The signature could not be verified.")),
             PaymentService.WebhookResult.BadPayload => BadRequest(new ErrorResponse("BAD_PAYLOAD", "The event could not be read.")),
+            _ => Ok(new { received = true, status = result.ToString().ToLowerInvariant() }),
+        };
+    }
+    /// <summary>
+    /// PayPal calls this. No cookie or antiforgery token (PayPal's own verification of the delivery is the proof, and the event only prompts the server to ask PayPal about the order).
+    /// A delivery that cannot be processed now is answered with an error so PayPal sends it again.
+    /// </summary>
+    [HttpPost("api/payments/paypal/webhook")]
+    [AllowAnonymous]
+    [IgnoreAntiforgeryToken]
+    public async Task<IActionResult> PayPalWebhook(CancellationToken cancel)
+    {
+        if (Request.ContentLength is > 1_000_000) return StatusCode(StatusCodes.Status413PayloadTooLarge);
+        using var reader = new StreamReader(Request.Body, Encoding.UTF8, leaveOpen: true);
+        var body = await reader.ReadToEndAsync(cancel);
+        var result = await payments.HandlePayPalWebhookAsync(body, name => Request.Headers[name].ToString(), cancel);
+        return result switch
+        {
+            PaymentService.WebhookResult.NotConfigured => StatusCode(StatusCodes.Status503ServiceUnavailable, new ErrorResponse("PAYMENTS_NOT_CONFIGURED", "Online payments are not configured.")),
+            PaymentService.WebhookResult.BadSignature => BadRequest(new ErrorResponse("BAD_SIGNATURE", "The signature could not be verified.")),
+            PaymentService.WebhookResult.BadPayload => BadRequest(new ErrorResponse("BAD_PAYLOAD", "The event could not be read.")),
+            PaymentService.WebhookResult.TryLater => StatusCode(StatusCodes.Status503ServiceUnavailable, new ErrorResponse("PAYMENT_PROVIDER_ERROR", "Try again later.")),
             _ => Ok(new { received = true, status = result.ToString().ToLowerInvariant() }),
         };
     }

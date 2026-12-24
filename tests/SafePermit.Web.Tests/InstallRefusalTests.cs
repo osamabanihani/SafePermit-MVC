@@ -166,26 +166,32 @@ public sealed class InstallRefusalTests
     }
 
     [Fact]
-    public void The_session_feature_migration_is_beyond_the_tools_target_and_never_installed_by_it()
+    public void The_feature_migrations_are_beyond_the_tools_target_and_never_installed_by_it()
     {
         var feature = SafePermit.Data.Migrations.AddSessionLastActivity.Id;
+        var paypal = SafePermit.Data.Migrations.AddPayPalPayments.Id;                                         // the second feature migration: payment provider checks only
+        var passport = SafePermit.Data.Migrations.AddPassportRequirements.Id;                                 // the third: the work types that need a safety passport
         Assert.Equal(Artifact.Head, Artifact.Chain[^1]);                                                      // the reviewed target is unchanged
-        Assert.Equal([feature], Artifact.BeyondTarget);
+        Assert.Equal([feature, paypal, passport], Artifact.BeyondTarget);
         var (forward, rollback, migrations) = Artifact.Generate();
-        Assert.Equal([.. Artifact.Chain, feature], migrations);
-        Assert.DoesNotContain("last_activity_at", forward);                                                   // both scripts stop at the target: the pins hold
+        Assert.Equal([.. Artifact.Chain, feature, paypal, passport], migrations);
+        Assert.DoesNotContain("last_activity_at", forward); Assert.DoesNotContain("ONLINE_PAYPAL", forward); Assert.DoesNotContain("permit_type_passport_requirements", forward);                                                   // both scripts stop at the target: the pins hold
         Assert.Null(Artifact.Problem(forward, rollback, migrations));
         Assert.Equal("UNKNOWN_MIGRATION_CHAIN", Artifact.Problem(forward, rollback, [.. Artifact.Chain]));   // the build must carry exactly the declared migrations
-        Assert.Equal("UNKNOWN_MIGRATION_CHAIN", Artifact.Problem(forward, rollback, [.. Artifact.Chain, "20270101000000_Later", feature]));
+        Assert.Equal("UNKNOWN_MIGRATION_CHAIN", Artifact.Problem(forward, rollback, [.. Artifact.Chain, "20270101000000_Later", feature, paypal, passport]));
+        Assert.Equal("UNKNOWN_MIGRATION_CHAIN", Artifact.Problem(forward, rollback, [.. Artifact.Chain, feature, paypal]));       // one of the three missing is no longer the declared chain
         Assert.Empty(Preflight.Assess(At(11)).Pending);                                                       // installed to its target, the tool has nothing left to apply
         var withFeature = At(11) with { History = [.. Artifact.Chain, feature] };                             // a database that already has the feature migration
         Assert.Equal(StartKind.Unsupported, Preflight.Assess(withFeature).Kind);
         Assert.Empty(Preflight.Assess(withFeature).Pending);
         Assert.Contains("UNSUPPORTED_HISTORY", Codes(withFeature));
+        var withPayPal = At(11) with { History = [.. Artifact.Chain, feature, paypal] };                      // a database that has both
+        Assert.Equal(StartKind.Unsupported, Preflight.Assess(withPayPal).Kind); Assert.Empty(Preflight.Assess(withPayPal).Pending);
         // The application's check: every migration applied, or every required one with the switched-off feature migration reported; both pass, a FAIL does not.
         Assert.Equal("PASS", RuntimeVerification.JudgeDeployment(Installer.MigrationsLine + "\n" + Installer.GuardLine));
-        Assert.Equal("PASS", RuntimeVerification.JudgeDeployment(Installer.RequiredMigrationsLine + "\r\n[WARN] Migration " + feature + " is not applied.\r\n" + Installer.GuardLine));
+        Assert.Equal("PASS", RuntimeVerification.JudgeDeployment(Installer.RequiredMigrationsLine + "\r\n[WARN] Migration " + feature + " is not applied.\r\n[WARN] Migration " + paypal + " is not applied.\r\n" + Installer.GuardLine));
         Assert.Equal("FAIL", RuntimeVerification.JudgeDeployment("[FAIL] 1 migration(s) not applied: " + feature + ". Apply them before starting the new version.\n" + Installer.GuardLine));
+        Assert.Equal("FAIL", RuntimeVerification.JudgeDeployment("[FAIL] 1 migration(s) not applied: " + paypal + ". Apply them before starting the new version.\n" + Installer.GuardLine));
     }
 
     [Fact]

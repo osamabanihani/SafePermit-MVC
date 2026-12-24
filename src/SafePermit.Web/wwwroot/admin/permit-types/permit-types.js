@@ -36,6 +36,8 @@
   const permitTypeDescription = document.getElementById("permitTypeDescription");
   const permitTypeChecklist = document.getElementById("permitTypeChecklist");
   const permitTypeRiskAssessment = document.getElementById("permitTypeRiskAssessment");
+  const permitTypePassportOption = document.getElementById("permitTypePassportOption");
+  const permitTypePassport = document.getElementById("permitTypePassport");
 
   const storageKey = "safePermitAdminPermitTypes";
 
@@ -74,7 +76,9 @@
       const rows = await serverCall("GET", "permit-types?includeInactive=true");
       permitTypes = rows.map(row => ({ id: row.id, name: row.name, code: row.code, status: labelOf(row.status), controlLevel: row.controlLevel === "HIGH" ? "High" : "Standard",
         validityHours: row.validityHours, safetyReview: row.safetyReview, checklistRequired: row.checklistRequired, riskAssessmentRequired: row.riskAssessmentRequired,
-        description: row.description, createdAt: row.createdAt }));
+        description: row.description, createdAt: row.createdAt, requiresPassport: row.requiresPassport }));
+      // null = this installation does not offer the requirement, so the form does not show it.
+      permitTypePassportOption.hidden = !rows.some(row => typeof row.requiresPassport === "boolean");
       showServerError("");
     } catch (error) {
       permitTypes = [];
@@ -307,6 +311,10 @@
       requirements.push("Safety Review");
     }
 
+    if (item.requiresPassport === true) {
+      requirements.push("Safety Passport");
+    }
+
     card.innerHTML =
       '<div class="admin-type-card__top">' +
         '<div class="admin-type-card__identity">' +
@@ -426,6 +434,7 @@
       permitTypeDescription.value = item.description;
       permitTypeChecklist.checked = true; // required by the permit workflow for every type
       permitTypeRiskAssessment.checked = true;
+      permitTypePassport.checked = item.requiresPassport === true;
     } else {
       permitTypeModalEyebrow.textContent = "New permit category";
       permitTypeModalTitle.textContent = "Add Permit Type";
@@ -588,6 +597,7 @@
     if (serverMode) {
       const body = { name: permitTypeName.value.trim(), code: permitTypeCode.value.trim(), status: wireOf(permitTypeStatus.value), controlLevel: permitTypeControl.value === "High" ? "HIGH" : "STANDARD",
         validityHours: Number(permitTypeValidity.value), description: permitTypeDescription.value.trim() };
+      if (!permitTypePassportOption.hidden) body.requiresPassport = permitTypePassport.checked;
       serverMutation(function () {
         return editingPermitTypeId.value ? serverCall("PUT", "permit-types/" + encodeURIComponent(editingPermitTypeId.value), body) : serverCall("POST", "permit-types", body);
       }, permitTypeCode).then(function (ok) { if (ok) closePermitTypeModal(); });

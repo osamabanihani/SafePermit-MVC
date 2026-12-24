@@ -8,6 +8,10 @@ public sealed class AdminPagesController : PageControllerBase
     [AcceptVerbs("GET", "HEAD", Route = "/admin/active-permits/index.html")]
     public IActionResult ActivePermits() => Page("admin/active-permits/index");
 
+    [AcceptVerbs("GET", "HEAD", Route = "/admin/assistant/")]
+    [AcceptVerbs("GET", "HEAD", Route = "/admin/assistant/index.html")]
+    public IActionResult Assistant() => Page("admin/assistant/index");
+
     [AcceptVerbs("GET", "HEAD", Route = "/admin/dashboard/")]
     [AcceptVerbs("GET", "HEAD", Route = "/admin/dashboard/index.html")]
     public IActionResult Dashboard() => Page("admin/dashboard/index");

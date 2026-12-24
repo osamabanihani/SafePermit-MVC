@@ -115,7 +115,7 @@ public sealed class StructuredIsolationRetentionTests(ITestOutputHelper log)
         var before = await Retention.ManifestAsync(db);
         var (exit, output) = await Retention.UpdateAsync(db, Retention.Simops);
         Assert.True(exit != 0, output); Assert.Contains("51030", output);
-        Assert.Equal(before.Replace(AddSessionLastActivity.Id + "\r\n", "").Replace(AddSessionLastActivity.Id + "\n", ""), await Retention.ManifestAsync(db));
+        Assert.Equal(before.Replace(AddPassportRequirements.Id + "\r\n", "").Replace(AddPassportRequirements.Id + "\n", "").Replace(AddPayPalPayments.Id + "\r\n", "").Replace(AddPayPalPayments.Id + "\n", "").Replace(AddSessionLastActivity.Id + "\r\n", "").Replace(AddSessionLastActivity.Id + "\n", ""), await Retention.ManifestAsync(db));
         Assert.Equal(0, await CountAsync(db, "SELECT COUNT(*) FROM sys.columns WHERE object_id=OBJECT_ID('dbo.sessions') AND name='last_activity_at'"));
         Assert.Equal(1, await CountAsync(db, "SELECT COUNT(*) FROM sessions WHERE id='t4-session'"));
         await AssertGuardedAsync(app, db);

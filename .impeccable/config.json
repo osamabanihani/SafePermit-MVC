@@ -65,6 +65,15 @@
         ],
         "createdAt": "2026-11-08T21:57:46.676Z",
         "reason": "Engineering review: intentional inherited page loader requested by the user; dots indicate actual pending page assets, not live safety status. P2 preserves the existing loader."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/SafePermit.Web/wwwroot/shared/css/assistant-widget.css"
+        ],
+        "createdAt": "2026-12-22T20:49:16.993Z",
+        "reason": "Established site pattern: the 3px orange top line on a token-radius card (role-dashboard.css .sp-rdash__panel--action); the greeting card repeats it on purpose."
       }
     ]
   }

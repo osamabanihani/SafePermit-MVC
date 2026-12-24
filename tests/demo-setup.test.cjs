@@ -42,6 +42,15 @@ test('A4: the migration target is the six LEGACY migrations and the repository a
   assert.equal(target.isReleaseAHistory(ids), false, 'a history that includes S4/S5 is not a Release A history');
   assert.equal(target.isReleaseAHistory(target.RELEASE_A_MIGRATIONS.slice(0, 5)), false);
   assert.equal(target.isReleaseAHistory([]), false);
+  // The owner-approved extension (2026-12-22) is accepted only for that one database, only whole and in order.
+  const demo = 'SafePermit_Demo_MVC20261213', ext = [...target.OWNER_APPROVED_EXTENSIONS[demo]];
+  assert.equal(target.isApprovedDemoHistory([...target.RELEASE_A_MIGRATIONS], demo), true);
+  assert.equal(target.isApprovedDemoHistory([...target.RELEASE_A_MIGRATIONS, ...ext], demo), true);
+  assert.equal(target.isApprovedDemoHistory([...target.RELEASE_A_MIGRATIONS, ...ext], 'SafePermit_Demo_Other'), false, 'another database does not inherit it');
+  assert.equal(target.isApprovedDemoHistory([...target.RELEASE_A_MIGRATIONS, ...ext.slice(0, 3)], demo), false, 'a partial extension is refused');
+  assert.equal(target.isApprovedDemoHistory([...target.RELEASE_A_MIGRATIONS, ...ext.slice().reverse()], demo), false, 'order matters');
+  assert.equal(target.isApprovedDemoHistory([...target.RELEASE_A_MIGRATIONS, ...ext, 'x_Unknown'], demo), false);
+  assert.equal(target.isReleaseAHistory([...target.RELEASE_A_MIGRATIONS, ...ext]), false, 'setup still ends at exactly six');
 });
 
 // ------------------------------------------------------------------------------------------------------------------------------ environment of the demo host

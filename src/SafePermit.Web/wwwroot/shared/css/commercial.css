@@ -5,6 +5,8 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
 .sp-commercial h2 {font-size:clamp(1.35rem,2vw,1.9rem);margin:0 0 16px}
 .sp-commercial p {line-height:1.75;max-width:68ch}
 .sp-commercial a {text-underline-offset:4px}
+.sp-commercial p>a:not(.sp-btn) {text-decoration:underline;font-weight:700}
+.sp-commercial [hidden] {display:none!important}
 .sp-commercial :focus-visible {outline:2px solid var(--color-focus);outline-offset:4px}
 .sp-commercial__intro {max-width:760px;margin-bottom:44px}
 .sp-commercial__intro>p {font-size:1.1rem;color:var(--color-text-soft)}
@@ -50,20 +52,12 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
 /* Clear the fixed header on small screens. */
 @media (max-width: 700px) { main.sp-commercial { padding-top: 96px; } }
 
-/* Billing workspace: three numbered steps, then one card per section. */
-[data-commercial-page="billing"] .sp-commercial__flow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 28px;padding:0;list-style:none;counter-reset:step;}
-[data-commercial-page="billing"] .sp-commercial__flow li {counter-increment:step;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-content:start;padding:16px;border:1px solid var(--sp-border);border-top:3px solid var(--sp-border-strong);border-radius:var(--radius-card);background:var(--sp-surface-raised);}
-[data-commercial-page="billing"] .sp-commercial__flow li::before {content:counter(step);grid-row:span 2;display:grid;place-content:center;width:36px;height:36px;border:1px solid var(--sp-border-strong);border-radius:50%;font-weight:700;}
-[data-commercial-page="billing"] .sp-commercial__flow li[data-done=true] {border-top-color:var(--sp-primary-700);}
-[data-commercial-page="billing"] .sp-commercial__flow li[data-done=true]::before {content:"\2713";border-color:var(--sp-primary-700);color:var(--sp-primary-700);}
-[data-commercial-page="billing"] .sp-commercial__flow a {font-weight:700;color:inherit;}
-[data-commercial-page="billing"] .sp-commercial__flow span {font-size:13px;line-height:1.7;opacity:.8;}
+/* Billing workspace: one card per section. */
 [data-commercial-page="billing"]>section {margin:0 0 20px !important;padding:22px 24px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface-raised);}
 [data-commercial-page="billing"]>section>h2 {margin:0 0 16px;font-size:22px;}
 [data-commercial-page="billing"]>section .sp-commercial__account {margin:0;border-block:0;gap:14px;padding:0;}
 [data-commercial-page="billing"]>section .sp-commercial__account>div {padding:14px 16px;border:1px solid var(--sp-border);border-radius:var(--radius-card);}
 [data-commercial-page="billing"]>section .sp-commercial__form {margin:0;padding:0;border:0;background:transparent;}
-@media (max-width:800px){[data-commercial-page="billing"] .sp-commercial__flow {grid-template-columns:minmax(0,1fr);}}
 [data-commercial-page="billing"]>section .sp-commercial__empty {max-width:none;margin:0;padding:0;border:0;}
 
 /* Embedded card form: one card under the invoices, the provider's iframe fills it. */
@@ -110,10 +104,9 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
 .sp-commercial td details {border:0;padding:4px 0}
 .sp-commercial td details p {margin:4px 0;font-size:.9rem}
 .sp-commercial caption {text-align:start;color:var(--color-text-muted);font-size:.85rem;padding-bottom:8px}
-[data-commercial-page="billing"] .sp-commercial__flow {grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:1000px){.sp-plans{grid-template-columns:1fr}.sp-plan__for{min-height:0}.sp-commercial__journey{grid-template-columns:1fr 1fr}[data-commercial-page="billing"] .sp-commercial__flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.sp-plans{grid-template-columns:1fr}.sp-plan__for{min-height:0}.sp-commercial__journey{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
- .sp-commercial__checks,.sp-commercial__journey,.sp-commercial__request,.sp-commercial__terms>div,[data-commercial-page="billing"] .sp-commercial__flow{grid-template-columns:minmax(0,1fr)}
+ .sp-commercial__checks,.sp-commercial__journey,.sp-commercial__request,.sp-commercial__terms>div{grid-template-columns:minmax(0,1fr)}
  .sp-commercial__terms>div{gap:4px}
  /* Each table row reads as a card on a phone, with its column name beside every value. */
  [data-commercial-page="billing"] table{min-width:0}
@@ -123,9 +116,54 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
  [data-commercial-page="billing"] td::before{content:attr(data-label);color:var(--color-text-muted)}
 }
 
-/* A completed step stays readable on both themes. */
-[data-commercial-page="billing"] .sp-commercial__flow li[data-done=true] {border-top-color:var(--color-text);}
-[data-commercial-page="billing"] .sp-commercial__flow li[data-done=true]::before {border-color:var(--color-text);color:var(--color-text);}
-
 .sp-commercial__scope strong {display:block}
 .sp-commercial__free {display:block}
+
+/* Where the company stands: a slim line of steps, then one card with the single thing to do now. */
+.sp-commercial__flow {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0;padding:0;list-style:none;counter-reset:step}
+.sp-commercial__flow li {counter-increment:step;display:grid;gap:2px;align-content:start;padding-top:12px;border-top:4px solid var(--color-line-strong);min-width:0;line-height:1.5}
+.sp-commercial__flow li strong::before {content:counter(step) ". "}
+.sp-commercial__flow li[data-done=true] strong::before {content:"\2713\00a0"}
+.sp-commercial__flow li span {font-size:.85rem;color:var(--color-text-muted)}
+.sp-commercial__flow li[data-done=true] {border-top-color:var(--color-text)}
+.sp-commercial__flow li[data-now=true] {border-top-color:var(--color-accent)}
+.sp-commercial__flow li[data-now=true] span {color:var(--color-accent-text);font-weight:700}
+[data-commercial-page="billing"]>.sp-commercial__nextstep {border:1px solid var(--color-line-strong);background:var(--color-surface);padding:clamp(20px,3vw,32px)}
+[data-commercial-page="billing"]>.sp-commercial__nextstep h2 {font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0 0 8px}
+.sp-commercial__nextstep>p {margin:0 0 16px}
+.sp-commercial__nextstep>p.sp-commercial__eyebrow {margin:0 0 6px;font-size:.9rem;font-weight:700;color:var(--color-accent-text)}
+.sp-commercial__nextstep:not([data-state=act])>p.sp-commercial__eyebrow {color:var(--color-text-muted)}
+.sp-commercial__nextstep>:last-child {margin-bottom:0}
+.sp-commercial__facts,.sp-commercial__states {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px 24px;margin:0 0 20px}
+.sp-commercial__states {padding-bottom:20px;border-bottom:1px solid var(--color-line)}
+.sp-commercial__facts dt,.sp-commercial__states dt {color:var(--color-text-muted);font-size:.85rem;margin-bottom:4px}
+.sp-commercial__facts dd,.sp-commercial__states dd {margin:0;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.sp-commercial__methods {border:0;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;min-width:0}
+.sp-commercial__methods legend {font-weight:700;margin-bottom:10px;padding:0}
+.sp-commercial__method {display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);cursor:pointer;min-height:44px}
+.sp-commercial__method:has(input:checked) {border-color:var(--color-accent-text);box-shadow:inset 0 0 0 1px var(--color-accent-text)}
+.sp-commercial .sp-commercial__method input {width:20px;min-height:20px;height:20px;flex-shrink:0;margin:3px 0 0;padding:0;accent-color:var(--color-accent-text)}
+.sp-commercial__method small {display:block;color:var(--color-text-muted);line-height:1.6}
+.sp-commercial__error {color:var(--color-danger-text);font-size:.9rem;font-weight:600;line-height:1.6}
+.sp-commercial__check .sp-commercial__error {flex-basis:100%}
+.sp-commercial__check {flex-wrap:wrap}
+.sp-commercial__check>span:not(.sp-commercial__error) {flex:1 1 0;min-width:0}
+.sp-commercial [aria-invalid=true] {border-color:var(--color-danger-text)}
+.sp-commercial__hint {color:var(--color-text-muted);font-weight:400;line-height:1.6}
+.sp-commercial__next {margin:0 0 20px;padding-inline-start:22px;line-height:1.9}
+.sp-commercial__more {border-bottom:1px solid var(--color-line)}
+.sp-commercial__more .sp-commercial__terms {margin:12px 0 0;border-bottom:0}
+[data-commercial-page="billing"] #profileEditor {border-top:0;padding:0}
+[data-commercial-page="billing"] #profileEditor form {margin-top:12px}
+[data-commercial-page="billing"] #invoiceList .sp-commercial__table {margin:0 0 20px}
+[data-commercial-page="billing"] #invoiceList caption {font-size:1rem;font-weight:700;color:var(--color-text)}
+[data-commercial-page="billing"] section,.sp-commercial__embedded {scroll-margin-top:24px}
+@media(max-width:700px){
+ .sp-commercial__flow {grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--color-line);border-radius:var(--radius-card);padding:4px 14px}
+ .sp-commercial__flow li {display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:0;border-bottom:1px solid var(--color-line)}
+ .sp-commercial__flow li:last-child {border-bottom:0}
+ [data-commercial-page="billing"] section,.sp-commercial__embedded {scroll-margin-top:96px}
+}
+
+/* Public pages sit under the floating navigation bar. */
+@media (min-width:760px){.sp-commercial[data-commercial-page=pricing],.sp-commercial[data-commercial-page=request] {padding-top:112px}}

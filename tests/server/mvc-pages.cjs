@@ -4,7 +4,7 @@ const repo = path.resolve(__dirname, '../..');
 const catalog = fs.readFileSync(path.join(repo, 'src/SafePermit.Web/Models/PageCatalog.cs'), 'utf8');
 const pages = [...catalog.matchAll(/new\("([^"]+)", "([^"]+)", "([^"]+)", "~\/Views\/([^"]+)"/g)]
   .map(([, key, route, alias, view]) => ({ key, route, alias, view }));
-assert.equal(pages.length, 74, 'discover the complete MVC catalog, never a vacuous page loop');
+assert.equal(pages.length, 78, 'discover the complete MVC catalog, never a vacuous page loop');
 assert.equal(new Set(pages.map(p => p.route)).size, pages.length);
 function pagesOf(area) {
   const routes = pages.filter(p => p.route.startsWith('/' + area + '/') && p.route !== '/' + area + '/').map(p => p.route);

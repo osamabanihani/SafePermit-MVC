@@ -1,4 +1,5 @@
 /* Usage assistant: a button in the bottom corner and a native modal dialog. Uses the shared theme variables. */
+.sp-assistant, .sp-assistant-open, .sp-assistant-page, .sp-assistant-greet { --sp-line: var(--color-line, #d0d5dd); }
 body.sp-has-assistant { padding-bottom: 104px; }
 
 button.sp-assistant-open {
@@ -82,6 +83,11 @@ button.sp-assistant-open::after {
   background: var(--sp-surface, #fff); color: var(--sp-text, #101828); box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
 }
 .sp-assistant[open] { display: flex; flex-direction: column; }
+/* Beside a page that Saif opened: low and out of the way, with the last words and the microphone. */
+.sp-assistant.is-beside { position: fixed; inset: auto; inset-inline-end: 12px; bottom: 12px; z-index: 901; margin: 0; width: min(360px, calc(100vw - 24px)); height: auto; max-height: min(380px, 46dvh); }
+.sp-assistant.is-beside .sp-assistant__ear-note, .sp-assistant.is-beside .sp-assistant__note, .sp-assistant.is-beside .sp-assistant__auto, .sp-assistant.is-beside .sp-assistant__chips, .sp-assistant.is-beside .sp-assistant__welcome { display: none; }
+.sp-assistant.is-beside .sp-assistant__head { padding: 8px 12px; }
+.sp-assistant.is-beside .sp-assistant__head .sp-helmet { width: 36px; height: 36px; }
 .sp-assistant::backdrop { background: rgba(8, 15, 30, .5); }
 
 /* The head is the site's ink with its orange line, in both themes. */
@@ -98,6 +104,8 @@ button.sp-assistant-open::after {
 /* Before the first question: a greeting and what can be asked. */
 .sp-assistant__log:empty, .sp-assistant__log:not(:empty) ~ .sp-assistant__welcome { display: none; }
 .sp-assistant__welcome { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 12px 20px; text-align: center; }
+/* The page-wide rule for Arabic text would put these two lines at the side. */
+.sp-assistant .sp-assistant__welcome p { text-align: center; }
 .sp-assistant__welcome .sp-helmet { flex: none; width: 96px; height: 96px; margin-top: auto; animation: sp-turn 3.6s step-end infinite; }
 .sp-assistant__hello { margin: 10px 0 4px; font-size: 1.15rem; font-weight: 800; color: inherit; }
 .sp-assistant__welcome-hint { margin: 0 0 auto; max-width: 30ch; font-size: .85rem; opacity: .75; color: inherit; }
@@ -154,26 +162,80 @@ button.sp-assistant-open::after {
 .sp-assistant__auto input::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: margin .15s; }
 .sp-assistant__auto input:checked { background: var(--color-accent, #ff9b51); }
 .sp-assistant__auto input:checked::before { margin-inline-start: 14px; }
+/* The bar under the helmet: write, the microphone that waits for his name, talk now, his voice. Dark in both themes, like the panel's head. */
+.sp-assistant-ear { position: fixed; inset-inline-end: 12px; bottom: 8px; z-index: 899; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 136px; height: 36px; padding: 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--radius-round, 999px); background: #101d26; color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .24); }
+.sp-assistant-ear.is-alone { inset-inline-end: 16px; bottom: 16px; }
+/* The helmet moves up and stands over the middle of the bar. */
+body:has(.sp-assistant-ear:not([hidden])) button.sp-assistant-open { inset-inline-end: 38px; bottom: 50px; }
+body.sp-has-assistant:has(.sp-assistant-ear:not([hidden])) { padding-bottom: 142px; }
+body:has(.sp-assistant-ear:not([hidden])) .sp-assistant-greet { bottom: 148px; }
+.sp-assistant-ear[hidden] { display: none; }
+/* The workspace styles square every button and make it taller; the doubled class outranks them. */
+.sp-assistant-ear.sp-assistant-ear button { position: relative; flex: none; display: grid; place-items: center; width: 28px; min-width: 0; height: 28px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.sp-assistant-ear.sp-assistant-ear button:hover { background-color: rgba(255, 255, 255, .14); }
+.sp-assistant-ear button:focus-visible { outline: 3px solid #ff9b51; outline-offset: 1px; }
+.sp-assistant-ear svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sp-assistant-ear.sp-assistant-ear .sp-assistant-ear__mic[aria-pressed="true"] { color: #ff9b51; }
+/* Off is a line across the icon, not only a colour. */
+.sp-assistant-ear button[aria-pressed="false"]::after { content: ""; position: absolute; top: 13px; left: 5px; width: 18px; height: 2px; background: currentColor; box-shadow: 0 2px 0 #101d26; transform: rotate(45deg); }
+.sp-assistant-ear button[aria-pressed="false"] { opacity: .75; }
+.sp-assistant-ear.sp-assistant-ear button.sp-assistant-ear__orb, .sp-assistant-ear.sp-assistant-ear button.sp-assistant-ear__orb:hover { margin: 0 7px; background: radial-gradient(circle at 35% 28%, #ffd9ba, #ff9b51 45%, #d9651a); filter: saturate(.35) brightness(.8); }
+.sp-assistant-ear.sp-assistant-ear button.sp-assistant-ear__orb:hover { filter: brightness(1.08); }
+.sp-assistant-ear__orb::before { content: ""; position: absolute; inset: 6px -5px; border: solid rgba(255, 255, 255, .22); border-width: 0 1px; pointer-events: none; }
+.sp-assistant-ear.sp-assistant-ear.is-on button.sp-assistant-ear__orb { filter: none; animation: sp-ear 2.4s ease-out infinite; }
+@keyframes sp-ear { from { box-shadow: 0 0 0 0 rgba(255, 155, 81, .55); } 70%, to { box-shadow: 0 0 0 5px rgba(255, 155, 81, 0); } }
+/* The choice needs the room of the second helmet; the one in the head stays. */
+.sp-assistant:not(.sp-assistant--page):has(.sp-assistant__ear-note:not([hidden])) .sp-assistant__welcome .sp-helmet { display: none; }
+.sp-assistant:not(.sp-assistant--page):has(.sp-assistant__ear-note:not([hidden])) .sp-assistant__hello { margin-block: auto; }
 .sp-assistant__voice-note, .sp-assistant__no-voice { margin: 0; font-size: .7rem; line-height: 1.45; opacity: .7; color: inherit; }
 .sp-assistant__voice-note { padding-top: 6px; text-align: center; }
+/* For screen readers; the choice's tooltip says the first to everyone else. */
+.sp-assistant__ear-note, .sp-assistant__voice-note.is-spoken { margin: 0; position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sp-assistant__no-voice { padding-bottom: 6px; }
 
 @media (max-width: 480px) {
   body.sp-has-assistant { padding-bottom: 84px; }
   button.sp-assistant-open { inset-inline-end: 8px; bottom: 8px; width: 64px; height: 64px; }
+  .sp-assistant-ear:not(.is-alone) { inset-inline-end: 8px; }
+  body:has(.sp-assistant-ear:not([hidden])) button.sp-assistant-open { inset-inline-end: 44px; bottom: 48px; }
+  body.sp-has-assistant:has(.sp-assistant-ear:not([hidden])) { padding-bottom: 120px; }
   .sp-assistant { width: calc(100vw - 16px); height: calc(100dvh - 16px); margin: 8px auto; }
   .sp-assistant__welcome .sp-helmet { width: 72px; height: 72px; }
   .sp-assistant__head { gap: 8px; padding: 10px 10px 8px; }
   .sp-assistant__head .sp-helmet { width: 36px; height: 36px; }
 }
 
+/* The conversation: listening, thinking and speaking are told apart by the words under the box; the helmet only follows them. */
+.sp-assistant[data-voice="listening"] .sp-assistant__head .sp-helmet { border-radius: 50%; animation: sp-listen 1.6s ease-out infinite; }
+.sp-assistant[data-voice="speaking"] .sp-assistant__head .sp-helmet { animation: sp-float .7s ease-in-out infinite; }
+.sp-assistant[data-voice="listening"] .sp-assistant__voice-note, .sp-assistant[data-voice="speaking"] .sp-assistant__voice-note, .sp-assistant[data-voice="thinking"] .sp-assistant__voice-note { font-size: .8rem; opacity: 1; }
+@keyframes sp-listen { from { box-shadow: 0 0 0 0 rgba(255, 155, 81, .7); } to { box-shadow: 0 0 0 14px rgba(255, 155, 81, 0); } }
+
+.sp-assistant-greet {
+  position: fixed; inset-inline-end: 20px; bottom: 116px; z-index: 899; box-sizing: border-box; width: min(340px, calc(100vw - 32px));
+  display: grid; grid-template-columns: 48px 1fr 32px; gap: 6px 12px; align-items: center; padding: 14px;
+  border: 1px solid var(--sp-line, #d0d5dd); border-top: 3px solid var(--color-accent, #ff9b51); border-radius: var(--radius-control, 2px);
+  background: var(--sp-surface, #fff); color: var(--sp-text, #101828); box-shadow: 0 10px 30px rgba(16, 29, 38, .22); animation: sp-arrive .25s ease-out;
+}
+.sp-assistant-greet .sp-helmet { width: 48px; height: 48px; }
+.sp-assistant-greet p { margin: 0; line-height: 1.6; color: inherit; }
+.sp-assistant-greet button { min-height: 40px; border-radius: var(--radius-control, 2px); font: inherit; font-size: .85rem; cursor: pointer; }
+.sp-assistant-greet button:focus-visible { outline: 3px solid var(--color-accent, #ff9b51); outline-offset: 2px; }
+.sp-assistant-greet__close { display: grid; place-items: center; align-self: start; width: 32px; padding: 0; border: 0; background: transparent; color: inherit; }
+.sp-assistant-greet__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.sp-assistant-greet__buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-assistant-greet__start { padding: 0 14px; border: 0; background: #ff9b51; color: #101d26; font-weight: 700; }
+.sp-assistant-greet__mute { padding: 0 10px; border: 0; background: transparent; color: inherit; text-decoration: underline; }
+
 @media (prefers-reduced-motion: reduce) {
+  .sp-assistant-greet, .sp-assistant[data-voice] .sp-assistant__head .sp-helmet { animation: none !important; }
   .sp-assistant-open .sp-helmet, .sp-assistant .sp-helmet, .sp-assistant__msg, .sp-assistant__msg p, .sp-assistant__mic, .sp-assistant__auto input, .sp-assistant__auto input::before { animation: none !important; transition: none !important; }
   .sp-assistant-open.is-new .sp-assistant__hint { opacity: 1; }
+  .sp-assistant-ear__orb { animation: none !important; }
 }
 
 .sp-assistant [hidden] { display: none !important; }
-@media print { .sp-assistant-open, .sp-assistant { display: none !important; } }
+@media print { .sp-assistant-ear, .sp-assistant-open, .sp-assistant { display: none !important; } }
 
 /* A prepared operation: what will be opened or added, and the one button that does it. */
 .sp-assistant__action { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 8px; padding: 10px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-control, 2px); background: var(--sp-surface, #fff); font-size: .85rem; }

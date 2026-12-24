@@ -3,8 +3,10 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {serverUi}=require('./ui-harness.cjs');
 
 test('MVC workspaces remain readable and keyboard accessible in English and Arabic', {timeout:300000},async()=>{
+ // The evidence folder is git-ignored, so a fresh copy does not have it. Made before the host starts: a failure here must not leave a host running.
+ const root=path.resolve('docs/qa/mvc-usability-20261215');fs.mkdirSync(root,{recursive:true});
+ const out=fs.mkdtempSync(path.join(root,'browser-'));
  const ui=await serverUi({port:5389,env:{Demo__Enabled:'false'}}),{b,people}=ui;
- const out=fs.mkdtempSync(path.resolve('docs/qa/mvc-usability-20261215/browser-'));
  const evidence=[],visualIssues=[];
  async function inspect(name){
   await b.until(()=>document.readyState==='complete','loaded page');await ui.delay(450);

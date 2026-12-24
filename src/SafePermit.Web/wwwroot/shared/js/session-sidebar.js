@@ -45,8 +45,7 @@
     chevrons: '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>',
     pin: '<path d="M16 3 9 3l1 6-4 4v2h5v6l2-2v-4h5v-2l-4-4z"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
-    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-    recent: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
   };
 
   function element(tag, className) {
@@ -292,9 +291,8 @@
     let searchSelection = 0;
     let resultLinks = [];
     let permitCache = null;
-    // Recent pages and favorites: navigation conveniences stored on this device only.
+    // Favorites: a navigation convenience stored on this device only.
     const favoritesKey = "safePermitFavorites:" + role;
-    const recentKey = "safePermitRecent:" + role;
     function readList(key) {
       try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value.filter(function (x) { return typeof x === "string"; }) : []; }
       catch (_) { return []; }
@@ -436,7 +434,7 @@
       }
     });
 
-    // Recent and favorite pages, at the end of the sidebar (icons only while the rail is collapsed).
+    // Favorite pages, at the end of the sidebar (icons only while the rail is collapsed).
     const memory = element("div", "sp-session-memory");
     function memoryLink(source) {
       const link = element("a", "sp-session-link sp-session-memory-link");
@@ -459,26 +457,13 @@
       memory.textContent = "";
       // Keep saved favorites available in Quick Find without repeating every Worker route.
       if(role==='worker'){memory.hidden=true;return;}
-      const current = links.find(function (link) { return link.classList.contains("is-active"); });
       const byId = function (id) { return links.find(function (link) { return navId(link) === id; }); };
       const favorites = readList(favoritesKey).map(byId).filter(Boolean);
-      const recent = readList(recentKey).map(byId).filter(function (link) { return link && link !== current && favorites.indexOf(link) < 0; }).slice(0, 4);
       if (favorites.length) {
         memory.append(heading("sp-session-nav-heading sp-session-label", "Favorites", "المفضلة"));
         favorites.forEach(function (link) { memory.append(memoryLink(link)); });
       }
-      if (recent.length) {
-        memory.append(heading("sp-session-nav-heading sp-session-label", "Recent", "الأخيرة"));
-        recent.forEach(function (link) { memory.append(memoryLink(link)); });
-      }
-      memory.hidden = !favorites.length && !recent.length;
-    }
-    function remember() {
-      const current = links.find(function (link) { return link.classList.contains("is-active"); });
-      if (!current) return;
-      const id = navId(current);
-      if (id === "home" || id === "dashboard") return;
-      writeList(recentKey, [id].concat(readList(recentKey).filter(function (x) { return x !== id; })).slice(0, 6));
+      memory.hidden = !favorites.length;
     }
     if (hasConfiguredGroups) nav.append(memory);
 
@@ -789,7 +774,6 @@
       [sidebar, workspacePanel, accountPanel].forEach(function (scope) { window.SafePermitI18n.apply(scope); });
     }
     updateActive();
-    remember();
     // The menu scrolls without a visible scrollbar: keep the current page's entry in view, moving only the menu.
     function revealCurrent() {
       const current = sidebar.querySelector('.sp-session-nav a[aria-current="page"]');

@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {model}=require('../src/SafePermit.Web/wwwroot/platform-owner/owner-dashboard.js');
+const {model,defaultCurrency}=require('../src/SafePermit.Web/wwwroot/platform-owner/owner-dashboard.js');
 const empty=()=>({requests:[],quotes:[],payments:[],subscriptions:[],invoices:[],leadEvents:[]});
 test('Owner reporting uses UTC payment dates, exact minor units and separate currencies without mutating records',()=>{
  const d=empty();d.payments=[{currency:'JOD',totalMinor:123456,paidDate:'2026-11-04'},{currency:'USD',totalMinor:50000,paidDate:'2026-11-04'},{currency:'JOD',totalMinor:1000,paidDate:'2026-10-06'},{currency:'JOD',totalMinor:2000,paidDate:'2026-10-05'},{currency:'JOD',totalMinor:9999,paidDate:'2026-11-05'}];
@@ -22,4 +22,10 @@ test('Currency precision comes from Intl, comparison dates are explicit and an e
  assert.equal(m.minorDigits,3);assert.equal(m.previousStart,'2026-09-06');assert.equal(m.previousEnd,'2026-10-05');assert.equal(m.end,'2026-11-04');assert.equal(m.soon,'2026-12-04');
  assert.equal(m.change,null);assert.equal(m.priorCount,0);
  const usd=model(d,{now:new Date('2026-11-04'),currency:'USD'});assert.equal(usd.total,0);assert.equal(usd.paymentCount,0);
+});
+test('until a currency is chosen the dashboard follows the money, then the invoices, then JOD',()=>{
+ const row=(currency,key,at)=>({currency,[key]:at});
+ assert.equal(defaultCurrency({payments:[],invoices:[]}),'JOD');
+ assert.equal(defaultCurrency({payments:[],invoices:[row('USD','issuedAt','2026-11-04T08:00:00Z')]}),'USD');
+ assert.equal(defaultCurrency({payments:[row('JOD','paidDate','2026-10-01'),row('USD','paidDate','2026-11-04')],invoices:[row('JOD','issuedAt','2026-11-05T08:00:00Z')]}),'USD');
 });

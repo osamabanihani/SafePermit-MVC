@@ -136,7 +136,7 @@ async function verifyDemo({ deps, t, folder, creds, state, log }) {
   if (!exists) throw new Refusal('DATABASE_MISSING', `${t.database} does not exist.`);
   const history = probe('History', t.database).history;
   report.migrationHistory = history;
-  if (!target.isReleaseAHistory(history)) problems.push(`Migration history is not exactly the six Release A migrations: ${sixIds(history)}`);
+  if (!target.isApprovedDemoHistory(history, t.database)) problems.push(`Migration history is not exactly the six Release A migrations: ${sixIds(history)}`);
   const c = probe('Counts', t.database); report.counts = c.counts; report.permitsByStatus = c.permitsByStatus;
   const e = seedLib.EXPECTED;
   for (const k of ['users', 'tasks', 'permits', 'sites']) if (c.counts[k] !== e[k]) problems.push(`${k}: expected ${e[k]}, found ${c.counts[k]}`);

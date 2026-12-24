@@ -126,8 +126,8 @@ test('server-mode owner sign-in, billing page and online payment', { timeout: 90
       await b.goto('/admin/subscription/');
       await b.until(() => !!document.querySelector('[data-pay-invoice]'), 'pay online button');
       const text = await b.eval(() => document.getElementById('invoiceList').innerText);
-      assert.match(text, /Issued/); assert.match(text, /\$1,200\.00/);
-      assert.equal(await b.eval(() => document.getElementById('subscriptionStatus').textContent), 'Awaiting payment record');
+      assert.match(text, /Not paid · awaiting payment/); assert.match(text, /\$1,200\.00/);
+      assert.equal(await b.eval(() => document.getElementById('subscriptionStatus').textContent), 'Awaiting payment');
     });
 
     await t.test('Pay online opens the provider checkout with the invoice amount; nothing is paid by opening it', async () => {
@@ -169,7 +169,10 @@ test('server-mode owner sign-in, billing page and online payment', { timeout: 90
       await b.until(() => /Paid/.test(document.getElementById('invoiceList').innerText), 'invoice shown as paid');
       assert.equal(await b.eval(() => !!document.querySelector('[data-pay-invoice]')), false, 'no pay button on a paid invoice');
       assert.match(await b.eval(() => document.getElementById('subscriptionStatus').textContent), /Paid/);
-      assert.match(await b.eval(() => document.getElementById('commercialFeedback').textContent), /payment provider confirms/);
+      // The invoice this tab paid is already confirmed: say so, not "refresh in a moment".
+      const message = await b.eval(() => document.getElementById('commercialFeedback').textContent);
+      assert.match(message, new RegExp('Payment confirmed\\. Invoice ' + invoice.number.slice(0, 12) + ' is marked paid\\. Payment reference: '));
+      assert.doesNotMatch(message, /Refresh in a moment/);
     });
 
     await t.test('the owner sees the invoice as paid online', async () => {

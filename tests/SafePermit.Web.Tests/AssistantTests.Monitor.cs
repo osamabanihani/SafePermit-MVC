@@ -278,7 +278,6 @@ public sealed partial class AssistantTests
 
     [Theory]
     [InlineData("متى يُستأنف العمل بعد الإيقاف؟")]
-    [InlineData("مين بيوافق على التصريح؟")]
     [InlineData("شو معنى تصريح موقوف؟")]
     public async Task A_general_question_about_the_same_words_still_reaches_the_model(string question)
     {

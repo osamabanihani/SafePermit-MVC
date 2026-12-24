@@ -44,6 +44,12 @@ public class AppFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("PublicBaseUrl", "https://permits.fixture.test");
         builder.UseSetting("Payments:Stripe:SecretKey", "sk_test_fixture");
         builder.UseSetting("Payments:Stripe:WebhookSecret", WebhookSecret);
+        // The developer's user secrets are loaded in Development. Tests decide the provider themselves, never the machine they run on.
+        builder.UseSetting("Payments:ActiveProvider", "");
+        builder.UseSetting("Payments:PayPal:Enabled", "false");
+        builder.UseSetting("Payments:PayPal:ClientId", "");
+        builder.UseSetting("Payments:PayPal:ClientSecret", "");
+        builder.UseSetting("Payments:PayPal:WebhookId", "");
         builder.ConfigureTestServices(services =>
         {
             // Stripe itself is never called from tests: a fake gateway opens "checkout sessions" and the tests post webhooks signed with the fixture secret.

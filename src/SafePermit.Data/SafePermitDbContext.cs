@@ -46,6 +46,7 @@ public class SafePermitDbContext(DbContextOptions<SafePermitDbContext> options) 
     public DbSet<PermitSuspension> PermitSuspensions => Set<PermitSuspension>();
     public DbSet<PermitTypeApprovalStep> PermitTypeApprovalSteps => Set<PermitTypeApprovalStep>();
     public DbSet<PermitType> PermitTypes => Set<PermitType>();
+    public DbSet<PermitTypePassportRequirement> PermitTypePassportRequirements => Set<PermitTypePassportRequirement>();
     public DbSet<PermitWorker> PermitWorkers => Set<PermitWorker>();
     public DbSet<Permit> Permits => Set<Permit>();
     public DbSet<RiskAssessment> RiskAssessments => Set<RiskAssessment>();

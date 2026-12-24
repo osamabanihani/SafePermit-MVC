@@ -25,7 +25,7 @@ public sealed class EmailTests(AppFixture app)
 
     private static async Task DrainAsync(IServiceProvider services)
     {
-        for (var i = 0; i < 100; i++)
+        for (var i = 0; i < 2000; i++)   // everything that is due: the shared database may hold thousands from earlier tests
         {
             using var scope = services.CreateScope();
             var (sent, retrying, dead) = await scope.ServiceProvider.GetRequiredService<EmailDispatcher>().DispatchDueAsync(100, default);

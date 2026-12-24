@@ -33,11 +33,13 @@ public sealed class SimopsDurableInstallationTests
             var applied = (await db.Database.GetAppliedMigrationsAsync()).ToList();
             // A "latest migrations" expectation (not the install tool's target): the durable advisory migration, then the two structured isolation plan
             // migrations (newer and independent), then the session feature migration (newest; FeatureMigrations), all applied in this order.
-            var tail = applied.TakeLast(4).ToArray();
+            var tail = applied.TakeLast(6).ToArray();
             Assert.EndsWith(SimopsAdvisoryInfrastructure.MigrationSuffix, tail[0]);
             Assert.EndsWith(StructuredIsolationInfrastructure.MigrationSuffix, tail[1]);
             Assert.EndsWith(StructuredIsolationInfrastructure.GuardMigrationSuffix, tail[2]);
             Assert.Equal(SafePermit.Data.Migrations.AddSessionLastActivity.Id, tail[3]);
+            Assert.Equal(SafePermit.Data.Migrations.AddPayPalPayments.Id, tail[4]);
+            Assert.Equal(SafePermit.Data.Migrations.AddPassportRequirements.Id, tail[5]);
             Assert.True((await scope.ServiceProvider.GetRequiredService<SimopsAdvisoryInfrastructure>().ReadAsync(default)).Available);
 
             await migrator.MigrateAsync("20261106203634_AddEmailOutbox");                                  // the six LEGACY migrations only (this disposable database)
@@ -123,14 +125,14 @@ public sealed class SimopsDurableInstallationTests
             Assert.Equal(7, applied.Count); Assert.EndsWith("AddSimopsAdvisoryNotices", applied[^1]);
             var durable = applied[^1];
             Assert.DoesNotContain(S4, applied); Assert.DoesNotContain(S5, applied);                          // EF history holds the new migration without its predecessors
-            Assert.Equal([S4, S5, PlanMigration, GuardMigration, SafePermit.Data.Migrations.AddSessionLastActivity.Id], (await db.Database.GetPendingMigrationsAsync()).ToArray());   // what EF reports: S4, S5, the structured plan migrations and the newer session feature migration stay pending, in order; the durable one is not pending
+            Assert.Equal([S4, S5, PlanMigration, GuardMigration, SafePermit.Data.Migrations.AddSessionLastActivity.Id, SafePermit.Data.Migrations.AddPayPalPayments.Id, SafePermit.Data.Migrations.AddPassportRequirements.Id], (await db.Database.GetPendingMigrationsAsync()).ToArray());   // what EF reports: S4, S5, the structured plan migrations and the newer session feature migration stay pending, in order; the durable one is not pending
 
             using (var s = fresh.Services.CreateScope())
             {
                 Assert.True((await s.ServiceProvider.GetRequiredService<SimopsAdvisoryInfrastructure>().ReadAsync(default)).Available);   // the probe is satisfied by the tables, the unique index and the history row
                 var infra = await s.ServiceProvider.GetRequiredService<PtwInfrastructure>().ReadAsync(default);
                 Assert.Equal(4, infra.MissingMigrations.Length); Assert.False(infra.PoliciesAvailable);        // readiness keeps reporting S4/S5 (and the not-yet-applied structured plan migrations) as missing, as for any Release A database; the pending session feature migration is not PTW infrastructure and is not counted
-                Assert.DoesNotContain(SafePermit.Data.Migrations.AddSessionLastActivity.Id, infra.MissingMigrations);
+                Assert.DoesNotContain(SafePermit.Data.Migrations.AddSessionLastActivity.Id, infra.MissingMigrations); Assert.DoesNotContain(SafePermit.Data.Migrations.AddPayPalPayments.Id, infra.MissingMigrations); Assert.DoesNotContain(SafePermit.Data.Migrations.AddPassportRequirements.Id, infra.MissingMigrations);
                 Assert.Equal("NOT_ACTIVATED", (await s.ServiceProvider.GetRequiredService<SimopsAdvisoryProcessor>().StatusAsync(default)).Code);
             }
             var output = new StringWriter();
@@ -138,7 +140,9 @@ public sealed class SimopsDurableInstallationTests
             var text = output.ToString();
             Assert.Contains("4 migration(s) not applied", text); Assert.Contains("AddIsolationPlanRetentionGuard", text); Assert.Contains("AddInertPtwPolicies", text); Assert.Contains("AddPtwReadinessFoundation", text); Assert.Contains("AddIsolationPlanRevisions", text);   // the deployment check still fails for S4/S5, exactly as it does for any Release A database
             Assert.DoesNotContain("AddSimopsAdvisoryNotices", text[text.IndexOf("migration(s) not applied", StringComparison.Ordinal)..]);
-            Assert.Contains("[WARN] Migration " + SafePermit.Data.Migrations.AddSessionLastActivity.Id + " is not applied. Only Auth:Sessions:Enabled needs it, and it is off", text);   // a feature migration whose switch is off is reported, not counted as a failure
+            Assert.Contains("[WARN] Migration " + SafePermit.Data.Migrations.AddSessionLastActivity.Id + " is not applied. Only Auth:Sessions:Enabled needs it, and it is off", text);
+            Assert.Contains("[WARN] Migration " + SafePermit.Data.Migrations.AddPayPalPayments.Id + " is not applied. Only Payments:PayPal:Enabled needs it, and it is off", text);
+            Assert.Contains("[WARN] Migration " + SafePermit.Data.Migrations.AddPassportRequirements.Id + " is not applied. Only Safety:PassportRequirements:Enabled needs it, and it is off", text);   // a feature migration whose switch is off is reported, not counted as a failure
 
             var company = new SafePermit.Data.Entities.Organization { Slug = "standalone", DisplayName = "Synthetic", LegalName = "Synthetic" };
             db.Add(company); await db.SaveChangesAsync();
@@ -148,7 +152,7 @@ public sealed class SimopsDurableInstallationTests
             await db.SaveChangesAsync();
             await migrator.MigrateAsync();
             var all = (await db.Database.GetAppliedMigrationsAsync()).ToList();
-            Assert.Equal(12, all.Count);   // the normal update to head: the eleven migrations of the install tool's chain and the session feature migration
+            Assert.Equal(14, all.Count);   // the normal update to head: the eleven migrations of the install tool's chain and the three feature migrations
             Assert.Contains(S4, all); Assert.Contains(S5, all); Assert.Empty(await db.Database.GetPendingMigrationsAsync());
             Assert.Equal(1, await db.SimopsAdvisoryNotices.CountAsync(n => n.PairFingerprint == "survives-update"));
             Assert.Equal(1, await db.SimopsAdvisoryScopeStates.CountAsync());
@@ -178,7 +182,7 @@ public sealed class SimopsDurableInstallationTests
             Assert.Equal(6, (await db.Database.GetAppliedMigrationsAsync()).Count());
             using (var s = fresh.Services.CreateScope()) Assert.False((await s.ServiceProvider.GetRequiredService<SimopsAdvisoryInfrastructure>().ReadAsync(default)).Available);
             // Back to the Release A history: the durable migration is pending again, in its place, with everything after it (now including the session feature migration).
-            Assert.Equal([S4, S5, Durable, PlanMigration, GuardMigration, SafePermit.Data.Migrations.AddSessionLastActivity.Id], (await db.Database.GetPendingMigrationsAsync()).ToArray());
+            Assert.Equal([S4, S5, Durable, PlanMigration, GuardMigration, SafePermit.Data.Migrations.AddSessionLastActivity.Id, SafePermit.Data.Migrations.AddPayPalPayments.Id, SafePermit.Data.Migrations.AddPassportRequirements.Id], (await db.Database.GetPendingMigrationsAsync()).ToArray());
 
             await RunScriptAsync(db, "68-simops-advisory-m2-durable.sql");                                  // installed again
             Assert.Equal(7, (await db.Database.GetAppliedMigrationsAsync()).Count());

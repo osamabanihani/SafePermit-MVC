@@ -12,6 +12,10 @@ public sealed class SupervisorPagesController : PageControllerBase
     [AcceptVerbs("GET", "HEAD", Route = "/supervisor/assignments/index.html")]
     public IActionResult Assignments() => Page("supervisor/assignments/index");
 
+    [AcceptVerbs("GET", "HEAD", Route = "/supervisor/assistant/")]
+    [AcceptVerbs("GET", "HEAD", Route = "/supervisor/assistant/index.html")]
+    public IActionResult Assistant() => Page("supervisor/assistant/index");
+
     [AcceptVerbs("GET", "HEAD", Route = "/supervisor/dashboard/")]
     [AcceptVerbs("GET", "HEAD", Route = "/supervisor/dashboard/index.html")]
     public IActionResult Dashboard() => Page("supervisor/dashboard/index");

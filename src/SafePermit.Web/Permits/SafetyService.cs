@@ -19,12 +19,12 @@ public static class SafetyStatus
 public sealed record SafetyReview(string PermitId, string PermitNumber, bool Eligible, IReadOnlyList<string> Blockers, int UnverifiedGates, int OpenStopWork, int IsolationsToVerify, bool IsolationMissing);
 
 /// <summary>The safety records that can stop a permit: gates, isolations (LOTO) and stop-work cases, evaluated from the database for every approval, activation, resume and closure.</summary>
-public sealed class SafetyService(SafePermitDbContext db)
+public sealed class SafetyService(SafePermitDbContext db, PassportRequirements passportRequirements)
 {
     public const string Stopped = "Permit stopped — authorized resume required";
     /// <summary>Permits that count as live work for SIMOPS: under review, approved or active (a stopped, returned or finished permit does not).</summary>
     public static readonly string[] LiveStatuses = [PermitStatus.PendingSupervisor, PermitStatus.PendingSafety, PermitStatus.PendingAdmin, PermitStatus.Approved, PermitStatus.Active];
-    private static readonly string[] FinishedConflict = ["RESOLVED", "CLOSED", "VERIFIED", "CANCELLED", "CONTROLLED"];
+    internal static readonly string[] FinishedConflict = ["RESOLVED", "CLOSED", "VERIFIED", "CANCELLED", "CONTROLLED"];
 
     /// <summary>Pairs of live permits in the same work area with overlapping schedules; the worker permits of one task are one coordinated job, not a conflict. A is the smaller id.</summary>
     public static IEnumerable<(Permit A, Permit B)> OverlappingPairs(IReadOnlyList<Permit> permits)
@@ -65,7 +65,8 @@ public sealed class SafetyService(SafePermitDbContext db)
         var highRisk = await db.RiskRegisterEntries.AsNoTracking().AnyAsync(r => r.PermitId == permit.Id && r.Severity * r.ResidualLikelihood >= 10, cancel);
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var passports = await (from l in db.PermitPassports.AsNoTracking() join p in db.SafetyPassports on l.PassportId equals p.Id where l.PermitId == permit.Id select new { p.Status, p.ValidUntil }).ToListAsync(cancel);
-        var competency = passports.Any(p => p.Status != SafetyStatus.Verified || p.ValidUntil < today) || (permit.RequiresCompetencyCheck == true && passports.Count == 0);
+        var competency = passports.Any(p => p.Status != SafetyStatus.Verified || p.ValidUntil < today) || (permit.RequiresCompetencyCheck == true && passports.Count == 0)
+            || await RequiredPassportMissingAsync(permit, today, cancel);
         var conflict = await db.SimopsConflicts.AsNoTracking().AnyAsync(c => (c.PermitAId == permit.Id || c.PermitBId == permit.Id) && !FinishedConflict.Contains(c.Status), cancel);
         if (!conflict && LiveStatuses.Contains(permit.Status))
         {
@@ -84,6 +85,21 @@ public sealed class SafetyService(SafePermitDbContext db)
         if (highRisk) blockers.Add("High residual risk requires HSE review");
         if (conflict) blockers.Add("SIMOPS conflict review required");
         return new SafetyReview(permit.Id, permit.PermitNumber, blockers.Count == 0, blockers, unverifiedGates, openCases, toVerify, missing);
+    }
+
+    /// <summary>
+    /// A work type the company marked as needing a safety passport: at least one linked passport must be the permit worker's own, verified, and valid through the planned end.
+    /// The supervisor stage is exempt for the same reason as LOTO: the Safety Officer links the passport after it. Worker, type and end come from the stored permit.
+    /// </summary>
+    private async Task<bool> RequiredPassportMissingAsync(Permit permit, DateOnly today, CancellationToken cancel)
+    {
+        if (!passportRequirements.Enabled || permit.Status is PermitStatus.PendingSupervisor or PermitStatus.Returned) return false;
+        var stored = await db.Permits.AsNoTracking().Where(p => p.Id == permit.Id).Select(p => new { p.PermitTypeId, p.RequestedById, p.PlannedEndAt }).SingleAsync(cancel);
+        if (!await passportRequirements.AppliesToAsync(stored.PermitTypeId, cancel)) return false;
+        var end = DateOnly.FromDateTime(stored.PlannedEndAt);
+        var until = end > today ? end : today;
+        return !await (from l in db.PermitPassports join p in db.SafetyPassports on l.PassportId equals p.Id
+                       where l.PermitId == permit.Id && p.SubjectUserId == stored.RequestedById && p.Status == SafetyStatus.Verified && p.ValidUntil >= until select p.Id).AnyAsync(cancel);
     }
 
     /// <summary>What stops a permit from closing: an open stop-work case, or an isolation still applied (verified but not released).</summary>

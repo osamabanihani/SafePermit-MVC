@@ -12,6 +12,8 @@ public static class FeatureMigrations
     public static readonly IReadOnlyList<(string Migration, string Switch)> All =
     [
         (AddSessionLastActivity.Id, "Auth:Sessions:Enabled"),
+        (AddPayPalPayments.Id, "Payments:PayPal:Enabled"),
+        (AddPassportRequirements.Id, "Safety:PassportRequirements:Enabled"),
     ];
 
     public static bool Contains(string migration) => All.Any(m => m.Migration == migration);

@@ -34,7 +34,7 @@ public sealed record AssistantStatusView(bool Enabled, IReadOnlyList<string> Sug
 public sealed class AssistantController(IOptions<AssistantOptions> options, AssistantService assistant, AssistantGuide guide, AssistantRateLimiter limiter,
     AccessContext access, AuditWriter audit, SafePermitDbContext db, AssistantRecords records, OllamaClient model,
     IAuthorizationService authorization, AssistantActions actions, AssistantMonitor monitor, AssistantCheck check,
-    AssistantSummary summary, AssistantWarnings warnings) : ControllerBase
+    AssistantSummary summary, AssistantWarnings warnings, AssistantRisks analysis, AssistantGreeting greeting, AssistantNews news) : ControllerBase
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -74,6 +74,14 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
             : StatusCode(403, new ErrorResponse("FORBIDDEN", "Early warnings are for those who oversee the work."));
     }
 
+    /// <summary>The words shown, and said, once after signing in. Read from the records; the model is neither asked nor loaded.</summary>
+    [HttpGet("greeting")]
+    public async Task<IActionResult> Greeting([FromQuery] string? language, CancellationToken cancel)
+    {
+        if (!options.Value.Enabled) return StatusCode(503, new ErrorResponse("ASSISTANT_DISABLED", "The assistant is not enabled on this installation."));
+        return Ok(new { text = await greeting.TextAsync(language == "ar" ? "ar" : "en", UserId, cancel) });
+    }
+
     [HttpPost("chat")]
     public async Task<IActionResult> Chat([FromBody] AssistantChatRequest request, CancellationToken cancel)
     {
@@ -81,6 +89,10 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
         if (!limiter.TryAcquire(UserId, options.Value.RequestsPerMinute)) return StatusCode(429, new ErrorResponse("ASSISTANT_RATE_LIMITED", "Too many questions. Wait a minute and try again."));
 
         var started = Stopwatch.GetTimestamp();
+        // "Saif, …": the name is only how the assistant was called; what follows it is the question.
+        var said = AssistantPersona.WithoutName(request.Question);
+        var talk = AssistantPersona.SmallTalk(said, request.Language);
+        if (said.Length > 0) request = request with { Question = said };
         var question = new AssistantQuestion(request.Question, request.Language, request.Page,
             [.. (request.History ?? []).Select(t => new ChatMessage(t.Role, t.Content))]);
         var found = await records.ForAsync(UserId, request.Question, request.Language, cancel);
@@ -88,14 +100,21 @@ public sealed class AssistantController(IOptions<AssistantOptions> options, Assi
         var roles = await RolesAsync(cancel);
         var command = new AssistantCommand(request.Question);
         // "Check the permit" is answered from the records, before anything that would read the words as an operation.
-        var prepared = AssistantWarnings.Asks(request.Question) ? await warnings.AnswerAsync(request.Language, UserId, cancel)
+        var prepared = talk ?? AssistantPreferences.Answer(request.Question, request.Language) ?? AssistantPages.Answer(request.Question, request.Language, roles);
+        prepared ??= AssistantWarnings.Asks(request.Question) ? await warnings.AnswerAsync(request.Language, UserId, cancel)
+            : AssistantRisks.Asks(request.Question) ? await analysis.AnswerAsync(request.Language, UserId, cancel)
             : AssistantSummary.Asks(request.Question) ? await summary.AnswerAsync(request.Language, UserId, cancel)
+            : AssistantNews.Asks(request.Question) ? await news.AnswerAsync(request.Question, request.Language, UserId, cancel)
             : AssistantCheck.Asks(request.Question) ? await check.AnswerAsync(request.Question, request.PermitId, request.Language, UserId, cancel)
             : command.Op == AssistantOp.None ? null
             : await actions.PrepareAsync(command, request.Question, request.Language, UserId, roles, await ActionsAsync(), found, cancel);
         // What is stopped, what ends soon, who decided: the records answer these.
         if (prepared is null && AssistantMonitor.Read(request.Question) is { Intent: not MonitorIntent.None } watch)
             prepared = await monitor.AnswerAsync(watch, request.Question, request.Language, UserId, cancel);
+        // "Open …" with a name that is not quite a page's: asked back, after everything that could have answered it as it stands.
+        if (prepared is null && AssistantRecords.Intent(request.Question) == RecordIntent.None && !AssistantRecords.AsksWhatIsWaiting(request.Question))
+            prepared = AssistantPages.Loosely(request.Question, request.Language, roles);
+        if (prepared is null && found.Records.Count == 0) prepared = AssistantPages.DidYouMean(request.Question, request.Language, roles);
         var answer = await assistant.AskAsync(question, roles, found, reports, prepared, cancel);
 
         audit.Add("ASSISTANT_ASKED", UserId, "assistant", "none",
@@ -125,8 +144,9 @@ public static class AssistantServiceExtensions
         services.AddScoped<AssistantService>();
         services.AddScoped<AssistantRecords>();
         services.AddScoped<AssistantActions>();
+        services.AddScoped<AssistantGreeting>();
         services.AddScoped<AssistantMonitor>();
-        services.AddScoped<AssistantCheck>().AddScoped<AssistantSummary>().AddScoped<AssistantWarnings>();
+        services.AddScoped<AssistantCheck>().AddScoped<AssistantSummary>().AddScoped<AssistantWarnings>().AddScoped<AssistantRisks>().AddScoped<AssistantNews>();
         return services;
     }
 }

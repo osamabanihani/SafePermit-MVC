@@ -38,8 +38,8 @@ Page: `admin/users/` in server mode loads the directory, adds, edits, blocks, un
 
 | Method and path | Who | Purpose |
 |---|---|---|
-| `GET /api/permit-types?includeInactive=` | any product role | Active types (all of them for an Admin with `settings.manage` who asks). Each: id, name, code, status, controlLevel (`STANDARD`/`HIGH`), validityHours, and the fixed rules (`safetyReview: "Required"`, checklist and risk assessment always required). |
-| `POST /api/permit-types`, `PUT /{id}`, `PUT /{id}/status` | Admin + `settings.manage` | name 3-70, code 1-20 (upper-case, unique), description 10+, validity 4/8/12/24 hours, control level, status. |
+| `GET /api/permit-types?includeInactive=` | any product role | Active types (all of them for an Admin with `settings.manage` who asks). Each: id, name, code, status, controlLevel (`STANDARD`/`HIGH`), validityHours, and the fixed rules (`safetyReview: "Required"`, checklist and risk assessment always required). `requiresPassport` is true/false while `Safety:PassportRequirements:Enabled` is on and its migration is applied, otherwise null. |
+| `POST /api/permit-types`, `PUT /{id}`, `PUT /{id}/status` | Admin + `settings.manage` | name 3-70, code 1-20 (upper-case, unique), description 10+, validity 4/8/12/24 hours, control level, status. Optional `requiresPassport` (omitted = unchanged; 409 `PASSPORT_REQUIREMENT_UNAVAILABLE` while the feature is off): a permit of that type then needs, from the Safety stage on, its own worker's verified safety passport valid through the planned end. |
 | `GET /api/settings` | any product role | Company settings; defaults while nothing is saved (`isDefault: true`). |
 | `PUT /api/settings`, `POST /api/settings/reset` | Admin + `settings.manage` | `{ supportEmail, defaultPermitValidity (4/8/12/24), maximumPermitDuration (8/12/24/48), notifications { reviewAssignment, returnedRejected, finalApproval, permitExpiry, expiryAlertMinutes (15/30/60/120) }, version? }`. Default may not exceed maximum; a stale `version` is a 409. |
 

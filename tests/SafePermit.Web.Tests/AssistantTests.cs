@@ -197,7 +197,7 @@ public sealed partial class AssistantTests(AppFixture app)
         var ollama = new FakeOllama(_ => "ok");
         using var host = Enabled(ollama, ("Assistant:OllamaUrl", url));
         var client = await SignedIn(host, RoleKeys.Worker);
-        Assert.Equal("UNAVAILABLE", (await Json(await client.PostJsonAsync("/api/assistant/chat", Ask("hello")))).GetProperty("kind").GetString());
+        Assert.Equal("UNAVAILABLE", (await Json(await client.PostJsonAsync("/api/assistant/chat", Ask("How are risk scores calculated?")))).GetProperty("kind").GetString());
         Assert.Empty(ollama.Calls);
     }
 

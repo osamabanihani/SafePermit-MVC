@@ -911,6 +911,15 @@ internal static class ModelConfiguration
             e.HasOne(x => x.RiskMatrix).WithMany().HasForeignKey(x => x.RiskMatrixId).HasPrincipalKey(x => x.Id).HasConstraintName("FK_permit_types_risk_matrix_id_risk_matrices").OnDelete(DeleteBehavior.Restrict);
         });
 
+        b.Entity<PermitTypePassportRequirement>(e =>
+        {
+            e.ToTable("permit_type_passport_requirements");
+            e.HasKey(x => x.PermitTypeId).HasName("PK_permit_type_passport_requirements");
+            e.Property(x => x.PermitTypeId).HasColumnName("permit_type_id").HasColumnType("char(36)").IsRequired().ValueGeneratedNever();
+            e.Property(x => x.CreatedAt).HasColumnName("created_at").HasColumnType("datetime2(3)").HasDefaultValueSql("(SYSUTCDATETIME())").ValueGeneratedNever();
+            e.HasOne(x => x.PermitType).WithMany().HasForeignKey(x => x.PermitTypeId).HasPrincipalKey(x => x.Id).HasConstraintName("FK_permit_type_passport_requirements_permit_type_id_permit_types").OnDelete(DeleteBehavior.Restrict);
+        });
+
         b.Entity<PermitWorker>(e =>
         {
             e.ToTable("permit_workers", tb =>
@@ -1779,7 +1788,7 @@ internal static class ModelConfiguration
             e.ToTable("payments", tb =>
             {
                 tb.HasCheckConstraint("CK_payments_currency", "[currency] IN (N'JOD', N'USD')");
-                tb.HasCheckConstraint("CK_payments_method", "[method] IN (N'BANK_TRANSFER', N'ONLINE_CARD')");
+                tb.HasCheckConstraint("CK_payments_method", "[method] IN (N'BANK_TRANSFER', N'ONLINE_CARD', N'ONLINE_PAYPAL')");
                 tb.HasCheckConstraint("CK_payments_amount", "[total_minor] > 0 AND [total_minor] <= 1000000000000");
                 tb.HasCheckConstraint("CK_payments_text", "LEN([reference]) >= 5 AND LEN([note]) >= 10");
             });
@@ -1818,7 +1827,7 @@ internal static class ModelConfiguration
         {
             e.ToTable("payment_checkout_sessions", tb =>
             {
-                tb.HasCheckConstraint("CK_payment_checkout_sessions_provider", "[provider] IN (N'STRIPE')");
+                tb.HasCheckConstraint("CK_payment_checkout_sessions_provider", "[provider] IN (N'STRIPE', N'PAYPAL')");
                 tb.HasCheckConstraint("CK_payment_checkout_sessions_currency", "[currency] IN (N'JOD', N'USD')");
                 tb.HasCheckConstraint("CK_payment_checkout_sessions_status", "[status] IN (N'OPEN', N'COMPLETED', N'EXPIRED')");
                 tb.HasCheckConstraint("CK_payment_checkout_sessions_amount", "[amount_minor] > 0 AND [amount_minor] <= 1000000000000");
@@ -1843,7 +1852,7 @@ internal static class ModelConfiguration
         {
             e.ToTable("payment_webhook_events", tb =>
             {
-                tb.HasCheckConstraint("CK_payment_webhook_events_provider", "[provider] IN (N'STRIPE')");
+                tb.HasCheckConstraint("CK_payment_webhook_events_provider", "[provider] IN (N'STRIPE', N'PAYPAL')");
                 tb.HasCheckConstraint("CK_payment_webhook_events_outcome", "[outcome] IN (N'APPLIED', N'IGNORED', N'REJECTED')");
             });
             e.HasKey(x => x.Id).HasName("PK_payment_webhook_events");

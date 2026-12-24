@@ -181,7 +181,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         _ => ar ? "لا يوجد عمل على هذا التصريح" : "No further work on this permit",
     };
 
-    private static string Stage(string stage, bool ar) => stage switch
+    internal static string Stage(string stage, bool ar) => stage switch
     {
         "AWAITING_SAFETY" => ar ? "بانتظار توصية السلامة" : "Awaiting safety recommendation",
         "RECOMMENDED" => ar ? "موصى بها" : "Recommended",
@@ -190,7 +190,7 @@ public sealed partial class AssistantRecords(SafePermitDbContext db, AccessConte
         _ => stage,
     };
 
-    private static string StageNext(string stage, bool supervisor, bool ar) => stage switch
+    internal static string StageNext(string stage, bool supervisor, bool ar) => stage switch
     {
         "AWAITING_SAFETY" => ar ? "توصية مسؤول السلامة" : "The safety officer's recommendation",
         "RECOMMENDED" => ar ? "يحررها المشرف" : "The supervisor releases it",

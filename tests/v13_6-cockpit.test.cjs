@@ -216,7 +216,8 @@ test('navigation: distinct group icons, permit lookup labelled as not access con
  const side=read('shared/js/session-sidebar.js');
  assert.ok(side.includes('this list is not access control'));
  assert.ok(side.includes(':focus-visible'),'mouse unpin collapses; keyboard focus keeps the rail open');
- assert.ok(side.includes('safePermitFavorites:')&&side.includes('safePermitRecent:'));
+ assert.ok(side.includes('safePermitFavorites:'));
+ assert.ok(!side.includes('safePermitRecent:'),'visited pages are neither listed nor stored (owner decision, 2026-12-22)');
  assert.ok(!/localStorage\.setItem\([^)]*search/i.test(side),'search queries are never stored');
  const motion=read('shared/js/motion.js');
  assert.ok(/if \(roleFromPath\(\)\) \{\s*return;\s*\}/.test(motion),'role pages navigate natively');

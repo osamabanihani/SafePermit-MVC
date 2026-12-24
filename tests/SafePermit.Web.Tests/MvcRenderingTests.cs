@@ -77,10 +77,10 @@ public sealed class MvcRenderingTests
     {
         using var app = new MvcRenderingFactory();
         using var client = Client(app);
-        Assert.Equal(74, PageCatalog.All.Count);
+        Assert.Equal(78, PageCatalog.All.Count); // the 74 converted pages, and the assistant page of the four company roles
         // Approved MVC copy/layout changes have their own expectations. Keep the
         // original prototype frozen, and continue comparing every head and script.
-        var refreshedPages = new HashSet<string> { "/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/", "/pricing/", "/request-demo/", "/admin/subscription/" };
+        var refreshedPages = new HashSet<string> { "/", "/platform-owner/audit/", "/platform-owner/companies/", "/platform-owner/dashboard/", "/platform-owner/invoices/", "/platform-owner/quotes/", "/platform-owner/reports/", "/platform-owner/requests/", "/platform-owner/subscriptions/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/", "/admin/permit-types/", "/pricing/", "/request-demo/", "/admin/subscription/", "/worker/assistant/", "/supervisor/assistant/", "/safety/assistant/", "/admin/assistant/" };
         foreach (var page in PageCatalog.All)
         {
             var refreshed = Path.Combine(Root(), "tests/fixtures/mvc-pages", page.Alias.TrimStart('/'));

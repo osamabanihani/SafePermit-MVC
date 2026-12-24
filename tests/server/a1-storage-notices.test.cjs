@@ -121,7 +121,7 @@ test('A1: server-mode storage and simulation notices are truthful', { timeout: 1
       assert.ok((await sessions.admin.get('/api/admin/messages')).some(m => JSON.stringify(m).includes('A1 storage notice check message.')), 'the message reached the server inbox');
       await b.goto('/pricing/'); await ui.language('en'); await settle();
       assert.doesNotMatch(await text('main'), /not connected|through the backend/i);
-      assert.match(await text('main'), /Online card payment is offered only where a hosted payment provider has been set up\./);
+      assert.match(await text('main'), /PayPal or card appears there only where it has been set up; bank transfer is always available\./);
       await b.goto('/request-demo/'); await settle();
       assert.doesNotMatch(await text('main'), /after delivery is connected/i);
       await ui.language('ar'); await settle();

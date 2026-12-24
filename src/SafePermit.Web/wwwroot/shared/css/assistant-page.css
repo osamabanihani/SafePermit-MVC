@@ -1,0 +1,42 @@
+/* The assistant's own page: the conversation at full size, beside what it can do. The conversation itself is styled in assistant-widget.css. */
+.sp-assistant-page { min-width: 0; }
+.sp-assistant-page__header { margin: 0 0 20px; }
+.sp-assistant-page__header h1 { margin: 0 0 4px; }
+.sp-assistant-page__header p { margin: 0; max-width: 65ch; }
+.sp-assistant-page__layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 24px; align-items: start; }
+.sp-assistant-page__chat { position: sticky; top: 16px; min-width: 0; }
+
+.sp-assistant.sp-assistant--page { display: flex; flex-direction: column; width: 100%; height: min(760px, calc(100dvh - 48px)); min-height: 480px; margin: 0; box-shadow: none; }
+.sp-assistant--page .sp-assistant__msg { max-width: min(88%, 68ch); font-size: 1rem; }
+.sp-assistant--page .sp-assistant__log { padding: 20px; gap: 14px; }
+.sp-assistant--page .sp-assistant__chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 0 20px; }
+.sp-assistant--page .sp-assistant__foot { padding: 12px 20px 16px; }
+.sp-assistant--page .sp-assistant__form input { min-height: 48px; font-size: 1rem; }
+.sp-assistant--page .sp-assistant__mic, .sp-assistant--page .sp-assistant__send { width: 48px; height: 48px; }
+.sp-assistant--page .sp-assistant__record, .sp-assistant--page .sp-assistant__action, .sp-assistant--page .sp-assistant__source { font-size: .92rem; }
+
+.sp-assistant-page h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.sp-assistant-page__features { list-style: none; margin: 0; padding: 0; }
+.sp-assistant-page__features li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--sp-line, #d0d5dd); }
+.sp-assistant-page__features li > div { min-width: 0; flex: 1; }
+.sp-assistant-page__features h3 { margin: 0 0 2px; font-size: 1rem; }
+.sp-assistant-page__features p { margin: 0; line-height: 1.55; }
+.sp-assistant-page__icon { flex: none; width: 24px; height: 24px; margin-top: 2px; color: var(--sp-text, #101828); }
+.sp-assistant-page__icon svg { width: 24px; height: 24px; }
+.sp-assistant-page__try { min-height: 44px; margin-top: 8px; padding: 8px 14px; border: 1px solid var(--color-accent, #ff9b51); border-radius: var(--radius-control, 2px); background: transparent; color: var(--sp-text, #101828); font: inherit; font-weight: 700; text-align: start; cursor: pointer; }
+.sp-assistant-page__try:hover { background: color-mix(in srgb, var(--color-accent, #ff9b51) 16%, transparent); }
+.sp-assistant-page__try:disabled { opacity: .55; cursor: progress; }
+.sp-assistant-page__limits { margin-top: 28px; padding: 16px 20px; border: 1px solid var(--sp-line, #d0d5dd); border-radius: var(--radius-card, 4px); background: var(--sp-surface, #fff); color: var(--sp-text, #101828); }
+.sp-assistant-page__limits ul { margin: 0; padding-inline-start: 20px; line-height: 1.8; }
+.sp-assistant-page__limits p { margin: 0; }
+
+@media (max-width: 1180px) {
+  .sp-assistant-page__layout { grid-template-columns: minmax(0, 1fr); }
+  .sp-assistant-page__chat { position: static; }
+}
+@media (max-width: 480px) {
+  .sp-assistant.sp-assistant--page { height: calc(100dvh - 32px); }
+  .sp-assistant--page .sp-assistant__log { padding: 14px 12px; }
+  .sp-assistant--page .sp-assistant__chips { grid-template-columns: minmax(0, 1fr); padding: 0 12px; }
+  .sp-assistant--page .sp-assistant__foot { padding: 8px 12px 10px; }
+}

@@ -96,25 +96,14 @@ public sealed partial class AssistantWarnings(SafePermitDbContext db, AccessCont
 
     private async Task<List<Warning>?> FindAsync(string language, string userId, CancellationToken cancel)
     {
-        var sites = await RecordScope.OversightSitesAsync(access, userId, cancel);
-        var officer = sites is null || sites.Count > 0;
-        var supervisor = await access.SiteScopeAsync(userId, RoleKeys.Supervisor, cancel) is not { Count: 0 };
-        if (!officer && !supervisor) return null;
-        if (await RecordScope.PermitsAsync(db, access, userId, cancel) is not { } readable) return null;
-        var admin = await access.SiteScopeAsync(userId, RoleKeys.Admin, cancel) is null || await access.SiteScopeAsync(userId, RoleKeys.SystemAdmin, cancel) is null;
-        var safety = await access.SiteScopeAsync(userId, RoleKeys.SafetyOfficer, cancel) is not { Count: 0 };
-
-        var all = sites is null;
-        var overseen = sites?.ToList() ?? [];
-        // Narrowed from what the account reads, so nothing is counted that its own lists would not show.
-        var permits = readable.Where(p => all || overseen.Contains(p.SiteId) || (supervisor && p.SupervisorId == userId));
+        if (await AssistantOversight.ForAsync(db, access, userId, cancel) is not { } oversight) return null;
+        var (admin, safety, supervisor, permits) = (oversight.Admin, oversight.Safety, oversight.Supervisor, oversight.Permits);
+        var all = oversight.Sites is null;
+        var overseen = oversight.Sites?.ToList() ?? [];
         var since = DateTime.UtcNow.AddDays(-Days);
         var warnings = new List<Warning>();
 
         string Page(string administration, string safetyPage, string supervision) => admin ? administration : safety ? safetyPage : supervision;
-        string PermitPage(string number, string status, string requestedBy, string? supervisedBy) =>
-            AssistantRecords.PermitUrl(number, status, requestedBy, supervisedBy, userId, supervisor, admin, safety);
-
         var stops = await (from s in db.PermitSuspensions.AsNoTracking()
                            join p in permits on s.PermitId equals p.Id
                            join site in db.Sites on p.SiteId equals site.Id
@@ -124,7 +113,7 @@ public sealed partial class AssistantWarnings(SafePermitDbContext db, AccessCont
         warnings.AddRange(stops.GroupBy(s => s.PlaceId).Where(g => g.Count() >= RepeatedStops).OrderByDescending(g => g.Count())
             .Select(g => new Warning(Kind.Stops, g.First().Place, g.Count(),
                 Page("/admin/active-permits/?status=stopped", "/safety/controlled-resume/", "/supervisor/active-supervision/?status=stopped"),
-                [.. g.Take(Items).Select(s => new RecordEvent(s.PermitNumber, null, Utc(s.At), Url: PermitPage(s.PermitNumber, s.Status, s.RequestedById, s.SupervisorId)))])));
+                [.. g.Take(Items).Select(s => new RecordEvent(s.PermitNumber, null, Utc(s.At), Url: oversight.PermitPage(s.PermitNumber, s.Status, s.RequestedById, s.SupervisorId)))])));
 
         var incidents = await (from i in db.Incidents.AsNoTracking()
                                join site in db.Sites on i.SiteId equals site.Id
@@ -147,10 +136,10 @@ public sealed partial class AssistantWarnings(SafePermitDbContext db, AccessCont
             .Select(g => new Warning(Kind.Returns, g.First().Place, g.Count(),
                 // No page lists other reviewers' returns to a Safety Officer: the permits on the card are the way in.
                 Page("/admin/reports/", "", "/supervisor/history/?status=returned"),
-                [.. g.Take(Items).Select(r => new RecordEvent(r.PermitNumber, null, Utc(r.At!.Value), Url: PermitPage(r.PermitNumber, r.Status, r.RequestedById, r.SupervisorId)))])));
+                [.. g.Take(Items).Select(r => new RecordEvent(r.PermitNumber, null, Utc(r.At!.Value), Url: oversight.PermitPage(r.PermitNumber, r.Status, r.RequestedById, r.SupervisorId)))])));
 
         // Corrective actions are the safety records of a site, which a supervisor does not read.
-        if (officer)
+        if (oversight.Officer)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             var late = db.CorrectiveActions.AsNoTracking()

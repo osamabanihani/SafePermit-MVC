@@ -104,6 +104,27 @@ public static class ConfigurationCheck
             if (!string.IsNullOrEmpty(stripeHook) && !stripeHook.StartsWith("whsec_", StringComparison.Ordinal)) Warn("Payments:Stripe:WebhookSecret", "Stripe webhook secrets start with whsec_.");
         }
         else Warn("Payments:Stripe", "Not configured: online payment is switched off (bank-transfer records still work).");
+        var paypalOn = c.GetValue("Payments:PayPal:Enabled", false);
+        var paypalId = c["Payments:PayPal:ClientId"]; var paypalSecret = c["Payments:PayPal:ClientSecret"]; var paypalHook = c["Payments:PayPal:WebhookId"];
+        var activeProvider = (c["Payments:ActiveProvider"] ?? "").Trim();
+        if (activeProvider.Length > 0 && !activeProvider.Equals("STRIPE", StringComparison.OrdinalIgnoreCase) && !activeProvider.Equals("PAYPAL", StringComparison.OrdinalIgnoreCase))
+            Error("Payments:ActiveProvider", "Must be STRIPE or PAYPAL, or left empty.");
+        if (paypalOn)
+        {
+            if (string.IsNullOrEmpty(paypalId) || string.IsNullOrEmpty(paypalSecret) || string.IsNullOrEmpty(paypalHook))
+                Error("Payments:PayPal", "ClientId, ClientSecret and WebhookId must all be set while Payments:PayPal:Enabled is true. Keep the secret in user secrets or the environment, never in a file in the repository.");
+            var paypalEnvironment = c["Payments:PayPal:Environment"];
+            if (!string.IsNullOrEmpty(paypalEnvironment) && !paypalEnvironment.Equals("Sandbox", StringComparison.OrdinalIgnoreCase) && !paypalEnvironment.Equals("Live", StringComparison.OrdinalIgnoreCase))
+                Error("Payments:PayPal:Environment", "Must be Sandbox or Live. Sandbox is the default.");
+            if (string.Equals(paypalEnvironment, "Live", StringComparison.OrdinalIgnoreCase) && !c.GetValue("Payments:AllowLiveKeys", false))
+                Error("Payments:PayPal:Environment", "Live PayPal is configured but Payments:AllowLiveKeys is not true. Live payments must be switched on deliberately.");
+            var paypalApi = c["Payments:PayPal:ApiBase"];
+            if (!string.IsNullOrEmpty(paypalApi) && !(Uri.TryCreate(paypalApi, UriKind.Absolute, out var paypalUri) && paypalUri.IsLoopback))
+                Error("Payments:PayPal:ApiBase", "Only for a local stand-in (a loopback address). Leave it empty to use PayPal's own address for the chosen environment.");
+            if (!string.IsNullOrEmpty(stripeKey) && activeProvider.Length == 0) Warn("Payments:ActiveProvider", "Stripe and PayPal are both configured: new checkouts use Stripe. Set Payments:ActiveProvider to PAYPAL to use PayPal.");
+        }
+        else if (!string.IsNullOrEmpty(paypalId) || !string.IsNullOrEmpty(paypalSecret)) Warn("Payments:PayPal", "Credentials are set but Payments:PayPal:Enabled is not true: PayPal stays off.");
+        if (activeProvider.Equals("PAYPAL", StringComparison.OrdinalIgnoreCase) && !paypalOn) Warn("Payments:ActiveProvider", "PAYPAL is chosen but Payments:PayPal:Enabled is not true: online payment is off.");
         if (!string.IsNullOrEmpty(c["JoPacc:BaseUrl"]))
         {
             if (!string.Equals(c["JoPacc:Environment"], "Sandbox", StringComparison.OrdinalIgnoreCase)) Error("JoPacc:Environment", "Only the JoPACC Sandbox is supported. CliQ payment stays off until settlement confirmation is built and approved.");

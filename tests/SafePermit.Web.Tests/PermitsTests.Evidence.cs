@@ -161,7 +161,7 @@ public sealed partial class PermitsApiTests
         var options = new DbContextOptionsBuilder<SafePermitDbContext>().UseSqlServer(app.Services.GetRequiredService<IConfiguration>().GetConnectionString("SafePermit")).AddInterceptors(guard).Options;
         await using var db = new SafePermitDbContext(options);
         var service = ActivatorUtilities.CreateInstance<PermitService>(scope.ServiceProvider, db);
-        var controller = new PermitEvidenceController(db, new AccessContext(db), new OrganizationProvider(db), service, new SafetyService(db), new StructuredIsolationInfrastructure(db, app.Services.GetRequiredService<IConfiguration>()))
+        var controller = new PermitEvidenceController(db, new AccessContext(db), new OrganizationProvider(db), service, new SafetyService(db, new PassportRequirements(db, app.Services.GetRequiredService<IConfiguration>())), new StructuredIsolationInfrastructure(db, app.Services.GetRequiredService<IConfiguration>()), new PassportRequirements(db, app.Services.GetRequiredService<IConfiguration>()))
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, f.WorkerUser.Id)], "test")) } }
         };

@@ -21,7 +21,7 @@ public sealed record PermitEvidenceSection(string Key, string State, string Resp
 [ApiController, Route("api/permits"), Authorize(Policy = Policies.AnyRole)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class PermitEvidenceController(SafePermitDbContext db, AccessContext access, OrganizationProvider organizations,
-    PermitService permits, SafetyService safety, StructuredIsolationInfrastructure structuredPlan) : ControllerBase
+    PermitService permits, SafetyService safety, StructuredIsolationInfrastructure structuredPlan, PassportRequirements passportRequirements) : ControllerBase
 {
     [HttpGet("{id}/safety-evidence")]
     public async Task<IActionResult> Get(string id, CancellationToken cancel)
@@ -131,6 +131,7 @@ public sealed class PermitEvidenceController(SafePermitDbContext db, AccessConte
 
         // Use the exact existing predicates; never turn these into permission to start work.
         var review = await safety.ReviewAsync(p, ct);
+        var passportRequired = p.RequiresCompetencyCheck == true || await passportRequirements.AppliesToAsync(p.PermitTypeId, ct);
         var riskAcceptable = await permits.RiskAcceptableAsync(p.Id, ct);
         var checklistComplete = await permits.ChecklistCompleteAsync(p.Id, ct);
         var now = DateTime.UtcNow;
@@ -140,7 +141,7 @@ public sealed class PermitEvidenceController(SafePermitDbContext db, AccessConte
             permit = new { p.Id, p.PermitNumber, p.Status, p.Version, p.UpdatedAt, p.PlannedStartAt, p.PlannedEndAt }, viewerRoles,
             validity = p.PlannedEndAt <= now ? "PAST_END" : p.PlannedStartAt > now ? "NOT_STARTED" : "IN_WINDOW",
             existingChecks = new { riskAcceptable, checklistComplete }, legacySafetyReview = review,
-            requirements = new { typeRequiresIsolation = type.RequiresIsolation, competencyCheckRequired = p.RequiresCompetencyCheck == true },
+            requirements = new { typeRequiresIsolation = type.RequiresIsolation, competencyCheckRequired = passportRequired },
             nextRole = NextRole(p.Status),
             sections = new[] {
                 Section("hazards", hazards, RoleKeys.Worker),
@@ -148,7 +149,7 @@ public sealed class PermitEvidenceController(SafePermitDbContext db, AccessConte
                 Section("checklist", checklist, RoleKeys.Worker, p.ChecklistTemplateId == null ? "NOT_CONFIGURED" : "NOT_ASSESSED"),
                 Section("gates", gates, RoleKeys.SafetyOfficer),
                 Section("isolations", isolations, RoleKeys.SafetyOfficer),
-                Section("passports", passports, RoleKeys.SafetyOfficer, p.RequiresCompetencyCheck == true ? "NOT_ASSESSED" : "NOT_CONFIGURED"),
+                Section("passports", passports, RoleKeys.SafetyOfficer, passportRequired ? "NOT_ASSESSED" : "NOT_CONFIGURED"),
                 Section("conflicts", conflicts, RoleKeys.SafetyOfficer),
                 Section("stopworks", stops, RoleKeys.SafetyOfficer),
                 Section("suspensions", suspensions, RoleKeys.SafetyOfficer),

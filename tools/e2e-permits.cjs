@@ -102,7 +102,7 @@ function session() {
     await go('/worker/tasks/');
     await until(() => !!document.querySelector('#taskList a[href*="create-permit"]'), 'prepare link');
     await b.eval(() => document.querySelector('#taskList a[href*="create-permit"]').click());
-    await until(() => /basic-info/.test(location.pathname) && document.getElementById('workTitle').value === 'Weld pump bracket', 'basic info prefilled from the task');
+    await until(() => /basic-info/.test(location.pathname) && document.getElementById('workTitle')?.value === 'Weld pump bracket', 'basic info prefilled from the task');
     check('the wizard prefills work type, site, area and schedule from the released task (read from the server)', await b.eval(() => document.getElementById('site').value === 'Plant E2E' && /Hot Work/.test(document.getElementById('permitType').selectedOptions[0].textContent)), '');
     await b.eval(() => document.querySelector('form').requestSubmit());
     await until(() => /risk-assessment/.test(location.pathname) && document.querySelectorAll('.hazard-card').length >= 1, 'risk page with the planned hazard');

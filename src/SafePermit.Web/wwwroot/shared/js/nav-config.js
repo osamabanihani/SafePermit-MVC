@@ -113,7 +113,10 @@
     nav.querySelectorAll("[id]").forEach(node => { owned[node.id] = node; });
     nav.textContent = "";
     let lastGroup = "";
-    config.items.forEach(item => {
+    // The server adds the assistant's stylesheet to workspace pages only where the installation has it switched on.
+    const assistant = !!root.document.querySelector('link[href="/shared/css/assistant-widget.css"]');
+    config.items.forEach(listed => {
+      const item = listed.ai && assistant ? { ...listed, en: "Smart assistant", ar: "المساعد الذكي", route: role + "/assistant/" } : listed;
       // An unlisted page is reached by its address; its link appears only while it is the open page.
       if (item.unlisted && !root.location.pathname.includes("/" + item.route)) return;
       if (item.group !== lastGroup) {

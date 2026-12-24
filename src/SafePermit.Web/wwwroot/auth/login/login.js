@@ -200,6 +200,8 @@
   function navigate(route) {
     if (navigated) return;
     navigated = true;
+    // The first workspace page greets once for each sign-in, where the assistant is switched on.
+    try { window.sessionStorage.setItem("safepermit:assistant:welcome", "1"); } catch (_) { /* No greeting. */ }
     window.location.assign(route);
   }
 

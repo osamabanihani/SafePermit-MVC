@@ -36,7 +36,8 @@ public sealed partial class AssistantService(AssistantGuide guide, OllamaClient 
     {
         var language = question.Language;
         var records = found.Records;
-        if (AssistantSafety.AsksForClearance(question.Question))
+        // "Activate dark mode" begins like "activate the permit". What was read as a display setting has no word of work in it.
+        if (prepared?.Actions is not [{ Kind: "setting" }] && AssistantSafety.AsksForClearance(question.Question))
             return new("BLOCKED", Fixed("BLOCKED", language), [], records);
 
         if (AssistantReports.Asks(question.Question))
@@ -55,6 +56,11 @@ public sealed partial class AssistantService(AssistantGuide guide, OllamaClient 
         // Other questions of record (where is it, how many, why was it sent back) are the server's to answer too: at once, and exactly.
         if (OfRecord(question.Question, found, language) is { } answered) return answered;
 
+        // A question people ask often has a written answer: the same words each time, and none of them the model's. It goes by the
+        // words asked, not by the page: Arabic typed on an English page gets it too.
+        if (AssistantRecords.NumberIn(question.Question) is null && guide.Answer(question.Question, roles) is { } known)
+            return new("OK", known.Text, known.Url is null ? [] : [new(known.Title, known.Url)], records);
+
         var previous = question.History.LastOrDefault(m => m.Role == "user")?.Content;
         var matches = await guide.SelectAsync(question.Question, previous, language, roles, question.Page, model, options.Value.EmbeddingModel, cancel);
         var entries = matches.Select(m => m.Entry).ToList();
@@ -64,11 +70,11 @@ public sealed partial class AssistantService(AssistantGuide guide, OllamaClient 
 
         var reply = await model.ChatAsync(messages, cancel);
         if (string.IsNullOrWhiteSpace(reply)) return new("UNAVAILABLE", Fixed("UNAVAILABLE", language), [], records);
-        // The local model sometimes slides into Chinese mid-answer. It is asked once more, and told so; if it does it again,
+        // The local model sometimes slides into another language mid-answer, Chinese or Russian mostly. It is asked once more, and told so; if it does it again,
         // only what came before is kept.
         if (OtherScript().IsMatch(reply))
         {
-            messages[0] = new(messages[0].Role, messages[0].Content + (language == "ar" ? "\nاكتب بالعربية فقط، دون أي حرف صيني." : "\nWrite in English only, with no Chinese characters."));
+            messages[0] = new(messages[0].Role, messages[0].Content + (language == "ar" ? "\nاكتب بالعربية فقط، دون أي حرف من لغة أخرى." : "\nWrite in English only, with no letters of another language."));
             reply = BeforeOtherScript(await model.ChatAsync(messages, cancel) ?? reply);
             if (reply.Length == 0)
                 return new("UNAVAILABLE", language == "ar" ? "تعذّرت صياغة إجابة واضحة. أعد صياغة سؤالك." : "I could not word a clear answer. Put your question another way.", [], records);
@@ -91,8 +97,9 @@ public sealed partial class AssistantService(AssistantGuide guide, OllamaClient 
         return new("OK", reply, used, records);
     }
 
-    // Chinese, Japanese and Korean letters and their punctuation: neither of the two languages answered in uses them.
-    [GeneratedRegex(@"[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]")]
+    // Any letter that is neither Arabic nor Latin, and the punctuation of Chinese, Japanese and Korean. A small Latin letter inside an
+    // Arabic word ("الفعّal") is the same slip.
+    [GeneratedRegex(@"[\p{L}-[A-Za-z\u00aa-\u024f\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]]|[\u3000-\u303f\uff00-\uffef]|(?<=[\u0621-\u063a\u0641-\u0652])[a-z]|[a-z](?=[\u0621-\u063a\u0641-\u0652])")]
     private static partial Regex OtherScript();
 
     /// <summary>The whole sentences that came before the first such letter; nothing if there is none.</summary>

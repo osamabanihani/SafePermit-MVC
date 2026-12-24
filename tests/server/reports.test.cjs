@@ -114,7 +114,8 @@ test('report pages for the company Admin and the platform owner', { timeout: 600
       await b.until(() => !!document.getElementById('ownerSignInForm'), 'sign-in form');
       await b.eval(({ email, password }) => { document.getElementById('ownerEmail').value = email; document.getElementById('ownerPassword').value = password; document.getElementById('ownerSignInForm').requestSubmit(); }, owner);
       await b.until(() => /\/platform-owner\/dashboard\//.test(location.pathname), 'owner dashboard');
-      assert.ok(await b.eval(() => [...document.querySelectorAll('.sp-owner__nav a')].some(x => /\/reports\/$/.test(x.getAttribute('href')))), 'sidebar link to Reports');
+      // The address changes before the page is parsed, so wait for the link itself; a missing link still fails here.
+      await b.until(() => [...document.querySelectorAll('.sp-owner__nav a')].some(x => /\/reports\/$/.test(x.getAttribute('href'))), 'sidebar link to Reports');
       await b.goto('/platform-owner/reports/?report=invoices');
       await b.until(() => !!document.querySelector('.sp-report__nav button'), 'owner report list');
       const names = await b.eval(() => [...document.querySelectorAll('.sp-report__nav button')].map(x => x.textContent));

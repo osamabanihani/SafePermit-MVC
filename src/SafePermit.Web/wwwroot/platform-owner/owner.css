@@ -120,3 +120,65 @@ html[lang=ar] .sp-owner__login h1{font-family:var(--font-arabic)}
 .sp-owner #ownerContent .sp-owner__table td .sp-btn--primary {background:transparent;border:1px solid var(--color-accent-text);color:var(--color-accent-text);}
 .sp-owner #ownerContent .sp-owner__empty {display:grid;justify-items:center;gap:14px;max-width:none;margin:0;padding:40px 20px;text-align:center;border:1px dashed var(--sp-border-strong);border-radius:var(--radius-card);}
 @media (max-width:640px){.sp-owner__stats {grid-template-columns:repeat(2,minmax(0,1fr));}.sp-owner #ownerContent .sp-owner__section {padding:16px;}}
+
+/* Commercial records: the open record first, then the list, then the folded create form. */
+.sp-owner__record {border-top:3px solid var(--color-accent-text);}
+.sp-owner__record-head {display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+.sp-owner__record-head>div {display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0;}
+.sp-owner .sp-owner__record h2 {margin:0;font-size:22px;line-height:1.4;overflow-wrap:anywhere;}
+.sp-owner__panel h3 {margin:26px 0 10px;font-size:16px;line-height:1.5;}
+.sp-owner__next {display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--sp-border-strong);border-radius:var(--radius-card);background:var(--sp-surface-raised);}
+.sp-owner__next[data-state=mine] {border-color:var(--color-accent-text);}
+.sp-owner__next p {margin:0;font-size:16px;line-height:1.6;}
+.sp-owner__related ul {display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:16px 0 0;padding:0;}
+.sp-owner__related li {min-width:0;}
+.sp-owner__related li>* {display:grid;gap:2px;min-height:44px;padding:9px 14px;border:1px solid var(--sp-border);border-radius:var(--radius-card);text-decoration:none;color:inherit;line-height:1.45;}
+.sp-owner__related bdi {font-weight:700;overflow-wrap:anywhere;}
+.sp-owner__related a bdi {text-decoration:underline;text-underline-offset:3px;}
+.sp-owner__related a:hover {background:var(--sp-surface-raised);}
+.sp-owner__related [aria-current=true] {border-color:var(--sp-text);background:var(--sp-surface-raised);}
+.sp-owner__related small,.sp-owner__stack small {color:var(--sp-text-soft);font-size:13px;line-height:1.5;}
+.sp-owner__stack {display:grid;gap:4px;justify-items:start;min-width:0;overflow-wrap:anywhere;}
+.sp-owner__stack bdi {font-size:13px;}
+.sp-owner__free {white-space:pre-line;overflow-wrap:anywhere;margin:0;max-width:80ch;line-height:1.7;}
+.sp-owner__record .sp-owner__details dd {font-weight:650;}
+.sp-owner__record form,.sp-owner__create form {margin-top:18px;}
+.sp-owner__record form {padding-top:4px;}
+.sp-owner__alert {margin:18px 0;padding:14px 18px;border:1px solid var(--color-danger-text);border-radius:var(--radius-card);background:var(--color-danger-bg);color:var(--color-danger-text);}
+.sp-owner__alert p {margin:6px 0 0;}
+.sp-owner__status[data-state=overdue] {background:var(--color-danger-bg);color:var(--color-danger-text);}
+.sp-owner__history {margin-top:22px;padding-top:14px;border-top:1px solid var(--sp-border);}
+.sp-owner__history summary,.sp-owner__create>summary {cursor:pointer;min-height:44px;display:list-item;align-content:center;font-weight:700;}
+.sp-owner__history ul {display:grid;gap:14px;list-style:none;margin:10px 0 0;padding:0;}
+.sp-owner__history li {display:grid;gap:2px;padding-inline-start:14px;border-inline-start:2px solid var(--sp-border-strong);}
+.sp-owner__history small {color:var(--sp-text-soft);}
+.sp-owner__create>summary h2 {display:inline;margin:0;font-size:18px;}
+.sp-owner__create {margin:0 0 20px;padding-block:12px;}
+.sp-owner__create[open] {padding-bottom:24px;}
+.sp-owner__collected {margin:14px 0 0;}
+.sp-owner .sp-owner__collected table {min-width:0;border:1px solid var(--sp-border);}
+.sp-owner__collected caption {text-align:start;font-weight:700;padding:0 0 8px;}
+.sp-owner .sp-owner__collected th,.sp-owner .sp-owner__collected td {padding:10px 14px;text-align:start;}
+.sp-owner .sp-owner__section>.sp-owner__table table {table-layout:auto;}
+.sp-owner #ownerContent .sp-owner__stats>div {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-top-width:1px;border-top-color:var(--sp-border);}
+.sp-owner #ownerContent .sp-owner__stats dd {margin:0;font-size:24px;}
+/* On a phone every row becomes a labelled card, so nothing is cut off or scrolled sideways. */
+@media (max-width:760px) {
+ .sp-owner #ownerContent .sp-owner__table {overflow:visible;}
+ .sp-owner #ownerContent .sp-owner__table table {min-width:0;display:block;border:0;background:transparent;}
+ .sp-owner #ownerContent .sp-owner__table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+ .sp-owner #ownerContent .sp-owner__table tbody,.sp-owner #ownerContent .sp-owner__table caption {display:block;}
+ .sp-owner #ownerContent .sp-owner__table tr {display:block;border:1px solid var(--sp-border);border-radius:var(--radius-card);padding:6px 14px;margin:0 0 12px;background:var(--sp-surface);}
+ .sp-owner #ownerContent .sp-owner__table tr[hidden] {display:none;}
+ .sp-owner #ownerContent .sp-owner__table tbody td,.sp-owner #ownerContent .sp-owner__table tbody th {display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border:0;border-bottom:1px solid var(--sp-border);background:transparent;overflow-wrap:anywhere;}
+ .sp-owner #ownerContent .sp-owner__table tbody tr>:last-child {border-bottom:0;}
+ .sp-owner #ownerContent .sp-owner__table [data-label]::before {content:attr(data-label);color:var(--sp-text-soft);font-size:13px;font-weight:400;line-height:1.6;}
+ .sp-owner #ownerContent .sp-owner__table td>.sp-btn {justify-self:start;}
+ .sp-owner__record-head>.sp-btn,.sp-owner__next>.sp-btn {width:100%;}
+ .sp-owner__related ul {display:grid;}
+}
+
+/* The heading above already names the list; the caption stays for screen readers. */
+.sp-owner #ownerContent .sp-owner__table caption.sp-sr-only {display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.sp-owner #ownerContent .sp-owner__table {position:relative;}
+.sp-owner #ownerContent .sp-owner__record {margin-bottom:20px;}

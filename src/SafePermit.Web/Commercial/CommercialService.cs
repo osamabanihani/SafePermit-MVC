@@ -354,7 +354,7 @@ public sealed class CommercialService(SafePermitDbContext db)
     /// price change never rewrites an existing agreement or invoice. The payment state of an unpaid invoice is derived from what the server has stored; it is
     /// information for the reader and never settles anything.
     /// </summary>
-    public async Task<object> GetBillingAsync(string ownerKey, Func<string, bool> canPayOnline, CancellationToken cancel, Func<string, bool>? canPayCliq = null)
+    public async Task<object> GetBillingAsync(string ownerKey, Func<string, bool> canPayOnline, CancellationToken cancel, Func<string, bool>? canPayCliq = null, string? onlineProvider = null)
     {
         var profile = await db.CommercialBillingProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.OwnerKey == ownerKey, cancel);
         var customer = await db.CommercialCustomers.AsNoTracking().SingleOrDefaultAsync(c => c.BillingKey == ownerKey, cancel);
@@ -409,7 +409,7 @@ public sealed class CommercialService(SafePermitDbContext db)
         };
         return new
         {
-            subscription, upcoming, quotes, invoices, requests, usage, onlinePayments = canPayOnline("USD"), cliqPayments = canPayCliq?.Invoke("JOD") == true,
+            subscription, upcoming, quotes, invoices, requests, usage, onlinePayments = canPayOnline("USD"), onlineProvider = onlineProvider is null ? null : onlineProvider.ToLowerInvariant(), cliqPayments = canPayCliq?.Invoke("JOD") == true,
             profile = profile is null ? null : new { legalName = profile.LegalName, billingEmail = profile.BillingEmail, address = profile.Address ?? "" },
         };
     }

@@ -61,6 +61,8 @@ public sealed class SafetyRecordsController(SafePermitDbContext db, AccessContex
         if (!Kinds.Contains(kind)) return NotFound(new ErrorResponse("UNKNOWN_KIND", "Unknown record type."));
         var scope = await OfficerScopeAsync(cancel);
         if (scope is { Count: 0 }) return Forbidden("FORBIDDEN", "Only a Safety Officer can record safety information.");
+        // An existing record is judged by its own site, not by the permit or site named in the request.
+        if (id is not null && scope is not null && !await RecordInScopeAsync(kind, id, scope, cancel)) return NotFound(new ErrorResponse("RECORD_NOT_FOUND", "No such record."));
         var title = (input.Title ?? "").Trim();
         if (title.Length < 3 || title.Length > 160) return Bad("TITLE_REQUIRED", "Give the record a title (3 to 160 characters).");
         var status = string.IsNullOrWhiteSpace(input.Status) ? "OPEN" : Code(input.Status);
@@ -93,7 +95,7 @@ public sealed class SafetyRecordsController(SafePermitDbContext db, AccessContex
             case "risks": error = await SaveRiskAsync(id, newId, organizationId!, siteId!, permit, input, title, controls, status, cancel); break;
             case "zones": error = await SaveZoneAsync(id, newId, organizationId!, siteId!, input, title, controls, status, cancel); break;
             case "indicators": error = await SaveIndicatorAsync(id, newId, organizationId!, siteId!, input, title, controls, status, cancel); break;
-            case "conflicts": error = await SaveConflictAsync(id, newId, permit, input, title, controls, status, cancel); break;
+            case "conflicts": error = await SaveConflictAsync(id, newId, permit, input, title, controls, status, scope, cancel); break;
             case "passports": error = await SavePassportAsync(id, newId, organizationId!, siteId!, permit, input, title, controls, status, cancel); break;
             case "incidents": error = await SaveIncidentAsync(id, newId, organizationId!, siteId!, permit, input, title, controls, status, cancel); break;
             case "actions": error = await SaveActionAsync(id, newId, organizationId, siteId, input, title, controls, status, cancel); break;
@@ -151,22 +153,23 @@ public sealed class SafetyRecordsController(SafePermitDbContext db, AccessContex
     }
 
     // ---- SIMOPS conflicts
-    private async Task<IActionResult?> SaveConflictAsync(string? id, string newId, Permit? permitA, RecordInput input, string title, string controls, string status, CancellationToken cancel)
+    private async Task<IActionResult?> SaveConflictAsync(string? id, string newId, Permit? permitA, RecordInput input, string title, string controls, string status, IReadOnlySet<string>? scope, CancellationToken cancel)
     {
         var row = id is null ? null : await db.SimopsConflicts.SingleOrDefaultAsync(r => r.Id == id, cancel);
         if (id is not null && row is null) return NotFound(new ErrorResponse("RECORD_NOT_FOUND", "No such record."));
-        if (Done.Contains(status) && status != "CONTROLLED" && controls.Length < 10) return Bad("EVIDENCE_REQUIRED", "Write the resolution evidence (10 characters or more) before resolving a conflict.");
+        if (Done.Contains(status) && controls.Length < 10) return Bad("EVIDENCE_REQUIRED", "Write the resolution evidence (10 characters or more) before resolving a conflict.");
         if (row is null)
         {
             var other = string.IsNullOrWhiteSpace(input.OtherPermitId) ? null : await db.Permits.AsNoTracking().SingleOrDefaultAsync(p => p.Id == input.OtherPermitId!.Trim() || p.PermitNumber == input.OtherPermitId!.Trim(), cancel);
             if (permitA is null || other is null || permitA.Id == other.Id) return Bad("PERMITS_REQUIRED", "Name two different existing permits.");
+            if (scope is not null && !scope.Contains(other.SiteId)) return Forbidden("SITE_NOT_IN_SCOPE", "You can record safety information only for your own sites.");
             var (a, b) = string.CompareOrdinal(permitA.Id, other.Id) < 0 ? (permitA, other) : (other, permitA);
             if (await db.SimopsConflicts.AnyAsync(c => c.PermitAId == a.Id && c.PermitBId == b.Id, cancel)) return Conflict(new ErrorResponse("DUPLICATE", "A conflict record for these two permits already exists."));
             row = new SimopsConflict { Id = newId, OrganizationId = a.OrganizationId, PermitAId = a.Id, PermitBId = b.Id, SiteId = a.SiteId, WorkAreaId = a.WorkAreaId, DetectionBasis = "MANUAL", ReportedById = UserId };
             db.SimopsConflicts.Add(row);
         }
         row.Title = title; row.LocationReference = Text(input.Area, 300) ?? row.LocationReference; row.Status = status; row.UpdatedAt = DateTime.UtcNow; row.Version += id is null ? 0 : 1;
-        if (Done.Contains(status) && status != "CONTROLLED") { row.ResolutionEvidence = controls; row.ReviewedById = UserId; row.ReviewedAt = DateTime.UtcNow; }
+        if (Done.Contains(status)) { row.ResolutionEvidence = controls; row.ReviewedById = UserId; row.ReviewedAt = DateTime.UtcNow; }
         else if (controls.Length > 0) row.ResolutionEvidence = controls;
         return null;
     }
@@ -198,6 +201,8 @@ public sealed class SafetyRecordsController(SafePermitDbContext db, AccessContex
         if (controls.Length < 3) return Bad("EVIDENCE_REQUIRED", "Describe the training or certificate evidence.");
         var (subject, subjectError) = await ResolvePersonAsync(input.Owner, null, cancel); if (subjectError is not null) return subjectError;
         if (subject is null) return Bad("PERSON_REQUIRED", "Enter the employee number, name or email of the worker.");
+        // Each worker has a separate permit, so a passport linked to a permit is always that permit's own worker's.
+        if (permit is not null && subject != permit.RequestedById) return Bad("PASSPORT_NOT_FOR_PERMIT_WORKER", "The safety passport must belong to the worker who holds this permit.");
         var row = id is null ? null : await db.SafetyPassports.SingleOrDefaultAsync(r => r.Id == id, cancel);
         if (id is not null && row is null) return NotFound(new ErrorResponse("RECORD_NOT_FOUND", "No such record."));
         if (row is null) { row = new SafetyPassport { Id = newId, OrganizationId = orgId, SiteId = siteId }; db.SafetyPassports.Add(row); }
@@ -321,6 +326,19 @@ public sealed class SafetyRecordsController(SafePermitDbContext db, AccessContex
         if (scope is { Count: 0 } || !await access.HasPermissionAsync(UserId, PermissionKeys.SafetyManage, false, cancel)) return new HashSet<string>();
         return scope;
     }
+
+    /// <summary>Whether a stored record belongs to one of the officer's sites (an action without a site is not limited to one).</summary>
+    private Task<bool> RecordInScopeAsync(string kind, string id, IReadOnlySet<string> scope, CancellationToken cancel) => kind switch
+    {
+        "risks" => db.RiskRegisterEntries.AnyAsync(r => r.Id == id && scope.Contains(r.SiteId), cancel),
+        "zones" => db.ZoneRiskObservations.AnyAsync(r => r.Id == id && scope.Contains(r.SiteId), cancel),
+        "indicators" => db.RiskIndicators.AnyAsync(r => r.Id == id && scope.Contains(r.SiteId), cancel),
+        "conflicts" => db.SimopsConflicts.AnyAsync(r => r.Id == id && scope.Contains(r.SiteId), cancel),
+        "passports" => db.SafetyPassports.AnyAsync(r => r.Id == id && scope.Contains(r.SiteId), cancel),
+        "incidents" => db.Incidents.AnyAsync(r => r.Id == id && scope.Contains(r.SiteId), cancel),
+        "actions" => db.CorrectiveActions.AnyAsync(r => r.Id == id && (r.SiteId == null || scope.Contains(r.SiteId)), cancel),
+        _ => Task.FromResult(false),
+    };
 
     private static string? Text(string? value, int max) { var t = (value ?? "").Trim(); return t.Length == 0 ? null : t.Length > max ? t[..max] : t; }
 

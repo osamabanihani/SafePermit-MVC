@@ -20,6 +20,10 @@ public sealed record ProviderSession(string SessionId, string Status, string Pay
 public interface IPaymentGateway
 {
     bool Configured { get; }
+    /// <summary>The provider this gateway talks to; stored on every checkout session so a later check asks the same provider that opened it.</summary>
+    string Provider => "STRIPE";
+    /// <summary>Only for a provider whose approved order must still be captured by the server (PayPal). Stripe takes the payment itself.</summary>
+    Task<ProviderSession> CaptureAsync(string sessionId, CancellationToken cancel) => throw new NotSupportedException();
     Task<CheckoutSessionResult> CreateCheckoutAsync(CheckoutRequest request, CancellationToken cancel);
     Task<ProviderSession> GetCheckoutAsync(string sessionId, CancellationToken cancel);
 }
@@ -149,34 +153,57 @@ public sealed record PaymentFacts(string SessionId, string PaymentStatus, long? 
 /// Settlement is idempotent three ways: a webhook event id is stored once, a session settles once (OPEN becomes COMPLETED), and the database allows one payment per invoice
 /// and one provider reference per payment, so concurrent webhooks, reconciliations and bank-transfer records can never pay an invoice twice.
 /// </summary>
-public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gateway, CommercialService commercial, IConfiguration configuration, ILogger<PaymentService> logger, SafePermit.Web.Email.EmailNotifier notifier)
+public sealed class PaymentService(SafePermitDbContext db, IEnumerable<IPaymentGateway> gateways, CommercialService commercial, IConfiguration configuration, ILogger<PaymentService> logger, SafePermit.Web.Email.EmailNotifier notifier)
 {
     public const string Actor = "payment-provider:stripe";
+    public const string PayPalActor = "payment-provider:paypal";
     public const string ReconcileActor = "payment-reconciliation";
 
     private string[] OnlineCurrencies => (configuration["Payments:OnlineCurrencies"] ?? "USD").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-    public bool Enabled => gateway.Configured;
-    public bool CanPayOnline(string currency) => Enabled && OnlineCurrencies.Contains(currency);
+    private string[] PayPalCurrencies => (configuration["Payments:PayPal:Currencies"] ?? "USD").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    private IPaymentGateway? Gateway(string provider) => gateways.FirstOrDefault(g => g.Provider == provider);
+    /// <summary>
+    /// The provider that opens NEW checkouts: Payments:ActiveProvider (STRIPE or PAYPAL) when set, otherwise Stripe if it is configured, otherwise whichever is. One provider is active at a time;
+    /// sessions already opened with the other one are still checked and settled through that provider.
+    /// </summary>
+    private IPaymentGateway? Active
+    {
+        get
+        {
+            var wanted = (configuration["Payments:ActiveProvider"] ?? "").Trim().ToUpperInvariant();
+            if (wanted.Length > 0) return Gateway(wanted) is { Configured: true } chosen ? chosen : null;
+            return gateways.FirstOrDefault(g => g.Provider == "STRIPE" && g.Configured) ?? gateways.FirstOrDefault(g => g.Configured);
+        }
+    }
+    public bool Enabled => Active is not null;
+    /// <summary>STRIPE or PAYPAL while online payment is available, otherwise null; the billing page words its notes by it.</summary>
+    public string? ActiveProviderName => Active?.Provider;
+    /// <summary>Whether any provider can be asked about open sessions (the timer and the manual check use this, so a switch of the active provider never strands an open session).</summary>
+    public bool ReconcileEnabled => gateways.Any(g => g.Configured);
+    public bool CanPayOnline(string currency) => Active is { } active && OnlineCurrencies.Contains(currency) && (active.Provider != "PAYPAL" || PayPalCurrencies.Contains(currency));
 
     // ------------------------------------------------------------------ start
 
     /// <summary>Opens a hosted checkout for an issued invoice that belongs to the signed-in company Admin's linked customer.</summary>
     public async Task<CheckoutStarted> StartCheckoutAsync(string ownerKey, string invoiceId, string baseUrl, string requestedBy, CancellationToken cancel)
     {
-        if (!Enabled) throw new CommercialException("PAYMENTS_NOT_CONFIGURED", StatusCodes.Status503ServiceUnavailable);
+        var gateway = Active ?? throw new CommercialException("PAYMENTS_NOT_CONFIGURED", StatusCodes.Status503ServiceUnavailable);
         var invoice = await (from i in db.Invoices.AsNoTracking() join a in db.Agreements on i.AgreementId equals a.Id join c in db.CommercialCustomers on a.CustomerId equals c.Id
                              where i.Id == invoiceId && c.BillingKey == ownerKey select new { Invoice = i, c.Email }).SingleOrDefaultAsync(cancel) ?? throw CommercialException.NotFound();
         if (invoice.Invoice.Status != "ISSUED") throw new CommercialException("INVOICE_NOT_PAYABLE");
         if (!CanPayOnline(invoice.Invoice.Currency)) throw new CommercialException("CURRENCY_NOT_SUPPORTED_ONLINE");
+        // Fail closed before PayPal is called at all: an order opened at PayPal could not be stored if the database still refuses the PAYPAL provider.
+        if (gateway.Provider == "PAYPAL" && !(await db.Database.GetAppliedMigrationsAsync(cancel)).Contains(SafePermit.Data.Migrations.AddPayPalPayments.Id))
+            throw new CommercialException("PAYMENT_PROVIDER_NOT_READY", StatusCodes.Status503ServiceUnavailable);
         var attempt = await db.PaymentCheckoutSessions.CountAsync(s => s.InvoiceId == invoiceId, cancel) + 1;
         // The provider call carries an idempotency key built from the invoice and the attempt number: two clicks that race for the same attempt get the same session back.
         var result = await gateway.CreateCheckoutAsync(new CheckoutRequest(invoice.Invoice.Id, invoice.Invoice.Number, invoice.Invoice.TotalMinor, invoice.Invoice.Currency, invoice.Email,
             baseUrl + "/admin/subscription/?payment=return", baseUrl + "/admin/subscription/?payment=cancelled", $"checkout-{invoice.Invoice.Id}-{attempt}"), cancel);
         db.PaymentCheckoutSessions.Add(new PaymentCheckoutSession
         {
-            InvoiceId = invoice.Invoice.Id, ProviderSessionId = result.SessionId, AmountMinor = invoice.Invoice.TotalMinor, Currency = invoice.Invoice.Currency, RequestedBy = requestedBy,
+            InvoiceId = invoice.Invoice.Id, Provider = gateway.Provider, ProviderSessionId = result.SessionId, AmountMinor = invoice.Invoice.TotalMinor, Currency = invoice.Invoice.Currency, RequestedBy = requestedBy,
         });
-        commercial.Audit("CHECKOUT_STARTED", invoice.Invoice.Id, "Hosted checkout opened at the payment provider; nothing is paid until the provider confirms it.", requestedBy);
+        commercial.Audit("CHECKOUT_STARTED", invoice.Invoice.Id, gateway.Provider == "PAYPAL" ? "PayPal checkout opened; nothing is paid until PayPal confirms a completed capture." : "Hosted checkout opened at the payment provider; nothing is paid until the provider confirms it.", requestedBy);
         try { await db.SaveChangesAsync(cancel); }
         catch (DbUpdateException)
         {
@@ -189,7 +216,7 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
 
     // ------------------------------------------------------------------ webhook
 
-    public enum WebhookResult { Applied, Duplicate, Ignored, Rejected, BadSignature, NotConfigured, BadPayload }
+    public enum WebhookResult { Applied, Duplicate, Ignored, Rejected, BadSignature, NotConfigured, BadPayload, TryLater }
 
     public async Task<WebhookResult> HandleWebhookAsync(string rawBody, string? signatureHeader, CancellationToken cancel)
     {
@@ -233,6 +260,56 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
         }
     }
 
+    /// <summary>
+    /// PayPal calls this. The delivery is verified by PayPal itself (verify-webhook-signature), the event id is stored so a redelivery changes nothing, and the event is only a prompt:
+    /// what it says is never trusted. The server asks PayPal for the order and settles from that answer through the same rules as every other path.
+    /// </summary>
+    public async Task<WebhookResult> HandlePayPalWebhookAsync(string rawBody, Func<string, string?> header, CancellationToken cancel)
+    {
+        if (Gateway("PAYPAL") is not IPayPalWebhookVerifier { Configured: true } verifier || Gateway("PAYPAL") is not { } gateway) return WebhookResult.NotConfigured;
+        JsonElement root;
+        try { root = JsonDocument.Parse(rawBody).RootElement; }
+        catch (JsonException) { return WebhookResult.BadPayload; }
+        var eventId = Str(root, "id"); var type = Str(root, "event_type");
+        if (eventId is null || eventId.Length > 100 || type is null || type.Length > 100 || !root.TryGetProperty("resource", out var resource) || resource.ValueKind != JsonValueKind.Object) return WebhookResult.BadPayload;
+        try { if (!await verifier.VerifyWebhookAsync(rawBody, header, cancel)) return WebhookResult.BadSignature; }
+        catch (CommercialException) { return WebhookResult.TryLater; }
+        if (await db.PaymentWebhookEvents.AsNoTracking().AnyAsync(e => e.Id == eventId, cancel)) return WebhookResult.Duplicate;
+        var orderId = type switch
+        {
+            "CHECKOUT.ORDER.APPROVED" => Str(resource, "id"),
+            "PAYMENT.CAPTURE.COMPLETED" or "PAYMENT.CAPTURE.PENDING" or "PAYMENT.CAPTURE.DENIED" => PayPalOrderOf(resource),
+            _ => null,
+        };
+        string outcome = "IGNORED"; string? detail = "Event type is not used or names no order.";
+        if (orderId is not null && orderId.Length <= 100)
+        {
+            if (!await db.PaymentCheckoutSessions.AsNoTracking().AnyAsync(s => s.ProviderSessionId == orderId && s.Provider == "PAYPAL", cancel)) detail = "Unknown checkout session.";
+            else
+            {
+                try
+                {
+                    (outcome, detail) = await ReconcileSessionAsync(gateway, orderId, PayPalActor, cancel);
+                    if (outcome == "EXPIRED") outcome = "APPLIED";
+                }
+                catch (CommercialException) { return WebhookResult.TryLater; }
+                catch (DbUpdateException) { db.ChangeTracker.Clear(); outcome = "IGNORED"; detail = "Another settlement won the race."; }
+            }
+        }
+        db.PaymentWebhookEvents.Add(new PaymentWebhookEvent { Id = eventId, Provider = "PAYPAL", EventType = type, Outcome = outcome, Detail = detail });
+        try { await db.SaveChangesAsync(cancel); }
+        catch (DbUpdateException) { db.ChangeTracker.Clear(); return WebhookResult.Duplicate; }
+        return outcome switch { "APPLIED" => WebhookResult.Applied, "REJECTED" => WebhookResult.Rejected, _ => WebhookResult.Ignored };
+    }
+    /// <summary>The order a capture belongs to: the "up" link of the capture, else supplementary_data.related_ids.order_id.</summary>
+    private static string? PayPalOrderOf(JsonElement capture)
+    {
+        if (capture.TryGetProperty("links", out var links) && links.ValueKind == JsonValueKind.Array)
+            foreach (var link in links.EnumerateArray())
+                if (Str(link, "rel") == "up" && Str(link, "href") is { } href && href.Contains("/v2/checkout/orders/", StringComparison.Ordinal))
+                    return Uri.UnescapeDataString(href[(href.LastIndexOf('/') + 1)..]);
+        return capture.TryGetProperty("supplementary_data", out var s) && s.TryGetProperty("related_ids", out var ids) ? Str(ids, "order_id") : null;
+    }
     // ------------------------------------------------------------------ reconciliation
 
     /// <summary>
@@ -241,24 +318,19 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
     /// </summary>
     public async Task<ReconcileSummary> ReconcileAsync(string? invoiceId, TimeSpan olderThan, CancellationToken cancel)
     {
-        if (!Enabled) throw new CommercialException("PAYMENTS_NOT_CONFIGURED", StatusCodes.Status503ServiceUnavailable);
+        if (!ReconcileEnabled) throw new CommercialException("PAYMENTS_NOT_CONFIGURED", StatusCodes.Status503ServiceUnavailable);
         var now = DateTime.UtcNow; var before = now - olderThan; var after = now.AddDays(-7);
         var sessions = await db.PaymentCheckoutSessions.AsNoTracking()
             .Where(s => s.Status == "OPEN" && s.CreatedAt <= before && s.CreatedAt > after && (invoiceId == null || s.InvoiceId == invoiceId))
-            .OrderBy(s => s.CreatedAt).Take(50).Select(s => s.ProviderSessionId).ToListAsync(cancel);
+            .OrderBy(s => s.CreatedAt).Take(50).Select(s => new { s.ProviderSessionId, s.Provider }).ToListAsync(cancel);
         int applied = 0, expired = 0, unchanged = 0, rejected = 0, errors = 0;
-        foreach (var sessionId in sessions)
+        foreach (var session in sessions)
         {
             try
             {
-                var provider = await gateway.GetCheckoutAsync(sessionId, cancel);
-                var facts = new PaymentFacts(provider.SessionId, provider.PaymentStatus, provider.AmountTotal, provider.Currency, provider.ClientReferenceId, provider.PaymentIntent);
-                var (outcome, _) = await InTransactionAsync(async () =>
-                {
-                    if (provider.Status == "complete" && provider.PaymentStatus == "paid") return await ApplyPaidAsync(facts, ReconcileActor, cancel);
-                    if (provider.Status == "expired") { var r = await ApplyExpiredAsync(sessionId, cancel); return (r.Item1 == "APPLIED" ? "EXPIRED" : r.Item1, r.Item2); }
-                    return ("IGNORED", (string?)"Still open or not paid at the provider.");
-                }, cancel);
+                var gateway = Gateway(session.Provider);
+                if (gateway is null || !gateway.Configured) { errors++; continue; }
+                var (outcome, _) = await ReconcileSessionAsync(gateway, session.ProviderSessionId, ReconcileActor, cancel);
                 switch (outcome) { case "APPLIED": applied++; break; case "EXPIRED": expired++; break; case "REJECTED": rejected++; break; default: unchanged++; break; }
             }
             catch (CommercialException) { errors++; }
@@ -271,14 +343,38 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
         if (sessions.Count > 0) logger.LogInformation("Payment reconciliation checked {Checked} session(s): {Applied} settled, {Expired} expired, {Rejected} rejected, {Errors} error(s).", sessions.Count, applied, expired, rejected, errors);
         return new ReconcileSummary(sessions.Count, applied, expired, unchanged, rejected, errors);
     }
-
+    /// <summary>
+    /// Asks the session's own provider what it says now and applies it through the shared rules. A PayPal order the customer has approved is captured here, by the server, but only while
+    /// the invoice is still payable and the order matches what was stored; otherwise it is left uncaptured, so no money moves for an invoice that cannot take it.
+    /// </summary>
+    private async Task<(string Outcome, string? Detail)> ReconcileSessionAsync(IPaymentGateway gateway, string sessionId, string actor, CancellationToken cancel)
+    {
+        var provider = await gateway.GetCheckoutAsync(sessionId, cancel);
+        if (provider.Status == "approved" && gateway.Provider == "PAYPAL" && await CaptureAllowedAsync(provider, cancel)) provider = await gateway.CaptureAsync(sessionId, cancel);
+        var facts = new PaymentFacts(provider.SessionId, provider.PaymentStatus, provider.AmountTotal, provider.Currency, provider.ClientReferenceId, provider.PaymentIntent);
+        return await InTransactionAsync(async () =>
+        {
+            if (provider.Status == "complete" && provider.PaymentStatus == "paid") return await ApplyPaidAsync(facts, actor, cancel);
+            if (provider.Status == "expired") { var r = await ApplyExpiredAsync(sessionId, cancel); return (r.Item1 == "APPLIED" ? "EXPIRED" : r.Item1, r.Item2); }
+            return ("IGNORED", (string?)"Still open or not paid at the provider.");
+        }, cancel);
+    }
+    private async Task<bool> CaptureAllowedAsync(ProviderSession order, CancellationToken cancel)
+    {
+        var session = await db.PaymentCheckoutSessions.AsNoTracking().SingleOrDefaultAsync(s => s.ProviderSessionId == order.SessionId, cancel);
+        if (session is null || session.Status != "OPEN" || session.Provider != "PAYPAL") return false;
+        var invoice = await db.Invoices.AsNoTracking().SingleOrDefaultAsync(i => i.Id == session.InvoiceId, cancel);
+        if (invoice is null || invoice.Status != "ISSUED" || await db.Payments.AnyAsync(p => p.InvoiceId == invoice.Id, cancel)) return false;
+        return order.ClientReferenceId == invoice.Id && order.AmountTotal == invoice.TotalMinor && order.AmountTotal == session.AmountMinor
+            && string.Equals(order.Currency, invoice.Currency, StringComparison.OrdinalIgnoreCase) && string.Equals(order.Currency, session.Currency, StringComparison.OrdinalIgnoreCase);
+    }
     /// <summary>The company Admin's "check my payment now": reconciles the open sessions of one invoice they own, regardless of age.</summary>
     public async Task<object> RefreshInvoiceAsync(string ownerKey, string invoiceId, CancellationToken cancel)
     {
         var owns = await (from i in db.Invoices.AsNoTracking() join a in db.Agreements on i.AgreementId equals a.Id join c in db.CommercialCustomers on a.CustomerId equals c.Id
                           where i.Id == invoiceId && c.BillingKey == ownerKey select i.Id).AnyAsync(cancel);
         if (!owns) throw CommercialException.NotFound();
-        if (Enabled) await ReconcileAsync(invoiceId, TimeSpan.Zero, cancel);
+        if (ReconcileEnabled) await ReconcileAsync(invoiceId, TimeSpan.Zero, cancel);
         var status = await db.Invoices.AsNoTracking().Where(i => i.Id == invoiceId).Select(i => i.Status).SingleAsync(cancel);
         return new { status = status.ToLowerInvariant() };
     }
@@ -321,8 +417,8 @@ public sealed class PaymentService(SafePermitDbContext db, IPaymentGateway gatew
 
         var payment = new Payment
         {
-            InvoiceId = invoice.Id, TotalMinor = invoice.TotalMinor, Currency = invoice.Currency, Method = "ONLINE_CARD", ProviderRef = reference, Reference = reference,
-            Note = "Paid online through the hosted checkout; confirmed by the payment provider.", PaidDate = DateOnly.FromDateTime(DateTime.UtcNow),
+            InvoiceId = invoice.Id, TotalMinor = invoice.TotalMinor, Currency = invoice.Currency, Method = session.Provider == "PAYPAL" ? "ONLINE_PAYPAL" : "ONLINE_CARD", ProviderRef = reference, Reference = reference,
+            Note = session.Provider == "PAYPAL" ? "Paid online through PayPal; PayPal reported the capture completed." : "Paid online through the hosted checkout; confirmed by the payment provider.", PaidDate = DateOnly.FromDateTime(DateTime.UtcNow),
         };
         db.Payments.Add(payment);
         invoice.Status = "PAID";
@@ -369,7 +465,7 @@ public sealed class PaymentReconciliationService(IServiceScopeFactory scopes, IC
             {
                 await using var scope = scopes.CreateAsyncScope();
                 var payments = scope.ServiceProvider.GetRequiredService<PaymentService>();
-                if (payments.Enabled) await payments.ReconcileAsync(null, olderThan, stopping);
+                if (payments.ReconcileEnabled) await payments.ReconcileAsync(null, olderThan, stopping);
             }
             catch (OperationCanceledException) when (stopping.IsCancellationRequested) { }
             catch (Exception error) { logger.LogWarning("Payment reconciliation failed and will run again: {Error}", error.GetType().Name); }

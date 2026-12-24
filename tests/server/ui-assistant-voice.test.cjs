@@ -33,7 +33,7 @@ const SPEECH = `
   window.__hear = words => { const r = window.__listening; r.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: words }], { isFinal: true })] }); r.stop(); };
 `;
 
-test('voice: answers are read aloud with device voices only, and speech is typed but not sent', { timeout: 600000 }, async t => {
+test('voice: answers are read aloud with device voices only, and a press on the microphone starts a conversation', { timeout: 600000 }, async t => {
   const model = await fakeOllama();
   const ui = await serverUi({ port: 5341, env: { Assistant__Enabled: 'true', Assistant__VoiceInput: 'true', Assistant__OllamaUrl: model.url } });
   const { b } = ui;
@@ -41,6 +41,7 @@ test('voice: answers are read aloud with device voices only, and speech is typed
     await ui.desktop();
     await b.command('Page.addScriptToEvaluateOnNewDocument', { source: SPEECH });
     await b.signIn(ui.people.worker);
+    await b.eval(() => sessionStorage.removeItem('safepermit:assistant:welcome'));   // the spoken greeting has its own suite, ui-saif
     await b.goto('/worker/dashboard/');
     await b.until(() => !!document.querySelector('.sp-assistant-open'), 'assistant button');
     await b.eval(() => { localStorage.removeItem('safepermit:assistant:read-aloud'); document.querySelector('.sp-assistant-open').click(); });
@@ -69,15 +70,18 @@ test('voice: answers are read aloud with device voices only, and speech is typed
       await b.until(() => window.__spoken.length === 2, 'the new answer is read');
     });
 
-    await t.test('the microphone writes into the box and does not send', async () => {
+    // Until 2026-12-22 the microphone only wrote into the box. The owner approved a conversation: what is said is asked. Saving still needs a separate confirmation.
+    await t.test('the microphone asks what was said, and one more press ends the conversation', async () => {
       const answers = await b.eval(() => document.querySelectorAll('.sp-assistant__msg--user').length);
       await b.eval(() => document.querySelector('.sp-assistant__mic').click());
       assert.equal(await b.eval(() => window.__listening && window.__listening.lang), 'en-US');
       assert.equal(await b.eval(() => document.querySelector('.sp-assistant__mic').getAttribute('aria-pressed')), 'true');
       await b.eval(() => window.__hear('where is my permit'));
-      assert.equal(await b.eval(() => document.querySelector('.sp-assistant__form input').value), 'where is my permit');
+      await b.until(n => document.querySelectorAll('.sp-assistant__msg--user').length === n + 1 && !document.querySelector('.is-waiting'), 'asked', answers);
+      assert.equal(await b.eval(() => window.__listening), null, 'the microphone is closed while the answer is spoken');
+      assert.equal(await b.eval(() => document.querySelector('.sp-assistant__mic').getAttribute('aria-pressed')), 'true');
+      await b.eval(() => document.querySelector('.sp-assistant__mic').click());
       assert.equal(await b.eval(() => document.querySelector('.sp-assistant__mic').getAttribute('aria-pressed')), 'false');
-      assert.equal(await b.eval(() => document.querySelectorAll('.sp-assistant__msg--user').length), answers);
     });
 
     await t.test('closing the panel stops listening and speaking', async () => {

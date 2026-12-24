@@ -5,6 +5,8 @@
  const DAY=86400000,iso=ms=>new Date(ms).toISOString().slice(0,10);
  /* Minor-unit digits come from the platform's own currency data (JOD 3, USD 2); nothing is hard-coded. */
  const digits=currency=>new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits;
+ /* Until the owner picks one, the dashboard shows the currency that money actually arrived in (then the one invoices use), not an empty default. */
+ function defaultCurrency(data){const latest=(rows,key)=>rows.reduce((best,row)=>!best||String(row[key])>String(best[key])?row:best,null);return (latest(data.payments,'paidDate')||latest(data.invoices,'issuedAt'))?.currency||'JOD';}
  function model(data,{now=new Date(),days=30,currency='JOD',year=now.getUTCFullYear()}={}){
   const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()),end=today+DAY,start=end-days*DAY,previous=start-days*DAY;
   const stamp=value=>Date.parse(value),inWindow=(value,a,b)=>{const n=stamp(value);return n>=a&&n<b;};
@@ -24,7 +26,7 @@
    start:iso(start),end:date,previousStart:iso(previous),previousEnd:iso(start-DAY),soon,
    requestCount:buckets.reduce((n,b)=>n+b.requests,0),quoteCount:buckets.reduce((n,b)=>n+b.quotes,0)};
  }
- if(typeof module==='object'&&module.exports)module.exports={model,digits};
+ if(typeof module==='object'&&module.exports)module.exports={model,digits,defaultCurrency};
  if(!root.document)return;
 
  let state={days:30,currency:'JOD',year:new Date().getUTCFullYear()};
@@ -49,7 +51,8 @@
  function mount(host,data){
   const ar=document.documentElement.lang==='ar',say=(en,arabic)=>ar?arabic:en,locale=ar?'ar-JO-u-nu-latn':'en-GB';
   const number=n=>new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(n);
-  const money=n=>new Intl.NumberFormat(locale,{style:'currency',currency:state.currency}).format(n/10**digits(state.currency));
+  const moneyIn=(n,c)=>ar?'\u2066'+new Intl.NumberFormat(locale,{minimumFractionDigits:digits(c),maximumFractionDigits:digits(c)}).format(n/10**digits(c))+' '+c+'\u2069':new Intl.NumberFormat(locale,{style:'currency',currency:c}).format(n/10**digits(c));
+  const money=n=>moneyIn(n,state.currency);
   const date=d=>new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
   const dateYear=d=>new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
   const range=(a,b)=>a===b?date(a):date(a)+' – '+date(b);
@@ -102,7 +105,7 @@
    const quotes=s=>data.quotes.filter(q=>q.status===s),subscribed=new Set(data.subscriptions.map(s=>s.quoteId));
    const toAgree=quotes('accepted').filter(q=>!subscribed.has(q.id)).length,toSetUp=data.subscriptions.filter(s=>s.status==='paid-awaiting-setup').length;
    const invoiced=new Set(data.invoices.map(i=>i.subscriptionId)),toInvoice=data.subscriptions.filter(s=>s.status==='pending-payment'&&!invoiced.has(s.id)).length;
-   const unpaid=data.invoices.filter(i=>i.status==='issued').length,received=data.payments.filter(p=>p.currency===state.currency);
+   const unpaid=data.invoices.filter(i=>i.status==='issued').length;
    const task=(count,en,arabic,mine)=>({count,en,arabic,mine});
    const stages=[
     ['requests/','Requests','الطلبات',data.requests.length,[task(fresh,'new, contact them','جديد بانتظار تواصلك',true),task(followUp,'to follow up','بحاجة متابعة',true)]],
@@ -117,8 +120,9 @@
    stages.forEach(([href,en,arabic,total,tasks])=>{
     const waiting=tasks.filter(t=>t.count),li=E('li'),link=E('a');link.href='../'+href;
     li.dataset.state=waiting.some(t=>t.mine)?'action':waiting.length?'waiting':'clear';
-    link.append(E('span',say(en,arabic),'sp-owner-cycle__name'),E('strong',total===null?money(received.reduce((a,p)=>a+p.totalMinor,0)):number(total)));
-    if(total===null)link.append(E('span',say(received.length+' transfers recorded','التحويلات المسجلة: '+number(received.length))));
+    link.append(E('span',say(en,arabic),'sp-owner-cycle__name'),E('strong',number(total===null?data.payments.length:total)));
+    // Each currency on its own line: they are never added together.
+     if(total===null){const lines=['JOD','USD'].map(c=>[c,data.payments.filter(p=>p.currency===c)]).filter(([,list])=>list.length);if(lines.length)lines.forEach(([c,list])=>link.append(E('span',moneyIn(list.reduce((a,p)=>a+p.totalMinor,0),c))));else link.append(E('span',say('No payments recorded','لا توجد دفعات مسجّلة')));}
     else if(waiting.length)waiting.forEach(t=>link.append(E('span',number(t.count)+' '+say(t.en,t.arabic))));
     else link.append(E('span',say('Nothing waiting','لا شيء معلّق')));
     li.append(link);list.append(li);
@@ -131,21 +135,21 @@
    section.append(note);return section;
   }
   function draw(focus){
-   stopCounting();holdHeight(host);host.replaceChildren();const m=model(data,state),dashboard=E('div',undefined,'sp-owner-dash');
+   stopCounting();holdHeight(host);host.replaceChildren();if(!state.chosen)state.currency=defaultCurrency(data);const m=model(data,state),dashboard=E('div',undefined,'sp-owner-dash');
    if(!reduced())dashboard.classList.add(entered?'is-updating':'is-entering');
    dashboard.append(cycle());
    const toolbar=E('div',undefined,'sp-owner-dash__toolbar'),intro=E('div');
    intro.append(E('p',say('A clear view of your commercial cycle','صورة واضحة لدورتك التجارية')),E('p',say(`Reporting period ${dateYear(m.start)} – ${dateYear(m.end)}. UTC calendar days, both ends included.`,`فترة التقرير ${dateYear(m.start)} – ${dateYear(m.end)}. أيام تقويمية بتوقيت UTC، شاملة الطرفين.`),'sp-owner-dash__period'));toolbar.append(intro);
    const controls=E('div',undefined,'sp-owner-dash__controls');
-   controls.append(select(say('Reporting period','فترة التقرير'),[[30,say('Last 30 days','آخر 30 يومًا')],[90,say('Last 90 days','آخر 90 يومًا')],[365,say('Last 365 days','آخر 365 يومًا')]],state.days,v=>state.days=Number(v),'period'),select(say('Collection currency','عملة التحصيل'),[['JOD','JOD'],['USD','USD']],state.currency,v=>state.currency=v,'currency'));
+   controls.append(select(say('Reporting period','فترة التقرير'),[[30,say('Last 30 days','آخر 30 يومًا')],[90,say('Last 90 days','آخر 90 يومًا')],[365,say('Last 365 days','آخر 365 يومًا')]],state.days,v=>state.days=Number(v),'period'),select(say('Collection currency','عملة التحصيل'),[['JOD','JOD'],['USD','USD']],state.currency,v=>{state.currency=v;state.chosen=true;},'currency'));
    toolbar.append(controls);dashboard.append(toolbar);
    const grid=E('div',undefined,'sp-owner-dash__grid');
 
    /* 1 · Recorded collections */
-   const collections=card(say('Recorded collections','التحصيل المسجّل'),say('Manual transfer records by payment date · selected currency only. Not bank-verified, profit or accounting revenue.','سجلات التحويل اليدوية حسب تاريخ الدفع · العملة المختارة فقط. ليست تحقق بنكيًا ولا ربحًا ولا إيرادًا محاسبيًا.'),'sp-owner-dash__collections');
+   const collections=card(say('Recorded collections','التحصيل المسجّل'),say('Recorded payments (online and manual) by payment date · selected currency only. Manual records are not bank-verified. Not profit or accounting revenue.','الدفعات المسجّلة (الإلكترونية واليدوية) حسب تاريخ الدفع · العملة المختارة فقط. السجلات اليدوية غير متحقق منها بنكيًا. ليست ربحًا ولا إيرادًا محاسبيًا.'),'sp-owner-dash__collections');
    const amount=E('p',money(m.total),'sp-owner-dash__metric');amount.dataset.collectionTotal=String(m.total);countUp(amount,'total:'+state.currency,m.total,money);
    collections.append(amount,E('p',say(`Payments recorded: ${number(m.paymentCount)}`,`الدفعات المسجّلة: ${number(m.paymentCount)}`),'sp-owner-dash__caption'));
-   collections.append(E('p',m.change===null?say(`No comparison available: no ${state.currency} transfers were recorded in the preceding ${state.days} days (${range(m.previousStart,m.previousEnd)}).`,`المقارنة غير متاحة: لا توجد تحويلات بعملة ${state.currency} في الأيام ${number(state.days)} السابقة (${range(m.previousStart,m.previousEnd)}).`):say(`${m.change>=0?'+':''}${number(m.change)}% versus the preceding ${state.days} days (${range(m.previousStart,m.previousEnd)}, ${money(m.prior)})`,`${m.change>=0?'+':''}${number(m.change)}٪ مقارنة بالأيام ${number(state.days)} السابقة (${range(m.previousStart,m.previousEnd)}، ${money(m.prior)})`),'sp-owner-dash__comparison'));
+   collections.append(E('p',m.change===null?say(`No comparison available: no ${state.currency} payments were recorded in the preceding ${state.days} days (${range(m.previousStart,m.previousEnd)}).`,`المقارنة غير متاحة: لا توجد دفعات بعملة ${state.currency} في الأيام ${number(state.days)} السابقة (${range(m.previousStart,m.previousEnd)}).`):say(`${m.change>=0?'+':''}${number(m.change)}% versus the preceding ${state.days} days (${range(m.previousStart,m.previousEnd)}, ${money(m.prior)})`,`${m.change>=0?'+':''}${number(m.change)}٪ مقارنة بالأيام ${number(state.days)} السابقة (${range(m.previousStart,m.previousEnd)}، ${money(m.prior)})`),'sp-owner-dash__comparison'));
    chart(collections,say('Recorded collections by date','التحصيل المسجّل حسب التاريخ'),m.buckets,[{field:'payments',name:say('Collections','التحصيل')}],money);
    details(collections,'collections',[say('Period','الفترة'),say('Collections','التحصيل')],m.buckets.map(b=>[range(b.start,b.end),money(b.payments)]));
 
@@ -158,7 +162,7 @@
 
    /* 3 · Follow-up actions */
    const follow=card(say('Your next actions','إجراءاتك التالية'),say(`Current records as of ${dateYear(m.end)} (UTC), independent of the reporting period. One record can need more than one action, so the total is not a customer count.`,`السجلات الحالية حتى ${dateYear(m.end)} (UTC)، مستقلة عن فترة التقرير. قد يحتاج السجل الواحد أكثر من إجراء، فالمجموع ليس عدد عملاء.`),'sp-owner-dash__follow');
-   const names=[[say('New requests','طلبات جديدة'),'requests/',say('No contact recorded yet','لم يُسجَّل تواصل بعد')],[say('Quotation drafts','مسودات العروض'),'quotes/',say('Prepared, not sent','مجهزة وغير مُرسلة')],[say('Invoices to collect','فواتير للتحصيل'),'invoices/',say('Issued, no transfer recorded','صادرة دون تحويل مسجّل')],[say('Paid, awaiting setup','محصّلة بانتظار التجهيز'),'subscriptions/',say('Transfer recorded, setup pending','تحويل مسجّل والتجهيز معلّق')],[say('Renewals within 30 days','تجديدات خلال 30 يومًا'),'subscriptions/',say(`Active, ending by ${dateYear(m.soon)}`,`نشطة وتنتهي حتى ${dateYear(m.soon)}`)]];
+   const names=[[say('New requests','طلبات جديدة'),'requests/',say('No contact recorded yet','لم يُسجَّل تواصل بعد')],[say('Quotation drafts','مسودات العروض'),'quotes/',say('Prepared, not sent','مجهزة وغير مُرسلة')],[say('Invoices to collect','فواتير للتحصيل'),'invoices/',say('Issued, no payment recorded','صادرة دون دفعة مسجّلة')],[say('Paid, awaiting setup','محصّلة بانتظار التجهيز'),'subscriptions/',say('Payment recorded, setup pending','دفعة مسجّلة والتجهيز معلّق')],[say('Renewals within 30 days','تجديدات خلال 30 يومًا'),'subscriptions/',say(`Active, ending by ${dateYear(m.soon)}`,`نشطة وتنتهي حتى ${dateYear(m.soon)}`)]];
    const total=m.queue.reduce((a,v)=>a+v,0),tiles=E('div',undefined,'sp-owner-dash__tiles');tiles.setAttribute('aria-hidden','true');
    m.queue.forEach((v,i)=>{if(v){const tile=E('div',undefined,'sp-owner-dash__tile sp-owner-dash__tile--'+i);tile.style.flexGrow=String(v);tile.style.setProperty('--tile-index',String(i));const figure=E('strong',number(v));countUp(figure,'tile:'+i,v,number);tile.append(figure,E('span',names[i][0]));tiles.append(tile);}});
    if(total)follow.append(tiles);else follow.append(E('p',say('Nothing needs follow-up right now. New commercial activity will appear here.','لا توجد إجراءات متابعة حاليًا. سيظهر النشاط التجاري الجديد هنا.'),'sp-owner-dash__empty'));
@@ -175,8 +179,8 @@
    [30,60,90].forEach(r=>radar.append(S('polygon',{points:m.months.map((_,i)=>point(i,r).join(',')).join(' '),class:'sp-owner-dash__radar-grid'})));
    m.months.forEach((_,i)=>{const p=point(i,90),t=point(i,112);radar.append(S('line',{x1:180,y1:124,x2:p[0],y2:p[1],class:'sp-owner-dash__grid-line'}));const label=S('text',{x:t[0],y:t[1]+4,'text-anchor':'middle',class:'sp-owner-dash__month'});label.textContent=monthName(i,'short');radar.append(label);});
    if(sumMonths){radar.append(S('polygon',{points:m.months.map((v,i)=>point(i,v/max*90).join(',')).join(' '),class:'sp-owner-dash__radar-value'}));m.months.forEach((v,i)=>{if(v){const p=point(i,v/max*90);radar.append(S('circle',{cx:p[0],cy:p[1],r:3.5,class:'sp-owner-dash__dot'}));}});}
-   renewal.append(radar,E('p',sumMonths?say(`${number(sumMonths)} agreements end in ${state.year}. Outer ring = ${number(max)} in one month.`,`${number(sumMonths)} اتفاقات تنتهي في ${number(state.year)}. الحلقة الخارجية = ${number(max)} في شهر واحد.`):say(`No agreement end dates are recorded for ${state.year}.`,`لا توجد تواريخ انتهاء اتفاقات مسجّلة لعام ${number(state.year)}.`),'sp-owner-dash__caption'));
-   details(renewal,'renewals',[say('Month','الشهر'),say('Agreements ending','اتفاقات تنتهي')],m.months.map((v,i)=>[monthName(i,'long'),number(v)]),true);
+   renewal.append(radar,E('p',sumMonths?say(`${number(sumMonths)} agreements end in ${state.year}. Outer ring = ${number(max)} in one month.`,`${number(sumMonths)} اتفاقات تنتهي في ${state.year}. الحلقة الخارجية = ${number(max)} في شهر واحد.`):say(`No agreement end dates are recorded for ${state.year}.`,`لا توجد تواريخ انتهاء اتفاقات مسجّلة لعام ${state.year}.`),'sp-owner-dash__caption'));
+   details(renewal,'renewals',[say('Month','الشهر'),say('Agreements ending','اتفاقات تنتهي')],m.months.map((v,i)=>[monthName(i,'long'),number(v)]),sumMonths>0);
    const link=E('a',say('Open agreements →','عرض الاتفاقات ←'),'sp-owner-dash__link');link.href='../subscriptions/';renewal.append(link);
 
    grid.append(collections,activity,follow,renewal);dashboard.append(grid);host.append(dashboard);

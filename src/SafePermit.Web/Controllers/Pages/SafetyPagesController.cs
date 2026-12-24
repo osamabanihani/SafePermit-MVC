@@ -8,6 +8,10 @@ public sealed class SafetyPagesController : PageControllerBase
     [AcceptVerbs("GET", "HEAD", Route = "/safety/controlled-resume/index.html")]
     public IActionResult ControlledResume() => Page("safety/controlled-resume/index");
 
+    [AcceptVerbs("GET", "HEAD", Route = "/safety/assistant/")]
+    [AcceptVerbs("GET", "HEAD", Route = "/safety/assistant/index.html")]
+    public IActionResult Assistant() => Page("safety/assistant/index");
+
     [AcceptVerbs("GET", "HEAD", Route = "/safety/dashboard/")]
     [AcceptVerbs("GET", "HEAD", Route = "/safety/dashboard/index.html")]
     public IActionResult Dashboard() => Page("safety/dashboard/index");

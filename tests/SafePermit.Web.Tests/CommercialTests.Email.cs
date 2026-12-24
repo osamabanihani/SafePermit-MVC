@@ -10,7 +10,7 @@ public sealed partial class CommercialTests
 {
     private async Task FlushMailAsync()
     {
-        for (var i = 0; i < 100; i++)
+        for (var i = 0; i < 2000; i++)   // everything that is due: the shared database may hold thousands from earlier tests
         {
             using var scope = app.Services.CreateScope();
             var (sent, retrying, dead) = await scope.ServiceProvider.GetRequiredService<EmailDispatcher>().DispatchDueAsync(100, default);

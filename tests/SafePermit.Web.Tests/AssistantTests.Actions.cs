@@ -400,8 +400,11 @@ public sealed partial class AssistantTests
     {
         var (model, host, client, _) = await Asker(role);
         using var __ = host;
-        Assert.Empty(Cards(await Chat(client, question, question[0] < 128 ? "en" : "ar")));
-        Assert.Single(model.Calls);
+        var answer = await Chat(client, question, question[0] < 128 ? "en" : "ar");
+        Assert.Empty(Cards(answer));
+        // Explained by its written answer where it has one, and otherwise by the model, asked once.
+        if (WrittenGuide().Answers.Any(a => a.Text == answer.GetProperty("answer").GetString())) Assert.Empty(model.Calls);
+        else Assert.Single(model.Calls);
     }
 
     [Fact]

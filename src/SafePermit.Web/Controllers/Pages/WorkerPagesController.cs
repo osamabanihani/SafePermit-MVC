@@ -24,6 +24,10 @@ public sealed class WorkerPagesController : PageControllerBase
     [AcceptVerbs("GET", "HEAD", Route = "/worker/create-permit/safety-checklist/index.html")]
     public IActionResult CreatePermitSafetyChecklist() => Page("worker/create-permit/safety-checklist/index");
 
+    [AcceptVerbs("GET", "HEAD", Route = "/worker/assistant/")]
+    [AcceptVerbs("GET", "HEAD", Route = "/worker/assistant/index.html")]
+    public IActionResult Assistant() => Page("worker/assistant/index");
+
     [AcceptVerbs("GET", "HEAD", Route = "/worker/dashboard/")]
     [AcceptVerbs("GET", "HEAD", Route = "/worker/dashboard/index.html")]
     public IActionResult Dashboard() => Page("worker/dashboard/index");

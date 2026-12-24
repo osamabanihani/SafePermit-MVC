@@ -85,7 +85,7 @@ test('the assistant panel works for a worker and stays out of the way', { timeou
       await ui.language('ar');
       await b.eval(() => document.querySelector('.sp-assistant-open').click());
       const box = await b.eval(() => { const r = document.querySelector('.sp-assistant').getBoundingClientRect(); return { left: r.left, right: r.right, width: innerWidth, dir: document.querySelector('.sp-assistant').dir, label: document.querySelector('.sp-assistant-open').textContent }; });
-      assert.equal(box.dir, 'rtl'); assert.equal(box.label, 'المساعد الذكي');
+      assert.equal(box.dir, 'rtl'); assert.equal(box.label, 'سيف، المساعد الذكي');
       assert.equal(await b.eval(() => !!document.querySelector('.sp-assistant-open .sp-helmet') && !document.querySelector('.sp-assistant-open').classList.contains('is-new')), true, 'the 3D helmet, calm once opened');
       assert.equal(await b.eval(async () => (await fetch('/assets/images/assistant/helmet-turn.webp')).status), 200, 'the helmet picture is served');
       assert.ok(box.left >= 0 && box.right <= box.width + 0.5, JSON.stringify(box));

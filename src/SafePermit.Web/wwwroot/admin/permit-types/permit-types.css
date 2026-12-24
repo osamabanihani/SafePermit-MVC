@@ -79,4 +79,4 @@
 }
 
 .admin-server-error { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--color-danger, #b3261e); border-radius: var(--radius-card, 8px); background: var(--color-danger-bg, rgba(179, 38, 30, .08)); color: var(--color-danger-text, #8c1d18); font-size: .92rem; }
-.admin-server-error[hidden] { display: none; }
+.admin-server-error[hidden], .admin-type-checkbox[hidden] { display: none; }

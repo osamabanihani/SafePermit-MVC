@@ -64,6 +64,7 @@ POST /api/owner/payments/reconcile
 POST /api/owner/quote-decisions
 POST /api/owner/quotes
 POST /api/owner/setup-confirmations
+POST /api/payments/paypal/webhook
 POST /api/payments/stripe/webhook
 POST /api/permit-types
 POST /api/permits

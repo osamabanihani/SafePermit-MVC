@@ -12,7 +12,7 @@ const RELEASE_A_MIGRATIONS = Object.freeze([
   '20261106185442_AddTaskMeetings',
   '20261106203634_AddEmailOutbox',
 ]);
-const EXCLUDED_MIGRATIONS = Object.freeze(['AddInertPtwPolicies', 'AddPtwReadinessFoundation', 'AddSimopsAdvisoryNotices', 'AddIsolationPlanRevisions', 'AddIsolationPlanRetentionGuard', 'AddSessionLastActivity']);
+const EXCLUDED_MIGRATIONS = Object.freeze(['AddInertPtwPolicies', 'AddPtwReadinessFoundation', 'AddSimopsAdvisoryNotices', 'AddIsolationPlanRevisions', 'AddIsolationPlanRetentionGuard', 'AddSessionLastActivity', 'AddPayPalPayments', 'AddPassportRequirements']);
 
 const DATABASE_PREFIX = 'SafePermit_Demo_';
 const DATABASE_PATTERN = /^SafePermit_Demo_[A-Za-z0-9]{1,24}$/;
@@ -49,4 +49,27 @@ function isReleaseAHistory(history) {
   return Array.isArray(history) && history.length === RELEASE_A_MIGRATIONS.length && history.every((id, i) => id === RELEASE_A_MIGRATIONS[i]);
 }
 
-module.exports = { MIGRATION_TARGET, RELEASE_A_MIGRATIONS, EXCLUDED_MIGRATIONS, DATABASE_PREFIX, validateServer, validateDatabase, validateTarget, isReleaseAHistory };
+/** Migrations the owner approved, in order, on one named demo database after its six Release A migrations (2026-12-22: the PayPal
+ *  migration was applied with the pending chain before it; the owner chose to keep them). A new setup still ends at exactly six. */
+const OWNER_APPROVED_EXTENSIONS = Object.freeze({
+  SafePermit_Demo_MVC20261213: Object.freeze([
+    '20261108181636_AddInertPtwPolicies',
+    '20261108192251_AddPtwReadinessFoundation',
+    '20261201113604_AddSimopsAdvisoryNotices',
+    '20261202214849_AddIsolationPlanRevisions',
+    '20261204162114_AddIsolationPlanRetentionGuard',
+    '20261208105619_AddSessionLastActivity',
+    '20261221231740_AddPayPalPayments'
+  ])
+});
+
+/** True for exactly the six, or for the six plus the owner-approved extension recorded for that same database (all of it, in order). */
+function isApprovedDemoHistory(history, database) {
+  if (isReleaseAHistory(history)) return true;
+  const extra = OWNER_APPROVED_EXTENSIONS[database];
+  if (!extra || !Array.isArray(history)) return false;
+  const all = [...RELEASE_A_MIGRATIONS, ...extra];
+  return history.length === all.length && history.every((id, i) => id === all[i]);
+}
+
+module.exports = { MIGRATION_TARGET, RELEASE_A_MIGRATIONS, EXCLUDED_MIGRATIONS, DATABASE_PREFIX, validateServer, validateDatabase, validateTarget, isReleaseAHistory, isApprovedDemoHistory, OWNER_APPROVED_EXTENSIONS };

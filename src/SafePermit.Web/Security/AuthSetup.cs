@@ -140,6 +140,7 @@ public static class AuthSetup
         services.AddScoped<SafePermit.Web.Permits.PermitConfiguration>();
         services.AddScoped<SafePermit.Web.Permits.AuditWriterForPermits>();
         services.AddScoped<SafePermit.Web.Permits.PermitService>();
+        services.AddScoped<SafePermit.Web.Permits.PassportRequirements>();
         services.AddScoped<SafePermit.Web.Permits.SafetyService>();
         services.AddScoped<SafePermit.Web.Permits.SimopsAdvisoryService>();
         services.AddScoped<SafePermit.Web.Permits.SimopsAdvisoryInfrastructure>();
@@ -163,7 +164,10 @@ public static class AuthSetup
         services.AddScoped<SafePermit.Web.Commercial.PaymentService>();
         services.AddHttpClient<SafePermit.Web.Commercial.ICliqGateway, SafePermit.Web.Commercial.JoPaccGateway>(c => c.Timeout = TimeSpan.FromSeconds(configuration.GetValue("JoPacc:TimeoutSeconds", 30)));
         services.AddScoped<SafePermit.Web.Commercial.CliqService>();
-        services.AddHttpClient<SafePermit.Web.Commercial.IPaymentGateway, SafePermit.Web.Commercial.StripeGateway>(c => c.Timeout = TimeSpan.FromSeconds(configuration.GetValue("Payments:Stripe:TimeoutSeconds", 20)));
+        services.AddHttpClient<SafePermit.Web.Commercial.StripeGateway>(c => c.Timeout = TimeSpan.FromSeconds(configuration.GetValue("Payments:Stripe:TimeoutSeconds", 20)));
+        services.AddHttpClient<SafePermit.Web.Commercial.PayPalGateway>(c => c.Timeout = TimeSpan.FromSeconds(configuration.GetValue("Payments:PayPal:TimeoutSeconds", 20)));
+        services.AddTransient<SafePermit.Web.Commercial.IPaymentGateway>(sp => sp.GetRequiredService<SafePermit.Web.Commercial.StripeGateway>());
+        services.AddTransient<SafePermit.Web.Commercial.IPaymentGateway>(sp => sp.GetRequiredService<SafePermit.Web.Commercial.PayPalGateway>());
         services.AddHostedService<SafePermit.Web.Commercial.PaymentReconciliationService>();
         services.AddHostedService<SafePermit.Web.Permits.PermitExpiryService>();
         services.AddHostedService<SafePermit.Web.Permits.SimopsAdvisoryWorker>();

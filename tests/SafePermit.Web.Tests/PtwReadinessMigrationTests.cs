@@ -25,11 +25,13 @@ public sealed class PtwReadinessMigrationTests
             var appliedAtStart = (await db.Database.GetAppliedMigrationsAsync()).ToList();
             // A "latest migrations" expectation: S5, then the durable SIMOPS advisory migration (newer than S5 and independent of it), the plan migrations
             // and their retention guard (independent of S4, S5 and durable M2), and the session feature migration, the newest, which is independent of all of them.
-            Assert.Equal(SafePermit.Data.Migrations.AddSessionLastActivity.Id, appliedAtStart[^1]);
-            Assert.EndsWith("AddIsolationPlanRetentionGuard", appliedAtStart[^2]);
-            Assert.EndsWith("AddIsolationPlanRevisions", appliedAtStart[^3]);
-            Assert.EndsWith("AddSimopsAdvisoryNotices", appliedAtStart[^4]);
-            var last = appliedAtStart[^5];
+            Assert.Equal(SafePermit.Data.Migrations.AddPassportRequirements.Id, appliedAtStart[^1]);   // the safety-passport feature migration, newest of all
+            Assert.Equal(SafePermit.Data.Migrations.AddPayPalPayments.Id, appliedAtStart[^2]);   // the PayPal feature migration (payment provider checks only)
+            Assert.Equal(SafePermit.Data.Migrations.AddSessionLastActivity.Id, appliedAtStart[^3]);
+            Assert.EndsWith("AddIsolationPlanRetentionGuard", appliedAtStart[^4]);
+            Assert.EndsWith("AddIsolationPlanRevisions", appliedAtStart[^5]);
+            Assert.EndsWith("AddSimopsAdvisoryNotices", appliedAtStart[^6]);
+            var last = appliedAtStart[^7];
             Assert.EndsWith("AddPtwReadinessFoundation", last);
             var permissions = await db.Permissions.ToDictionaryAsync(row => row.Key, row => row.Id);
             var links = await db.RolePermissions.Select(row => row.RoleId + ":" + row.PermissionId).ToListAsync();

@@ -12,7 +12,7 @@ public sealed record AssistantOption(string Value, string Label);
 /// <summary>One value of a prepared operation. <c>Shown</c> is how it reads to the person when that differs from what is sent.</summary>
 public sealed record AssistantField(string Name, string Label, string Value, string? Shown = null, string Input = "text", IReadOnlyList<AssistantOption>? Options = null);
 
-/// <summary><c>confirm</c>: the panel posts to <c>Url</c> when the person presses. <c>prefill</c>: the page at <c>Url</c> fills <c>Form</c> and the person saves there. <c>link</c>: it only opens <c>Url</c>.</summary>
+/// <summary><c>confirm</c>: the panel posts to <c>Url</c> when the person presses. <c>prefill</c>: the page at <c>Url</c> fills <c>Form</c> and the person saves there. <c>link</c>: it only opens <c>Url</c>, when pressed. <c>open</c>: the page that was asked for by name; the panel goes there. <c>choose</c>: one of the pages that may have been meant.</summary>
 public sealed record AssistantAction(string Kind, string Title, string Button, string Url, string? Form = null, IReadOnlyList<AssistantField>? Fields = null);
 
 /// <summary>Which administrative endpoints would accept this account, decided by their own policies.</summary>

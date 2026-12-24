@@ -213,6 +213,7 @@ Settings come from configuration only: user secrets in development, environment 
 | `Payments:Stripe:PublishableKey` | Optional. With it the card form opens inside the Subscription page (the provider's own iframe; card numbers never reach SafePermit). Without it the customer is sent to the provider's hosted page. Set only together with `SecretKey` and `WebhookSecret`; a live key still needs `AllowLiveKeys`. | Embedded form off. |
 | `Zoom:*` | Task video meetings. | Meetings stay off. |
 | `Ai:Enabled`, `Ai:Provider`, `Ai:EvaluationReference` | AI suggestions. | Off. Leave it off (see below). |
+| `Assistant:*` | The [local usage assistant](#usage-assistant-local-ollama--المساعد-الذكي). | Off. |
 | `Auth:Mode` | `local` is a legacy browser-test harness mode, rejected outside Development. | Server mode. |
 
 Example with no secrets (values are placeholders):
@@ -240,6 +241,82 @@ dotnet run --project src/SafePermit.Web
 - In Production the host starts but logs a warning. The reference appears in the log only, not on the page.
 - Pages that carry the notice are sent with `Cache-Control: no-store`.
 - The approved wording is the demo owner's own text. **No independent fluent-speaker review of the Arabic is on record.** See [report 32](docs/ptw-audit/d3/32-release-a-a2-disclosure-verification.md) and [report 33](docs/ptw-audit/d3/33-release-a-arabic-review-table.md).
+
+## Usage assistant (local Ollama) · المساعد الذكي
+
+A chat panel on the workspace pages, for every role, in English and Arabic. It explains how to use the system and answers from the records the signed-in account may already read. It runs on a **local** [Ollama](https://ollama.com) model and is **separate from the safety AI** (`Ai:*`), which stays off. It is off by default; the Visual Studio `MVC Demo` profile switches it on.
+
+### Set it up
+
+1. Install Ollama and keep it running (it listens on `http://127.0.0.1:11434`).
+2. Download the two models (the download is large):
+
+```powershell
+ollama pull qwen2.5:7b
+```
+
+```powershell
+ollama pull embeddinggemma:300m
+```
+
+The second one only improves the search of the help guide; without it the assistant matches keywords.
+
+3. Start the application with the assistant on. The `MVC Demo` profile already does. With the launcher, set the switch first; it runs the published copy in `.mvc-run/current`, so publish again after code changes ([DATABASE-SETUP](docs/mvc/DATABASE-SETUP.md)):
+
+```powershell
+$env:SAFEPERMIT_ASSISTANT = "1"
+node tools/start-mvc-demo.cjs
+```
+
+On any other host set `Assistant__Enabled=true`.
+
+### What it does
+
+The assistant is called **Saif** · «سيف». It answers to its name ("Saif, …" · «يا سيف …»), and once after each sign-in it greets the person by name and says how many permits wait for them.
+
+A floating button opens it on every workspace page. The company roles also have a full page, **Smart assistant** · «المساعد الذكي» in the sidebar (`/worker/assistant/`, `/supervisor/assistant/`, `/safety/assistant/`, `/admin/assistant/`), which explains what it can do for that role and shows the same conversation at a larger size. While the assistant is off, the sidebar keeps the older "Review help" link.
+
+| Feature | Who | Try |
+| --- | --- | --- |
+| How to use a page, with a link to it | Every role | "How do I create a permit?" |
+| Written Arabic answers to common questions (creating, correcting, stopping, resuming and closing a permit, risk scores and more), the same words every time and without the model | Every role, by its own steps | «كيف بعمل تصريح جديد؟»، «شو أعمل إذا الضوابط مش كافية؟» |
+| Open a page by name at once, from a fixed list for the role; an inexact name is asked back ("Did you mean …?") | Every role | "Open notifications" · «افتحلي الإشعارات» |
+| Change the language or the theme at once, in this browser only | Every role | "Switch to Arabic", "Dark mode" · «حوّل اللغة»، «غيّر الثيم» |
+| Questions about your own records | Every role, within its own scope | "What is waiting for me?", "Which permits are stopped?" |
+| Prepare an action; **nothing happens until you confirm** | By role | "Create a new task" |
+| Download the existing CSV reports | Administrator, Platform Owner | "Download the weekly report" |
+| Check a permit and draft a return reason; the decision stays with the reviewer | Reviewers; a worker on their own permit | "افحص التصريح PTW-1201" |
+| Latest news: what was recorded in the last 24 hours (or the last seven days when that day was quiet), newest first | Roles that read company permits | "What's new?" · «اعطيني آخر الأخبار» |
+| Summary of the last seven days | Roles that read company permits | "This week's summary" · «ملخص هذا الأسبوع» |
+| Early warnings, with a count on the button | Supervisor, Safety Officer, Administrator | "Any warnings?" · «في تنبيهات؟» |
+| Risk analysis of current permits (under review, approved or active; **not stopped ones**) | Supervisor, Safety Officer, Administrator | "Analyze the risks" · «حلل المخاطر» |
+
+The permit check, latest news, summary, warnings, risk analysis and "waiting for me" are computed by the server from records and do not use the model. The written Arabic answers do not either: they and the words that call them are in `content/assistant-guide.json` (`answers`), and no independent review of their Arabic is on record. Other how-to questions need Ollama; when it is not running the assistant says it is unavailable.
+
+**Talking.** One press on the microphone starts a conversation: Saif listens, answers aloud and listens again until the microphone is pressed, the person says "goodbye" · «شكرًا سيف», or three silences pass. It also ends when the panel is closed, the person leaves the page or its tab is hidden. A page that Saif himself opens by name carries the conversation on, in a small panel beside the page; a filled form does not. The microphone is closed while he speaks. For a new site or area he asks for each missing value in turn. It is saved by voice only when its details have just been read out and the person says exactly "confirm" · «أكّد». Tasks, users and permit types are only filled in, for the person to review and save. Decisions about a permit have no voice confirmation. The tests use stand-in speech engines; recognition of real microphones and dialects has not been measured.
+
+### What it never does
+
+It does not approve, return, reject, activate, close or resume a permit, and it does not say that work is safe or may start. Questions asking for that get a fixed refusal without a model call, and a model answer that reads as a clearance is discarded. **Both checks match wording patterns and cannot cover every phrasing.** The assistant can be wrong: the permit's page is the reference.
+
+### Privacy
+
+- Questions and records go only to the Ollama on this machine; a remote `Assistant:OllamaUrl` is refused.
+- **Voice input is different:** it uses the browser's speech recognition, which **sends the sound to the browser's provider** (Google for Chrome, Microsoft for Edge). It is off by default, but the `MVC Demo` profile and the launcher switch above turn it on. Set `Assistant__VoiceInput=false` to keep it off.
+- Listening starts only when the person presses the microphone. It resumes by itself only on a page that Saif opened during that conversation, and the panel shows it.
+- "Answer when I say Saif" is the one exception. It is off until the person turns it on, for their account in that browser, and it is not offered on phones. While it is on, the microphone stays open on visible workspace pages, so the browser's provider (Google or Microsoft) hears whatever is said near it, before the name too. A small bar under the helmet shows this: write, microphone (press to close it), talk now, and Saif's voice on or off. Words without the name are dropped in the page: they are not shown, kept or sent to SafePermit. It closes while Saif talks or thinks and when the tab is hidden.
+- Speaking uses voices installed on the device, a man's voice where one is recognized; without a voice for the language, answers stay in writing.
+
+### Settings (`Assistant:*`)
+
+| Setting | Default |
+| --- | --- |
+| `Enabled`, `VoiceInput` | `false` |
+| `OllamaUrl` | `http://127.0.0.1:11434` (loopback only) |
+| `Model`, `EmbeddingModel` | `qwen2.5:7b`, `embeddinggemma:300m` |
+| `KeepAlive`, `TimeoutSeconds`, `ContextTokens`, `RequestsPerMinute` | `30m`, `120`, `8192`, `10` |
+
+The thresholds behind the warnings and the risk analysis, and the Arabic wording, have **not been reviewed** by a safety specialist or an independent language reviewer. Designs are in [docs/superpowers/specs](docs/superpowers/specs).
 
 ## What is not available
 

@@ -43,3 +43,9 @@ Passwords and QR key remain outside the repository under `%LOCALAPPDATA%/SafePer
 - Evidence: `../qa/mvc-database-login-verification.json`; the setup tool's non-secret `report.json` is next to its credentials outside the repository.
 
 The seeded permit windows end twenty hours after setup; expiry is normal. Do not reset, drop, re-seed or apply additional migrations as maintenance without a new request. This database is retained for interactive testing.
+
+## 2026-12-22 — migration history extended (owner decision)
+
+The owner asked to try PayPal in sandbox and approved applying `AddPayPalPayments` to this database. EF Core applies the whole pending chain up to the target, so that run also applied six earlier migrations that were not named in the approval: `AddInertPtwPolicies`, `AddPtwReadinessFoundation`, `AddSimopsAdvisoryNotices`, `AddIsolationPlanRevisions`, `AddIsolationPlanRetentionGuard` and `AddSessionLastActivity`. The history is now 13 migrations (the six, then these seven in chain order). The owner was told and chose to keep them. They add tables and one column and change no existing row; the features behind them stay off unless their own switches are on.
+
+`tools/demo-lib/target.cjs` records this as `OWNER_APPROVED_EXTENSIONS` for this one database only; `verify` and `start` accept the six or the six plus exactly these seven, in order. A new setup still ends at exactly six. Rolling back is a destructive operation and needs a new, explicit request. PayPal stays off unless `Payments:PayPal:Enabled` is set, and the live environment stays closed (`Payments:AllowLiveKeys` off).

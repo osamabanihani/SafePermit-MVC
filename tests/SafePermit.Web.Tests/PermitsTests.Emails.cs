@@ -11,14 +11,30 @@ namespace SafePermit.Web.Tests;
 /// <summary>Phase 11: task and permit events mail the right people, once, honouring the company notification settings. The mail provider is a MOCK (FakeEmailSender).</summary>
 public sealed partial class PermitsApiTests
 {
+    private int _handled;
+
     private async Task SendQueuedMailAsync()
     {
-        for (var i = 0; i < 100; i++)
+        // Every message that is due, oldest first. The database is shared: earlier tests leave thousands behind, and this test's own come last.
+        for (var i = 0; i < 2000; i++)
         {
             using var scope = app.Services.CreateScope();
             var (sent, retrying, dead) = await scope.ServiceProvider.GetRequiredService<EmailDispatcher>().DispatchDueAsync(100, default);
-            if (sent + retrying + dead == 0) break;
+            if (sent + retrying + dead == 0) return;
+            _handled += sent + retrying + dead;
         }
+    }
+
+    /// <summary>What the outbox holds for these people, so that a missing mail says whether it was never queued, never sent or refused.</summary>
+    private async Task<string> OutboxStateAsync(params User[] people)
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<SafePermitDbContext>();
+        var addresses = people.Select(p => p.Email!).ToList();
+        var rows = await db.EmailOutbox.AsNoTracking().Where(e => addresses.Contains(e.ToAddress)).OrderBy(e => e.CreatedAt).ToListAsync();
+        var due = await db.EmailOutbox.CountAsync(e => e.Status == "PENDING" && e.NextAttemptAt <= DateTime.UtcNow);
+        return $"now {DateTime.UtcNow:O}, handled {_handled}, still due {due}, rows: " + string.Join(" | ", rows.Select(e =>
+            $"{addresses.IndexOf(e.ToAddress)} '{e.Subject}' {e.Status} attempts {e.Attempts} next {e.NextAttemptAt:O} error {e.LastError}"));
     }
 
     private static List<EmailMessage> Mails(User user, string subjectPart) => FakeEmailSender.To(user.Email!).Where(m => m.Subject.Contains(subjectPart, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -93,7 +109,9 @@ public sealed partial class PermitsApiTests
             await SendQueuedMailAsync();
             Assert.Empty(Mails(f.SupervisorUser, "waiting for your review"));
             Assert.Empty(Mails(f.WorkerUser, "has expired"));
-            Assert.Single(Mails(f.WorkerUser, "WORK STOPPED")); Assert.Single(Mails(f.SupervisorUser, "WORK STOPPED"));
+            var state = await OutboxStateAsync(f.WorkerUser, f.SupervisorUser);
+            Assert.True(Mails(f.WorkerUser, "WORK STOPPED").Count == 1, "worker: " + state);
+            Assert.True(Mails(f.SupervisorUser, "WORK STOPPED").Count == 1, "supervisor: " + state);
         }
         finally
         {

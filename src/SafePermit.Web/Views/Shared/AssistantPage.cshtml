@@ -1,0 +1,145 @@
+@* The assistant's own page: what it can do for this role, and the same conversation as the floating panel at full size.
+   One view for the four company workspaces; the role comes from the page's own route, never from the request. *@
+@inject IConfiguration Configuration
+@{
+    var role = Model.Page.Route.Split('/')[1];
+    var shell = role is "safety" or "admin" ? role + "-dashboard" : role;
+    var enabled = Configuration.GetValue("Assistant:Enabled", false);
+    var voice = Configuration.GetValue("Assistant:VoiceInput", false);
+    // The English words stand here, as on every page; the Arabic comes from the locale file by the same key.
+    var howTo = role switch { "worker" => "How do I create a permit?", "supervisor" => "How do I assign a task to workers?", "safety" => "When can stopped work resume?", _ => "How do I add an employee?" };
+    var features = new List<Feature>
+    {
+        new("info", "howto", "Explains how to use the system", "Gives you the steps and a link to the right page.", "howto_" + role, howTo),
+        role == "worker"
+            ? new("permits", "records", "Answers from your records", "Shows where permits stand and what waits for you. It reads only what your account may see.", "records_worker", "Where is my permit now?")
+            : new("permits", "records", "Answers from your records", "Shows where permits stand and what waits for you. It reads only what your account may see.", "records_reviewer", "Which permits are stopped?"),
+        role == "worker"
+            ? new("review", "check_worker", "Checks your permit",
+            "Lists what is missing in your permit. Add its number to the question.", "check_try", "Check permit PTW-", Fill: true)
+            : new("review", "check", "Checks a permit",
+            "Lists what is missing and drafts a return reason for you to edit. The decision stays yours.", "check_try", "Check permit PTW-", Fill: true),
+        new("clock", "news", "Tells you what's new",
+            "Everything recorded in the last 24 hours that you may see: permits, tasks and safety records.", "news_try", "What's new?"),
+        new("history", "summary", "Sums up the week",
+            "What happened in the last seven days, what is late and what waits for you.", "summary_try", "This week's summary"),
+    };
+    features.Insert(1, new("dashboard", "pages", "Opens pages for you", "Name the page and he takes you there.", "pages_try", "Open notifications", Fill: true));
+    features.Insert(2, new("settings", "display", "Changes the language and theme", "Ask for Arabic or English, light or dark. It changes at once.", "display_try", "Dark mode"));
+    if (role != "worker")
+    {
+        features.Add(new("notifications", "warnings", "Shows early warnings",
+            "What was repeated in the last 30 days, and corrective actions past their date.", "warnings_try", "Show early warnings"));
+        features.Add(new("risk", "risks", "Analyzes recorded risks",
+            "High risks, work planned in the same area at the same time, and permits with no assessment.", "risks_try", "Analyze the risks"));
+    }
+    if (role != "safety")
+    {
+        var prepare = role switch { "worker" => "Prepare my permit", "supervisor" => "Create a new task", _ => "Add a new site" };
+        features.Add(new("create", "prepare", "Prepares an action", "Fills in what it can. Nothing is saved until you review it and confirm.", "prepare_" + role, prepare));
+    }
+    if (role == "admin") features.Add(new("reports", "reports", "Downloads reports",
+            "Finds the report you name and gives you the file to download.", "reports_try", "Download the permits report for this month"));
+    var roleName = role switch { "worker" => "Worker", "supervisor" => "Supervisor", "safety" => "Safety Officer", _ => "Admin" };
+}
+@functions {
+    /// <summary>One thing the assistant does. Fill: its button only starts the question, for the person to finish.</summary>
+    private sealed record Feature(string Icon, string Key, string Title, string Text, string ExampleKey, string Example, bool Fill = false);
+}
+@section Head {
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../../shared/css/page-loader.css?v=13.10.0" data-sp-loader-style>
+<script src="../../shared/js/page-loader.js?v=13.10.0"></script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-text="assistant.page.page_title">Smart assistant | SafePermit</title>
+<script src="../../shared/js/theme-init.js?v=13.10.0"></script>
+<script src="../../shared/js/language-init.js"></script>
+<link href="../../shared/css/shared.css" rel="stylesheet"/>
+<link href="../dashboard/dashboard.css" rel="stylesheet"/>
+<link href="../../shared/css/theme.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/i18n.css" rel="stylesheet"/>
+<link href="../../shared/css/motion.css?v=13.10.0" rel="stylesheet"/>
+<link href="../../shared/css/ai-entry.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../shared/css/refinement.css?v=13.9.4">
+<link rel="stylesheet" href="../../shared/css/assistant-page.css">
+}
+<main class="@(shell)-app">
+<div class="sp-container @(shell)-shell">
+<aside class="@(role)-sidebar" id="@(role)Sidebar">
+<div class="@(role)-sidebar__top">
+<div class="@(role)-profile">
+<div class="@(role)-profile__avatar" data-i18n-ignore="">SP</div>
+<div><strong data-i18n-ignore="">—</strong><span data-i18n-text="assistant.page.role_@(role)">@roleName</span></div>
+</div>
+<button aria-label="Close sidebar" class="@(role)-sidebar__close" data-i18n-aria-label="worker.dashboard.close_sidebar" id="sidebarClose" type="button">×</button>
+</div>
+<nav aria-label="Workspace navigation" class="@(role)-nav" data-i18n-aria-label="assistant.page.navigation"><a class="@(role)-nav__item" data-i18n-text="worker.dashboard.dashboard" href="../dashboard/">Dashboard</a></nav>
+</aside>
+<section class="@(shell)-content sp-assistant-page">
+<div class="@(role)-mobile-top">
+<button aria-label="Open navigation" class="@(role)-menu-button" data-i18n-aria-label="assistant.page.open_navigation" id="sidebarOpen" type="button"><span></span><span></span><span></span></button>
+<span data-i18n-text="assistant.page.title">Smart assistant</span>
+</div>
+<header class="sp-assistant-page__header">
+<h1 data-i18n-text="assistant.page.title">Smart assistant</h1>
+<p data-i18n-text="assistant.page.lead">This is Saif. Ask him about SafePermit or about your own permits. Choose an example, write or talk.</p>
+</header>
+@if (enabled)
+{
+<div class="sp-assistant-page__layout">
+<section class="sp-assistant-page__chat" id="assistantChat" aria-label="Conversation" data-i18n-aria-label="assistant.page.conversation"></section>
+<section class="sp-assistant-page__guide" aria-labelledby="assistantFeaturesTitle">
+<h2 id="assistantFeaturesTitle" data-i18n-text="assistant.page.features">What it can do for you</h2>
+<ul class="sp-assistant-page__features" role="list">
+@foreach (var feature in features)
+{
+<li>
+<span class="sp-assistant-page__icon" data-sp-icon="@feature.Icon" aria-hidden="true"></span>
+<div>
+<h3 data-i18n-text="assistant.page.@(feature.Key)_title">@feature.Title</h3>
+<p data-i18n-text="assistant.page.@(feature.Key)_text">@feature.Text</p>
+<button type="button" class="sp-assistant-page__try" data-assistant-try="@(feature.Fill ? "fill" : "ask")" data-i18n-text="assistant.page.@(feature.ExampleKey)">@feature.Example</button>
+</div>
+</li>
+}
+<li>
+<span class="sp-assistant-page__icon" data-sp-icon="play" aria-hidden="true"></span>
+<div>
+<h3 data-i18n-text="assistant.page.voice_title">Talks with you</h3>
+<p data-i18n-text="assistant.page.@(voice ? "voice_text" : "reading_text")">@(voice ? "Press the microphone once and talk. Saif listens and answers until you press again or fall silent. Your browser's provider turns the sound into text. He speaks aloud if this device has a voice for your language. On a computer you can also let him answer when you say his name; the microphone then stays open." : "Answers can be read aloud if this device has a voice for your language.")</p>
+</div>
+</li>
+</ul>
+</section>
+</div>
+<section class="sp-assistant-page__limits" aria-labelledby="assistantLimitsTitle">
+<h2 id="assistantLimitsTitle" data-i18n-text="assistant.page.limits">What it does not do</h2>
+<ul>
+<li data-i18n-text="assistant.page.limit_decide">It does not approve, return, reject, activate, close or resume a permit.</li>
+<li data-i18n-text="assistant.page.limit_safe">It does not say that work is safe or may start.</li>
+<li data-i18n-text="assistant.page.limit_wrong">It can be wrong. The page of the permit is the reference.</li>
+<li data-i18n-text="assistant.page.limit_private">It does not send your typed questions or records to an outside AI service.</li>
+</ul>
+</section>
+}
+else
+{
+<section class="sp-assistant-page__limits"><p data-i18n-text="assistant.page.off">The assistant is not switched on for this installation.</p></section>
+}
+</section>
+</div>
+<div class="@(role)-overlay" id="@(role)Overlay"></div>
+</main>
+<div id="shared-footer"></div>
+@section Scripts {
+<script src="../../shared/js/paths.js?v=13.10.0"></script>
+<script src="../../shared/js/account-onboarding.js?v=13.10.0"></script>
+<script src="../../shared/js/account-data.js?v=13.10.0"></script>
+<script src="../../shared/js/work-assignments.js?v=13.10.0"></script>
+<script src="../../shared/js/theme.js?v=13.10.0"></script>
+<script src="../../shared/js/i18n.js"></script>
+<script src="../../shared/js/permit-status-display.js"></script>
+<script src="../../shared/js/data-adapter.js?v=13.12.0"></script>
+<script src="../../shared/js/shared.js?v=13.12.0"></script>
+<script src="../../shared/js/app-shell.js"></script>
+}

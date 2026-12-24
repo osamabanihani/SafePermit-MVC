@@ -17,7 +17,7 @@ namespace SafePermit.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -2508,7 +2508,7 @@ namespace SafePermit.Data.Migrations
 
                             t.HasCheckConstraint("CK_payments_currency", "[currency] IN (N'JOD', N'USD')");
 
-                            t.HasCheckConstraint("CK_payments_method", "[method] IN (N'BANK_TRANSFER', N'ONLINE_CARD')");
+                            t.HasCheckConstraint("CK_payments_method", "[method] IN (N'BANK_TRANSFER', N'ONLINE_CARD', N'ONLINE_PAYPAL')");
 
                             t.HasCheckConstraint("CK_payments_text", "LEN([reference]) >= 5 AND LEN([note]) >= 10");
                         });
@@ -2582,7 +2582,7 @@ namespace SafePermit.Data.Migrations
 
                             t.HasCheckConstraint("CK_payment_checkout_sessions_currency", "[currency] IN (N'JOD', N'USD')");
 
-                            t.HasCheckConstraint("CK_payment_checkout_sessions_provider", "[provider] IN (N'STRIPE')");
+                            t.HasCheckConstraint("CK_payment_checkout_sessions_provider", "[provider] IN (N'STRIPE', N'PAYPAL')");
 
                             t.HasCheckConstraint("CK_payment_checkout_sessions_status", "[status] IN (N'OPEN', N'COMPLETED', N'EXPIRED')");
                         });
@@ -2626,7 +2626,7 @@ namespace SafePermit.Data.Migrations
                         {
                             t.HasCheckConstraint("CK_payment_webhook_events_outcome", "[outcome] IN (N'APPLIED', N'IGNORED', N'REJECTED')");
 
-                            t.HasCheckConstraint("CK_payment_webhook_events_provider", "[provider] IN (N'STRIPE')");
+                            t.HasCheckConstraint("CK_payment_webhook_events_provider", "[provider] IN (N'STRIPE', N'PAYPAL')");
                         });
                 });
 
@@ -3969,6 +3969,23 @@ namespace SafePermit.Data.Migrations
                         .HasDatabaseName("UQ_permit_type_approval_steps_permit_type_id_step_order");
 
                     b.ToTable("permit_type_approval_steps", (string)null);
+                });
+
+            modelBuilder.Entity("SafePermit.Data.Entities.PermitTypePassportRequirement", b =>
+                {
+                    b.Property<string>("PermitTypeId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("permit_type_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2(3)")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("(SYSUTCDATETIME())");
+
+                    b.HasKey("PermitTypeId")
+                        .HasName("PK_permit_type_passport_requirements");
+
+                    b.ToTable("permit_type_passport_requirements", (string)null);
                 });
 
             modelBuilder.Entity("SafePermit.Data.Entities.PermitWorker", b =>
@@ -7547,6 +7564,18 @@ namespace SafePermit.Data.Migrations
                     b.Navigation("PermitType");
 
                     b.Navigation("RequiredRole");
+                });
+
+            modelBuilder.Entity("SafePermit.Data.Entities.PermitTypePassportRequirement", b =>
+                {
+                    b.HasOne("SafePermit.Data.Entities.PermitType", "PermitType")
+                        .WithMany()
+                        .HasForeignKey("PermitTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_permit_type_passport_requirements_permit_type_id_permit_types");
+
+                    b.Navigation("PermitType");
                 });
 
             modelBuilder.Entity("SafePermit.Data.Entities.PermitWorker", b =>

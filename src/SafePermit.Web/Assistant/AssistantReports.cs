@@ -65,7 +65,7 @@ public static partial class AssistantReports
     {
         var asked = Plain(question);
         // "The weekly report" with no file asked for is the summary of the week.
-        return !AssistantSummary.Asks(question) && !Explaining().IsMatch(asked) && !FinalReport().IsMatch(asked) && (Want().IsMatch(asked) || (Fetch().IsMatch(asked) && Document().IsMatch(asked)));
+        return !AssistantSummary.Asks(question) && !AssistantRisks.Asks(question) && !Explaining().IsMatch(asked) && !FinalReport().IsMatch(asked) && (Want().IsMatch(asked) || (Fetch().IsMatch(asked) && Document().IsMatch(asked)));
     }
 
     public static AssistantAnswer Answer(string question, string language, ReportAccess access, DateOnly today)
