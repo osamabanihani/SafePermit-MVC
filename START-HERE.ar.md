@@ -7,7 +7,7 @@
 هذه نسخة مستقلة من `C:/Users/user/Desktop/SafePermit-Backend-Ready` عند commit `f80be38faae44a16802efff3e76e732f9bc803d4`.
 النسخة الأصلية لم تتغير. لم يُنسخ تاريخ Git أو أسرار الأصلية. وافق المالك في 15 ديسمبر على نشر هذه النسخة المستقلة في الريبو العام `osamabanihani/SafePermit-MVC`؛ قاعدة العرض المنفصلة وأسرارها خارج المستودع. كود التطبيق المختبر عند `c9da36b`؛ تحديثات وثائق النشر لاحقة له ولا تغيّر ذلك الكود.
 
-اكتملت إصلاحات تدقيق 14 ديسمبر: [النتائج النهائية وما عولج](docs/mvc/FIXES-2026-12-14.ar.md). النسخة الجارية على <http://127.0.0.1:5285> تستعمل runtime خاصًا بإصدار 10.0.16، دون تحديث runtime الأصلية.
+اكتملت إصلاحات تدقيق 14 ديسمبر: [النتائج النهائية وما عولج](docs/mvc/FIXES-2026-12-14.ar.md). كانت النسخة الجارية وقتها على <http://127.0.0.1:5285> تستعمل runtime خاصًا بإصدار 10.0.16، دون تحديث runtime الأصلية.
 
 [تسليم النسخة ومراجعة الأدوار والدورة الجديدة PTW-1210](docs/mvc/HANDOVER-2026-12-14.ar.md) يتضمن الحسابات وتعليمات التشغيل والاستعادة وملاحظات المراجعة البصرية.
 
@@ -24,29 +24,70 @@
 
 ## فتح المشروع وتشغيله
 
-استعمل اللانشر أدناه لتشغيل قاعدة العرض المعتمدة. أوامر `dotnet` الأخرى في هذا الملف تخص جلسة PowerShell داخل مجلد MVC، مع SDK 10.0.405 الخاصة به:
+اختر القسم المناسب: **جهاز جديد** إذا استلمت المشروع من GitHub، أو **جهاز المالك** إذا كانت قاعدة العرض موجودة عندك.
 
-```powershell
-$mvcSdk = "$env:LOCALAPPDATA\SafePermit\mvc-runtime-10.0.16"
-$env:PATH = "$mvcSdk;$env:PATH"
-$env:DOTNET_ROOT = $mvcSdk
-```
+### على جهاز جديد
 
-هذا الإعداد لهذه الجلسة فقط. طريقة بناء المنشور المستقل لللانشر في [تعليمات قاعدة MVC](docs/mvc/DATABASE-SETUP.md).
+تحتاج إلى:
 
-### قاعدة MVC المنفصلة الجاهزة — 2026-12-13
+- Windows مع PowerShell.
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+- Node.js 22 أو أحدث.
+- SQL Server محلي (2019 أو أحدث) يسمح لحسابك في Windows بإنشاء قاعدة. إن لم يكن اسمه `localhost`، فاكتب اسمه بدلًا منه في الأوامر، مثل `localhost\SQLEXPRESS`.
 
-أُنشئت بموافقة المستخدم قاعدة `SafePermit_Demo_MVC20261213` على `localhost` بأداة المشروع، حتى `AddEmailOutbox` فقط. فيها 6 حسابات تجريبية و10 مهام و8 تصاريح. قاعدة النسخة الأصلية لم تُستخدم.
+افتح PowerShell داخل مجلد المشروع ونفّذ الأوامر بالترتيب.
+
+1. ابنِ المشروع:
+
+   ```powershell
+   dotnet build SafePermit.slnx -c Release
+   ```
+
+2. أنشئ قاعدة عرض جديدة ببيانات وهمية وستة حسابات. يستغرق هذا بضع دقائق، والأداة ترفض أي قاعدة موجودة مسبقًا:
+
+   ```powershell
+   node tools/demo-setup.cjs setup --server localhost --database SafePermit_Demo_ReleaseA --confirm-create SafePermit_Demo_ReleaseA
+   ```
+
+3. اعرض الحسابات وكلمات مرورها. تُولَّد على جهازك وتُحفظ خارج المشروع:
+
+   ```powershell
+   node tools/demo-setup.cjs accounts --database SafePermit_Demo_ReleaseA --reveal-passwords
+   ```
+
+4. شغّل النظام، ثم افتح <http://localhost:5203/auth/login/>. مالك المنصة يدخل من <http://localhost:5203/platform-owner/login/>. للإيقاف اضغط Ctrl+C:
+
+   ```powershell
+   node tools/demo-setup.cjs start --server localhost --database SafePermit_Demo_ReleaseA
+   ```
+
+في المرات التالية نفّذ الخطوة 4 فقط. بعد تحديث الكود أوقف النظام وأعد الخطوة 1 أولًا؛ البناء يفشل والنظام شغال.
+
+- يظهر شريط أعلى الصفحات يوضح أن النظام للعرض، والدفع والبريد وZoom غير مفعلة.
+- تنتهي مواعيد التصاريح التجريبية بعد نحو 20 ساعة من إنشاء القاعدة، وهذا طبيعي.
+- المساعد «سيف» مطفأ افتراضيًا. لتشغيله ثبّت Ollama ونماذجه كما في [README](README.md#usage-assistant-local-ollama--المساعد-الذكي)، ثم نفّذ هذا الأمر في النافذة نفسها قبل الخطوة 4:
+
+  ```powershell
+  $env:Assistant__Enabled = "true"
+  ```
+
+إذا توقف الإعداد قبل أن يكتمل، راجع [دليل إعداد العرض](docs/deployment/DEMO-SETUP.md).
+
+### على جهاز المالك — قاعدة MVC الجاهزة
+
+أُنشئت بموافقة المستخدم قاعدة `SafePermit_Demo_MVC20261213` على `localhost` بأداة المشروع في 2026-12-13، ثم وُسّعت في 2026-12-22 إلى 13 ترحيلة ([السجل](docs/mvc/DATABASE-SETUP.md)). أُنشئت وفيها 6 حسابات تجريبية و10 مهام و8 تصاريح. قاعدة النسخة الأصلية لم تُستخدم.
 
 لتشغيل MVC بتسجيل الدخول والبيانات التجريبية:
 
 ```powershell
-node tools/start-mvc-demo.cjs
+dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
 ```
+
+هذا الملف التعريفي يعمل مع هذه القاعدة فقط، ويشغّل «سيف». اللانشر `tools/start-mvc-demo.cjs` بديل اختياري، ويحتاج runtime خاصًا ومنشورًا مبنيًا مسبقًا؛ إن لم يكونا موجودين يتوقف برسالة. [التفاصيل](docs/mvc/DATABASE-SETUP.md).
 
 افتح `http://127.0.0.1:5285/auth/login/`. حساب المدير `admin@demo.safepermit.test`. باقي الأدوار تبدأ بـ`worker` و`worker2` و`supervisor` و`safety` على النطاق نفسه. حساب `owner@demo.safepermit.test` يدخل من `/platform-owner/login/`.
 
-كلمات المرور في ملف مستقل خارج المشروع: `%LOCALAPPDATA%/SafePermit/demo/SafePermit_Demo_MVC20261213/LOGIN-ACCOUNTS.txt`. بيانات الاتصال والأسرار تأتي من أداة التجربة؛ لا تحتاج نسخ إعدادات الأصل. السكربت يرفض الاتصال بهدف غير القاعدة المعتمدة، ويترك AI والبريد والدفع وZoom غير مفعلة.
+كلمات المرور لا تُحفظ داخل المشروع. كتبتها أداة الإعداد في `%LOCALAPPDATA%/SafePermit/demo/SafePermit_Demo_MVC20261213/LOGIN-ACCOUNTS.txt`. الملف التعريفي يترك AI الخاص بالسلامة وStripe والبريد وZoom غير مفعلة. يعمل PayPal التجريبي (Sandbox) فقط إذا ضبط المالك مفاتيحه في user-secrets على هذا الجهاز.
 
 مواعيد التصاريح التجريبية تنتهي بعد 20 ساعة من إنشاء البيانات. لا تعِد إنشاء أو تصفير القاعدة تلقائيًا؛ انتهاء تصريح تجريبي لا يعني تعطل النظام.
 

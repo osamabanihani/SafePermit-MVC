@@ -14,6 +14,18 @@ The original source folder was not changed (1,323 source SHA-256 hashes rechecke
 
 ## Run and log in
 
+On the owner's machine, where this database exists, start the application from the repository folder:
+
+```powershell
+dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
+```
+
+It listens on `http://127.0.0.1:5285` with the machine's installed .NET 10 SDK, and needs neither the private runtime nor the publication described below. Stop it with Ctrl+C before you build or test in Release: a running site locks those files. On any other machine this database does not exist: create a new one with the steps in [START-HERE.ar.md](../../START-HERE.ar.md) or [DEMO-SETUP.md](../deployment/DEMO-SETUP.md).
+
+### Optional: the launcher with a private runtime
+
+`tools/start-mvc-demo.cjs` works only when both the private runtime folder and the `.mvc-run/current` publication exist; otherwise it stops with a message. Neither is part of the repository. On 2026-12-25 the runtime folder was not found on the owner's machine, so use the command above there.
+
 After the 2026-12-14 security fixes, this MVC copy uses its own .NET SDK 10.0.405 / ASP.NET Core 10.0.16 under `%LOCALAPPDATA%\SafePermit\mvc-runtime-10.0.16`. It does not replace any machine-wide runtime used by the original application. Build a separate live publication before starting it (no migrations):
 
 ```powershell
@@ -29,11 +41,13 @@ node tools/start-mvc-demo.cjs
 
 The launcher uses the existing demo tool's state/target validation and sanitized environment. It asserts the connection matches this exact database, keeps external providers off, and binds to `http://127.0.0.1:5285`. This host is separate from the original copy's localhost browser origin. It does not use `--preview`.
 
+### Sign in
+
 Regular sign-in: `/auth/login/`. Platform Owner sign-in: `/platform-owner/login/`.
 
 Account emails: `admin@demo.safepermit.test`, `supervisor@demo.safepermit.test`, `safety@demo.safepermit.test`, `worker@demo.safepermit.test`, `worker2@demo.safepermit.test`, `owner@demo.safepermit.test`.
 
-Passwords and QR key remain outside the repository under `%LOCALAPPDATA%/SafePermit/demo/SafePermit_Demo_MVC20261213/credentials.json`. A separate `LOGIN-ACCOUNTS.txt` in that folder contains only the sign-in URLs and account credentials for the owner. No passwords or keys were printed in tool output or added to repository files.
+The setup tool stored the passwords and QR key outside the repository, in `%LOCALAPPDATA%/SafePermit/demo/SafePermit_Demo_MVC20261213/credentials.json`. A separate `LOGIN-ACCOUNTS.txt` in that folder contains only the sign-in URLs and account credentials for the owner. No passwords or keys were printed in tool output or added to repository files.
 
 ## Verification
 

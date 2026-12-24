@@ -181,6 +181,8 @@ node tools/demo-setup.cjs setup --server localhost --database SafePermit_Demo_Re
 node tools/demo-setup.cjs start --server localhost --database SafePermit_Demo_ReleaseA
 ```
 
+Build Release first (`dotnet build SafePermit.slnx -c Release`). The site opens on `http://localhost:5203`. To see the generated accounts and passwords, run `node tools/demo-setup.cjs accounts --database SafePermit_Demo_ReleaseA --reveal-passwords`. The same steps in Arabic are in [START-HERE.ar.md](START-HERE.ar.md).
+
 Run setup the day of the demonstration, because the scenario permits expire about 20 hours after it. How to verify a run, what to do if it stops partway, the accounts and scenarios, and what was and was not tested are in [docs/deployment/DEMO-SETUP.md](docs/deployment/DEMO-SETUP.md).
 
 ### Try it without creating a database
@@ -261,11 +263,17 @@ ollama pull embeddinggemma:300m
 
 The second one only improves the search of the help guide; without it the assistant matches keywords.
 
-3. Start the application with the assistant on. The `MVC Demo` profile already does. With the launcher, set the switch first; it runs the published copy in `.mvc-run/current`, so publish again after code changes ([DATABASE-SETUP](docs/mvc/DATABASE-SETUP.md)):
+3. Start the application with the assistant on. For a demo database made by `tools/demo-setup.cjs`, set the switch in the same window first:
 
 ```powershell
-$env:SAFEPERMIT_ASSISTANT = "1"
-node tools/start-mvc-demo.cjs
+$env:Assistant__Enabled = "true"
+node tools/demo-setup.cjs start --server localhost --database SafePermit_Demo_ReleaseA
+```
+
+On the owner's machine the `MVC Demo` profile switches it on by itself (it names the owner's own database, see [DATABASE-SETUP](docs/mvc/DATABASE-SETUP.md)):
+
+```powershell
+dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
 ```
 
 On any other host set `Assistant__Enabled=true`.
