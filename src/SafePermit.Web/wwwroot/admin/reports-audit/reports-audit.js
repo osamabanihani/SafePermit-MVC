@@ -143,7 +143,43 @@
     return out.filter(function (event) { return event.reviewedAt && !Number.isNaN(Date.parse(event.reviewedAt)); });
   }
 
+  // Server mode: every event comes from the audit trail the server keeps for each permit, never from this browser. The trail is append-only, so a decision
+  // still counts after a resume asks for the review again. The approvals of the permit only add the reviewer's comment, which the trail does not carry.
+  const STEP_ROLE = { 1: "Supervisor", 2: "Safety Officer", 3: "Admin" };
+  const REVIEW_ACTION = { PERMIT_APPROVE: "approve", PERMIT_RETURN: "return", PERMIT_REJECT: "reject" };
+  const RESUME_ACTION = { RESUME_APPROVE: "approve", RESUME_REJECT: "reject" };
+
+  function serverEvents() {
+    const out = [];
+    const statusText = function (code) { return code ? (window.SafePermitStatusDisplay ? window.SafePermitStatusDisplay.value(code) : code) : "—"; };
+    const near = function (a, b) { return Math.abs(Date.parse(a) - Date.parse(b)) < 10000; };
+    window.SafePermitData.readPermits().forEach(function (permit) {
+      const decisions = [permit].concat(permit.workflowHistory || []).flatMap(function (cycle) {
+        return [cycle.supervisorDecision, cycle.safetyDecision, cycle.adminDecision].filter(Boolean);
+      });
+      (permit.auditTrail || []).forEach(function (entry) {
+        const event = { permitId: permit.id, reviewer: entry.actor || "Unknown Reviewer", reviewedAt: entry.at, previousStatus: statusText(entry.from), newStatus: statusText(entry.to) };
+        if (REVIEW_ACTION[entry.type]) {
+          const role = STEP_ROLE[entry.step] || "Unknown", decision = REVIEW_ACTION[entry.type];
+          const kept = decisions.find(function (item) { return item.role === role && item.decision === decision && near(item.reviewedAt, entry.at); });
+          out.push({ ...event, role: role, decision: decision, comment: (kept && kept.comment) || "No comment recorded." });
+        } else if (RESUME_ACTION[entry.type]) {
+          const review = permit.resumeReview;
+          out.push({ ...event, role: "Safety Officer", decision: RESUME_ACTION[entry.type], comment: (review && near(review.at, entry.at) && review.notes) || "No comment recorded." });
+        } else if (entry.type === "PERMIT_ACTIVATED") {
+          out.push({ ...event, role: "Admin", decision: "activate", previousStatus: "Approved", newStatus: "Active", comment: "Permit activated for the authorized work window." });
+        } else if (entry.type === "PERMIT_CLOSED" || entry.type === "PERMIT_CLOSED_WITHOUT_REPORT") {
+          out.push({ ...event, role: "Admin", decision: "close", newStatus: "Closed", comment: permit.closureNote || "Permit closure recorded by Admin." });
+        } else if (entry.type === "PERMIT_CANCELLED") {
+          out.push({ ...event, role: "Admin", decision: "cancel", newStatus: "Cancelled", comment: entry.reason || "No reason recorded." });
+        }
+      });
+    });
+    return out;
+  }
+
   function loadEvents() {
+    if (window.SafePermitServerApi) { events = serverEvents(); return; }
     // Sample audit events are only for the signed-out demo; a signed-in account sees only its recorded history.
     const samples = !window.SafePermitAccountData || window.SafePermitAccountData.samplesAllowed();
     const all = samples ? clone(demoEvents) : [];
@@ -455,8 +491,10 @@
 
     const exceptions = returned + rejected;
 
+    // "Final-stage decisions": the Admin's own review decisions. Activation, closure and cancellation are listed below but are not approvals or refusals.
+    const isReview = function (event) { return ["approve", "return", "reject"].includes(event.decision); };
     const adminCount = events.filter(function (event) {
-      return event.role === "Admin";
+      return event.role === "Admin" && isReview(event);
     }).length;
 
     totalEvents.textContent = events.length;
@@ -502,7 +540,7 @@
       detail.textContent =
         approvalsForRole +
         " approvals · " +
-        (roleEvents.length - approvalsForRole) +
+        (roleEvents.filter(isReview).length - approvalsForRole) +
         " exceptions";
 
       text.appendChild(title);
@@ -586,7 +624,13 @@
   sortFilter.addEventListener("change", applyFilters);
   exportAuditButton.addEventListener("click", exportCsv);
 
-  loadEvents();
-  updateReports();
-  applyFilters();
+  function show() {
+    loadEvents();
+    updateReports();
+    applyFilters();
+  }
+
+  show();
+  // After a failed read, Retry (or a later read) brings the records; the figures follow them.
+  if (window.SafePermitServerApi) window.addEventListener("safepermit:permits-updated", show);
 })();

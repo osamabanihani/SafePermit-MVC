@@ -18,7 +18,8 @@ const LISTS = [
   ['safety', '/safety/notifications/', '.safety-notification-item:not(.is-hidden)', null, '#notificationSearch'],
   ['admin', '/admin/pending-permits/', ROWS, PER, 'input[type=search], input[id*=earch]'],
   ['admin', '/admin/active-permits/', '.active-card', PER, 'input[type=search], input[id*=earch]'],
-  ['admin', '/admin/reports-audit/', ROWS, PER, '#auditSearch'],
+  // Every recorded decision: 1 for a permit in safety review, 2 in admin approval, 3 approvals + 1 activation for an active one.
+  ['admin', '/admin/reports-audit/', ROWS, PER * (1 + 2 + 4), '#auditSearch'],
   ['admin', '/admin/notifications/', '.notification-card', PER * 2, null]
 ];
 
