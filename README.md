@@ -1,26 +1,113 @@
-# Independent MVC working copy — 2026-12-13
+<h1 align="center"><img src="docs/readme/permit-machine.svg" width="100%" alt="SafePermit. Paper permits ride a conveyor belt past three stamps, then get a hard hat at activation. Only then can work start." /></h1>
+
+SafePermit is a permit-to-work system. Before anyone welds a pipe or opens a live panel, someone has to ask, three people have to agree, and the server has to check it all once more. SafePermit runs that whole trip, in English and Arabic.
+
+| [Run it](#run-it) | [How it works](#how-a-permit-earns-its-hat) | [Pick a hat](#pick-a-hat) | [Stop work](#stop-work) | [The manual](#the-manual) |
+| :-: | :-: | :-: | :-: | :-: |
+
+> [!IMPORTANT]
+> **Demonstration software — not an operational authorization system.** SafePermit records that named accounts took decisions in a fixed order. It does not verify that controls exist on site, that people are competent or appointed, or that any procedure meets a regulation or site standard. It is not certified and has not been accepted by any HSE authority. **No permit, approval, QR result or safety panel shown by this application authorizes real work.** Use synthetic data only.
+
+## How a permit earns its hat
+
+1. **A worker fills it in.** Four steps: the basics, the risks, the safety checklist, then review and submit.
+2. **Three people stamp it, in order.** Supervisor, safety officer, administrator. Nobody can skip the line.
+3. **It still can't start.** Approved is not active. The administrator activates it separately, and the server checks the schedule, approvals, risks, checklist and open safety issues again at that moment.
+4. **Now it gets the hat.** Anyone can scan its QR code to see whether it is active right now.
+
+Three ways a permit loses its place on the belt:
+
+- **It gets sent back.** The worker fixes it and every review starts again from the first stamp.
+- **It is still too risky.** The score after controls must be below 10 and lower than where it started, or the server refuses it.
+- **It runs out of time.** Past its end time, an unfinished approved, active or stopped permit expires.
+
+## See it for real
+
+<img src="docs/readme/tour.webp" width="100%" alt="Tour of five real SafePermit screens: planning a task, scoring a risk, the safety review, the activation checks, and the public QR result." />
+
+## Pick a hat
+
+Everyone signs in to their own workspace. The server checks your role on every request, so borrowing a colleague's link gets you nowhere.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/readme/hat-worker.svg" width="150" alt="" /><br><b>Worker</b><br>Prepares permits, fixes returned ones, and can stop their own active job.</td>
+<td width="50%" align="center"><img src="docs/readme/hat-supervisor.svg" width="150" alt="" /><br><b>Supervisor</b><br>Plans tasks, names the workers, and gives the first stamp.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/readme/hat-safety.svg" width="150" alt="" /><br><b>Safety officer</b><br>Reviews hazards, gives the second stamp, and decides if stopped work may resume.</td>
+<td width="50%" align="center"><img src="docs/readme/hat-admin.svg" width="150" alt="" /><br><b>Administrator</b><br>Gives the last stamp, activates and closes permits, and manages people and sites.</td>
+</tr>
+</table>
+
+There is a fifth, quieter role: the platform owner looks after plans and billing, and cannot see any company's permits.
+
+## Stop work
+
+<img src="docs/readme/stop-work.svg" width="100%" alt="Smell gas? Hit stop. A gloved hand presses a big red button, the gears freeze and the sign turns from Active to Stopped." />
+
+Stopping is easy. Starting again is hard, on purpose. Closing the stop-work case does not restart the job. Someone has to ask, and a safety officer has to agree. Even then, a job that was active goes back to safety review.
+
+## Run it
+
+You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), Node.js 22 or newer, and a local SQL Server (2019 or newer) where your Windows account can create a database. There is no `npm install`.
+
+```powershell
+git clone https://github.com/osamabanihani/SafePermit-MVC.git
+cd SafePermit-MVC
+dotnet build SafePermit.slnx -c Release
+```
+
+Create a new demo database with made-up people and permits. This takes a few minutes, and the tool refuses to touch a database that already exists:
+
+```powershell
+node tools/demo-setup.cjs setup --server localhost --database SafePermit_Demo_ReleaseA --confirm-create SafePermit_Demo_ReleaseA
+```
+
+Show the demo accounts and their passwords, which are generated on your machine:
+
+```powershell
+node tools/demo-setup.cjs accounts --database SafePermit_Demo_ReleaseA --reveal-passwords
+```
+
+Start it, then sign in at <http://localhost:5203/auth/login/>:
+
+```powershell
+node tools/demo-setup.cjs start --server localhost --database SafePermit_Demo_ReleaseA
+```
+
+Next time, you only need the last command. Demo permits expire about 20 hours after setup, which is normal. If your SQL Server has another name, use it in place of `localhost`, for example `localhost\SQLEXPRESS`.
+
+<p dir="rtl">خطوات التشغيل كاملة بالعربي في <a href="START-HERE.ar.md">START-HERE.ar.md</a>.</p>
+
+## Under the hood
+
+| Part | Built with |
+| --- | --- |
+| Server | ASP.NET Core MVC on .NET 10, with Razor views |
+| Data | SQL Server through EF Core |
+| Front end | HTML, CSS and plain JavaScript, with no framework |
+| Languages | English and Arabic, left to right and right to left, light and dark |
+
+SafePermit is a graduation project. The [project documentation](docs/SafePermit-Project-Documentation.docx) (Word) covers the analysis, design, testing and limits.
+
+## The manual
+
+The serious part. Open the drawer you need.
+
+<details>
+<summary><b>About this copy</b></summary>
+
+## About this copy
 
 Independent ASP.NET Core MVC demonstration project. The frozen application source at `c9da36b776bdf678c349b305f8626c94bb57843e` passed two consecutive complete acceptance rounds: 14 groups and 4,358 successful results. A clean source/dependency workspace on the same Windows machine also completed sign-in and the permit workflow using its own disposable database. See the [final acceptance report and limitations](docs/mvc/FINAL-ACCEPTANCE-2026-12-15.ar.md) and [Arabic setup guide](START-HERE.ar.md). Database contents, real credentials, and the private runtime are not included.
 
 This folder is the separate Razor MVC version of the backend at `f80be38`. Start with [START-HERE.ar.md](START-HERE.ar.md). All 74 pages now render through MVC controllers and Razor views with a shared layout; `wwwroot` contains their static assets. Existing business APIs remain in place. The backend source folder and GitHub repository were not changed by this conversion. Local secrets and database contents were not copied. The original backend documentation below remains useful, but its static-page instructions are superseded by [the MVC migration notes](docs/mvc/MIGRATION.md).
 
----
+</details>
 
-<div align="center">
-
-<img src="src/SafePermit.Web/wwwroot/assets/images/logo/logo-mark.png" alt="SafePermit logo" width="100" />
-
-# SafePermit
-
-### Permit-to-Work management · server-backed demonstration build (Release A in preparation)
-
-**Plan the work. Verify the risks. Approve with evidence. Stay in control.**
-
-A bilingual (English / العربية, LTR / RTL), role-based **Permit-to-Work (PTW)** web application: an ASP.NET Core host, a SQL Server database and a vanilla HTML/CSS/JavaScript front end.
-
-[Status](#status) · [Capabilities](#capabilities) · [Permit lifecycle](#permit-lifecycle) · [Getting started](#getting-started) · [Configuration](#configuration) · [Demonstration disclosure](#demonstration-disclosure) · [Testing](#testing-and-acceptance) · [What is not available](#what-is-not-available)
-
-</div>
+<details>
+<summary><b>Handbook and plans</b></summary>
 
 ## Comprehensive project documentation · التوثيق الشامل
 
@@ -28,14 +115,21 @@ Read the [Arabic project handbook](docs/handbook/README.ar.md), or open its [off
 
 Next additions are planned in the [system strengthening, AI assistant and payment plan (Arabic)](docs/ai/AI-AND-PAYMENTS-IMPLEMENTATION-PLAN.ar.md): strengthen account/session security, authorization, performance and operations; compare local and cloud AI before choosing; build a scoped assistant; prove Sandbox payments; and treat live payments as a separate launch. This is a plan, not an activation or installation approval.
 
-> [!IMPORTANT]
-> **Demonstration software — not an operational authorization system.** SafePermit records that named accounts took decisions in a fixed order. It does not verify that controls exist on site, that people are competent or appointed, or that any procedure meets a regulation or site standard. It is not certified and has not been accepted by any HSE authority. **No permit, approval, QR result or safety panel shown by this application authorizes real work.** Use synthetic data only.
+</details>
+
+<details>
+<summary><b>Handoff notes, November 2026</b></summary>
 
 ## Current handoff — 2026-11-23
 
 **Post-acceptance repairs:** report guidance and permit-list query batching have changed after the earlier delivery snapshot. [Report 58](docs/ptw-audit/d3/58-gap-remediation-and-verification.ar.md) is the source for current repair scope and verification. Reports 56/57 and the `e80ee2` package describe the earlier candidate; they must not be treated as acceptance of later code. Existing HSE policy and LEGACY authority remain unchanged.
 
 Start with the [Arabic delivery and discussion guide](docs/deployment/FINAL-HANDOFF.ar.md). The two complete final acceptance rounds passed on the same source: 558 frontend, 270 server/browser, 728 backend, 126 recovery and 13/40/42 E2E checks **in each round**; see [report 56](docs/ptw-audit/d3/56-final-two-round-acceptance.ar.md). The owner chose the existing local installation, not a new demo database. Delivery snapshot verification is recorded in [report 57](docs/ptw-audit/d3/57-final-delivery-package.ar.md); A6 sign-off is still pending. No operational D2/D3 or live provider is activated.
+
+</details>
+
+<details>
+<summary><b>Release A status, written before this copy was published</b></summary>
 
 ## Status
 
@@ -53,6 +147,11 @@ This repository is the code and documentation for **Release A**: an academic / d
 
 The repository has no Git remote. Nothing here has been pushed or deployed, and a hosted demo that other people can reach is a **no-go** under the current infrastructure proposal. A presenter-run demo is **not approved to be presented** until A1–A5 are complete and A6 is signed off.
 
+</details>
+
+<details>
+<summary><b>What each workspace can do</b></summary>
+
 ## Capabilities
 
 One installation serves one company. Accounts are ASP.NET Identity users; their roles are read from SQL Server on every request, so a page or API a role may not use is refused by the server, not merely hidden.
@@ -69,6 +168,11 @@ One installation serves one company. Accounts are ASP.NET Identity users; their 
 Also present: reports and an audit log, Arabic/English with RTL/LTR, light/dark themes, reduced-motion support, and a read-only Safety Evidence Panel on permit pages (it shows stored facts and blockers and grants nothing).
 
 The Safety Command Center records are **server-backed** and reviewed by people. There is **no IoT or sensor feed**; a recorded item never authorizes work.
+
+</details>
+
+<details>
+<summary><b>Every permit state and rule</b></summary>
 
 ## Permit lifecycle
 
@@ -111,6 +215,11 @@ flowchart TD
 7. **Workers per permit:** the established range is 1–50.
 
 Known open decisions (for example how a checklist item answered "NA" counts, and the missing D2 work-type controls and D3 issue/pre-start/handover steps) are listed in the readiness audit, section 4. They are not defects to patch silently.
+
+</details>
+
+<details>
+<summary><b>Developer setup, step by step</b></summary>
 
 ## Getting started
 
@@ -198,6 +307,11 @@ dotnet src/SafePermit.Web/bin/Release/net10.0/SafePermit.Web.dll --verify-deploy
 
 Outside Development the same checks run at start-up and the host refuses to start while an error remains. Deployment steps (publish, SQL logins, proxy, HTTPS, backup) are in [the deployment guide](docs/deployment/DEPLOYMENT-GUIDE.md) and its [production checklist](docs/deployment/PRODUCTION-CHECKLIST.md); none of it has been carried out for Release A.
 
+</details>
+
+<details>
+<summary><b>Settings</b></summary>
+
 ## Configuration
 
 Settings come from configuration only: user secrets in development, environment variables or a protected file outside the repository in production. ASP.NET Core maps `__` to `:`, so `Qr__SigningKey` is the setting `Qr:SigningKey`. Never commit a filled-in configuration. Templates with no secrets: [`deploy/safepermit.env.template`](deploy/safepermit.env.template) and [`deploy/appsettings.Production.template.json`](deploy/appsettings.Production.template.json). The full reference is [docs/deployment/ENVIRONMENT.md](docs/deployment/ENVIRONMENT.md).
@@ -225,6 +339,11 @@ $env:ASPNETCORE_ENVIRONMENT = "Development"
 $env:Qr__SigningKey = "<random value of 32 or more characters>"
 ```
 
+</details>
+
+<details>
+<summary><b>The demonstration notice</b></summary>
+
 ## Demonstration disclosure
 
 Release A pages must say what they are. The **bilingual demonstration disclosure** is a single English/Arabic notice placed at the top of every HTML page the server delivers (all workspaces, the Platform Owner workspace, public and sign-in pages, error pages and QR verification). On the QR verification page one extra sentence says the result comes from a demonstration environment.
@@ -243,6 +362,11 @@ dotnet run --project src/SafePermit.Web
 - In Production the host starts but logs a warning. The reference appears in the log only, not on the page.
 - Pages that carry the notice are sent with `Cache-Control: no-store`.
 - The approved wording is the demo owner's own text. **No independent fluent-speaker review of the Arabic is on record.** See [report 32](docs/ptw-audit/d3/32-release-a-a2-disclosure-verification.md) and [report 33](docs/ptw-audit/d3/33-release-a-arabic-review-table.md).
+
+</details>
+
+<details>
+<summary><b>Saif, the local assistant · سيف</b></summary>
 
 ## Usage assistant (local Ollama) · المساعد الذكي
 
@@ -326,6 +450,11 @@ It does not approve, return, reject, activate, close or resume a permit, and it 
 
 The thresholds behind the warnings and the risk analysis, and the Arabic wording, have **not been reviewed** by a safety specialist or an independent language reviewer. Designs are in [docs/superpowers/specs](docs/superpowers/specs).
 
+</details>
+
+<details>
+<summary><b>What is switched off or missing</b></summary>
+
 ## What is not available
 
 Out of Release A, off, or only ever exercised against fakes:
@@ -343,6 +472,11 @@ Out of Release A, off, or only ever exercised against fakes:
 | **Backup and restore** | Tooling exists (`tools/SafePermit.Recovery`, [BACKUP-RESTORE.md](docs/deployment/BACKUP-RESTORE.md)) but recovery acceptance has not been completed or signed off. |
 | **IoT / sensor feeds, live GIS** | None. |
 | **Real-person accessibility testing** | No real screen reader or physical-device testing has been executed. |
+
+</details>
+
+<details>
+<summary><b>Tests and acceptance runs</b></summary>
 
 ## Testing and acceptance
 
@@ -409,6 +543,11 @@ Recorded results at the A2-Q1 commit (`0e3636b`, two complete rounds at `1,1`, r
 
 Where to read about earlier runs, including failed and interrupted ones: [report 32](docs/ptw-audit/d3/32-release-a-a2-disclosure-verification.md) and [report 34](docs/ptw-audit/d3/34-a2-q1-public-qr-status-loading-defect.md).
 
+</details>
+
+<details>
+<summary><b>Where things live in the repository</b></summary>
+
 ## Repository map
 
 ```text
@@ -425,6 +564,11 @@ docs/                               Operations, deployment, API and audit docume
 postman/                            Mock/simulation collections
 ```
 
+</details>
+
+<details>
+<summary><b>Which document to read</b></summary>
+
 ## Documentation map
 
 | Document | Purpose |
@@ -439,6 +583,11 @@ postman/                            Mock/simulation collections
 | [docs/deployment/](docs/deployment/DEPLOYMENT-GUIDE.md) | Deployment, environment, email, backup/restore, integrations |
 | [docs/database/README.md](docs/database/README.md) | Database model, ERD and DDL for review |
 | [docs/ai/AI-FOUNDATION.md](docs/ai/AI-FOUNDATION.md) | Why AI is off and what activation would need |
+
+</details>
+
+<details>
+<summary><b>History: SafePermit v13.9</b></summary>
 
 ## Historical baseline: SafePermit v13.9 static prototype
 
@@ -463,3 +612,5 @@ Detailed historical reports, screenshots and QA logs were retained outside the d
 **Arabic summary — ملخص بالعربية** (the demo owner's approved demonstration wording): هذه بيئة عرض تجريبي مخصّصة للتدريب والتقييم فقط، وتستخدم بيانات اصطناعية. لا يُعدّ أي تصريح أو موافقة أو نتيجة تحقق معروضة هنا إذنًا لبدء عمل فعلي أو استئنافه.
 
 </div>
+
+</details>
