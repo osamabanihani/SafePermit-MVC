@@ -130,23 +130,33 @@
       const ok = node('button', pick('Recommend to supervisor', 'التوصية للمشرف')), back = node('button', pick('Return to supervisor', 'إعادتها للمشرف'));
       ok.type = back.type = 'button'; ok.className = 'sp-btn sp-btn--primary'; back.className = 'sp-btn sp-btn--secondary';
       let pending = false, completed = false;
+      comment.addEventListener('input', () => { if (comment.value.trim() && comment.hasAttribute('aria-invalid')) { comment.removeAttribute('aria-invalid'); feedback.textContent = ''; delete feedback.dataset.state; } });
       const run = (button, work, notice) => async () => {
         if (pending || completed || button.disabled || queueReadBusy || api().readError) return;
         pending = true; queueWrites++; card.setAttribute('aria-busy', 'true');
         card.querySelectorAll('button,input,textarea,select').forEach(control => { control.disabled = true; });
-        let saved = false;
+        let saved = false, refused = false;
         try { await work(); saved = completed = true; taskDrafts.delete(task.id); card.readDraft = null; queueNotice = notice; feedback.textContent = pick(notice[0], notice[1]); feedback.dataset.state = 'success'; }
         catch (error) {
           feedback.textContent = queueError(error); feedback.dataset.state = 'error'; feedback.setAttribute('role', 'alert'); feedback.focus();
+          refused = error.status === 400; // the server refused the input and changed nothing, so the person can correct it here
+          if (refused) return;
           const retry = retryButton(host); retry.disabled = false; feedback.append(document.createTextNode(' '), retry);
         } finally {
           pending = false; queueWrites--; card.setAttribute('aria-busy', 'false');
           card.querySelectorAll('button,input,textarea,select').forEach(control => { control.disabled = completed; });
-          if (completed || api().readError || feedback.dataset.state === 'error') { ok.disabled = back.disabled = true; }
+          if (completed || api().readError || feedback.dataset.state === 'error' && !refused) { ok.disabled = back.disabled = true; }
           if (saved && !queueWrites) { card.readDraft = null; mountSafetyQueue(host); }
         }
       };
       ok.addEventListener('click', run(ok, () => api().recommend(task.id, { hazards: ed.read(), comment: comment.value }), ['Recommended: '+task.title+'. The supervisor must release this task to its workers.','تمت التوصية: '+task.title+'. على المشرف إطلاق هذه المهمة لعمالها.']));
+      back.addEventListener('click', event => {
+        if (pending || completed || back.disabled || comment.value.trim()) return;
+        // Nothing was sent: say what is missing and leave both decisions open.
+        event.stopImmediatePropagation(); comment.setAttribute('aria-invalid', 'true');
+        feedback.textContent = pick('Write a comment first, so the supervisor knows what to correct. The task was not returned.', 'اكتب تعليقًا أولًا ليعرف المشرف ما يجب تصحيحه. لم تُعَد المهمة.');
+        feedback.dataset.state = 'error'; feedback.setAttribute('role', 'alert'); comment.focus();
+      });
       back.addEventListener('click', run(back, () => api().sendBack(task.id, comment.value), ['Returned to the assigned supervisor for correction. It returns to this queue only after resubmission.', 'أُعيدت للمشرف المعيّن للتصحيح. تعود إلى هذه القائمة بعد إعادة إرسالها فقط.']));
       actions.append(ok, back); card.append(label, actions, feedback); host.append(card);
     });

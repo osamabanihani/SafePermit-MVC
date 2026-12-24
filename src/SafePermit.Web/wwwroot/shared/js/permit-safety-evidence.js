@@ -120,9 +120,15 @@
     field(facts, c.validity, c.windows[data.validity]);
     field(facts, c.next, c.roles[data.nextRole] || c.noNext);
     body.append(facts);
-    if (data.nextRole && roleKeys[workspace].includes(data.nextRole)) {
-      const next = element('a', linkLabel('next', data.permit, c), 'sp-btn sp-btn--secondary'); next.href = linkFor('next', data.permit); body.append(next);
-    }
+    // Each destination is offered once, and never as a link that only reloads the page the person is on.
+    const offered = new Set();
+    const offer = (section, holder) => {
+      const target = new URL(linkFor(section, data.permit));
+      if (offered.has(target.href) || target.pathname === location.pathname && !target.hash) return;
+      offered.add(target.href);
+      const a = element('a', linkLabel(section, data.permit, c), 'sp-btn sp-btn--secondary'); a.href = target.href; holder.append(a);
+    };
+    if (data.nextRole && roleKeys[workspace].includes(data.nextRole)) offer('next', body);
     const checks = element('dl', undefined, 'sp-evidence__checks');
     field(checks, c.risk, data.existingChecks.riskAcceptable ? c.met : c.notMet);
     field(checks, c.checklist, data.existingChecks.checklistComplete ? c.met : c.notMet);
@@ -131,6 +137,7 @@
     if (!data.legacySafetyReview.blockers.length) blockers.append(element('p', c.noBlockers));
     else { const ul = element('ul'); data.legacySafetyReview.blockers.forEach(reason => ul.append(element('li', (c.reasons[reason] || reason) + ' — ' + c.roles.SAFETY_MANAGER))); blockers.append(ul); }
     body.append(blockers);
+    offer('checklist', body); // the permit's own page, for every section without a page of its own
     const updates = element('a', c.updates, 'sp-btn sp-btn--secondary'); updates.href = href(workspace + '/notifications/'); body.append(updates);
     const records = element('div', undefined, 'sp-evidence__records');
     data.sections.forEach(section => {
@@ -179,7 +186,7 @@
         li.append(fields); list.append(li);
       });
       content.append(list);
-      const a = element('a', linkLabel(section.key, data.permit, c), 'sp-btn sp-btn--secondary'); a.href = linkFor(section.key, data.permit); content.append(a);
+      offer(section.key, content);
       details.append(content); records.append(details);
     });
     body.append(records);

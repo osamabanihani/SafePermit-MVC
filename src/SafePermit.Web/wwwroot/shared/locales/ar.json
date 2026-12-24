@@ -3262,6 +3262,14 @@
     "clarity.settingsHelp": "ماذا يمكنني تغييره؟"
   },
   "runtime": {
+    "Reported by": "أبلغ عنها",
+    "Closed by": "أغلقها",
+    "Recommend hazards for a task": "توصية بمخاطر مهمة",
+    "Release a recommended task": "إطلاق مهمة موصى بها",
+    "Correct a task the safety officer returned": "تصحيح مهمة أعادها موظف السلامة",
+    "Acknowledge a final work report": "تأكيد استلام تقرير نهائي",
+    "Prepare your permit for a task": "تجهيز تصريحك لمهمة",
+    "Your tasks could not be read. Open the task page to check.": "تعذرت قراءة مهامك. افتح صفحة المهام للتحقق.",
     "Messages": "الرسائل",
     "PTW readiness": "جاهزية دورة التصاريح",
     "Operational reports": "التقارير التشغيلية",

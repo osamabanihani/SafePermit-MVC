@@ -75,7 +75,9 @@
     const arTypes={'':'اختر نوع العمل',electrical:'أعمال كهربائية','hot-work':'أعمال ساخنة',height:'العمل على ارتفاع',confined:'دخول مكان محصور',excavation:'الحفر',general:'صيانة عامة'};
     document.querySelectorAll('#taskForm [name=permitType] option').forEach(option=>{option.textContent=option.dataset.name||pick(types[option.value],arTypes[option.value]);if(option.value)option.hidden=option.disabled=!window.SafePermitAssignments.typeAvailable(option.value);});
   }
-  function message(value,error=false){feedback.textContent=value;feedback.setAttribute('role',error?'alert':'status');if(error){feedback.tabIndex=-1;feedback.focus();}}
+  function message(value,error=false){feedback.textContent=value;feedback.setAttribute('role',error?'alert':'status');if(error){feedback.tabIndex=-1;feedback.focus();}
+    // The message sits above the list; a person who pressed a button further down must still see it.
+    else if(value){const box=feedback.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)feedback.scrollIntoView({block:'center'});}}
   function accessState(){
     const expected=worker?'worker':'supervisor';
     if(user?.workspaceRole===expected)return true;

@@ -226,6 +226,15 @@
   }
   function area(name, current, rows) { const t = node('textarea'); t.name = name; t.id = 'report-'+name; t.rows = rows || 2; t.maxLength = 500; t.value = current || ''; return t; }
 
+  // After a report is sent or reviewed the panel is drawn again, sometimes twice: keep the line that confirms it on the screen.
+  let confirmed = { id: '', until: 0 };
+  const confirmNext = permit => { confirmed = { id: permit.id, until: Date.now() + 4000 }; };
+  function showConfirmation(permit, line) {
+    if (confirmed.id !== permit.id || Date.now() > confirmed.until) return;
+    line.setAttribute('role', 'status'); line.tabIndex = -1; line.classList.add('sp-cr__confirmed');
+    root.setTimeout(() => { if (line.isConnected) { line.focus({ preventScroll: true }); line.scrollIntoView({ block: 'center' }); } }, 0);
+  }
+
   // The worker's form (also used to rewrite a returned report).
   function mountWorker(host, permit, done) {
     renderWorker(host, permit, done);
@@ -242,15 +251,16 @@
     }
     host.append(node('h2', pick('Final work report', 'التقرير النهائي للعمل')));
     const feedback = node('p', undefined, 'sp-cr__feedback'); feedback.setAttribute('role', 'status');
-    const run = async (button, work) => { button.disabled = true; try { await work(); done(); } catch (error) { showMessage(feedback, () => failureMessage(error)); feedback.dataset.state = 'error'; if (form && error.fields) showErrors(form, error.fields); button.disabled = false; } };
+    const run = async (button, work) => { button.disabled = true; try { await work(); confirmNext(permit); done(); } catch (error) { showMessage(feedback, () => failureMessage(error)); feedback.dataset.state = 'error'; if (form && error.fields) showErrors(form, error.fields); button.disabled = false; } };
     let form = null;
     const showErrors = (scope, errors, refresh) => { scope.querySelectorAll('.sp-cr__error').forEach(el => { showMessage(el, () => (refresh ? refresh() : errors)[el.dataset.key] || ''); }); };
     if (state === 'submitted' || state === 'acknowledged') {
-      host.append(node('p', state === 'acknowledged'
+      const line = node('p', state === 'acknowledged'
         ? permit.status === 'Expired'
           ? pick('Your supervisor acknowledged this report. The permit remains expired and does not authorize work. Normal closure is unavailable for an expired permit.', 'أكّد المشرف استلام التقرير. يبقى التصريح منتهيًا ولا يجيز العمل. الإغلاق المعتاد غير متاح للتصريح المنتهي.')
           : pick('Your supervisor acknowledged this report. Admin reviews the remaining closure checks.', 'أكّد المشرف استلام التقرير. يراجع الأدمن فحوص الإغلاق المتبقية.')
-        : pick('Sent to your supervisor. You can withdraw it until it is acknowledged.', 'أُرسل إلى المشرف. يمكنك سحبه قبل تأكيد استلامه.')));
+        : pick('Sent to your supervisor. You can withdraw it until it is acknowledged.', 'أُرسل إلى المشرف. يمكنك سحبه قبل تأكيد استلامه.'));
+      host.append(line); showConfirmation(permit, line);
       host.append(summaryNode(report));
       if (state === 'submitted') { const undo = node('button', pick('Withdraw report', 'سحب التقرير')); undo.type = 'button'; undo.className = 'sp-btn sp-btn--secondary'; undo.addEventListener('click', () => run(undo, () => withdraw(permit.id, report.id))); host.append(undo); }
       host.append(feedback); host.hidden = false; return;
@@ -315,15 +325,16 @@
       const actions = node('div', undefined, 'sp-cr__actions');
       const ack = node('button', pick('Acknowledge report', 'تأكيد استلام التقرير')), back = node('button', pick('Return for clarification', 'إعادته للتوضيح'));
       ack.type = back.type = 'button'; ack.className = 'sp-btn sp-btn--primary'; back.className = 'sp-btn sp-btn--secondary';
-      const act = (button, decision) => async () => { button.disabled = true; try { await review(permit.id, decision, comment.value, report.id); done(); } catch (error) { showMessage(feedback, () => failureMessage(error)); feedback.dataset.state = 'error'; button.disabled = false; } };
+      const act = (button, decision) => async () => { button.disabled = true; try { await review(permit.id, decision, comment.value, report.id); confirmNext(permit); done(); } catch (error) { showMessage(feedback, () => failureMessage(error)); feedback.dataset.state = 'error'; button.disabled = false; } };
       ack.addEventListener('click', act(ack, 'acknowledge')); back.addEventListener('click', act(back, 'return'));
       actions.append(ack, back); host.append(label, comment, actions);
     } else {
-      host.append(node('p', state === 'acknowledged'
+      const line = node('p', state === 'acknowledged'
         ? permit.status === 'Expired'
           ? pick('You acknowledged this report. The permit remains expired; acknowledgment does not authorize work or enable normal closure.', 'أكدت استلام هذا التقرير. يبقى التصريح منتهيًا؛ الإقرار لا يجيز العمل ولا يتيح الإغلاق المعتاد.')
           : pick('You acknowledged this report. Admin reviews the remaining closure checks.', 'أكدت استلام هذا التقرير. يراجع الأدمن فحوص الإغلاق المتبقية.')
-        : pick('Waiting for the worker to answer your request.', 'بانتظار رد العامل على طلبك.'), 'sp-cr__hint'));
+        : pick('Waiting for the worker to answer your request.', 'بانتظار رد العامل على طلبك.'), 'sp-cr__hint');
+      host.append(line); showConfirmation(permit, line);
     }
     host.append(feedback); host.hidden = false;
   }

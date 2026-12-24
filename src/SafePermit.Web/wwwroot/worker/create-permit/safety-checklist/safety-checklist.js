@@ -457,7 +457,17 @@
       return;
     }
 
-    if (!draft || !Array.isArray(draft.answers) || (window.SafePermitAssignments && !window.SafePermitAssignments.evidenceIsCurrent(draft))) return;
+    if (!draft || !Array.isArray(draft.answers)) return;
+    if (window.SafePermitAssignments && !window.SafePermitAssignments.evidenceIsCurrent(draft)) {
+      // Say why the list is empty again instead of dropping the answers in silence.
+      if (draft.assignmentId && draft.assignmentId === window.SafePermitAssignments.evidenceContext().assignmentId && draft.answers.some(answer => answer.answer)) {
+        const notice = document.createElement("p");
+        notice.className = "checklist-changed"; notice.setAttribute("role", "status"); notice.setAttribute("data-i18n-ignore", "");
+        const say = () => { notice.textContent = document.documentElement.lang === "ar" ? "تغيّرت تفاصيل العمل منذ إجاباتك السابقة. أجب عن كل البنود من جديد." : "The work details changed since your earlier answers. Answer every item again."; };
+        say(); document.addEventListener("safepermit:languagechange", say); form.prepend(notice);
+      }
+      return;
+    }
 
     draft.answers.forEach(function (saved) {
       const item = items.find(function (candidate) {

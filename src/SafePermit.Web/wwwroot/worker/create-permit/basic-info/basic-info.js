@@ -457,7 +457,23 @@
     }
   }
   const draftRecovery = window.SafePermitDraft({form, fields:validationFields, extraFields:['assignmentId','supervisorAccountId','supervisorAccountCreatedAt'],read:readDraft, restore:loadDraftIntoForm, compatible:compatibleDraft});
-  saveDraftButton.addEventListener("click", function () { draftRecovery.save(); });
+  // Saving this step again must not discard the hazards and answers given for the same work; a change of the work itself still does.
+  function saveBasicInfo() {
+    const assignments = window.SafePermitAssignments, storage = window.SafePermitAccountData?.storage || window.localStorage;
+    let keep = [];
+    try {
+      const before = JSON.parse(storage.getItem("safePermitDraftBasicInfo") || "null"), now = readDraft();
+      const same = assignedTask && before?.assignmentId === now.assignmentId && ["permitType", "workTitle", "description", "site", "area", "startDate", "startTime", "endDate", "endTime"]
+        .every(key => String(before[key] ?? "").trim() === String(now[key] ?? "").trim());
+      if (same) keep = ["safePermitDraftRiskAssessment", "safePermitDraftSafetyChecklist"]
+        .map(key => [key, JSON.parse(storage.getItem(key) || "null")]).filter(([, value]) => value && assignments.evidenceIsCurrent(value));
+    } catch (_) { keep = []; }
+    if (!draftRecovery.save()) return false;
+    try { keep.forEach(([key, value]) => storage.setItem(key, JSON.stringify({ ...value, ...assignments.evidenceContext() }))); }
+    catch (_) { /* The next steps then ask for the evidence again. */ }
+    return true;
+  }
+  saveDraftButton.addEventListener("click", function () { saveBasicInfo(); });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -493,7 +509,7 @@
     try { window.SafePermitAssignments?.validateBasic(readDraft(),{existing:new URLSearchParams(location.search).get('mode')==='correction'?window.SafePermitData.getPermit(new URLSearchParams(location.search).get('id')):null}); }
     catch(error){formMessage.className='wizard-message is-error';formMessage.textContent=error.message;return;}
 
-    if (!draftRecovery.save()) return;
+    if (!saveBasicInfo()) return;
     formMessage.className = "wizard-message is-success";
     formMessage.textContent =
       "Basic information saved. Opening Risk Assessment...";

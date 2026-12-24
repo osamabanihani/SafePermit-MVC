@@ -90,7 +90,8 @@ const KINDS=Object.freeze({gates:"gates",isolations:"isolations",stopworks:"stop
 const RECORDS=Object.freeze(["risks","zones","indicators","conflicts","passports","incidents","actions"]);
 const LABEL=Object.freeze({PENDING:"Pending",VERIFIED:"Verified",CLOSED:"Closed",OPEN:"Stopped"});
 const utc=iso=>iso?(/[zZ]|[+-]\d\d:?\d\d$/.test(iso)?iso:iso+"Z"):undefined;
-const fromServer=r=>({id:r.id,title:r.title,permitId:r.permitNumber,owner:r.decidedByName||r.reportedByName||"",area:r.location||"",controls:r.details||"",status:LABEL[r.status]||r.status,
+// A stop-work case has a reporter and, once closed, the person who closed it; a gate or isolation has the person who decided it.
+const fromServer=r=>({id:r.id,title:r.title,permitId:r.permitNumber,owner:r.reportedByName||r.decidedByName||"",closedBy:r.reportedByName?r.decidedByName||"":"",area:r.location||"",controls:r.details||"",status:LABEL[r.status]||r.status,
  verificationEvidence:r.evidence||"",evidence:"",createdAt:utc(r.createdAt),updatedAt:utc(r.updatedAt),version:r.version});
 const fromRecord=r=>({id:r.id,title:r.title,permitId:r.permitId||"",otherPermitId:r.otherPermitId||"",site:r.site||"",area:r.area||"",owner:r.owner||"",controls:r.controls||"",status:r.status,
  severity:r.severity==null?undefined:r.severity,likelihood:r.likelihood==null?undefined:r.likelihood,residualLikelihood:r.residualLikelihood==null?undefined:r.residualLikelihood,due:r.due||undefined,

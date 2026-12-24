@@ -148,7 +148,11 @@
       if (!consumed && (data || expectedRecovery)) {
         const compatible = contextMatches && valid(data) && (!options.compatible || options.compatible(data)) && (!meta || (meta.version === 1 && meta.context === context &&
           Number.isFinite(Date.parse(meta.savedAt)) && Date.parse(meta.savedAt) <= Date.now() + 60000));
-        offer(compatible ? data : null, meta, compatible
+        // The copy the "Open correction form" button has just prepared holds nothing the worker typed, so there is nothing to recover.
+        if (compatible && meta?.prepared === true && !expectedRecovery) {
+          if (!data.assignmentId) options.restore(data); // an assigned task has already filled the form with its current scope
+          baseline = JSON.stringify(options.read()); paint('saved');
+        } else offer(compatible ? data : null, meta, compatible
           ? ['Browser draft found. Confirm this is the intended permit before recovering. Drafts older than 7 days or without version information require review. No files are retained.', 'عُثر على مسودة في المتصفح. تأكد من التصريح المقصود قبل الاسترداد. تتطلب المسودات الأقدم من ٧ أيام أو بلا معلومات إصدار مراجعة. لا يتم الاحتفاظ بالملفات.']
           : ['Invalid, incompatible or different-workflow draft. Recovery is blocked. Start fresh without deleting the stored copy.', 'مسودة تالفة أو غير متوافقة أو لمسار آخر. الاسترداد محظور. ابدأ من جديد دون حذف النسخة المخزنة.']);
       }

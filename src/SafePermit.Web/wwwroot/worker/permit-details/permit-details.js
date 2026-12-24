@@ -67,9 +67,15 @@
         if (permit.basicInfo.supervisorId) draft.supervisor = String(permit.basicInfo.supervisorId);
         draft.workerCount = String(permit.basicInfo.workerCount || 1);
       }
-      localStorage.setItem("safePermitDraftBasicInfo", JSON.stringify({...draft, _draftMeta: {version: 1, context: "correction:" + permit.id, savedAt: new Date().toISOString()}}));
-      localStorage.setItem("safePermitDraftRiskAssessment", JSON.stringify(permit.riskAssessment || { hazards: [] }));
-      localStorage.setItem("safePermitDraftSafetyChecklist", JSON.stringify(permit.safetyChecklist || { answers: [], confirmed: false }));
+      localStorage.setItem("safePermitDraftBasicInfo", JSON.stringify({...draft, _draftMeta: {version: 1, context: "correction:" + permit.id, savedAt: new Date().toISOString(), prepared: true}}));
+      // The hazards and answers belong to this task and these work details; without the stamp the next steps would drop them. When the
+      // supervisor changed the work since, they stay unstamped and the worker is told to review them. A server permit asks for the confirmation again.
+      const task = window.SafePermitAssignments?.get(draft.assignmentId);
+      const sameWork = !task || [[task.title, draft.workTitle], [task.description, draft.description], [task.startDate, draft.startDate], [task.startTime, draft.startTime], [task.endDate, draft.endDate], [task.endTime, draft.endTime]]
+        .every(([now, then]) => String(now || "").trim() === String(then || "").trim());
+      const stamp = sameWork ? window.SafePermitAssignments?.evidenceContext() : { assignmentId: draft.assignmentId };
+      localStorage.setItem("safePermitDraftRiskAssessment", JSON.stringify({ ...(permit.riskAssessment || { hazards: [] }), ...stamp }));
+      localStorage.setItem("safePermitDraftSafetyChecklist", JSON.stringify({ ...(permit.safetyChecklist || { answers: [], confirmed: false }), ...(permit.basicInfo?.permitTypeId ? { confirmed: false } : {}), ...stamp }));
       localStorage.setItem("safePermitCorrectionContext", JSON.stringify(context));
       if(saved)keys.forEach(key=>saved[key]===null?localStorage.removeItem(key):localStorage.setItem(key,saved[key]));
     } catch (error) {

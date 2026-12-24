@@ -3262,6 +3262,14 @@
     "clarity.settingsHelp": "What can I change?"
   },
   "runtime": {
+    "Reported by": "Reported by",
+    "Closed by": "Closed by",
+    "Recommend hazards for a task": "Recommend hazards for a task",
+    "Release a recommended task": "Release a recommended task",
+    "Correct a task the safety officer returned": "Correct a task the safety officer returned",
+    "Acknowledge a final work report": "Acknowledge a final work report",
+    "Prepare your permit for a task": "Prepare your permit for a task",
+    "Your tasks could not be read. Open the task page to check.": "Your tasks could not be read. Open the task page to check.",
     "Messages": "Messages",
     "PTW readiness": "PTW readiness",
     "Operational reports": "Operational reports",

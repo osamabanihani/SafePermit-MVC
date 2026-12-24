@@ -691,20 +691,24 @@
   (function offerRejectedHazards() {
     const assignments = window.SafePermitAssignments;
     if (!assignments || hazardList.querySelector(".hazard-card:not([data-baseline])")) return;
-    let previous = null;
+    let previous = null, correcting = false;
     try {
-      const basic = JSON.parse(window.SafePermitAccountData.storage.getItem("safePermitDraftBasicInfo") || "null");
+      const storage = window.SafePermitAccountData.storage;
+      const basic = JSON.parse(storage.getItem("safePermitDraftBasicInfo") || "null");
+      const context = JSON.parse(storage.getItem("safePermitCorrectionContext") || "null");
       const task = basic && basic.assignmentId ? assignments.get(basic.assignmentId) : null;
-      previous = task ? assignments.rejectedPermit(task) : null;
+      // A correction whose work changed since: the earlier hazards were not filled in, so say so and offer them.
+      correcting = !!(context && context.originalPermit && !assignments.evidenceIsCurrent(JSON.parse(storedRiskDraft || "null")));
+      previous = correcting ? context.originalPermit : task ? assignments.rejectedPermit(task) : null;
     } catch (error) { return; }
     const planned = new Set(plannedHazards.map(function (h) { return h.hazard + "|" + h.controls; }));
     const hazards = previous && previous.riskAssessment && Array.isArray(previous.riskAssessment.hazards)
-      ? previous.riskAssessment.hazards.filter(function (h) { return !planned.has(h.hazard + "|" + h.controls); }) : [];
+      ? previous.riskAssessment.hazards.filter(function (h) { return !(correcting && h.source === "baseline") && !planned.has(h.hazard + "|" + h.controls); }) : [];
     if (!hazards.length) return;
     const arabic = (document.documentElement.lang || "").toLowerCase().startsWith("ar");
     const button = document.createElement("button");
     button.type = "button"; button.className = "sp-btn sp-btn--secondary"; button.setAttribute("data-i18n-ignore", "");
-    button.textContent = arabic ? "استخدام المخاطر من التصريح المرفوض " + previous.id : "Reuse hazards from rejected permit " + previous.id;
+    button.textContent = correcting ? (arabic ? "إضافة مخاطري السابقة" : "Add my earlier hazards") + " (" + hazards.length + ")" : arabic ? "استخدام المخاطر من التصريح المرفوض " + previous.id : "Reuse hazards from rejected permit " + previous.id;
     button.addEventListener("click", function () {
       hazards.forEach(function (hazard) { addHazard({ ...hazard, source: "reused" }); });
       button.remove();
@@ -713,6 +717,12 @@
     // Own row under the section heading: the heading's action slot is too narrow for this label.
     const row = document.createElement("div");
     row.className = "risk-reuse";
+    if (correcting) {
+      const note = document.createElement("p");
+      note.setAttribute("role", "status"); note.setAttribute("data-i18n-ignore", "");
+      note.textContent = arabic ? "تغيّرت تفاصيل العمل منذ إرسالك، فلم تُنقل المخاطر التي أضفتها. راجعها وأضف ما زال ينطبق." : "The work details changed since you submitted, so the hazards you added were not filled in. Review them and add the ones that still apply.";
+      row.append(note);
+    }
     row.append(button);
     (addHazardButton.closest(".risk-card__header") || addHazardButton.parentElement).after(row);
     button.addEventListener("click", function () { row.remove(); });

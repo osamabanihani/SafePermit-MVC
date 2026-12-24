@@ -154,10 +154,30 @@
     };
   }
 
+  // What waits for this person besides the permits themselves: a task to recommend, release, correct or prepare, and a report to acknowledge.
+  function taskWork(ctx) {
+    const api = root.SafePermitAssignments, account = root.SafePermitAccounts && root.SafePermitAccounts.sessionAccount && root.SafePermitAccounts.sessionAccount();
+    if (!api || !account || ctx.role === "admin") return { items: [], count: 0, unread: false };
+    if (api.readError) return { items: [], count: 0, unread: true };
+    const items = [], add = (label, count, route) => { if (count) items.push({ label, count, href: url(route) }); };
+    try {
+      if (ctx.role === "safety") add(tr("Recommend hazards for a task"), api.safetyQueue().length, "safety/review-queue/#taskHazardQueue");
+      else {
+        const at = stage => api.list().filter(t => api.stageOf(t) === stage);
+        if (ctx.role === "supervisor") {
+          add(tr("Release a recommended task"), at("recommended").length, "supervisor/assignments/");
+          add(tr("Correct a task the safety officer returned"), at("returned").length, "supervisor/assignments/");
+          add(tr("Acknowledge a final work report"), ctx.all.filter(p => p.status !== "Closed" && String(p.completionReport && p.completionReport.status || "").toLowerCase() === "submitted").length, "supervisor/assignments/?view=reports");
+        } else add(tr("Prepare your permit for a task"), at("released").filter(t => !api.activePermit(t, account) && !(Date.parse(t.endDate + "T" + t.endTime) <= Date.now())).length, "worker/tasks/");
+      }
+    } catch (_) { return { items: [], count: 0, unread: true }; }
+    return { items, count: items.reduce((sum, i) => sum + i.count, 0), unread: false };
+  }
+
   /* ---------- permit rows used by the context panel and lists ---------- */
   function permitState(ctx, permit) {
     const info = ctx.info(String(permit.id));
-    if (info.action) return info.action.ready ? { kind: "ready", label: tr("Ready"), next: info.action.next } : { kind: "blocked", label: tr("Blocked"), next: info.action.next };
+    if (info.action) return info.action.ready ? { kind: "ready", label: ctx.role === "worker" ? tr("Your move") : tr("Ready"), next: info.action.next } : { kind: "blocked", label: tr("Blocked"), next: info.action.next };
     if (info.blocked) return { kind: "blocked", label: tr("Blocked") };
     if (info.waiting) return { kind: "waiting", label: tr("Waiting on"), who: info.waiting.waitingOn };
     return { kind: "info", label: "" };
@@ -241,15 +261,28 @@
     const h = el("h2", "spc-focus__kicker", ctx.role === "safety" ? tr("Awaiting your decision") : tr("Needs you"));
     h.id = "spc-needs-title";
     const big = el("p", "spc-focus__figure");
-    big.append(num(model.action.length));
+    const work = taskWork(ctx);
+    big.append(num(model.action.length + work.count));
     const ready = model.action.filter(i => i.ready).length;
     const blocked = model.action.length - ready;
     const split = el("p", "spc-focus__split");
     if (model.action.length) {
-      const r = mark("ready", ctx.role === "safety" ? tr("Ready for review") : tr("Ready")); r.prepend(num(ready)); split.append(r);
+      const r = mark("ready", ctx.role === "safety" ? tr("Ready for review") : ctx.role === "worker" ? tr("Your move") : tr("Ready")); r.prepend(num(ready)); split.append(r);
       if (blocked) { const b = mark("blocked", tr("Blocked")); b.prepend(num(blocked)); split.append(b); }
-    } else split.append(el("span", "spc-focus__calm", tr("Nothing needs your action right now.")));
-    needs.append(h, big, split);
+    } else if (work.unread) split.append(el("span", "spc-focus__calm", tr("Your tasks could not be read. Open the task page to check.")));
+    else if (!work.count) split.append(el("span", "spc-focus__calm", tr("Nothing needs your action right now.")));
+    needs.append(h, big);
+    if (split.childNodes.length) needs.append(split);
+    if (work.count) {
+      const tasks = el("ul", "spc-focus__list");
+      work.items.forEach(function (item) {
+        const li = el("li", ""), a = el("a", "spc-focus__link spc-focus__link--task"), g = el("span", "spc-focus__glyph", GLYPH.ready);
+        a.href = item.href; a.dataset.kind = "ready"; g.setAttribute("aria-hidden", "true");
+        a.append(g, el("span", "spc-focus__why", item.label), num(item.count));
+        li.append(a); tasks.append(li);
+      });
+      needs.append(tasks);
+    }
     if (model.action.length) {
       const ul = el("ul", "spc-focus__list");
       model.action.slice(0, 3).forEach(function (item) {
@@ -706,6 +739,7 @@
       container.addEventListener("keydown", e => { if (e.key === "Escape" && state.selection) { const from = state.lastTrigger; selectKey(state, null, false); if (from && from.isConnected) from.focus(); } });
       // Re-render so dates, weekday labels and chart text follow the new language.
       doc.addEventListener("safepermit:languagechange", () => { if (state.model) render(container, state.model, role, state.src); });
+      root.addEventListener("safepermit:assignments-updated", () => { if (state.model) render(container, state.model, role, state.src); });
       doc.addEventListener("safepermit:i18nready", () => { if (state.model) render(container, state.model, role, state.src); });
     }
     state.model = model;

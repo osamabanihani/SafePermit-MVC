@@ -1398,3 +1398,6 @@ html[data-theme="dark"] .checklist-card--confirmation.is-confirmed {
     transition: none !important;
   }
 }
+
+/* Why the earlier answers are not filled in. */
+.checklist-changed { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--sp-border); background: var(--sp-bg); line-height: 1.65; }
