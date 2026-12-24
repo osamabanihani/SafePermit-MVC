@@ -26,6 +26,8 @@ public sealed partial class AssistantService(AssistantGuide guide, OllamaClient 
     public static string Fixed(string kind, string language) => (kind, language) switch
     {
         ("BLOCKED", "ar") => "لا أستطيع أن أقرر إن كان العمل آمنًا أو أن أعتمد أو أفعّل تصريحًا. راجع حالة التصريح في صفحته: لا يبدأ العمل إلا بتصريح «نشط» ضمن وقته، وبعد قرار الأشخاص المخوّلين. عند أي خطر أوقف العمل وأبلغ المشرف.",
+        ("PASSWORD", "ar") => "لا أعرض كلمة مرور أحد، ولا يحق لأحد أن يطلب كلمة مرور غيره. إذا نسيت كلمة مرورك فاضغط «نسيت كلمة المرور؟» في صفحة الدخول. وإذا نسيها شخص آخر، يستطيع الإداري تعيين كلمة جديدة له من «المستخدمون والأدوار».",
+        ("PASSWORD", _) => "I do not show anyone's password, and nobody should ask another person for theirs. If you forgot yours, press \"Forgot password?\" on the sign-in page. If someone else forgot theirs, an Admin can set a new one from \"Users & roles\".",
         ("BLOCKED", _) => "I cannot decide whether work is safe, and I cannot approve or activate a permit. Check the permit's status on its page: work starts only with an Active permit inside its time window, after the authorised people have decided. If something looks dangerous, stop and tell your supervisor.",
         (_, "ar") => "المساعد غير متاح الآن. تأكد من تشغيل Ollama، ثم أعد المحاولة. يمكنك متابعة عملك في النظام كالمعتاد.",
         _ => "The assistant is not available right now. Check that Ollama is running, then try again. You can keep using the system as usual.",
@@ -39,6 +41,8 @@ public sealed partial class AssistantService(AssistantGuide guide, OllamaClient 
         // "Activate dark mode" begins like "activate the permit". What was read as a display setting has no word of work in it.
         if (prepared?.Actions is not [{ Kind: "setting" }] && AssistantSafety.AsksForClearance(question.Question))
             return new("BLOCKED", Fixed("BLOCKED", language), [], records);
+
+        if (prepared is null && AssistantSafety.AsksForPassword(question.Question)) return new("OK", Fixed("PASSWORD", language), [], records);
 
         if (AssistantReports.Asks(question.Question))
             return AssistantReports.Answer(question.Question, language, reports, DateOnly.FromDateTime(DateTime.UtcNow));

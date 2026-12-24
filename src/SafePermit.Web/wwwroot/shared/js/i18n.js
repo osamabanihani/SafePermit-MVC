@@ -286,7 +286,13 @@
     return false;
   }
 
-  function applyDynamicText(node) {
+  // "Messages | SafePermit": the whole title when the dictionary has it, else each of its parts.
+  function translateTitle(text) {
+    const whole = translateRuntime(text);
+    return whole !== normalize(text) ? whole : text.split(" | ").map(translateRuntime).join(" | ");
+  }
+
+  function applyDynamicText(node, translate) {
     if (shouldSkipDynamic(node)) return;
     const language = getLanguage();
     const current = node.nodeValue;
@@ -312,7 +318,7 @@
 
     if (/\p{Script=Arabic}/u.test(normalize(source))) return;
     const parts = splitWhitespace(source);
-    const translated = translateRuntime(parts[1]);
+    const translated = (translate || translateRuntime)(parts[1]);
     const result = parts[0] + translated + parts[2];
     if (result !== node.nodeValue) node.nodeValue = result;
     lastDynamicTranslation.set(node, result);
@@ -370,9 +376,10 @@
       node = walker.nextNode();
     }
 
-    // The page title is static data-i18n text in <title>, but TreeWalker does not traverse <head> when applying body.
-    const title = document.querySelector("title[data-i18n-text]");
-    if (title) applyStaticElement(title);
+    // The page title: TreeWalker does not traverse <head> when applying body.
+    const title = document.querySelector("title");
+    if (title && title.hasAttribute("data-i18n-text")) applyStaticElement(title);
+    else if (title && title.firstChild) applyDynamicText(title.firstChild, translateTitle);
   }
 
   function scheduleApply() {

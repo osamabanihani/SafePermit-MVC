@@ -179,7 +179,8 @@ async function startHost({ port = 5301, env: extraEnv = {}, migrateTo } = {}) { 
       await b.eval(({ email, password }) => { const e = document.getElementById('email'), p = document.getElementById('password'); e.value = email; p.value = password; e.dispatchEvent(new Event('input', { bubbles: true })); p.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('loginForm').requestSubmit(); }, { email: person.email, password: person.password });
       await b.until(() => /dashboard/.test(location.pathname), 'dashboard after sign-in');
     };
-    b.signOut = async () => { await b.eval(() => document.dispatchEvent(new CustomEvent('safepermit:signout', { cancelable: true, detail: {} }))); await b.until(() => /\/auth\/login\//.test(location.pathname), 'sign-out'); };
+    // The page's scripts stand at its end: a request sent as soon as the address changes is heard by nobody.
+    b.signOut = async () => { await b.until(() => document.readyState === 'complete', 'page loaded before sign-out'); await b.eval(() => document.dispatchEvent(new CustomEvent('safepermit:signout', { cancelable: true, detail: {} }))); await b.until(() => /\/auth\/login\//.test(location.pathname), 'sign-out'); };
     return b;
   };
 

@@ -507,3 +507,6 @@ html[dir="rtl"] .is-decision-flow-active.decision-flow-return {
     transform: none !important;
   }
 }
+
+/* Easy to hit with a finger. */
+@media (max-width:760px),(pointer:coarse){.admin-confirmation input{width:24px;height:24px;flex:0 0 24px}}

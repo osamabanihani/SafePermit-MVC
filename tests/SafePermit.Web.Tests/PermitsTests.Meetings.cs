@@ -81,4 +81,30 @@ public sealed partial class PermitsApiTests
         using var scope = app.Services.CreateScope();
         Assert.Equal(1, await scope.ServiceProvider.GetRequiredService<SafePermitDbContext>().TaskMeetings.CountAsync(m => m.TaskId == f.TaskId));
     }
+
+    [Fact]
+    public async Task The_meeting_list_holds_only_the_meetings_the_caller_may_see()
+    {
+        var f = await ReleasedTaskAsync();
+        var without = await ReleasedTaskAsync();
+        Assert.Equal(HttpStatusCode.Created, (await f.Supervisor.PostJsonAsync($"/api/tasks/{f.TaskId}/meeting", MeetingBody())).StatusCode);
+        async Task<JsonElement[]> Read(HttpClient client) => [.. (await client.GetFromJsonAsync<JsonElement>("/api/tasks/meetings")).EnumerateArray()];
+        foreach (var client in new[] { f.Supervisor, f.Worker })
+        {
+            var mine = Assert.Single(await Read(client), m => m.GetProperty("taskId").GetString() == f.TaskId);
+            Assert.Equal(["durationMinutes", "joinUrl", "startAt", "taskId", "topic"], mine.EnumerateObject().Select(p => p.Name).Order().ToArray());
+            Assert.DoesNotContain("zak=", mine.GetRawText());
+        }
+        // A task without a meeting is simply absent; people who are not on the task, whatever their role, never receive it.
+        Assert.DoesNotContain(await Read(without.Supervisor), m => m.GetProperty("taskId").GetString() == without.TaskId);
+        foreach (var role in new[] { RoleKeys.Worker, RoleKeys.Supervisor, RoleKeys.SafetyOfficer, RoleKeys.Admin })
+            Assert.DoesNotContain(await Read((await SignInAsync(role, "ml-" + role.ToLowerInvariant())).Client), m => m.GetProperty("taskId").GetString() == f.TaskId);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await app.NewClient().GetAsync("/api/tasks/meetings")).StatusCode);
+        // Before release a named worker does not see it, exactly as for the single meeting.
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<SafePermitDbContext>();
+        await db.Tasks.Where(t => t.Id == f.TaskId).ExecuteUpdateAsync(s => s.SetProperty(t => t.Stage, "AWAITING_SAFETY").SetProperty(t => t.ReleasedAt, (DateTime?)null));
+        Assert.DoesNotContain(await Read(f.Worker), m => m.GetProperty("taskId").GetString() == f.TaskId);
+        Assert.Equal(HttpStatusCode.NotFound, (await f.Worker.GetAsync($"/api/tasks/{f.TaskId}/meeting")).StatusCode);
+    }
 }

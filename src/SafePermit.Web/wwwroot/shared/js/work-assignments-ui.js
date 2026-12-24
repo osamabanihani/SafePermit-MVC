@@ -142,6 +142,12 @@
     return item;
   }
   // A video meeting for a released task (server mode only): the supervisor creates it, the named workers see the join link.
+  // One request answers for every task of the list being drawn; the next drawing asks again.
+  let meetings=null;
+  function meetingOf(server,id){
+    if(!meetings){meetings=server.call('GET','tasks/meetings');setTimeout(()=>{meetings=null;},0);}
+    return meetings.then(all=>all.find(m=>m.taskId===id)||null);
+  }
   function meetingBlock(task,manage){
     const box=node('div');box.className='sp-task-meeting';
     const server=window.SafePermitServerApi;if(!server||!task||!task.id)return box;
@@ -171,7 +177,7 @@
       });
       box.append(open);
     }
-    server.call('GET',path).then(showMeeting).catch(e=>{if(e&&e.status===404)showNone();});
+    meetingOf(server,task.id).then(m=>m?showMeeting(m):showNone()).catch(()=>{/* unknown is not "none": nothing is offered */});
     return box;
   }
   // Planned hazards on a task: the safety officer's answer, and the supervisor's next step (release it, or fix and send it again).

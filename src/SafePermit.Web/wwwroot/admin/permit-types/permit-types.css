@@ -36,7 +36,7 @@
 .admin-type-status,.admin-control-badge,.admin-review-badge{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:var(--sp-radius-pill);font-size:.61rem;font-weight:850;white-space:nowrap}
 .admin-type-status--active{background:var(--sp-success-bg);color:var(--sp-success)}.admin-type-status--inactive{background:var(--sp-warning-bg);color:var(--sp-warning)}
 .admin-control-badge--standard{background:var(--sp-info-bg);color:var(--sp-info)}.admin-control-badge--high{background:var(--sp-danger-bg);color:var(--sp-danger)}
-.admin-review-badge{background:#E8EEF4;color:#557A9D}
+.admin-review-badge{background:#E8EEF4;color:#3F6284}
 .admin-type-card__meta{margin-top:14px;padding-top:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #E9E1D4}
 .admin-type-card__meta div{padding:9px;border-radius:var(--radius-card);background:#FAF7F0;border:1px solid var(--sp-border)}.admin-type-card__meta span,.admin-type-card__meta strong{display:block}.admin-type-card__meta span{color:var(--sp-muted);font-size:.58rem;text-transform:uppercase}.admin-type-card__meta strong{margin-top:3px;color:var(--sp-primary-900);font-size:.64rem}
 .admin-type-card__requirements{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px}.admin-requirement{padding:5px 7px;border-radius:var(--radius-card);background:var(--sp-mint-50);color:var(--sp-primary-700);font-size:.59rem;font-weight:750}

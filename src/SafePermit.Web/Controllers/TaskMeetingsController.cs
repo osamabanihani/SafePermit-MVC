@@ -134,6 +134,15 @@ public sealed class TaskMeetingsController(SafePermitDbContext db, IMeetingGatew
         return task.Stage == "RELEASED" && await db.TaskWorkers.AnyAsync(w => w.TaskId == taskId && w.WorkerId == UserId, cancel) ? task : null;
     }
 
+    /// <summary>The meetings of every task the caller may see, by the same rule as a single one. A task without a meeting is simply absent, so a list page asks once.</summary>
+    [HttpGet("~/api/tasks/meetings")]
+    public async Task<IActionResult> List(CancellationToken cancel)
+    {
+        var rows = await db.TaskMeetings.AsNoTracking().Where(m => db.Tasks.Any(t => t.Id == m.TaskId
+            && (t.SupervisorId == UserId || (t.Stage == "RELEASED" && db.TaskWorkers.Any(w => w.TaskId == t.Id && w.WorkerId == UserId))))).ToListAsync(cancel);
+        return Ok(rows.Select(m => new { taskId = m.TaskId, topic = m.Topic, startAt = DateTime.SpecifyKind(m.StartsAt, DateTimeKind.Utc), durationMinutes = m.DurationMinutes, joinUrl = m.JoinUrl }));
+    }
+
     [HttpGet]
     public async Task<IActionResult> Get(string taskId, CancellationToken cancel)
     {

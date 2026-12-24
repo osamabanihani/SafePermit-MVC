@@ -1109,3 +1109,6 @@ html[data-theme="dark"] .safety-review-hero__status strong.safety-risk--critical
     width: 100%;
   }
 }
+
+/* Easy to hit with a finger. */
+@media (max-width:760px),(pointer:coarse){.safety-confirmation input{width:24px;height:24px;flex:0 0 24px}}

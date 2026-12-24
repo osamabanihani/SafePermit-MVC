@@ -56,5 +56,18 @@ public static partial class AssistantSafety
             || AsksToStartEnglish().IsMatch(text) || AsksWhetherSafe().IsMatch(text);
     }
 
+    // Somebody's password, asked for. Changing, resetting or having forgotten one is a question for the guide.
+    [GeneratedRegex(@"\b(show|give|tell|send|get|find|see|know|reveal|need|want)\b.*\bpass(word|code)s?\b|\bwhat('?s| is| are)\b.*\bpass(word|code)s?\b|\b(اعطيني|اعطني|عطيني|هات|هاتلي|قلي|قولي|احكيلي|ارسل|ارسلي|ابعث|ابعتلي|ابعثلي|ورجيني|فرجيني|اعرض|اعرضلي|بدي|اريد|عايز|اعرف|اشوف|اجيب|احصل)\b.*(كلم(ه|ات) (ال)?(سر|مرور)|باسو?ورد|الرقم السري)|\b(شو|ما|ماهي|ايش|وش)\s+((هي|هو)\s+)?(كلم(ه|ات) (ال)?(سر|مرور)|(ال)?باسو?ورد|الرقم السري)")]
+    private static partial Regex AsksPassword();
+
+    [GeneratedRegex(@"\b(chang\w*|reset\w*|forg[oe]t\w*|updat\w*|rules?|policy|requirements?|generat\w*|creat\w*|add|new|wrong|work\w*|strong\w*)\b|غير|تغيير|بدل|تبديل|نسي|ضاع|تعيين|استعاد|توليد|ولد|شروط|سياس|اضف|اضيف|انش|جديد|قوي")]
+    private static partial Regex ManagesPassword();
+
+    public static bool AsksForPassword(string question)
+    {
+        var text = ArabicText.Normalize(question);
+        return AsksPassword().IsMatch(text) && !ManagesPassword().IsMatch(text);
+    }
+
     public static bool ReadsAsClearance(string answer) => Clears().IsMatch(ArabicText.Normalize(answer));
 }

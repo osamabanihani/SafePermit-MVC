@@ -72,3 +72,6 @@
 
 .admin-server-error { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--color-danger, #b3261e); border-radius: var(--radius-card, 8px); background: var(--color-danger-bg, rgba(179, 38, 30, .08)); color: var(--color-danger-text, #8c1d18); font-size: .92rem; }
 .admin-server-error[hidden] { display: none; }
+
+/* Easy to hit with a finger. */
+@media (max-width:760px),(pointer:coarse){.admin-setting-switch input{width:24px;height:24px;flex:0 0 24px}}

@@ -609,6 +609,11 @@
   font-weight: 750;
 }
 
+/* A notice shown in place of the form reads from the start of its language; only the state line beside the buttons sits at the far end. */
+section.wizard-message, p.wizard-message {
+  text-align: start;
+}
+
 .wizard-message.is-success {
   color: var(--sp-success);
 }
