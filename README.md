@@ -1,52 +1,174 @@
 <h1 align="center"><img src="docs/readme/permit-machine.svg" width="100%" alt="SafePermit. Paper permits ride a conveyor belt past three stamps, then get a hard hat at activation. Only then can work start." /></h1>
 
-SafePermit is a permit-to-work system. Before anyone welds a pipe or opens a live panel, someone has to ask, three people have to agree, and the server has to check it all once more. SafePermit runs that whole trip, in English and Arabic.
+Somewhere right now, someone is about to weld next to a fuel line because a signed paper in a back pocket says it's fine. Nobody remembers who signed it, or for which day.
 
-| [Run it](#run-it) | [How it works](#how-a-permit-earns-its-hat) | [Pick a hat](#pick-a-hat) | [Stop work](#stop-work) | [The manual](#the-manual) |
-| :-: | :-: | :-: | :-: | :-: |
+SafePermit replaces that paper. Before risky work starts, someone has to ask, three people have to agree, and the server has to check it all once more. Everyone sees the same permit, in English or Arabic, and every decision keeps a name and a time.
+
+| [How it works](#how-a-permit-earns-its-hat) | [Six journeys](#six-people-six-journeys) | [Features](#what-is-in-the-toolbox) | [Business side](#the-business-side) | [Run it](#run-it) | [Manual](#the-manual) |
+| :-: | :-: | :-: | :-: | :-: | :-: |
 
 > [!IMPORTANT]
 > **Demonstration software — not an operational authorization system.** SafePermit records that named accounts took decisions in a fixed order. It does not verify that controls exist on site, that people are competent or appointed, or that any procedure meets a regulation or site standard. It is not certified and has not been accepted by any HSE authority. **No permit, approval, QR result or safety panel shown by this application authorizes real work.** Use synthetic data only.
 
 ## How a permit earns its hat
 
-1. **A worker fills it in.** Four steps: the basics, the risks, the safety checklist, then review and submit.
-2. **Three people stamp it, in order.** Supervisor, safety officer, administrator. Nobody can skip the line.
-3. **It still can't start.** Approved is not active. The administrator activates it separately, and the server checks the schedule, approvals, risks, checklist and open safety issues again at that moment.
-4. **Now it gets the hat.** Anyone can scan its QR code to see whether it is active right now.
+1. **The job gets a plan.** A supervisor writes the task, names the workers and lists the known hazards. A safety officer checks the plan before anyone can start a permit.
+2. **Each worker asks.** One worker, one permit. They fill in the basics, score the risks, tick the safety checklist and submit.
+3. **Three people stamp it, in order.** Supervisor, safety officer, administrator. Nobody can skip the line.
+4. **It still can't start.** Approved is not active. The administrator activates it separately, and the server checks the schedule, approvals, risks, checklist and open safety issues again at that moment.
+5. **Now it gets the hat.** The work can go ahead inside its time window, and anyone can scan the permit's QR code to see if it is active.
+6. **It says goodbye properly.** The worker sends a final report, the supervisor acknowledges it, and the administrator closes the permit with a note.
 
-Three ways a permit loses its place on the belt:
+The belt is not always smooth:
 
-- **It gets sent back.** The worker fixes it and every review starts again from the first stamp.
-- **It is still too risky.** The score after controls must be below 10 and lower than where it started, or the server refuses it.
-- **It runs out of time.** Past its end time, an unfinished approved, active or stopped permit expires.
+- **Sent back.** The worker fixes the permit and every review starts again from the first stamp.
+- **Rejected or cancelled.** The trip ends there. A new job needs a new permit.
+- **Out of time.** An approved, active or stopped permit expires when its end time passes.
 
 ## See it for real
 
 <img src="docs/readme/tour.webp" width="100%" alt="Tour of five real SafePermit screens: planning a task, scoring a risk, the safety review, the activation checks, and the public QR result." />
 
-## Pick a hat
+## Six people, six journeys
 
-Everyone signs in to their own workspace. The server checks your role on every request, so borrowing a colleague's link gets you nowhere.
+Think of each one as a board game. The hat moves one square at a time, and some squares send it back.
 
-<table>
-<tr>
-<td width="50%" align="center"><img src="docs/readme/hat-worker.svg" width="150" alt="" /><br><b>Worker</b><br>Prepares permits, fixes returned ones, and can stop their own active job.</td>
-<td width="50%" align="center"><img src="docs/readme/hat-supervisor.svg" width="150" alt="" /><br><b>Supervisor</b><br>Plans tasks, names the workers, and gives the first stamp.</td>
-</tr>
-<tr>
-<td width="50%" align="center"><img src="docs/readme/hat-safety.svg" width="150" alt="" /><br><b>Safety officer</b><br>Reviews hazards, gives the second stamp, and decides if stopped work may resume.</td>
-<td width="50%" align="center"><img src="docs/readme/hat-admin.svg" width="150" alt="" /><br><b>Administrator</b><br>Gives the last stamp, activates and closes permits, and manages people and sites.</td>
-</tr>
-</table>
+### <img src="docs/readme/hat-worker.svg" width="58" alt="" /> The worker
 
-There is a fifth, quieter role: the platform owner looks after plans and billing, and cannot see any company's permits.
+*"I just want to do my job and go home in one piece."*
 
-## Stop work
+<img src="docs/readme/flow-worker.svg" width="100%" alt="The worker journey: get a task, fill in the basics, score the risks, tick the checklist, submit the permit, follow the three reviews, work while it is active, send the final report. A permit can be sent back for correction." />
+
+- **Drafts wait for you.** Leave halfway through and pick the permit up again later.
+- **No guessing.** Approval tracking shows where the permit is and whose turn it is.
+- **Clear corrections.** A returned permit comes with the reviewer's comment.
+- **You can stop.** If your active job turns dangerous, you can stop it yourself.
+
+### <img src="docs/readme/hat-supervisor.svg" width="58" alt="" /> The supervisor
+
+*"I know the job, and I know who should be doing it."*
+
+<img src="docs/readme/flow-supervisor.svg" width="100%" alt="The supervisor journey: plan the task, name the workers, wait for safety advice, release the task, review each permit, watch the active work, read the final report, acknowledge the report. Safety can ask for changes to the plan." />
+
+- **One task, many workers.** Each named worker still prepares a separate permit.
+- **First stamp.** Approve, return with a reason, or reject.
+- **Eyes on the work.** Active supervision lists what is running now and what starts next.
+- **Last word on the report.** Acknowledge it, or send it back for more detail.
+
+### <img src="docs/readme/hat-safety.svg" width="58" alt="" /> The safety officer
+
+*"Show me the evidence. Then we can talk."*
+
+<img src="docs/readme/flow-safety.svg" width="100%" alt="The safety officer journey: check the task plan, recommend it, verify the evidence, review the permit, watch for conflicts, stop unsafe work, close the case, decide if work resumes. Work that was active returns to review." />
+
+- **In early.** Safety sees the task before the workers do.
+- **Second stamp.** Open safety gates and other blockers show up next to the decision.
+- **A whole command center.** Risks, isolations, conflicts, competency and incidents live in one place. [See the tools](#the-safety-command-center).
+- **Holds the restart.** Stopped work only resumes on a safety officer's decision.
+
+### <img src="docs/readme/hat-admin.svg" width="58" alt="" /> The administrator
+
+*"Approved? Lovely. Now let's check everything again."*
+
+<img src="docs/readme/flow-admin.svg" width="100%" alt="The administrator journey: add sites and people, set the permit types, read the evidence, give final approval, run the last checks, activate the permit, close it with a note, export the reports." />
+
+- **Sets the stage.** People, roles, sites, areas and permit types.
+- **Third stamp, then a separate switch.** Final approval and activation are two different acts.
+- **Closes the loop.** Closing needs a note, and a task permit needs its acknowledged report or a recorded exception.
+- **Knows what happened.** Reports, the audit trail and the company's subscription are all here.
+
+### The platform owner
+
+*"I run the shop. I never touch the permits."*
+
+<img src="docs/readme/flow-owner.svg" width="100%" alt="The platform owner journey: read the request, contact the company, write the quotation, record the answer, make the agreement, issue the invoice, confirm the payment, record the setup. An expired quotation needs a new one." />
+
+- **A separate door.** The owner has a different sign-in and no company role.
+- **From hello to paid.** Requests, customers, quotations, agreements and invoices follow one path.
+- **Walled off.** The owner cannot open permits, safety records or employee accounts.
+
+### The visitor
+
+*"Is this job really allowed to be happening?"*
+
+<img src="docs/readme/flow-visitor.svg" width="100%" alt="The visitor journey: find the QR code, scan it, the server checks it, read the live status." />
+
+- **No account needed.** Scan the code and read the answer.
+- **Live, not printed.** The page asks the server, so a stopped permit reads as stopped.
+- **Hard to fake.** Each code is signed. A changed or made-up one is refused.
+- **Polite about privacy.** It shows the permit number, status, times, work type and place, and no names.
+
+## What is in the toolbox
+
+### Risk that has to shrink
+
+<img src="docs/readme/risk.svg" width="100%" alt="Shrink the risk. A little flame starts at score 16, high. A fire watch, fire blankets and an extinguisher push it down the risk grid to score 4, low." />
+
+Every hazard is scored twice: how likely and how bad, before the controls and after them. The second score must be below 10 and lower than the first, or the server refuses the permit. A hazard that already scores 1 can stay at 1. A missing score never counts as safe.
+
+### Stop work
 
 <img src="docs/readme/stop-work.svg" width="100%" alt="Smell gas? Hit stop. A gloved hand presses a big red button, the gears freeze and the sign turns from Active to Stopped." />
 
-Stopping is easy. Starting again is hard, on purpose. Closing the stop-work case does not restart the job. Someone has to ask, and a safety officer has to agree. Even then, a job that was active goes back to safety review.
+The worker, their supervisor, the safety officer and the administrator can all stop a job. Starting again is harder, on purpose. Closing the stop-work case does not restart anything. Someone has to ask, and a safety officer has to agree. Even then, a job that was active goes back to safety review.
+
+### The safety command center
+
+| Tool | What it is for |
+| --- | --- |
+| Risk register | Hazards found on site, with their scores and controls |
+| Safety gates | Checks a permit must clear. An open gate blocks approval |
+| Digital LOTO | Each energy isolation, the evidence that it was verified, and its release |
+| SIMOPS conflicts | Two permits, same area, same time. Can they safely run side by side? |
+| Safety passports | Training and competency records, with expiry dates |
+| Stop-work center | Open cases and how each one was closed |
+| Controlled resume | Requests to restart stopped work, and the decisions |
+| Incidents and near misses | What went wrong, and what nearly did |
+| Compliance and actions | Fixes with an owner and a due date, checked when done |
+| Live risk map and risk intelligence | A list of site zones, and indicators drawn from the stored records |
+
+People enter these records. No sensors or gas detectors are connected.
+
+### Saif, the talking hard hat
+
+<img src="docs/readme/saif.svg" width="100%" alt="Saif, a talking hard hat, answers questions about using SafePermit. Asked to approve permits, he refuses: that is your job." />
+
+Saif is the built-in assistant. Type or talk to him in English or Arabic, and he can:
+
+- explain a page and take you there
+- tell you what is waiting for you, and what changed this week
+- check a permit for gaps and draft the reason for returning it
+- warn you about problems and read back the risks
+- prepare an action, then wait for you to confirm it
+
+He never approves, activates or closes a permit, and he never tells you work is safe. His language model runs on your own machine through Ollama. He is off until you [turn him on](#usage-assistant-local-ollama--المساعد-الذكي). Voice input can send sound to your browser's speech service, so read the privacy notes there first.
+
+### Two languages, day and night
+
+<img src="docs/readme/arabic.webp" width="100%" alt="The administrator dashboard in Arabic with the dark theme, on a computer and on a phone." />
+
+Every workspace works in English and Arabic, reads in the right direction, and has light and dark themes. It fits a phone too. Press `Ctrl K` to jump to any page.
+
+### Reports and memory
+
+- **Nine company reports:** permits, approvals, tasks, incidents, corrective actions, risks, stop-work, sites and the audit trail.
+- **Filter and take away:** narrow by date, site or person, then export to CSV.
+- **An audit trail:** who did what, to which record, and when.
+- **Notifications:** each person hears about the permits that need them.
+
+## The business side
+
+Companies subscribe. Workers never pay for a permit. There are three plans, Essential, Business and Enterprise, and the price comes in a quotation instead of on a price tag.
+
+```mermaid
+flowchart LR
+    A[Pick a plan] --> B[Add company details]
+    B --> C[Agree on a quotation]
+    C --> D[Pay the invoice]
+    D --> E[Company setup]
+```
+
+The company's administrator follows these five steps on one page. The platform owner works the other side of the same path. Bank transfers are checked and recorded by hand. Online payment is off until it is configured, and live payment keys are refused by default.
 
 ## Run it
 
@@ -87,7 +209,10 @@ Next time, you only need the last command. Demo permits expire about 20 hours af
 | Server | ASP.NET Core MVC on .NET 10, with Razor views |
 | Data | SQL Server through EF Core |
 | Front end | HTML, CSS and plain JavaScript, with no framework |
-| Languages | English and Arabic, left to right and right to left, light and dark |
+| Access | The server reads your role on every request, so borrowing a colleague's link gets you nowhere |
+| QR codes | Signed by the server and checked live |
+
+Some things are not finished, and it is better to say so here. There are no file attachments. Email and Zoom meetings need your own accounts, and have only been tested against stand-ins. Online payment has never handled real money. The [full list is in the manual](#what-is-not-available).
 
 SafePermit is a graduation project. The [project documentation](docs/SafePermit-Project-Documentation.docx) (Word) covers the analysis, design, testing and limits.
 
