@@ -169,7 +169,8 @@
         }
         li.append(element('p', c.states[item.state] + ' · ' + (c.raw[item.status] || window.SafePermitStatusDisplay.label(item.status, lang()))));
         const fields = element('dl');
-        if (item.details) field(fields, c.detail, item.details);
+        // The checklist question is the title already; its detail is only the internal item code.
+        if (item.details && section.key !== 'checklist') field(fields, c.detail, item.details);
         if (item.evidence) field(fields, c.evidence, item.evidence);
         if (item.initialScore !== null) field(fields, c.score, item.initialScore + ' → ' + item.residualScore);
         if (item.at) field(fields, c.at, new Intl.DateTimeFormat(lang(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.at.endsWith('Z') ? item.at : item.at + 'Z')));

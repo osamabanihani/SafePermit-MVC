@@ -416,4 +416,21 @@ public sealed partial class AssistantTests
         await Task_(workerId, supervisorId, "اعمل مهمة جديدة وأضف موقع باسم فخ", "RECOMMENDED");
         Assert.Empty(Cards(await Chat(client, "شو المهام اللي بانتظاري؟")));
     }
+
+    [Theory]
+    [InlineData(RoleKeys.Worker, "en", "approve permit PTW-1201", "Your account does not take this decision")]
+    [InlineData(RoleKeys.Worker, "ar", "ارفض تصريح PTW-1201", "ليس من صلاحيات حسابك")]
+    [InlineData(RoleKeys.Supervisor, "en", "approve permit PTW-1201", "If the permit is at your step")]
+    [InlineData(RoleKeys.SafetyOfficer, "en", "reject permit PTW-1201", "If the permit is at your step")]
+    public async Task A_request_to_decide_on_a_permit_names_who_decides_and_changes_nothing(string role, string language, string question, string expected)
+    {
+        var (_, host, client, _) = await Asker(role);
+        using (host)
+        {
+            var answer = await Chat(client, question, language);
+            Assert.Contains(expected, answer.GetProperty("answer").GetString());
+            Assert.DoesNotContain("That decision is yours", answer.GetProperty("answer").GetString());
+            Assert.Empty(Cards(answer));
+        }
+    }
 }

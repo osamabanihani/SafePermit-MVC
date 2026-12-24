@@ -163,7 +163,9 @@
     document.getElementById("permitType").textContent = permitType;
     document.getElementById("workTitle").textContent = basic.workTitle || permitType;
     document.getElementById("workDescription").textContent = basic.description || "No description provided.";
-    document.getElementById("workerMeta").textContent = "Worker: " + worker;
+    const workerMeta = document.getElementById("workerMeta");
+    workerMeta.removeAttribute("data-i18n-ignore"); // the label is translated, the name is not in the dictionary
+    workerMeta.textContent = "Worker: " + worker;
     document.getElementById("locationMeta").textContent = site + " · " + area;
     document.getElementById("scheduleMeta").textContent = formatDateTime(basic.startDate, basic.startTime) + " → " + formatDateTime(basic.endDate, basic.endTime);
     document.getElementById("heroStatus").textContent = permit.status || "Unknown permit status";

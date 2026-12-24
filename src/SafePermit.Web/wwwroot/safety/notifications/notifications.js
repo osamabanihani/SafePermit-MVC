@@ -118,8 +118,13 @@
 
   function formatWhen(value) {
     const time = Date.parse(value);
-    return Number.isFinite(time) ? new Date(time).toLocaleString() : '—';
+    return Number.isFinite(time) ? new Date(time).toLocaleString(document.documentElement.lang === 'ar' ? 'ar-JO' : 'en-GB') : '—';
   }
+
+  // The other texts of a notification are translated by i18n.js; its time is written again in the chosen language.
+  document.addEventListener('safepermit:languagechange', function () {
+    notificationsList.querySelectorAll('[data-when]').forEach(function (node) { node.textContent = formatWhen(node.dataset.when); });
+  });
 
   function createDynamicNotificationForPermit(permit) {
     if (permit?.id && !window.SafePermitStatusDisplay.isLegacy(permit.status)) {
@@ -193,7 +198,7 @@
             '</span>' +
             '<h2>' + (stopped ? 'Work stopped — resume needs HSE review' : 'Permit awaiting Safety Review') + '</h2>' +
           '</div>' +
-          '<span class="safety-notification-item__time">' + escapeHTML(formatWhen(permit.updatedAt || permit.submittedAt || permit.createdAt)) + '</span>' +
+          '<span class="safety-notification-item__time" data-when="' + escapeHTML(permit.updatedAt || permit.submittedAt || permit.createdAt || '') + '">' + escapeHTML(formatWhen(permit.updatedAt || permit.submittedAt || permit.createdAt)) + '</span>' +
         '</div>' +
         '<p>' +
           escapeHTML(permit.id) + ' · ' + escapeHTML(permitType) + (worker !== '—' ? ' from ' + escapeHTML(worker) : '') +
@@ -251,7 +256,7 @@
           '<div class="safety-notification-item__top"><div>' +
             '<span class="safety-notification-item__category">Safety Review</span>' +
             '<h2>Task hazards awaiting your recommendation</h2></div>' +
-            '<span class="safety-notification-item__time">' + escapeHTML(formatWhen(sentAt)) + '</span></div>' +
+            '<span class="safety-notification-item__time" data-when="' + escapeHTML(sentAt || '') + '">' + escapeHTML(formatWhen(sentAt)) + '</span></div>' +
           '<p>' + escapeHTML(task.title) + ' · ' + escapeHTML(task.site + ' · ' + task.area) + ' · Supervisor: ' + escapeHTML(task.supervisorName) + '</p>' +
           '<div class="safety-notification-item__footer"><a href="../review-queue/">Open recommendations →</a>' +
           '<button type="button" data-mark-read>Mark as read</button></div>' +

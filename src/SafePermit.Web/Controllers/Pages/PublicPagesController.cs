@@ -24,6 +24,17 @@ public sealed class PublicPagesController : PageControllerBase
     [AcceptVerbs("GET", "HEAD", Route = "/errors/404/index.html")]
     public IActionResult Errors404() => Page("errors/404/index");
 
+    /// <summary>
+    /// Any other page address: the site's own "not found" page instead of the browser's. It runs only when nothing else matches; the API,
+    /// the health checks and missing files keep their plain answers.
+    /// </summary>
+    [AcceptVerbs("GET", "HEAD", Route = "/{**path:nonfile:regex(^(?!(api|healthz)(/|$)).*$)}", Order = int.MaxValue)]
+    public IActionResult UnknownAddress()
+    {
+        Response.StatusCode = StatusCodes.Status404NotFound;
+        return Page("errors/404/index");
+    }
+
     [AcceptVerbs("GET", "HEAD", Route = "/home-preview.html")]
     public IActionResult HomePreview() => Page("home-preview");
 

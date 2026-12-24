@@ -30,13 +30,35 @@
     passportsLinked:['Linked safety passports','جوازات سلامة مرتبطة'], competencyIssues:['Competency issues','مشكلات الكفاءة'],
     missingPassport:['Missing passport','جواز سلامة مفقود'], simops:['SIMOPS conflicts','تعارضات العمليات المتزامنة'],
     incidents:['Linked incidents','حوادث مرتبطة'], actions:['Linked actions','إجراءات مرتبطة'], passports:['All passport records','جميع سجلات جوازات السلامة'],
-    createdAt:['Created at','وقت الإنشاء'], id:['Record ID','رقم السجل']
+    createdAt:['Created at','وقت الإنشاء'], id:['Record ID','رقم السجل'],
+    updatedAt:['Updated at','وقت آخر تحديث'], title:['Title','العنوان'], owner:['Owner','المسؤول'], area:['Area','المنطقة'], controls:['Controls','الضوابط'],
+    verificationEvidence:['Verification evidence','أدلة التحقق'], evidence:['Evidence','الأدلة'], version:['Record version','إصدار السجل'],
+    reviewerAccountId:['Reviewer account','حساب المراجع'], reviewerAccountCreatedAt:['Reviewer account created at','وقت إنشاء حساب المراجع'], server:['Stored by the server','محفوظ على الخادم'],
+    permitNumber:['Permit number','رقم التصريح'], taskId:['Task ID','رقم المهمة'], caseId:['Case ID','رقم الحالة'], actor:['Recorded by','سجّله'],
+    cycle:['Review cycle','دورة المراجعة'], revision:['Revision','المراجعة'], step:['Review step','خطوة المراجعة'], note:['Note','ملاحظة'], due:['Due','الاستحقاق']
+  };
+  // The stored codes stay as they are in the record; the officer reads them in words.
+  const codes = {
+    PERMIT_CREATED:['Permit created','أُنشئ التصريح'], PERMIT_DETAILS_SAVED:['Work details saved','حُفظت تفاصيل العمل'], PERMIT_RISK_SAVED:['Risk assessment saved','حُفظ تقييم المخاطر'],
+    PERMIT_CHECKLIST_SAVED:['Safety checklist saved','حُفظت قائمة تحقق السلامة'], PERMIT_SUBMITTED:['Submitted for review','أُرسل للمراجعة'], PERMIT_RESUBMITTED:['Submitted again after correction','أُعيد إرساله بعد التصحيح'],
+    PERMIT_APPROVE:['Approved at a review step','اعتُمد في خطوة مراجعة'], PERMIT_RETURN:['Returned for correction','أُعيد للتصحيح'], PERMIT_REJECT:['Rejected','رُفض'],
+    PERMIT_ACTIVATED:['Permit activated','فُعّل التصريح'], PERMIT_STOPPED:['Work stopped','أُوقف العمل'], PERMIT_EXPIRED:['Permit expired','انتهى التصريح'], PERMIT_CANCELLED:['Permit cancelled','أُلغي التصريح'],
+    PERMIT_CLOSED:['Permit closed','أُغلق التصريح'], PERMIT_CLOSED_WITHOUT_REPORT:['Closed without a final report','أُغلق دون تقرير نهائي'],
+    RESUME_REQUESTED:['Resumption requested','طُلب استئناف العمل'], RESUME_APPROVE:['Resumption approved','وُوفق على الاستئناف'], RESUME_REJECT:['Resumption refused','رُفض الاستئناف'], STOP_WORK_CLOSED:['Stop-work case closed','أُغلقت حالة إيقاف العمل'],
+    COMPLETION_REPORT_SUBMITTED:['Final report submitted','أُرسل التقرير النهائي'], COMPLETION_REPORT_RESUBMITTED:['Final report submitted again','أُعيد إرسال التقرير النهائي'], COMPLETION_REPORT_WITHDRAWN:['Final report withdrawn','سُحب التقرير النهائي'],
+    COMPLETION_REPORT_ACKNOWLEDGED:['Final report acknowledged','أُكّد التقرير النهائي'], COMPLETION_REPORT_RETURNED:['Final report returned','أُعيد التقرير النهائي'],
+    DRAFT:['Draft','مسودة'], PENDING_SUPERVISOR_REVIEW:['Pending Supervisor Review','بانتظار مراجعة المشرف'], PENDING_SAFETY_REVIEW:['Pending Safety Review','بانتظار مراجعة السلامة'], PENDING_ADMIN_APPROVAL:['Pending Admin Approval','بانتظار موافقة المسؤول'],
+    APPROVED:['Approved','معتمد'], ACTIVE:['Active','نشط'], STOPPED:['Stopped','موقوف'], REJECTED:['Rejected','مرفوض'], RETURNED_FOR_CORRECTION:['Returned for correction','مُعاد للتصحيح']
   };
   function valueText(value) {
     if (value === null || value === undefined || value === '') return pick('Not recorded','غير مسجل');
     if (value === 'RESUME_REVIEW') return pick('HSE resumption review','مراجعة استئناف العمل من السلامة');
     if (value === 'approve') return pick('Approve','موافقة');
     if (value === 'reject') return pick('Reject','رفض');
+    if (value === true || value === false) return value ? pick('Yes','نعم') : pick('No','لا');
+    if (Object.hasOwn(codes, value)) return pick(...codes[value]);
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value)))
+      return new Date(value).toLocaleString(pick('en-GB','ar-JO'));
     return tr(value);
   }
   // Preserve all stored fields, including unfamiliar audit fields, as semantic key/value evidence.

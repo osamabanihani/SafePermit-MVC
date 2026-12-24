@@ -77,7 +77,7 @@
       else if(value==="no"){cls="no";label="NO";}
       const row=document.createElement("div");
       row.className="permit-checklist-item";
-      row.innerHTML='<strong>'+escapeHTML(item.item||"Checklist item")+'</strong><span class="permit-answer permit-answer--'+cls+'">'+label+'</span>';
+      row.innerHTML='<strong>'+escapeHTML(item.label||item.item||"Checklist item")+'</strong><span class="permit-answer permit-answer--'+cls+'">'+label+'</span>';
       list.appendChild(row);
     });
     count.textContent=answered+" / "+answers.length+" answered";
@@ -92,13 +92,13 @@
     if(sample&&permitState)permitState.showDemoBanner();
     const data=submitted?normalizeSubmitted(submitted):sample; const finalId=submitted?submitted.id:requestedId;
     document.getElementById("permitId").textContent=finalId; document.getElementById("permitType").textContent=data.type; document.getElementById("workTitle").textContent=data.title; document.getElementById("workDescription").textContent=data.description;
-    document.getElementById("workerMeta").textContent="Worker: "+data.worker; document.getElementById("locationMeta").textContent=data.site+" · "+data.area; document.getElementById("scheduleMeta").textContent=data.schedule;
+    const workerMeta=document.getElementById("workerMeta"); workerMeta.removeAttribute("data-i18n-ignore"); workerMeta.textContent="Worker: "+data.worker; document.getElementById("locationMeta").textContent=data.site+" · "+data.area; document.getElementById("scheduleMeta").textContent=data.schedule;
     document.getElementById("infoPermitType").textContent=data.type; document.getElementById("infoWorker").textContent=data.worker; document.getElementById("infoSite").textContent=data.site; document.getElementById("infoArea").textContent=data.area; document.getElementById("infoStart").textContent=data.start; document.getElementById("infoEnd").textContent=data.end; document.getElementById("infoWorkers").textContent=data.workers;
     document.getElementById("recordId").textContent=finalId; document.getElementById("recordWorker").textContent=data.worker; document.getElementById("recordStatus").textContent=data.status;
     const status=document.getElementById("permitStatus"); status.textContent=data.status; status.className="permit-status "+(data.status==="Active"?"permit-status--active":"");
     const risk=document.getElementById("permitRisk"); risk.textContent=data.risk; risk.className="permit-risk permit-risk--"+data.riskClass;
     document.getElementById("monitorStatus").textContent=data.status; document.getElementById("monitorLocation").textContent=data.site+" · "+data.area; document.getElementById("monitorTime").textContent=data.timeText||"See permit schedule";
-    renderHazards(data); renderChecklist(data); document.title=finalId+" | SafePermit";
+    renderHazards(data); renderChecklist(data); if(permitState)permitState.renderApprovalFlow(data.status,submitted); document.title=finalId+" | SafePermit";
   }
   applyPermit();
 

@@ -5,11 +5,12 @@ let items;
 try { items=JSON.parse(localStorage.getItem('safePermitAdminNotifications')||'null'); } catch (_) {}
 if(!Array.isArray(items)) items=actor?[]:seed;
 const label=(en,ar)=>document.documentElement?.lang==='ar'?ar:en;
-const when=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleString():'';
+const when=v=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleString(label('en-GB','ar-JO')):'';
 // What the Admin chose in Settings (kept in this browser): which events appear, and how long before an end to warn.
 let notify={};try{notify=JSON.parse(window.localStorage.getItem('safePermitAdminSettings')||'null')?.notifications||{};}catch(_){}
 const kindOf=p=>({'Pending Admin Approval':'reviewAssignment',Approved:'finalApproval',Expired:'permitExpiry','Returned for Correction':'returnedRejected',Rejected:'returnedRejected'}[p.status]||'');
-if(actor){
+// Titles and times are written in the page language, so a language switch builds the list again; read marks are kept by id.
+function build(){
  const previous=items;
  items=window.SafePermitData.readKnownPermits().filter(p=>(['Pending Admin Approval','Approved','Active','Stopped','Expired','Returned for Correction','Rejected'].includes(p.status)||!window.SafePermitStatusDisplay.isLegacy(p.status))).map(p=>({
   id:p.id+':'+(p.revision||1)+':'+p.status+':'+(p.updatedAt||p.submittedAt||'legacy'),kind:kindOf(p),
@@ -27,6 +28,7 @@ if(actor){
   items.unshift({id,kind:'permitExpiry',type:'lifecycle',title:label('Ends in '+Math.ceil(left)+' minutes','ينتهي خلال '+Math.ceil(left)+' دقيقة'),text:p.id+' · '+(p.basicInfo.workTitle||p.workTitle||''),time:when(new Date(end).toISOString()),read:previous.some(old=>old.id===id&&old.read===true)});
  });
 }
+if(actor)build();
 const list=document.getElementById('notificationList'),filter=document.getElementById('notificationFilter'),feedback=document.getElementById('notificationFeedback');
 const pick=(en,ar)=>document.documentElement?.lang==='ar'?ar:en;
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -50,6 +52,6 @@ function saveRead(id){
 list.addEventListener('click',event=>{const card=event.target.closest('[data-id]');if(card&&items.some(n=>String(n.id)===card.dataset.id&&!n.read))saveRead(card.dataset.id);});
 filter.addEventListener('change',render);
 document.getElementById('markAllRead').addEventListener('click',()=>saveRead(null));
-document.addEventListener?.('safepermit:languagechange',render);
+document.addEventListener?.('safepermit:languagechange',()=>{if(actor)build();render();});
 render();
 })();

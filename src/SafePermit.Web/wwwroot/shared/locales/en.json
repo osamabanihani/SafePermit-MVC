@@ -3262,6 +3262,16 @@
     "clarity.settingsHelp": "What can I change?"
   },
   "runtime": {
+    "Work stopped — resume needs HSE review": "Work stopped — resume needs HSE review",
+    "Open Controlled Resume →": "Open Controlled Resume →",
+    "High Risk Alert": "High Risk Alert",
+    "Task hazards awaiting your recommendation": "Task hazards awaiting your recommendation",
+    "Open recommendations →": "Open recommendations →",
+    "Reset password": "Reset password",
+    "Just now": "Just now",
+    "Optional": "Optional",
+    "PTW number": "PTW number",
+    "The worker submitted the permit for Supervisor Review.": "The worker submitted the permit for Supervisor Review.",
     "Unable to load account settings. Retry or sign in again.": "Unable to load account settings. Retry or sign in again.",
     "Saving email change…": "Saving email change…",
     "Your current sign-in email stays active until both email addresses are confirmed by the server.": "Your current sign-in email stays active until both email addresses are confirmed by the server.",

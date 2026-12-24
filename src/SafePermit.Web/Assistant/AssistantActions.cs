@@ -49,8 +49,11 @@ public sealed class AssistantActions(SafePermitDbContext db, AccessContext acces
                 var text = command.Op == AssistantOp.Stop
                     ? T("I cannot stop work for you. If there is danger now, stop on the spot and tell the supervisor at once, then record Stop-Work on the permit's page.",
                         "لا أوقف العمل بنفسي. إن كان هناك خطر الآن فأوقف العمل في مكانه وأبلغ المشرف فورًا، ثم سجّل «إيقاف العمل» من صفحة التصريح.")
-                    : T("That decision is yours, and you take it on the permit's page. The assistant does not approve, activate, close or resume.",
-                        "هذا قرارك أنت وتتخذه من صفحة التصريح. المساعد لا يعتمد ولا يفعّل ولا يغلق ولا يستأنف.");
+                    : roles.Overlaps([RoleKeys.Supervisor, RoleKeys.SafetyOfficer, RoleKeys.Admin, RoleKeys.SystemAdmin])
+                        ? T("I do not approve, activate, close or resume. If the permit is at your step, you take the decision yourself on its page.",
+                            "أنا لا أعتمد ولا أفعّل ولا أغلق ولا أستأنف. إذا كان التصريح في مرحلتك فالقرار لك، وتتخذه بنفسك من صفحته.")
+                        : T("Your account does not take this decision, and neither do I. The Supervisor, Safety Officer and Admin decide on permits; you can follow the status on the permit's page.",
+                            "هذا القرار ليس من صلاحيات حسابك ولا من صلاحياتي. المشرف ومسؤول السلامة والمسؤول الإداري هم من يقررون في التصاريح، ويمكنك متابعة الحالة من صفحة التصريح.");
                 var page = found.Records.FirstOrDefault(r => r.Kind == "permit" && r.Url is not null && r.Number == AssistantRecords.NumberIn(question))?.Url
                     ?? (roles.Contains(RoleKeys.Worker) ? "/worker/permits/" : roles.Contains(RoleKeys.Supervisor) ? "/supervisor/review-queue/"
                         : roles.Contains(RoleKeys.SafetyOfficer) ? "/safety/review-queue/"

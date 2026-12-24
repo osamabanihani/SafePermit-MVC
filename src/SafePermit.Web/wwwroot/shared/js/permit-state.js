@@ -88,7 +88,57 @@
     insertAtTop(main, banner);
   }
 
+  /* The four approval steps of the supervisor and safety detail pages. A step reads as approved only with the documented,
+     permit-linked decision; the page markup itself claims nothing. */
+  function renderApprovalFlow(status, record) {
+    const items = Array.from(document.querySelectorAll(".permit-flow__item"));
+    const lines = Array.from(document.querySelectorAll(".permit-flow__line"));
+    const decision = role => (record && record[role + "Decision"]) || null;
+    function step(index, state, text, marker) {
+      const item = items[index];
+      if (!item) return;
+      item.classList.toggle("is-complete", state === "complete");
+      item.classList.toggle("is-current", state === "current");
+      const mark = item.querySelector(":scope > span"), note = item.querySelector("small");
+      if (mark) mark.textContent = marker || String(index + 1);
+      if (note) note.textContent = text;
+      if (index > 0 && lines[index - 1]) lines[index - 1].classList.toggle("is-complete", state === "complete");
+    }
+    function approved(index, role, text) {
+      const data = root.SafePermitData;
+      if (!record || !data || typeof data.hasApprovalEvidence !== "function" || !data.hasApprovalEvidence(record, role)) {
+        step(index, "waiting", "Evidence missing");
+        return;
+      }
+      step(index, "complete", text + " · " + decision(role).reviewer.trim(), "✓");
+    }
+    const supervisor = () => approved(1, "supervisor", "Supervisor approved");
+    const safety = () => approved(2, "safety", "Safety approved");
+
+    step(0, "complete", "Permit submitted", "✓");
+    [1, 2, 3].forEach(index => step(index, "waiting", "Waiting"));
+
+    const ended = { Stopped: "Stopped — authorized resume required", Cancelled: "Cancelled — not authorized for work", Expired: "Expired — end time passed" }[status];
+    if (ended) { step(3, "current", ended); return; }
+    if (status === "Pending Supervisor Review") { step(1, "current", "Current stage"); return; }
+    if (status === "Rejected" || status === "Returned for Correction") {
+      const text = status === "Rejected" ? "Rejected here" : "Returned here";
+      const by = role => { const made = decision(role); return !!made && made.newStatus === status; };
+      if (by("admin")) { supervisor(); safety(); step(3, "current", text); }
+      else if (by("safety")) { supervisor(); step(2, "current", text); }
+      else step(1, "current", text);
+      return;
+    }
+    supervisor();
+    if (status === "Pending Safety Review") { step(2, "current", "Current stage"); return; }
+    safety();
+    if (status === "Pending Admin Approval") { step(3, "current", "Current stage"); return; }
+    if (["Approved", "Active", "Completed", "Closed", "Starting Soon"].includes(status)) { approved(3, "admin", "Admin approved"); return; }
+    step(3, "current", "Current stage");
+  }
+
   root.SafePermitPermitState = Object.freeze({
+    renderApprovalFlow: renderApprovalFlow,
     demoRequested: demoRequested,
     requestedId: requestedId,
     showNotFound: showNotFound,

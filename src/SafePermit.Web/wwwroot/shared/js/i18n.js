@@ -150,10 +150,20 @@
     }
     if ((match = text.match(/^→\s*(.+)$/))) return "← " + known(match[1]);
 
+    if ((match = text.match(/^On hold — previous status: (.+)\. Resumption requires authorized review\.$/))) {
+      return "موقوف — الحالة السابقة: " + known(match[1]) + ". يتطلب الاستئناف مراجعة من شخص مخوّل.";
+    }
+    // Safety notifications: "PTW-1 · Hot Work from Name at Site · Area was stopped …".
+    if ((match = text.match(/^(\S+) · (.+?)(?: from (.+))? at (.+) · (.+) (was stopped and cannot resume until the controlled-resume review is complete|is now Pending Safety Review\. Residual risk: (.+))\.$/))) {
+      return match[1] + " · " + known(match[2]) + (match[3] ? " · " + match[3] : "") + " · " + known(match[4]) + " · " + known(match[5]) + ": " +
+        (match[7] ? "بانتظار مراجعة السلامة. المخاطر المتبقية: " + known(match[7]) + "." : "أُوقف العمل، ولا يُستأنف قبل اكتمال مراجعة الاستئناف المنضبط.");
+    }
+
     // Composite labels such as "Main plant · Pump house" or "Site · Active".
     if (text.includes(" · ")) {
       return text.split(" · ").map(function (part) {
-        const localized = known(part);
+        const localized = known(part), named = part.match(/^Supervisor: (.+)$/);
+        if (named) return known("Supervisor") + ": " + named[1];
         return localized === part ? localizeDateWords(part) : localized;
       }).join(" · ");
     }

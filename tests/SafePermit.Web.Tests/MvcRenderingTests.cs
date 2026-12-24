@@ -80,7 +80,7 @@ public sealed class MvcRenderingTests
         Assert.Equal(78, PageCatalog.All.Count); // the 74 converted pages, and the assistant page of the four company roles
         // Approved MVC copy/layout changes have their own expectations. Keep the
         // original prototype frozen, and continue comparing every head and script.
-        var refreshedPages = new HashSet<string> { "/", "/platform-owner/audit/", "/platform-owner/companies/", "/platform-owner/dashboard/", "/platform-owner/invoices/", "/platform-owner/quotes/", "/platform-owner/reports/", "/platform-owner/requests/", "/platform-owner/subscriptions/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/", "/admin/permit-types/", "/pricing/", "/request-demo/", "/admin/subscription/", "/worker/assistant/", "/supervisor/assistant/", "/safety/assistant/", "/admin/assistant/" };
+        var refreshedPages = new HashSet<string> { "/", "/platform-owner/audit/", "/platform-owner/companies/", "/platform-owner/dashboard/", "/platform-owner/invoices/", "/platform-owner/quotes/", "/platform-owner/reports/", "/platform-owner/requests/", "/platform-owner/subscriptions/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/", "/admin/permit-types/", "/pricing/", "/request-demo/", "/admin/subscription/", "/worker/assistant/", "/supervisor/assistant/", "/safety/assistant/", "/admin/assistant/", "/supervisor/permit-details/", "/safety/permit-details/", "/errors/404/" };
         foreach (var page in PageCatalog.All)
         {
             var refreshed = Path.Combine(Root(), "tests/fixtures/mvc-pages", page.Alias.TrimStart('/'));
@@ -148,6 +148,12 @@ public sealed class MvcRenderingTests
         Assert.Equal("/worker/dashboard/?lang=ar&id=PTW-123", redirect.Headers.Location?.OriginalString);
         foreach (var path in new[] { "/unknown-page/", "/Views/Worker/Dashboard.cshtml", "/shared/components/missing.html", "/Models/PageCatalog.cs" })
             Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(path)).StatusCode);
+        // An unknown page address shows the site's own page at any depth; the API, the health checks and missing files keep their plain answers.
+        foreach (var path in new[] { "/unknown-page/", "/a/b/c/" })
+            Assert.Contains("Page not found", await (await client.GetAsync(path)).Content.ReadAsStringAsync());
+        foreach (var path in new[] { "/api/unknown", "/healthz/unknown", "/shared/js/missing.js" })
+            Assert.DoesNotContain("Page not found", await (await client.GetAsync(path)).Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/shared/js/paths.js")).StatusCode);
         Assert.Empty(Directory.EnumerateFiles(Path.Combine(Root(), "src/SafePermit.Web/wwwroot"), "*.html", SearchOption.AllDirectories));
     }
 

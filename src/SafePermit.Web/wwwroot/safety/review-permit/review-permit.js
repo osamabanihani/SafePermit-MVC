@@ -343,7 +343,7 @@
 
       row.innerHTML =
         '<div>' +
-          '<strong>' + escapeHTML(item.item || "Checklist item") + '</strong>' +
+          '<strong>' + escapeHTML(item.label || item.item || "Checklist item") + '</strong>' +
           '<small>' + (item.required ? "Mandatory" : "Optional") + '</small>' +
           (
             item.comment
@@ -411,8 +411,9 @@
     document.getElementById("workDescription").textContent =
       basic.description || "No work description provided.";
 
-    document.getElementById("workerMeta").textContent =
-      "Worker: " + worker;
+    const workerMeta = document.getElementById("workerMeta");
+    workerMeta.removeAttribute("data-i18n-ignore"); // the label is translated, the name is not in the dictionary
+    workerMeta.textContent = "Worker: " + worker;
 
     document.getElementById("locationMeta").textContent =
       site + " · " + area;

@@ -73,48 +73,10 @@
       else if(value==="no"){cls="no";label="NO";}
       const row=document.createElement("div");
       row.className="permit-checklist-item";
-      row.innerHTML='<strong>'+escapeHTML(item.item||"Checklist item")+'</strong><span class="permit-answer permit-answer--'+cls+'">'+label+'</span>';
+      row.innerHTML='<strong>'+escapeHTML(item.label||item.item||"Checklist item")+'</strong><span class="permit-answer permit-answer--'+cls+'">'+label+'</span>';
       list.appendChild(row);
     });
     count.textContent=answered+" / "+answers.length+" answered";
-  }
-
-  function renderFlow(status,record){
-    const items=Array.from(document.querySelectorAll(".permit-flow__item"));
-    const lines=Array.from(document.querySelectorAll(".permit-flow__line"));
-    const notes=["Permit submitted","Waiting","Waiting","Waiting"];
-    items.forEach(function(item,index){
-      item.classList.remove("is-complete","is-current");
-      const marker=item.querySelector(":scope > span");
-      const note=item.querySelector("small");
-      if(marker)marker.textContent=String(index+1);
-      if(note)note.textContent=notes[index];
-    });
-    lines.forEach(function(line){line.classList.remove("is-complete");});
-    function complete(index,noteText){
-      const item=items[index]; if(!item)return; item.classList.add("is-complete");
-      const marker=item.querySelector(":scope > span"); const note=item.querySelector("small");
-      if(marker)marker.textContent="✓"; if(note)note.textContent=noteText||"Completed";
-      if(index>0&&lines[index-1])lines[index-1].classList.add("is-complete");
-    }
-    function current(index,noteText){
-      const item=items[index]; if(!item)return; item.classList.add("is-current");
-      const note=item.querySelector("small"); if(note)note.textContent=noteText||"Current stage";
-    }
-    // Approval is shown only with a documented, permit-linked decision; bundled fixtures have none.
-    function approvedStep(index,role,noteText){
-      if(record&&window.SafePermitData&&typeof window.SafePermitData.hasApprovalEvidence==="function"&&window.SafePermitData.hasApprovalEvidence(record,role)){complete(index,noteText);return;}
-      const note=items[index]&&items[index].querySelector("small"); if(note)note.textContent="Evidence missing";
-    }
-    complete(0,"Permit submitted");
-    if(status==="Stopped"){current(3,"Stopped — authorized resume required");return;}
-    if(status==="Pending Supervisor Review"){current(1,"Current stage");return;}
-    approvedStep(1,"supervisor","Supervisor approved");
-    if(status==="Pending Safety Review"){current(2,"Current stage");return;}
-    approvedStep(2,"safety","Safety approved");
-    if(status==="Pending Admin Approval"){current(3,"Current stage");return;}
-    if(["Approved","Active","Completed","Closed","Starting Soon"].includes(status)){approvedStep(3,"admin",status==="Approved"?"Approved":"Admin approved");return;}
-    current(3,"Current stage");
   }
 
   function applyPermit(){
@@ -126,13 +88,13 @@
     if(sample&&permitState)permitState.showDemoBanner();
     const data=submitted?normalizeSubmitted(submitted):sample; const finalId=submitted?submitted.id:requestedId;
     document.getElementById("permitId").textContent=finalId; document.getElementById("permitType").textContent=data.type; document.getElementById("workTitle").textContent=data.title; document.getElementById("workDescription").textContent=data.description;
-    document.getElementById("workerMeta").textContent="Worker: "+data.worker; document.getElementById("locationMeta").textContent=data.site+" · "+data.area; document.getElementById("scheduleMeta").textContent=data.schedule;
+    const workerMeta=document.getElementById("workerMeta"); workerMeta.removeAttribute("data-i18n-ignore"); workerMeta.textContent="Worker: "+data.worker; document.getElementById("locationMeta").textContent=data.site+" · "+data.area; document.getElementById("scheduleMeta").textContent=data.schedule;
     document.getElementById("infoPermitType").textContent=data.type; document.getElementById("infoWorker").textContent=data.worker; document.getElementById("infoSite").textContent=data.site; document.getElementById("infoArea").textContent=data.area; document.getElementById("infoStart").textContent=data.start; document.getElementById("infoEnd").textContent=data.end; document.getElementById("infoWorkers").textContent=data.workers;
     document.getElementById("recordId").textContent=finalId; document.getElementById("recordWorker").textContent=data.worker; document.getElementById("recordStatus").textContent=data.status;
     const status=document.getElementById("permitStatus"); status.textContent=data.status; status.className="permit-status "+(data.status==="Active"?"permit-status--active":"");
     const risk=document.getElementById("permitRisk"); risk.textContent=data.risk; risk.className="permit-risk permit-risk--"+data.riskClass;
     document.getElementById("monitorStatus").textContent=data.status; document.getElementById("monitorLocation").textContent=data.site+" · "+data.area; document.getElementById("monitorTime").textContent=data.timeText||"See permit schedule";
-    renderHazards(data); renderChecklist(data); renderFlow(data.status,submitted); document.title=finalId+" | SafePermit";
+    renderHazards(data); renderChecklist(data); if(permitState)permitState.renderApprovalFlow(data.status,submitted); document.title=finalId+" | SafePermit";
   }
   applyPermit();
 })();

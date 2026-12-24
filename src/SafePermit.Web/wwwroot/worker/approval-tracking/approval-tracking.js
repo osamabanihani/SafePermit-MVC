@@ -424,6 +424,8 @@
     document.getElementById("historySubmitTime").textContent =
       submittedAt;
 
+    // The labels and role names are translated; the markup excludes these two only for its placeholder dash.
+    ["supervisorName", "sideReviewer"].forEach(function (id) { document.getElementById(id).removeAttribute("data-i18n-ignore"); });
     document.getElementById("supervisorName").textContent =
       "Assigned reviewer: " + supervisor;
 

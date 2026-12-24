@@ -4,7 +4,10 @@
   if (actor) {
     const list = document.getElementById('notificationsList');
     list.replaceChildren();
-    const ar = document.documentElement.lang === 'ar', pick = (en, arText) => ar ? arText : en;
+    const pick = (en, arText) => document.documentElement.lang === 'ar' ? arText : en;
+    const writers = [], write = fill => { writers.push(fill); fill(); };
+    const showTime = (node, at) => write(() => { node.textContent = new Date(at).toLocaleString(pick('en-GB', 'ar-JO')); });
+    document.addEventListener('safepermit:languagechange', () => writers.forEach(fill => fill()));
     // A notification says what the permit needs from the supervisor, not just its stored status word.
     function describe(permit) {
       if (!window.SafePermitStatusDisplay.isLegacy(permit.status)) return { title: window.SafePermitStatusDisplay.value(permit.status), icon: "i" };
@@ -30,11 +33,11 @@
       const icon=document.createElement('div');icon.className='notification-item__icon notification-item__icon--warning';icon.textContent=info.icon;
       const content=document.createElement('div');content.className='notification-item__content';
       const top=document.createElement('div');top.className='notification-item__top';
-      const title=document.createElement('h2');title.textContent=info.title;top.append(title);
-      if(stamp(permit)){const when=document.createElement('time');when.className='notification-item__time';when.dateTime=new Date(stamp(permit)).toISOString();when.textContent=new Date(stamp(permit)).toLocaleString(ar?'ar-JO':'en-GB');top.append(when);}
-      const text=document.createElement('p');text.textContent=permit.id+' · '+(permit.basicInfo?.workTitle || permit.workTitle || '')+' · '+(permit.workerName || permit.basicInfo?.workerName || ownerName(permit) || pick('Worker not recorded', 'العامل غير مسجّل'))+(info.detail?' · '+info.detail:'');
+      const title=document.createElement('h2');write(()=>{title.textContent=describe(permit)?.title||info.title;});top.append(title);
+      if(stamp(permit)){const when=document.createElement('time');when.className='notification-item__time';when.dateTime=new Date(stamp(permit)).toISOString();showTime(when,stamp(permit));top.append(when);}
+      const text=document.createElement('p');write(()=>{text.textContent=permit.id+' · '+(permit.basicInfo?.workTitle || permit.workTitle || '')+' · '+(permit.workerName || permit.basicInfo?.workerName || ownerName(permit) || pick('Worker not recorded', 'العامل غير مسجّل'))+(info.detail?' · '+info.detail:'');});
       const footer=document.createElement('div');footer.className='notification-item__footer';
-      const link=document.createElement('a');link.href='../'+(item.dataset.type==='review'?'review-permit':'permit-details')+'/?id='+encodeURIComponent(permit.id);link.textContent=item.dataset.type==='review'?pick('Review permit','مراجعة التصريح'):pick('Open permit','فتح التصريح');link.setAttribute('aria-label',link.textContent+' '+permit.id);
+      const link=document.createElement('a');link.href='../'+(item.dataset.type==='review'?'review-permit':'permit-details')+'/?id='+encodeURIComponent(permit.id);write(()=>{link.textContent=item.dataset.type==='review'?pick('Review permit','مراجعة التصريح'):pick('Open permit','فتح التصريح');link.setAttribute('aria-label',link.textContent+' '+permit.id);});
       const read=document.createElement('button');read.type='button';read.dataset.markRead='';read.dataset.i18nText='supervisor.notifications.mark_as_read';read.textContent='Mark as read';
       footer.append(link,read);content.append(top,text,footer);item.append(icon,content);list.append(item);
     });
@@ -50,11 +53,11 @@
           const icon = document.createElement('div');icon.className = 'notification-item__icon notification-item__icon--warning';icon.textContent = stage === 'returned' ? '!' : 'R';
           const content = document.createElement('div');content.className = 'notification-item__content';
           const top = document.createElement('div');top.className = 'notification-item__top';
-          const title = document.createElement('h2');title.textContent = stage === 'returned' ? pick('Safety officer returned the planned hazards', 'أعاد موظف السلامة المخاطر المخططة') : pick('Hazards recommended — release the task', 'تمت التوصية بالمخاطر — أطلق المهمة');top.append(title);
-          if (Number.isFinite(Date.parse(note.at))) { const when = document.createElement('time');when.className = 'notification-item__time';when.dateTime = note.at;when.textContent = new Date(note.at).toLocaleString(ar ? 'ar-JO' : 'en-GB');top.append(when); }
+          const title = document.createElement('h2');write(() => { title.textContent = stage === 'returned' ? pick('Safety officer returned the planned hazards', 'أعاد موظف السلامة المخاطر المخططة') : pick('Hazards recommended — release the task', 'تمت التوصية بالمخاطر — أطلق المهمة'); });top.append(title);
+          if (Number.isFinite(Date.parse(note.at))) { const when = document.createElement('time');when.className = 'notification-item__time';when.dateTime = note.at;showTime(when, note.at);top.append(when); }
           const text = document.createElement('p');text.textContent = [task.title, note.by, note.comment].filter(Boolean).join(' · ');
           const footer = document.createElement('div');footer.className = 'notification-item__footer';
-          const link = document.createElement('a');link.href = '../assignments/';link.textContent = pick('Open work assignments', 'فتح تكليفات العمل');
+          const link = document.createElement('a');link.href = '../assignments/';write(() => { link.textContent = pick('Open work assignments', 'فتح تكليفات العمل'); });
           const read = document.createElement('button');read.type = 'button';read.dataset.markRead = '';read.dataset.i18nText = 'supervisor.notifications.mark_as_read';read.textContent = 'Mark as read';
           footer.append(link, read);content.append(top, text, footer);item.append(icon, content);list.append(item);
         });
