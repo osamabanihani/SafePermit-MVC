@@ -22,6 +22,18 @@ dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
 
 Open `http://safepermit.localhost:5285`. The host listens on `127.0.0.1:5285` only; every `*.localhost` name is this computer, and browsers refuse fingerprint and face sign-in on a numeric address. The profile turns that sign-in on (`Auth:Passkeys:Enabled`, see [AUTH-API.md](../AUTH-API.md)); it needs no migration. The profile uses the machine's installed .NET 10 SDK, and needs neither the private runtime nor the publication described below. Stop it with Ctrl+C before you build or test in Release: a running site locks those files. On any other machine this database does not exist: create a new one with the steps in [START-HERE.ar.md](../../START-HERE.ar.md) or [DEMO-SETUP.md](../deployment/DEMO-SETUP.md).
 
+### With password recovery: the site and a local mailbox
+
+```powershell
+node tools/start-demo.cjs
+```
+
+The profile above keeps outgoing mail off, so the sign-in pages hide "Forgot password?" and the recovery page says it is not set up. The owner approved this second command on 2026-12-25. It builds the site, starts it with the same profile and database, and starts a local mailbox beside it: open `http://127.0.0.1:5287` to read the reset link. Ctrl+C stops both.
+
+- The six demo addresses end in `.test` and cannot receive real mail; the mailbox takes every message the demo sends, including task and permit notices. Nothing is passed on, no mail account is used, and messages are kept in memory until it stops.
+- Both mailbox ports (5286 for mail, 5287 for the page) listen on `127.0.0.1` only, and the page refuses any other host name. Do not publish port 5287 through a tunnel: a reset link opens an account.
+- A reset changes that demo account's password, so the one in `LOGIN-ACCOUNTS.txt` stops working for it. It also removes the account's fingerprint and face devices.
+
 ### Optional: the launcher with a private runtime
 
 `tools/start-mvc-demo.cjs` works only when both the private runtime folder and the `.mvc-run/current` publication exist; otherwise it stops with a message. Neither is part of the repository. On 2026-12-25 the runtime folder was not found on the owner's machine, so use the command above there.

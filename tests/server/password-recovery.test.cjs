@@ -5,6 +5,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const net = require('net');
 const { startHost, delay } = require('./harness.cjs');
+const { createMailbox } = require('../../tools/demo-lib/local-mailbox.cjs');
+const { mailEnvironment } = require('../../tools/start-demo.cjs');
 
 function mockSmtp(port) {
   const messages = [];
@@ -35,6 +37,11 @@ function mockSmtp(port) {
   return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve({ messages, close: () => new Promise(r => { server.close(r); server.closeAllConnections?.(); }) })));
 }
 
+const phone = b => b.command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+const desktop = b => b.command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+/** Runs in the page: true when no English sentence is left in the visible text (the product name and the account's address stay as they are). */
+const arabicOnly = () => document.documentElement.dir === 'rtl' && !/[A-Za-z]{2,}/.test(document.querySelector('main').innerText.replace(/SafePermit/g, '').replace(/\S+@\S+/g, ''));
+
 test('password recovery by email in a real browser', { timeout: 600000 }, async t => {
   const smtp = await mockSmtp(5395);
   const host = await startHost({ port: 5317, env: { Email__Smtp__Host: '127.0.0.1', Email__Smtp__Port: '5395', Email__Smtp__Security: 'none', Email__FromAddress: 'no-reply@safepermit.test', Email__DispatchIntervalSeconds: '1', PublicBaseUrl: 'http://127.0.0.1:5317' } });
@@ -48,7 +55,24 @@ test('password recovery by email in a real browser', { timeout: 600000 }, async 
       await b.goto('/auth/login/');
       await b.until(() => !!document.getElementById('forgotPasswordButton') && !document.getElementById('forgotPasswordButton').hidden, 'forgot link visible');
       await b.eval(() => document.getElementById('forgotPasswordButton').click());
-      await b.until(() => /mode=forgot/.test(location.search) && !!document.getElementById('forgotForm'), 'request form');
+      await b.until(() => /mode=forgot/.test(location.search) && !!document.getElementById('forgotForm')?.offsetParent, 'request form');
+    });
+
+    await t.test('the request form uses the sign-in field style and says only what fits it, in English and Arabic', async () => {
+      const box = await b.eval(() => {
+        const rect = id => document.getElementById(id).getBoundingClientRect();
+        const label = document.querySelector('label[for="forgotEmail"]').getBoundingClientRect(), input = rect('forgotEmail'), form = rect('forgotForm');
+        return { labelAbove: label.bottom <= input.top, inputWidth: input.width, formWidth: form.width, inputHeight: input.height };
+      });
+      assert.ok(box.labelAbove, 'the label stands above the field');
+      assert.ok(Math.abs(box.inputWidth - box.formWidth) < 2 && box.inputHeight >= 44, 'the field fills the form: ' + JSON.stringify(box));
+      const english = await b.eval(() => document.querySelector('main').innerText);
+      assert.ok(!/signing in as|SafePermit User|Each requirement/i.test(english), 'no text about setting a first password: ' + english);
+      await b.eval(() => document.getElementById('forgotForm').requestSubmit());
+      assert.equal(await b.eval(() => document.getElementById('forgotEmail').getAttribute('aria-invalid') + '|' + document.activeElement.id), 'true|forgotEmail', 'an empty address is marked and focused');
+      await b.eval(() => window.SafePermitI18n.setLanguage('ar'));
+      await b.until(arabicOnly, 'every sentence of the request form in Arabic');
+      await b.eval(() => window.SafePermitI18n.setLanguage('en'));
     });
 
     await t.test('asking for a reset gives the same message for a real and an unknown address, and only the real one gets mail', async () => {
@@ -73,6 +97,13 @@ test('password recovery by email in a real browser', { timeout: 600000 }, async 
       await b.until(() => /Choose a new password/.test(document.getElementById('resetTitle').textContent), 'reset mode');
       assert.equal(await b.eval(() => location.hash), '', 'the token was removed from the address bar');
       assert.ok(await b.eval(() => document.getElementById('resetTitle').closest('body').innerText.includes(window.__none || '')), 'page loaded');
+      assert.equal(await b.eval(() => document.getElementById('resetAccountEmail').hidden ? '' : document.getElementById('resetAccountEmail').textContent), worker.email, 'the page says whose password this is');
+      await phone(b);
+      assert.ok(await b.eval(() => { const e = document.getElementById('resetAccountEmail'); return !!e.offsetParent && !!e.closest('.auth-card'); }), 'the address stands on the card, also on a phone');
+      await desktop(b);
+      await b.eval(() => window.SafePermitI18n.setLanguage('ar'));
+      await b.until(arabicOnly, 'every sentence of the new-password page in Arabic');
+      await b.eval(() => window.SafePermitI18n.setLanguage('en'));
       const fresh = 'Brand-New-Pass-77';
       await b.eval(value => { for (const id of ['newPassword', 'confirmPassword']) { const e = document.getElementById(id); e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); } document.getElementById('resetForm').requestSubmit(); }, fresh);
       // With reduced motion the page leaves for the sign-in page at once, so the success text is not waited for.
@@ -93,4 +124,52 @@ test('password recovery by email in a real browser', { timeout: 600000 }, async 
       await b.until(() => /not valid or has expired/.test(document.getElementById('resetMessage').textContent), 'generic error for a used link');
     });
   } finally { await b.close(); await smtp.close(); await host.stop(); }
+});
+
+test('without outgoing mail the page says so instead of promising a link', { timeout: 600000 }, async () => {
+  const host = await startHost({ port: 5319, env: { Email__Smtp__Host: '', Email__FromAddress: '' } });
+  const b = await host.browser();
+  try {
+    await b.goto('/auth/reset-password/?mode=forgot');
+    await b.until(() => /not set up/.test(document.getElementById('resetDescription').textContent), 'the honest sentence');
+    const page = await b.eval(() => ({ form: !!document.getElementById('forgotForm')?.offsetParent, text: document.querySelector('main').innerText }));
+    assert.equal(page.form, false, 'no form that cannot work');
+    assert.match(page.text, /Ask your company administrator/);
+    assert.ok(!/we will send you a link/.test(page.text));
+    await phone(b);
+    assert.ok(await b.eval(() => !!document.getElementById('resetDescription').offsetParent), 'the sentence is visible on a phone');
+    await b.eval(() => window.SafePermitI18n.setLanguage('ar'));
+    await b.until(arabicOnly, 'the sentence in Arabic');
+  } finally { await b.close(); await host.stop(); }
+});
+
+test('the demo setup: the platform owner asks from the owner page, reads the link in the local mailbox and signs in again', { timeout: 600000 }, async () => {
+  const mailbox = await createMailbox({ smtpPort: 0, webPort: 0, siteOrigin: 'http://127.0.0.1:5320' });
+  const host = await startHost({ port: 5320, env: { ...mailEnvironment({ smtpPort: mailbox.smtpPort }), PublicBaseUrl: 'http://127.0.0.1:5320' } });
+  const b = await host.browser();
+  try {
+    const owner = host.createOwner(), fresh = 'Owner-Fresh-Pass-9';
+    await b.goto('/platform-owner/login/');
+    await b.until(() => !!document.getElementById('ownerForgot')?.offsetParent, 'the owner page offers recovery');
+    await b.eval(() => window.SafePermitI18n.setLanguage('ar'));
+    await b.until(() => document.getElementById('ownerForgot').textContent === 'نسيت كلمة المرور؟', 'the link in Arabic');
+    assert.equal(await b.eval(() => document.querySelector('#ownerSignInForm button[type="submit"]').textContent), 'دخول مالك المنصة', 'the sign-in button follows the language too');
+    await b.eval(() => { window.SafePermitI18n.setLanguage('en'); document.getElementById('ownerForgot').click(); });
+    await b.until(() => !!document.getElementById('forgotForm')?.offsetParent, 'request form');
+    assert.match(await b.eval(() => document.querySelector('.auth-back').href), /\/platform-owner\/login\/$/, 'back goes to the owner page');
+    await b.eval(address => { document.getElementById('forgotEmail').value = address; document.getElementById('forgotForm').requestSubmit(); }, owner.email);
+    await b.until(() => /If an account exists/.test(document.getElementById('forgotStatus').textContent), 'neutral answer');
+
+    await b.command('Page.navigate', { url: `http://127.0.0.1:${mailbox.webPort}/` });
+    await b.until(() => !!document.querySelector('a.open-link'), 'the message is shown with its link');
+    assert.match(await b.eval(() => document.querySelector('article').innerText), /owner@t\.test/);
+    const link = await b.eval(() => document.querySelector('a.open-link').href);
+    assert.match(link, /^http:\/\/127\.0\.0\.1:5320\/auth\/reset-password\/#token=/);
+    await b.command('Page.navigate', { url: link });
+    await b.until(() => /Choose a new password/.test(document.getElementById('resetTitle')?.textContent || ''), 'new-password page');
+    await b.eval(value => { for (const id of ['newPassword', 'confirmPassword']) { const e = document.getElementById(id); e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); } document.getElementById('resetForm').requestSubmit(); }, fresh);
+    await b.until(() => /\/platform-owner\/login\//.test(location.pathname) && !!document.getElementById('ownerSignInForm'), 'back on the owner sign-in page');
+    await b.eval(({ email, password }) => { document.getElementById('ownerEmail').value = email; document.getElementById('ownerPassword').value = password; document.getElementById('ownerSignInForm').requestSubmit(); }, { email: owner.email, password: fresh });
+    await b.until(() => /\/platform-owner\/dashboard\//.test(location.pathname), 'the owner signs in with the new password');
+  } finally { await b.close(); await host.stop(); await mailbox.close(); }
 });

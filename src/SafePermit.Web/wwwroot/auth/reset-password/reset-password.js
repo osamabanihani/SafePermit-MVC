@@ -14,6 +14,8 @@
   const serverMode = /(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "");
   const fragment = new URLSearchParams((location.hash || "").slice(1));
   const resetToken = serverMode ? (fragment.get("token") || "") : "", resetEmail = serverMode ? (fragment.get("email") || "") : "";
+  // The platform owner has a sign-in page of their own; "from" only picks between the two fixed pages.
+  const fromOwner = serverMode && (fragment.get("from") || params.get("from")) === "owner", signInPage = fromOwner ? "../../platform-owner/login/" : "../login/";
   if (resetToken) { mode = "reset"; try { history.replaceState(null, "", location.pathname + location.search); } catch (_) { /* keep going */ } }
   async function api(method, path, body) {
     const base = new URL("../../api/", location.href);
@@ -61,6 +63,55 @@
     translate(element);
   }
 
+  /** Recovery starts signed out: the page names no role and calls itself recovery, not first-time setup. */
+  function recoveryPage() {
+    const roleBox = document.querySelector(".reset-role"), eyebrow = document.querySelector(".auth-card__eyebrow");
+    if (roleBox) roleBox.hidden = true;
+    if (eyebrow) say(eyebrow, "Password recovery");
+    const back = document.querySelector(".auth-back");
+    if (back) back.href = signInPage;
+  }
+  /** The "send me a link" form, in the field style of the sign-in page. */
+  function recoveryRequestForm() {
+    const request = document.createElement("form"); request.id = "forgotForm"; request.className = "auth-form spg-form"; request.noValidate = true;
+    const field = document.createElement("div"); field.className = "auth-field spg-field";
+    const label = document.createElement("label"); label.htmlFor = "forgotEmail"; label.textContent = "Email address";
+    const wrap = document.createElement("div"); wrap.className = "auth-input-wrap";
+    const icon = document.createElement("span"); icon.className = "auth-input-icon"; icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"></path><path d="m4.5 7 7.5 6 7.5-6"></path></svg>';
+    const input = document.createElement("input"); input.id = "forgotEmail"; input.type = "email"; input.autocomplete = "email"; input.required = true; input.maxLength = 254; input.dir = "ltr";
+    input.setAttribute("aria-describedby", "forgotStatus");
+    const send = document.createElement("button"); send.type = "submit"; send.className = "sp-btn sp-btn--primary auth-submit"; send.textContent = "Send reset link";
+    const status = document.createElement("p"); status.id = "forgotStatus"; status.setAttribute("role", "status"); status.tabIndex = -1;
+    function report(kind, text) { status.className = "auth-message reset-message" + (kind ? " is-" + kind : ""); say(status, text); }
+    function refuse(text) {
+      input.classList.add("is-invalid"); input.setAttribute("aria-invalid", "true");
+      report("error", text);
+      input.focus();
+    }
+    report("", "");
+    wrap.append(icon, input); field.append(label, wrap); request.append(field, send, status);
+    // Another address can be tried after an answer without reloading the page.
+    input.addEventListener("input", function () { input.classList.remove("is-invalid"); input.removeAttribute("aria-invalid"); send.disabled = false; });
+    request.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (send.disabled) return;
+      if (!input.value.trim()) { refuse("Enter your email address."); return; }
+      send.disabled = true;
+      try {
+        await api("POST", "auth/forgot-password", { email: input.value.trim() });
+        report("success", "If an account exists for this address, we have sent a link to choose a new password. It works once and expires soon. Check your spam folder too.");
+        status.focus();
+      } catch (error) {
+        send.disabled = false;
+        if (error.code === "INVALID_REQUEST") { refuse("Enter a valid email address."); return; }
+        report("error", "The request could not be sent. Try again in a moment.");
+        status.focus();
+      }
+    });
+    return request;
+  }
+
   roleLabel.textContent = labels[role] || "SafePermit User";
   if (setupAccount) {
     say(title, "Change your password before continuing");
@@ -68,31 +119,35 @@
     const email = document.getElementById("resetAccountEmail");
     if (email) { email.textContent = setupAccount.email; email.hidden = false; }
   } else if (serverMode && mode === "reset") {
-    title.textContent = "Choose a new password";
-    description.textContent = "Enter a new password for " + (resetEmail || "your account") + ". This link works once.";
+    recoveryPage();
+    say(title, "Choose a new password");
+    say(description, "Enter a new password for this account. The link works once.");
+    const email = document.getElementById("resetAccountEmail");
+    // Beside the fields it belongs to, also on a phone.
+    if (email && resetEmail) { email.textContent = resetEmail; email.className = "reset-needed reset-account"; email.hidden = false; description.after(email); }
   } else if (serverMode && mode === "forgot") {
-    title.textContent = "Reset your password";
-    description.textContent = "Enter the email address of your account. If it exists, we will send you a link to choose a new password.";
+    recoveryPage();
+    say(title, "Reset your password");
     form.hidden = true;
-    const request = document.createElement("form"); request.id = "forgotForm"; request.noValidate = true;
-    const label = document.createElement("label"); label.htmlFor = "forgotEmail"; label.textContent = "Email address";
-    const input = document.createElement("input"); input.id = "forgotEmail"; input.type = "email"; input.autocomplete = "email"; input.required = true; input.maxLength = 254;
-    const send = document.createElement("button"); send.type = "submit"; send.className = "sp-btn sp-btn--primary auth-submit"; send.textContent = "Send reset link";
-    const status = document.createElement("p"); status.id = "forgotStatus"; status.setAttribute("role", "status"); status.tabIndex = -1;
-    request.append(label, input, send, status); form.parentNode.insertBefore(request, form);
-    request.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      if (!input.value.trim()) { status.textContent = "Enter your email address."; status.focus(); return; }
-      send.disabled = true;
-      try {
-        await api("POST", "auth/forgot-password", { email: input.value.trim() });
-        status.textContent = "If an account exists for this address, we have sent a link to choose a new password. It works once and expires soon. Check your spam folder too.";
-      } catch (error) {
-        status.textContent = error.code === "INVALID_REQUEST" ? "Enter a valid email address." : "The request could not be sent. Try again in a moment.";
-        send.disabled = false;
-      }
-      status.focus();
-    });
+    const note = document.querySelector(".spr-note");
+    if (note) say(note, "The link goes to the email address of the account, works once and expires soon. A new password does not grant a role or approve a work permit.");
+    const request = recoveryRequestForm();
+    request.hidden = true;
+    form.parentNode.insertBefore(request, form);
+    // Without outgoing mail no link can arrive: say so instead of promising one. If the question itself fails, the form stays usable.
+    fetch(new URL("../../api/auth/capabilities", location.href), { credentials: "same-origin", headers: { Accept: "application/json" } })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .catch(function () { return null; })
+      .then(function (can) {
+        if (can && can.passwordRecovery === false) {
+          description.classList.add("reset-needed");
+          say(description, "Password recovery by email is not set up on this server. Ask your company administrator to reset your password.");
+          if (note) note.hidden = true;
+          return;
+        }
+        say(description, "Enter the email address of your account. If it exists, we will send you a link to choose a new password.");
+        request.hidden = false;
+      });
   } else if (mode === "forgot") {
     title.textContent = "Reset your password";
     description.textContent = "Create a new password for your SafePermit account. Backend identity verification will be connected later.";
@@ -199,7 +254,7 @@
     if (navigated) return;
     navigated = true;
     if (workspaceDestination) location.replace(workspaceDestination);
-    else location.href = routes[role] || "../login/";
+    else location.href = routes[role] || signInPage;
   }
 
   form.addEventListener("submit", async function (event) {

@@ -52,6 +52,19 @@ public sealed class EmailTests(AppFixture app)
 
     // ---------------------------------------------------------------- password recovery
 
+    [Theory]
+    [InlineData(RoleKeys.PlatformOwner, true)]
+    [InlineData(RoleKeys.SystemAdmin, false)]
+    [InlineData(null, false)]
+    public async Task Only_the_platform_owners_link_returns_to_the_owner_sign_in_page(string? role, bool owner)
+    {
+        var address = Mail("return");
+        await app.CreateUserAsync(address, role);
+        Assert.Equal(HttpStatusCode.Accepted, (await PostAsync(app.NewClient(), "/api/auth/forgot-password", new { email = address })).StatusCode);
+        await DispatchAsync();
+        Assert.Equal(owner, Regex.IsMatch(Assert.Single(FakePasswordMail(address)).Body, @"/auth/reset-password/#token=\S+&email=\S+&from=owner(\s|$)"));
+    }
+
     [Fact]
     public async Task A_reset_link_is_mailed_works_once_and_changes_the_password()
     {

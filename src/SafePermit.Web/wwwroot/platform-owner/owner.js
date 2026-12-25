@@ -493,8 +493,12 @@
    const f=E('form');f.id='ownerSignInForm';f.noValidate=true;
    const field=(id,type,en,ar,auto)=>{const w=E('div',undefined,'auth-field spg-field'),l=E('label');l.htmlFor=id;l.textContent=say(en,ar);l.dataset.ownerEn=en;l.dataset.ownerAr=ar;const wrap=E('div',undefined,'auth-input-wrap'),i=E('input');i.id=id;i.name=id;i.type=type;i.required=true;i.autocomplete=auto;wrap.append(i);w.append(l,wrap);f.append(w);return i;};
    const email=field('ownerEmail','email','Email address','البريد الإلكتروني','username'),password=field('ownerPassword','password','Password','كلمة المرور','current-password');
-   const submit=E('button',say('Sign in as platform owner','دخول مالك المنصة'),'sp-btn sp-btn--primary auth-submit');submit.type='submit';f.append(submit);
+   const submit=E('button',say('Sign in as platform owner','دخول مالك المنصة'),'sp-btn sp-btn--primary auth-submit');submit.type='submit';submit.dataset.ownerEn='Sign in as platform owner';submit.dataset.ownerAr='دخول مالك المنصة';f.append(submit);
    box.prepend(f);
+   // Added only when the server can really send the reset mail, like on the company sign-in page. Without an answer the page stays as it is.
+   fetch(new URL('../../api/auth/capabilities',location.href),{credentials:'same-origin',headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).then(can=>{if(!can||!can.passwordRecovery)return;
+    const options=E('div',undefined,'auth-options'),forgot=E('a',say('Forgot password?','نسيت كلمة المرور؟'),'auth-link');forgot.id='ownerForgot';forgot.href='../../auth/reset-password/?mode=forgot&from=owner';forgot.dataset.ownerEn='Forgot password?';forgot.dataset.ownerAr='نسيت كلمة المرور؟';
+    options.append(forgot);f.insertBefore(options,submit);}).catch(()=>{});
    // Second sign-in step: the form steps aside, the shared panel asks for the factor; nothing opens before the server accepts it.
    const restore=()=>{document.querySelectorAll('.sp-mfa-host').forEach(n=>n.remove());f.hidden=false;password.value='';busy=false;submit.disabled=false;submit.removeAttribute('aria-busy');};
    const notOwner=['This account is not a platform owner. Company staff sign in from the company page.','هذا الحساب ليس لمالك المنصة. يدخل موظفو الشركة من صفحة الشركة.'];

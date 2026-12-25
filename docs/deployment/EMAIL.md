@@ -5,7 +5,7 @@
 ## What it does
 | Feature | Behaviour |
 |---|---|
-| Password recovery | "Forgot password?" on the sign-in page (shown only when email works) → the user enters their address → always the same answer → a link is mailed if the account exists and is active → the link opens a new-password page → the password changes, other sessions end, a notice is mailed. Works for every account type, including the platform owner. |
+| Password recovery | "Forgot password?" on the sign-in page (shown only when email works) → the user enters their address → always the same answer → a link is mailed if the account exists and is active → the link opens a new-password page → the password changes, other sessions end, a notice is mailed. Works for every account type, including the platform owner, who asks from the owner sign-in page and is sent back to it. Opened while email is off, the page says recovery is not set up instead of promising a link. |
 | Account mails | New employee: welcome with the sign-in address. Admin password reset: a notice that an administrator reset it. **No temporary password is ever emailed**; the Admin hands it over in person. |
 | Task and permit mails | Task released → each named worker. Permit submitted → the supervisor; supervisor approves → safety officers of the site; safety approves → company Admins; final approval, activation, return, rejection, expiry, closure, cancellation → the worker (and the supervisor for activation/expiry); **work stopped → worker and supervisor, always**. |
 | Payment mails | Online payment confirmed → the customer contact (not a tax invoice). |
@@ -38,7 +38,8 @@ Deliverability (your DNS, not code): publish **SPF**, **DKIM** (from the provide
 
 ## Tests (all with mocks)
 - `EmailTests` (outbox, retry, reset flow, enumeration, throttle, single use, redaction), `PermitsTests.Emails` (who is mailed, once, settings), `CommercialTests.Email` (invoice and payment mails), `SmtpSenderTests` (the real SMTP client against a local fake SMTP server), `HardeningTests` (email configuration checks).
-- `tests/server/password-recovery.test.cjs`: real browser, real outbox and real SMTP client against a local mock SMTP server.
+- `tests/server/password-recovery.test.cjs`: real browser, real outbox and real SMTP client against a local mock SMTP server, and once against the demo mailbox.
+- `tests/local-mailbox.test.cjs`: the demo mailbox started by `tools/start-demo.cjs` (see [DATABASE-SETUP.md](../mvc/DATABASE-SETUP.md)). It is a local catcher, not a mail provider.
 - **What mocks cannot show:** that a real provider accepts the credentials, that the message reaches an inbox (not spam), SPF/DKIM/DMARC alignment, provider rate limits and bounce behaviour.
 
 ## Stage B — real-provider checks (PENDING, needs your mail account)

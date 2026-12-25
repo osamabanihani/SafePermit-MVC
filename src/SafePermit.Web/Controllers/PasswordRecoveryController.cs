@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using SafePermit.Data;
 using SafePermit.Data.Entities;
+using SafePermit.Data.ReferenceData;
 using SafePermit.Web.Email;
 using SafePermit.Web.Security;
 using SafePermit.Web.Security.Passkeys;
@@ -52,7 +53,9 @@ public sealed class PasswordRecoveryController(UserManager<User> users, SafePerm
                 if (recent < ResetMailsPerHour)
                 {
                     var token = await users.GeneratePasswordResetTokenAsync(user);
-                    var link = $"{baseUrl}/auth/reset-password/#token={Uri.EscapeDataString(token)}&email={Uri.EscapeDataString(user.Email)}";
+                    // The platform owner signs in on another page than company staff: the link says where to go back to. It is mailed to the account itself only.
+                    var owner = await db.UserRoles.AnyAsync(ur => ur.UserId == user.Id && db.Roles.Any(r => r.Id == ur.RoleId && r.Key == RoleKeys.PlatformOwner), cancel);
+                    var link = $"{baseUrl}/auth/reset-password/#token={Uri.EscapeDataString(token)}&email={Uri.EscapeDataString(user.Email)}{(owner ? "&from=owner" : "")}";
                     var (subject, body) = EmailTemplates.PasswordReset(link, Minutes);
                     await queue.AddAsync("PASSWORD_RESET", user.Email, subject, body, "pwreset:" + user.Id + ":" + Guid.NewGuid().ToString("N"), cancel);
                     audit.Add("PASSWORD_RESET_REQUESTED", user.Id, "user", user.Id);

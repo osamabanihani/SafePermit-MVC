@@ -87,6 +87,14 @@ dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
 
 افتح `http://safepermit.localhost:5285/auth/login/`. العنوان الرقمي `127.0.0.1:5285` يعمل أيضًا، لكن المتصفح لا يسمح عليه بالدخول ببصمة الجهاز أو الوجه. لتفعيل البصمة: ادخل بكلمة المرور، ثم «إضافة هذا الجهاز» من الملف الشخصي. حساب المدير `admin@demo.safepermit.test`. باقي الأدوار تبدأ بـ`worker` و`worker2` و`supervisor` و`safety` على النطاق نفسه. حساب `owner@demo.safepermit.test` يدخل من `/platform-owner/login/`.
 
+لتجربة «نسيت كلمة المرور» شغّل الموقع مع صندوق بريد محلي بهذا الأمر بدل الأمر السابق:
+
+```powershell
+node tools/start-demo.cjs
+```
+
+اطلب الرابط من صفحة الدخول، ثم افتحه من الصندوق على `http://127.0.0.1:5287`. لا تخرج أي رسالة من الجهاز. إعادة التعيين تغيّر كلمة مرور الحساب فعلًا، فلا تعود كلمته في `LOGIN-ACCOUNTS.txt` صالحة. [التفاصيل](docs/mvc/DATABASE-SETUP.md).
+
 كلمات المرور لا تُحفظ داخل المشروع. كتبتها أداة الإعداد في `%LOCALAPPDATA%/SafePermit/demo/SafePermit_Demo_MVC20261213/LOGIN-ACCOUNTS.txt`. الملف التعريفي يترك AI الخاص بالسلامة وStripe والبريد وZoom غير مفعلة. يعمل PayPal التجريبي (Sandbox) فقط إذا ضبط المالك مفاتيحه في user-secrets على هذا الجهاز.
 
 مواعيد التصاريح التجريبية تنتهي بعد 20 ساعة من إنشاء البيانات. لا تعِد إنشاء أو تصفير القاعدة تلقائيًا؛ انتهاء تصريح تجريبي لا يعني تعطل النظام.
