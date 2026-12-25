@@ -1,10 +1,12 @@
-/* Password settings for the signed-in created account; sample profiles do not create credentials. */
+/* Password settings for the signed-in account. In server mode the server holds the password and checks it; in the browser-local harness only a created
+ * account has a stored credential, so sample profiles cannot change one. */
 (function () {
   "use strict";
   if (window.SafePermitProfilePassword) return;
   window.SafePermitProfilePassword = true;
   const host = document.querySelector(".profile-main, .admin-profile-main");
   if (!host || !window.SafePermitAccounts) return;
+  const serverMode = /(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "");
   const panel = document.createElement("section");
   panel.id = "password-settings";
   panel.className = "sp-profile-password";
@@ -18,7 +20,7 @@
     '<button type="button" class="sp-btn sp-btn--secondary" id="showAccountPasswords" aria-pressed="false">Show password</button> ' +
     '<button type="submit" class="sp-btn sp-btn--primary">Save password</button>' +
     '<p id="accountPasswordMessage" role="status" aria-live="polite" tabindex="-1"></p></form>' +
-    '<p class="sp-password-local-note">' + (/(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "")
+    '<p class="sp-password-local-note">' + (serverMode
       ? "Your password is checked and changed on the SafePermit server."
       : "Local demonstration: password verification is limited to this browser. Production access requires a backend.") + '</p>';
   host.appendChild(panel);
@@ -36,7 +38,7 @@
   function validSession() {
     const account = SafePermitAccounts.sessionAccount();
     const role = location.pathname.match(/\/(worker|supervisor|safety|admin)\/profile\//)?.[1];
-    if (!account?.passwordCredential || account.mustChangePassword || account.workspaceRole !== role) throw Error("Sign in to a created account to change its password.");
+    if (!account || (!serverMode && !account.passwordCredential) || account.mustChangePassword || account.workspaceRole !== role) throw Error("Sign in to a created account to change its password.");
     return account;
   }
   try {

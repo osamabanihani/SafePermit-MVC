@@ -20,6 +20,7 @@
   const submit=form.querySelector('button'),message=panel.querySelector('#accountEmailMessage'),context=panel.querySelector('#emailAccountContext');
   const retry=panel.querySelector('#retryEmailSettings');
   const role=location.pathname.match(/\/(worker|supervisor|safety|admin)\/profile\//)?.[1];
+  const serverMode=/(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "");
   let pending=false,identity=null,retryKey=null,lastPayload=null,cooldownUntil=0,loadVersion=0,lastIdentity=null;
   const translate=()=>window.SafePermitI18n?.apply(panel);
   function say(text,error=false) {message.textContent=text;message.dataset.state=error?'error':'success';message.setAttribute('role',error?'alert':'status');translate();}
@@ -31,10 +32,12 @@
       const account=await SafePermitAccountSettings.getAccount();
       if(version!==loadVersion)return;
       if (account.workspaceRole!==role) throw Error('Wrong workspace.');
-      if (SafePermitAccountSettings.mode==='local' && (!SafePermitAccounts.sessionAccount()?.passwordCredential || SafePermitAccounts.sessionAccount().mustChangePassword)) throw Error('Complete sign-in first.');
+      // The server has no sign-in email change: the fields stay closed and the note below says why, without asking a signed-in person to sign in.
+      const offered=!serverMode || SafePermitAccountSettings.mode!=='local';
+      if (offered && SafePermitAccountSettings.mode==='local' && (!SafePermitAccounts.sessionAccount()?.passwordCredential || SafePermitAccounts.sessionAccount().mustChangePassword)) throw Error('Complete sign-in first.');
       if(lastIdentity && lastIdentity!==account.id){next.value='';password.value='';lastPayload=null;retryKey=null;}
       lastIdentity=account.id;retry.hidden=true;retry.style.display='none';
-      identity=account.id;context.textContent=account.email;submit.disabled=false;next.disabled=false;password.disabled=false;message.textContent='';
+      identity=offered?account.id:null;context.textContent=account.email;submit.disabled=!offered;next.disabled=!offered;password.disabled=!offered;message.textContent='';
     } catch (_) {
       if(version!==loadVersion)return;
       const remote=SafePermitAccountSettings.mode==='http';
@@ -42,7 +45,7 @@
       say(remote?'Unable to load account settings. Retry or sign in again.':'Sign in to a created account to change its email.',true);
     } finally {if(version===loadVersion)retry.disabled=false;}
     if(version!==loadVersion)return;
-    panel.querySelector('#emailModeNote').textContent=/(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "") ?
+    panel.querySelector('#emailModeNote').textContent=serverMode ?
       'Changing the sign-in email is not available in this version.' :
       SafePermitAccountSettings.mode==='local' ?
       'Local demo: this browser updates the sign-in email immediately. No verification email is sent.' :
