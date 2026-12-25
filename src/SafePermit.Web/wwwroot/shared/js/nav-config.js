@@ -5,7 +5,9 @@
  *
  * Item fields: id, en/ar label, route (relative to the project root),
  * match (extra path prefixes that mark the item active), icon, badge,
- * find (other names Quick Find accepts for the item).
+ * find (other names Quick Find accepts for the item), views (sections that share
+ * the item: buttons at the top of their pages, each with its own route; the first
+ * one is where the item leads).
  */
 (function (root) {
   "use strict";
@@ -20,7 +22,6 @@
     permitSafety: ["Permit safety", "سلامة التصاريح"],
     control: ["Risk & control", "المخاطر والتحكم"],
     incidents: ["Incidents & compliance", "الحوادث والامتثال"],
-    insights: ["Insights", "التحليلات"],
     management: ["Permit management", "إدارة التصاريح"],
     organization: ["Organization", "المؤسسة"],
     audit: ["Reports & audit", "التقارير والتدقيق"],
@@ -56,18 +57,26 @@
     safety: { en: "Safety workspace", ar: "مساحة السلامة", items: [
       { id: "dashboard", group: "overview", en: "Safety dashboard", ar: "لوحة السلامة", route: "safety/dashboard/", icon: "dashboard" },
       { id: "pending", group: "permitSafety", en: "Pending safety reviews", ar: "مراجعات سلامة معلّقة", route: "safety/review-queue/", match: ["safety/review-permit/", "safety/permit-details/", "safety/risk-overview/"], icon: "review", badge: { id: "queueBadge", review: "safety" } },
-      { id: "gates", group: "permitSafety", en: "Permit safety gates", ar: "بوابات سلامة التصاريح", route: CC + "#gates", icon: "approval" },
       { id: "history", group: "permitSafety", en: "Review history", ar: "سجل المراجعات", route: "safety/history/", icon: "history" },
-      { id: "risks", group: "control", en: "Risk register", ar: "سجل المخاطر", route: CC + "#risks", icon: "risk" },
-      { id: "zones", group: "control", en: "Live risk map", ar: "خريطة المخاطر", route: CC + "#zones", icon: "sites" },
-      { id: "conflicts", group: "control", en: "SIMOPS conflicts", ar: "تعارضات SIMOPS", route: CC + "#conflicts", icon: "inspection" },
-      { id: "isolations", group: "control", en: "Digital LOTO", ar: "LOTO الرقمي", route: CC + "#isolations", icon: "loto" },
-      { id: "passports", group: "control", en: "Safety passports", ar: "جوازات السلامة", route: CC + "#passports", icon: "users" },
-      { id: "stopworks", group: "control", en: "Stop-Work center", ar: "مركز إيقاف العمل", route: CC + "#stopworks", icon: "lock" },
-      { id: "resume", group: "control", en: "Controlled resume", ar: "الاستئناف المنضبط", route: "safety/controlled-resume/", icon: "play" },
-      { id: "incidents", group: "incidents", en: "Incidents & near misses", ar: "الحوادث وشبه الحوادث", route: CC + "#incidents", icon: "info" },
-      { id: "actions", group: "incidents", en: "Compliance & actions", ar: "الامتثال والإجراءات", route: CC + "#actions", icon: "approval" },
-      { id: "indicators", group: "insights", en: "Risk intelligence", ar: "تحليلات المخاطر", route: CC + "#indicators", icon: "reports" },
+      { id: "gates", group: "permitSafety", en: "Safety checks", ar: "فحوص السلامة", route: CC + "#gates", icon: "approval", views: [
+        { id: "gates", en: "Permit safety gates", ar: "بوابات سلامة التصاريح", route: CC + "#gates", icon: "approval" },
+        { id: "isolations", en: "Digital LOTO", ar: "LOTO الرقمي", route: CC + "#isolations", icon: "loto" },
+        { id: "passports", en: "Safety passports", ar: "جوازات السلامة", route: CC + "#passports", icon: "users" },
+        { id: "conflicts", en: "SIMOPS conflicts", ar: "تعارضات SIMOPS", route: CC + "#conflicts", icon: "inspection" }
+      ] },
+      { id: "risks", group: "control", en: "Risks", ar: "المخاطر", route: CC + "#risks", icon: "risk", views: [
+        { id: "risks", en: "Risk register", ar: "سجل المخاطر", route: CC + "#risks", icon: "risk" },
+        { id: "zones", en: "Zone risks", ar: "مخاطر المناطق", route: CC + "#zones", icon: "sites", find: ["Live risk map", "خريطة المخاطر"] },
+        { id: "indicators", en: "Risk indicators", ar: "مؤشرات المخاطر", route: CC + "#indicators", icon: "reports", find: ["Risk intelligence", "تحليلات المخاطر"] }
+      ] },
+      { id: "stopworks", group: "control", en: "Stop & resume", ar: "الإيقاف والاستئناف", route: CC + "#stopworks", match: ["safety/controlled-resume/"], icon: "lock", views: [
+        { id: "stopworks", en: "Stop-Work center", ar: "مركز إيقاف العمل", route: CC + "#stopworks", icon: "lock" },
+        { id: "resume", en: "Controlled resume", ar: "الاستئناف المنضبط", route: "safety/controlled-resume/", icon: "play" }
+      ] },
+      { id: "incidents", group: "incidents", en: "Incidents & actions", ar: "الحوادث والإجراءات", route: CC + "#incidents", icon: "info", views: [
+        { id: "incidents", en: "Incidents & near misses", ar: "الحوادث وشبه الحوادث", route: CC + "#incidents", icon: "info" },
+        { id: "actions", en: "Compliance & actions", ar: "الامتثال والإجراءات", route: CC + "#actions", icon: "approval" }
+      ] },
       { id: "notifications", group: "account", en: "Notifications", ar: "الإشعارات", route: "safety/notifications/", icon: "notifications", badge: { id: "sidebarUnreadBadge" } },
       { id: "ai", group: "account", en: "Review help", ar: "مساعدة المراجعة", route: "safety/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
       { id: "profile", group: "account", en: "Profile", ar: "الملف الشخصي", route: "safety/profile/", icon: "profile" }
@@ -94,6 +103,7 @@
 
   const arabic = () => root.document.documentElement.lang === "ar";
   const clean = path => String(path || "").replace(/index\.html$/, "").replace(/\/$/, "/");
+  const address = url => clean(url.pathname) + url.hash;
 
   // Rebuild a role nav from the config, reusing the page's own link/badge classes.
   function render(nav, role, projectRoot) {
@@ -134,6 +144,7 @@
       link.dataset.spNavAr = item.ar;
       link.dataset.spNavIcon = item.icon;
       if (item.find) link.dataset.spNavFind = item.find.join("|");
+      if (item.views) link.dataset.spNavViews = item.views.map(v => address(new URL(v.route, projectRoot))).join(" ");
       if (item.match) link.dataset.spNavMatch = item.match.map(m => new URL(m, projectRoot).pathname).join(" ");
       link.setAttribute("data-i18n-ignore", "");
       link.appendChild(root.document.createTextNode(arabic() ? item.ar : item.en));
@@ -178,20 +189,77 @@
     const parameters = new URLSearchParams(location.search);
     const matches = link => Array.from(new URLSearchParams(link.search)).every(([key,value]) =>
       key === "status" ? (parameters.get(key) || "").toLowerCase() === value.toLowerCase() : parameters.get(key) === value);
-    return links.find(l => linkPath(l) === path && matches(l) && l.hash && l.hash === location.hash) ||
+    return links.find(l => (l.dataset.spNavViews || "").split(" ").includes(path + location.hash)) ||
+      links.find(l => linkPath(l) === path && matches(l) && l.hash && l.hash === location.hash) ||
       links.find(l => linkPath(l) === path && l.search && matches(l) && !l.hash) ||
       links.find(l => linkPath(l) === path && !l.search && !l.hash) ||
       links.find(l => (l.dataset.spNavMatch || "").split(" ").some(prefix => prefix && location.pathname.indexOf(prefix) === 0)) ||
       null;
   }
 
+  // The open menu item and which of its views is on screen.
+  function openView(role, projectRoot, active) {
+    const item = active && roles[role] && roles[role].items.find(i => i.id === active.dataset.spNavId);
+    const here = address(root.location);
+    if (!item || !item.views) return null;
+    const at = part => item.views.find(v => address(new URL(v.route, projectRoot)) === part);
+    return { item, view: at(here) || at(clean(root.location.pathname)) };
+  }
+
+  function pageContent(sidebar) {
+    const shell = sidebar.parentElement;
+    return shell && Array.from(shell.children).find(node => node !== sidebar && !/overlay/i.test(node.className) && node.tagName !== "SCRIPT");
+  }
+
+  // The views of the open item, under the page heading. The links stay the same elements while the
+  // section changes, so the keyboard keeps its place, and the permit in the address goes along.
+  function renderViews(sidebar, role, projectRoot, active) {
+    const content = pageContent(sidebar), heading = content && content.querySelector(".sp-page-head");
+    if (!heading) return;
+    const open = openView(role, projectRoot, active);
+    let strip = content.querySelector(".sp-page-views");
+    if (strip && (!open || strip.dataset.spViewsOf !== open.item.id)) { strip.remove(); strip = null; }
+    if (!open) return;
+    if (!strip) {
+      strip = root.document.createElement("nav");
+      strip.className = "sp-page-views";
+      strip.dataset.spViewsOf = open.item.id;
+      strip.setAttribute("data-i18n-ignore", "");
+      open.item.views.forEach(() => strip.appendChild(root.document.createElement("a")));
+      // The open section is not opened again: on a page with a form that would drop what is typed.
+      strip.addEventListener("click", event => {
+        const link = event.target.closest("a");
+        if (link && link.hasAttribute("aria-current") && !event.ctrlKey && !event.metaKey && !event.shiftKey) event.preventDefault();
+      });
+      heading.after(strip);
+    }
+    const ar = arabic(), asked = new URLSearchParams(root.location.search);
+    strip.setAttribute("aria-label", ar ? "أقسام " + open.item.ar : open.item.en + " sections");
+    open.item.views.forEach((view, index) => {
+      const link = strip.children[index];
+      let url = new URL(view.route, projectRoot);
+      if (clean(url.pathname) === clean(root.location.pathname)) { const hash = url.hash; url = new URL(root.location.href); url.hash = hash; }
+      else ["id", "returnTo"].forEach(key => { if (asked.has(key)) url.searchParams.set(key, asked.get(key)); });
+      link.href = url.href;
+      link.textContent = ar ? view.ar : view.en;
+      if (view === open.view) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+    });
+  }
+
+  // Views have no menu item of their own, but Quick Find and saved favorites still open them directly.
+  function viewLinks(role, projectRoot) {
+    return ((roles[role] || {}).items || []).flatMap(item => item.views || []).map(view => {
+      const link = root.document.createElement("a");
+      link.href = new URL(view.route, projectRoot).href;
+      Object.assign(link.dataset, { spNavId: view.id, spNavEn: view.en, spNavAr: view.ar, spNavIcon: view.icon, spNavFind: (view.find || []).join("|") });
+      return link;
+    });
+  }
+
   // Breadcrumb: Workspace (dashboard link) › Group › Page. Rendered at the top of the content area.
   function renderBreadcrumb(sidebar, role, projectRoot, active) {
-    const config = roles[role];
-    const shell = sidebar.parentElement;
-    if (!config || !shell) return;
-    const content = Array.from(shell.children).find(node => node !== sidebar && !/overlay/i.test(node.className) && node.tagName !== "SCRIPT");
-    if (!content) return;
+    const config = roles[role], content = pageContent(sidebar);
+    if (!config || !content) return;
     let crumb = content.querySelector(":scope > .sp-breadcrumb");
     if (!crumb) {
       crumb = root.document.createElement("nav");
@@ -214,10 +282,12 @@
     if (active && active.dataset.spNavId !== dashboard.id) {
       const groupLabel = groups[active.dataset.spNavGroup][ar ? 1 : 0];
       const itemLabel = ar ? active.dataset.spNavAr : active.dataset.spNavEn;
-      if (groupLabel !== itemLabel) { add(groupLabel); list.lastChild.removeAttribute("aria-current"); }
+      const open = openView(role, projectRoot, active), view = open && open.view;
+      if (groupLabel !== itemLabel && !view) { add(groupLabel); list.lastChild.removeAttribute("aria-current"); }
       const exact = clean(active.pathname) === clean(root.location.pathname);
-      add(ar ? active.dataset.spNavAr : active.dataset.spNavEn, exact ? null : active.href);
-      if (!exact) {
+      add(itemLabel, view ? (view === open.item.views[0] ? null : active.href) : exact ? null : active.href);
+      if (view) { list.lastChild.removeAttribute("aria-current"); add(ar ? view.ar : view.en); }
+      else if (!exact) {
         const title = root.document.querySelector("h1");
         if (title && title.textContent.trim()) add(title.textContent.trim());
       }
@@ -248,7 +318,7 @@
   function permitRoute(role, id, status) { return PERMIT_ROUTE[role] ? PERMIT_ROUTE[role](encodeURIComponent(String(id)), String(status || "")) : ""; }
   // Distinct icons for the secondary groups (v13.6).
   const groupIcons = { overview: "dashboard", permits: "permits", work: "helmet", review: "review", team: "users", permitSafety: "approval",
-    control: "loto", incidents: "info", insights: "reports", management: "tracking", organization: "sites", audit: "history", account: "profile", system: "settings" };
+    control: "loto", incidents: "info", management: "tracking", organization: "sites", audit: "history", account: "profile", system: "settings" };
 
-  root.SafePermitNav = Object.freeze({ roles, groups, groupIcons, render, refreshBadges, activeItem, renderBreadcrumb, localize, permitRoute });
+  root.SafePermitNav = Object.freeze({ roles, groups, groupIcons, render, refreshBadges, activeItem, renderBreadcrumb, renderViews, viewLinks, localize, permitRoute });
 })(typeof window !== "undefined" ? window : globalThis);

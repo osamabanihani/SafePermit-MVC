@@ -84,7 +84,7 @@
     const permitState=window.SafePermitPermitState;
     const submitted=requestedId?findSubmittedPermit(requestedId):null;
     const sample=!submitted&&requestedId&&permitState&&permitState.demoRequested()?permitData[requestedId]||null:null;
-    if(!submitted&&!sample){ if(permitState)permitState.showNotFound({id:requestedId,backHref:"../risk-overview/",backLabel:"Back to Risk Overview"}); return; }
+    if(!submitted&&!sample){ if(permitState)permitState.showNotFound({id:requestedId,backHref:"../review-queue/",backLabel:"Back to pending safety reviews"}); return; }
     if(sample&&permitState)permitState.showDemoBanner();
     const data=submitted?normalizeSubmitted(submitted):sample; const finalId=submitted?submitted.id:requestedId;
     document.getElementById("permitId").textContent=finalId; document.getElementById("permitType").textContent=data.type; document.getElementById("workTitle").textContent=data.title; document.getElementById("workDescription").textContent=data.description;

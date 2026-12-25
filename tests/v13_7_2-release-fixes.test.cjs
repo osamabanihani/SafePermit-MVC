@@ -110,7 +110,7 @@ test('the permit-state helper hides permit content, keeps navigation, and labels
  assert.match(src,/get\("demo"\) === "1"/);
  assert.match(src,/slice\(1\)\.forEach\(hide\)/,'the top bar keeps only its back link');
  assert.ok(read('shared/css/shared.css').includes('.sp-permit-missing .sp-qr-entry { display: none !important; }'),'QR button hidden for a missing permit');
- for(const p of ['Demo sample','No permit was selected. Open a permit from your list.','Back to My Permits','Back to Active Supervision','Back to Risk Overview',
+ for(const p of ['Demo sample','No permit was selected. Open a permit from your list.','Back to My Permits','Back to Active Supervision','Back to pending safety reviews',
   'This built-in sample permit is not stored in this browser. It is shown for demonstration only, and decisions on it cannot be saved.'])
   assert.ok(ar.runtime[p]&&/[؀-ۿ]/.test(ar.runtime[p])&&en.runtime[p]===p,p);
 });

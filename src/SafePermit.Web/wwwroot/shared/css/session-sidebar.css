@@ -381,6 +381,12 @@ html[dir="rtl"] .sp-breadcrumb li + li::before { content: "‹"; }
 .sp-breadcrumb a:hover { color: var(--sp-text); text-decoration: underline; text-underline-offset: 3px; }
 .sp-breadcrumb a:focus-visible { outline: 2px solid var(--sp-secondary); outline-offset: 2px; }
 .sp-breadcrumb [aria-current="page"] { color: var(--sp-text); font-weight: 700; }
+/* The sections of one menu item, at the top of their pages (nav-config.js, views). */
+.sp-page-views { margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-page-views a { box-sizing: border-box; min-height: 44px; max-width: 100%; padding: 8px 14px; display: flex; align-items: center; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface); color: var(--sp-text-soft); font-size: .875rem; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.sp-page-views a:hover { border-color: var(--sp-border-strong); color: var(--sp-text); }
+.sp-page-views a:focus-visible { outline: 0; border-color: var(--sp-secondary); box-shadow: var(--sp-focus-ring); }
+.sp-page-views a[aria-current="page"] { border-color: var(--sp-theme-heading, var(--sp-primary-700)); background: var(--sp-mint-50); color: var(--sp-text); }
 
 /* v13.5 — Quiet workspace navigation: essentials, progressive disclosure, and finder. */
 .sp-session-sidebar .sp-session-nav { gap: 8px; }

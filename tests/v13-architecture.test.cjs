@@ -23,21 +23,29 @@ test('sidebar item ids are unique per role and every group has a label',()=>{
   for(const item of config.items){assert.ok(nav.groups[item.group],role+' group '+item.group);assert.ok(item.en&&item.ar&&item.ar!==item.en,role+' '+item.id+' bilingual');}
  }
 });
+// A menu item with views opens its first one; the others are buttons on the page itself.
+const addresses=role=>role.items.flatMap(i=>i.views?i.views.map(v=>v.route):[i.route]);
+test('a menu item with views opens the first of them, and every view has both names',()=>{
+ for(const role of Object.values(nav.roles))for(const item of role.items)if(item.views){
+  assert.ok(item.views.length>1,item.id);assert.equal(item.route,item.views[0].route,item.id);
+  for(const view of item.views)assert.ok(view.id&&view.icon&&view.en&&view.ar&&view.ar!==view.en,item.id+' '+view.id);
+ }
+});
 test('Command Center deep links name real sections, each exactly once',()=>{
  const ui=read('shared/js/safety-suite-ui.js');const sections=[...ui.matchAll(/\["(\w+)", "[^"]+"\]/g)].map(m=>m[1]).filter((v,i,a)=>a.indexOf(v)===i).slice(0,10);
  assert.equal(sections.length,10);
- const hashes=nav.roles.safety.items.filter(i=>i.route.includes('risk-command-center')).map(i=>i.route.split('#')[1]);
+ const hashes=addresses(nav.roles.safety).filter(r=>r.includes('risk-command-center')).map(r=>r.split('#')[1]);
  assert.deepEqual([...hashes].sort(),[...sections].sort());
 });
 test('D6: safety controls are only in the Safety Officer sidebar',()=>{
- for(const role of ['worker','supervisor','admin'])for(const item of nav.roles[role].items)
-  assert.ok(!/risk-command-center|controlled-resume/.test(item.route),role+' exposes '+item.route);
+ for(const role of ['worker','supervisor','admin'])for(const route of addresses(nav.roles[role]))
+  assert.ok(!/risk-command-center|controlled-resume/.test(route),role+' exposes '+route);
  for(const role of ['worker','supervisor','safety','admin'])
   assert.ok(!read(role+'/dashboard/index.html').includes('position:fixed;bottom:18px'),role+' dashboard still has the floating Command Center link');
 });
 test('every role page is reachable from its sidebar or from a permit row',()=>{
- const contextual=new Set(['safety/risk-overview/index.html' /* linked from the Pending safety reviews page, not the sidebar */,'supervisor/permit-details/index.html','safety/permit-details/index.html','worker/permit-details/index.html','worker/approval-tracking/index.html' /* "Track permit" on each permit row and in the permit */,'supervisor/review-permit/index.html','safety/review-permit/index.html','admin/review-permit/index.html','worker/create-permit/basic-info/index.html','worker/create-permit/risk-assessment/index.html','worker/create-permit/safety-checklist/index.html','worker/create-permit/review-submit/index.html']);
- const linked=new Set(Object.values(nav.roles).flatMap(c=>c.items.map(i=>routeFile(i.route))));
+ const contextual=new Set(['safety/risk-overview/index.html' /* old address only: no permit can keep a high risk after its controls */,'supervisor/permit-details/index.html','safety/permit-details/index.html','worker/permit-details/index.html','worker/approval-tracking/index.html' /* "Track permit" on each permit row and in the permit */,'supervisor/review-permit/index.html','safety/review-permit/index.html','admin/review-permit/index.html','worker/create-permit/basic-info/index.html','worker/create-permit/risk-assessment/index.html','worker/create-permit/safety-checklist/index.html','worker/create-permit/review-submit/index.html']);
+ const linked=new Set(Object.values(nav.roles).flatMap(c=>addresses(c).map(routeFile)));
  const redirects=new Set(['admin/resume-permit/index.html']);
  assert.ok(read('shared/js/permit-context.js').includes('new URL("worker/approval-tracking/", base)'),'each worker permit row links to its tracking page');
  for(const f of files.filter(f=>/^(worker|supervisor|safety|admin)\/.+\/index\.html$/.test(f))){

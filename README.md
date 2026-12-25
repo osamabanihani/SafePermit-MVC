@@ -125,7 +125,7 @@ The worker, their supervisor, the safety officer and the administrator can all s
 | Controlled resume | Requests to restart stopped work, and the decisions |
 | Incidents and near misses | What went wrong, and what nearly did |
 | Compliance and actions | Fixes with an owner and a due date, checked when done |
-| Live risk map and risk intelligence | A list of site zones, and indicators drawn from the stored records |
+| Zone risks and risk indicators | A list of site zones, and indicators drawn from the stored records |
 
 People enter these records. No sensors or gas detectors are connected.
 

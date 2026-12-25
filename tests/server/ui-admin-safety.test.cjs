@@ -150,7 +150,104 @@ test('admin and safety workspaces against the real server', { timeout: 900000 },
       assert.deepEqual(b.errors, []);
     });
 
-    await t.test('safety dashboard clarity: counts hazards (not scores), compares before and after, and works on a phone in Arabic and dark mode without changing records', async () => {
+    await t.test('safety menu: ten entries, and every section is a button on its page with its own address, in both languages', async () => {
+    const CC = '/safety/risk-command-center/';
+    const groups = {
+      gates: [['#gates', 'Permit safety gates', 'بوابات سلامة التصاريح', 'Permit Safety Gates'], ['#isolations', 'Digital LOTO', 'LOTO الرقمي', 'Digital LOTO'], ['#passports', 'Safety passports', 'جوازات السلامة', 'Safety Passports'], ['#conflicts', 'SIMOPS conflicts', 'تعارضات SIMOPS', 'SIMOPS Conflicts']],
+      risks: [['#risks', 'Risk register', 'سجل المخاطر', 'Risk Register'], ['#zones', 'Zone risks', 'مخاطر المناطق', 'Zone Risks'], ['#indicators', 'Risk indicators', 'مؤشرات المخاطر', 'Risk Indicators']],
+      stopworks: [['#stopworks', 'Stop-Work center', 'مركز إيقاف العمل', 'Stop-Work Center'], ['/safety/controlled-resume/', 'Controlled resume', 'الاستئناف المنضبط', 'Controlled Resume']],
+      incidents: [['#incidents', 'Incidents & near misses', 'الحوادث وشبه الحوادث', 'Incidents & Near Misses'], ['#actions', 'Compliance & actions', 'الامتثال والإجراءات', 'Compliance Center']],
+    };
+    const strip = '.sp-page-views a';
+    const seen = () => b.eval(strip => ({ menu: document.querySelector('#safetySidebar a[aria-current=page]')?.dataset.spNavId, buttons: [...document.querySelectorAll(strip)].map(a => a.textContent.trim()), current: [...document.querySelectorAll(strip + '[aria-current=page]')].map(a => a.textContent.trim()), title: document.querySelector('main h1').textContent.trim(), crumb: [...document.querySelectorAll('.sp-breadcrumb li')].at(-1).textContent.trim(), address: location.pathname + location.hash }), strip);
+    const shown = label => until((strip, label) => [...document.querySelectorAll(strip.split('|')[0] + '[aria-current=page]')].some(a => a.textContent.trim() === strip.split('|')[1]), 'section ' + label, strip + '|' + label);
+    const press = label => b.eval((label) => [...document.querySelectorAll('.sp-page-views a')].find(a => a.textContent.trim() === label).click(), label);
+    await b.goto('/safety/dashboard/'); await until(() => !!document.querySelector('#safetySidebar .sp-session-nav a[aria-current=page]'), 'safety menu');
+    const menu = await b.eval(() => ({ ids: [...document.querySelectorAll('#safetySidebar .sp-session-nav a')].map(a => a.dataset.spNavId), quick: [...document.querySelectorAll('#safetySidebar .sp-session-priority a')].map(a => a.dataset.spNavId), groups: [...document.querySelectorAll('#safetySidebar .sp-session-group')].map(g => g.dataset.spSessionGroup) }));
+    assert.deepEqual(menu.ids, ['home', 'dashboard', 'pending', 'history', 'gates', 'risks', 'stopworks', 'incidents', 'notifications', 'ai', 'profile']);
+    assert.deepEqual(menu.quick, menu.ids.slice(0, 9), 'everything but help and profile is visible without opening a group');
+    assert.deepEqual(menu.groups, ['account']);
+    for (const [id, sections] of Object.entries(groups)) {
+      const first = sections[0][0]; await b.goto(first[0] === '#' ? CC + first : first);
+      for (const [index, [address, en, , title]] of sections.entries()) {
+        if (index) await press(en);
+        await shown(en); await until(title => document.querySelector('main h1').textContent.trim() === title, 'heading ' + title, title);
+        assert.deepEqual(await seen(), { menu: id, buttons: sections.map(s => s[1]), current: [en], title, crumb: en, address: address[0] === '#' ? CC + address : address });
+      }
+    }
+    // The page has always opened the register when no section is named; now the address and the menu say so too.
+    await b.goto(CC); await shown('Risk register');
+    assert.deepEqual(await b.eval(() => [location.hash, document.querySelector('#safetySidebar a[aria-current=page]').dataset.spNavId]), ['#risks', 'risks']);
+    await ui.language('ar');
+    for (const [id, sections] of Object.entries(groups)) for (const [address, , ar] of sections) {
+      await b.goto(address[0] === '#' ? CC + address : address); await shown(ar);
+      const now = await seen(); assert.deepEqual([now.menu, now.buttons, now.crumb], [id, sections.map(s => s[2]), ar]);
+      assert.doesNotMatch(now.title.replace(/LOTO|SIMOPS/g, ''), /[A-Za-z]/, 'the heading is Arabic: ' + now.title);
+    }
+    await ui.theme('dark');
+    for (const width of [390, 320]) { await b.command('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false });
+      for (const address of [CC + '#gates', '/safety/controlled-resume/']) { await b.goto(address); await until(strip => document.querySelectorAll(strip).length > 1, 'buttons at ' + width, strip);
+        const box = await b.eval(strip => ({ wide: document.documentElement.scrollWidth > innerWidth, ok: [...document.querySelectorAll(strip)].every(a => { const r = a.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth; }) }), strip);
+        assert.deepEqual(box, { wide: false, ok: true }, address + ' at ' + width); } }
+    await ui.language('en'); await ui.theme('light'); await ui.desktop();
+    assert.deepEqual(b.errors, []); await ui.expectNoCspViolation('safety menu');
+  });
+
+  await t.test('safety menu: the permit stays selected between sections, a discarded draft does not leave the menu behind, and old names and favorites still open their section', async () => {
+    const CC = '/safety/risk-command-center/', number = stopped.permitNumber, back = 'safety/history/?q=' + number;
+    const current = () => b.eval(() => [document.querySelector('#safetySidebar a[aria-current=page]')?.dataset.spNavId, document.querySelector('.sp-page-views a[aria-current=page]')?.textContent.trim(), location.hash]);
+    const link = label => b.eval(label => [...document.querySelectorAll('.sp-page-views a')].find(a => a.textContent.trim() === label).href, label);
+    await b.goto(CC + '?id=' + number + '&returnTo=' + encodeURIComponent(back) + '#gates');
+    await until(() => document.querySelector('#suite-title')?.textContent === 'Permit Safety Gates' && document.querySelectorAll('.sp-page-views a').length === 4, 'gates');
+    await b.eval(() => { window.__samePage = true; const a = document.querySelectorAll('.sp-page-views a')[1]; a.focus(); a.click(); });
+    await until(() => document.querySelector('#suite-title').textContent === 'Digital LOTO' && location.hash === '#isolations', 'LOTO for the same permit');
+    assert.deepEqual(await b.eval(() => [window.__samePage, new URLSearchParams(location.search).get('id'), new URLSearchParams(location.search).get('returnTo'), document.activeElement.textContent.trim()]), [true, number, back, 'Digital LOTO'], 'no reload, same permit, same way back, and the keyboard stays on the button');
+    // A draft that is discarded because another section was asked for.
+    await b.eval(() => { document.querySelector('#suite-new').click(); const field = document.querySelector('#suite-form [name=title]'); field.value = 'Half-written isolation'; field.dispatchEvent(new Event('input', { bubbles: true })); location.hash = '#passports'; });
+    await until(() => { const ask = document.querySelector('.sp-editor-discard'); return !!ask && !ask.hidden; }, 'the question about the draft');
+    assert.deepEqual(await current(), ['gates', 'Digital LOTO', '#isolations'], 'nothing moves before the answer');
+    await b.eval(() => [...document.querySelectorAll('.sp-editor-discard button')].find(x => /Discard/.test(x.textContent)).click());
+    await until(() => document.querySelector('#suite-title').textContent === 'Safety Passports', 'passports');
+    assert.deepEqual(await current(), ['gates', 'Safety passports', '#passports'], 'the menu and the buttons follow');
+    // Stop-work and resume are two pages: the permit goes along.
+    await b.goto(CC + '?id=' + number + '&returnTo=' + encodeURIComponent(back) + '#stopworks'); await until(() => document.querySelectorAll('.sp-page-views a').length === 2, 'stop and resume');
+    const resume = new URL(await link('Controlled resume')); assert.deepEqual([resume.pathname, resume.searchParams.get('id'), resume.searchParams.get('returnTo')], ['/safety/controlled-resume/', number, back]);
+    await b.goto(resume.pathname + resume.search); await until(n => document.getElementById('permit').value === n && document.querySelectorAll('.sp-page-views a').length === 2, 'resume form for the same permit', number);
+    const again = new URL(await link('Stop-Work center')); assert.deepEqual([again.pathname, again.hash, again.searchParams.get('id')], [CC, '#stopworks', number]);
+
+    // The star of a section is saved under the id its menu item had, so a favorite from before still opens it.
+    const star = word => b.eval(word => { if (document.querySelector('.sp-session-search-dialog').hidden) document.querySelector('.sp-session-search').click();
+      const input = document.querySelector('.sp-session-search-input'); input.value = word; input.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.sp-session-star').click(); }, word);
+    const saved = () => b.eval(() => [...document.querySelectorAll('.sp-session-memory-link')].map(a => a.pathname + a.hash));
+    await b.goto('/safety/dashboard/'); await until(() => !!document.querySelector('.sp-session-search'), 'Quick Find');
+    await star('digital loto'); await star('controlled resume');
+    await b.goto('/safety/history/'); await until(() => document.querySelectorAll('.sp-session-memory-link').length === 2, 'saved favorites');
+    assert.deepEqual(await saved(), ['/safety/controlled-resume/', CC + '#isolations']);
+    await star('digital loto'); await star('controlled resume'); assert.deepEqual(await saved(), []);
+    for (const [word, address] of [['loto', CC + '#isolations'], ['جوازات', CC + '#passports'], ['simops', CC + '#conflicts'], ['safety gates', CC + '#gates'], ['live risk map', CC + '#zones'], ['خريطة المخاطر', CC + '#zones'], ['risk intelligence', CC + '#indicators'], ['تحليلات المخاطر', CC + '#indicators'], ['compliance', CC + '#actions'], ['stop-work', CC + '#stopworks'], ['resume', '/safety/controlled-resume/'], ['الاستئناف المنضبط', '/safety/controlled-resume/']]) {
+      const found = await b.eval(word => { if (document.querySelector('.sp-session-search-dialog').hidden) document.querySelector('.sp-session-search').click();
+        const input = document.querySelector('.sp-session-search-input'); input.value = word; input.dispatchEvent(new Event('input', { bubbles: true }));
+        return [...document.querySelectorAll('.sp-session-search-result')].map(a => a.pathname + a.hash); }, word);
+      assert.ok(found.includes(address), word + ': ' + found.join());
+    }
+    assert.deepEqual(b.errors, []);
+  });
+
+  await t.test('safety menu: nothing leads to the high-risk page that has no permits to show, and its old address still opens', async () => {
+    const waiting = (await ui.permit('PENDING_SAFETY_REVIEW', { title: 'Back link job' })).permit;
+    const leads = () => b.eval(() => [...document.querySelectorAll('a[href*="risk-overview"]')].filter(a => a.checkVisibility()).map(a => a.textContent.trim()));
+    for (const page of ['dashboard/', 'review-queue/', 'history/', 'notifications/', 'profile/', 'review-permit/?id=' + waiting.permitNumber, 'permit-details/?id=' + approved.permitNumber, 'permit-details/?id=PTW-NOT-THERE']) {
+      await b.goto('/safety/' + page); await until(() => !!document.querySelector('#safetySidebar .sp-session-nav a'), page); await ui.delay(400);
+      assert.deepEqual(await leads(), [], page);
+    }
+    await b.goto('/safety/permit-details/?id=' + approved.permitNumber); await until(() => !!document.querySelector('#safetySidebar .sp-session-nav a[aria-current=page]'), 'details');
+    assert.deepEqual(await b.eval(() => { const a = document.querySelector('.permit-back-link'); return [new URL(a.href).pathname, a.textContent.trim()]; }), ['/safety/review-queue/', '← Back to pending safety reviews']);
+    await b.goto('/safety/risk-overview/?risk=high'); await until(() => document.querySelector('#safetySidebar a[aria-current=page]')?.dataset.spNavId === 'pending', 'old address');
+    assert.match(await b.eval(() => document.querySelector('main h1').textContent), /High & Critical Risk/);
+    assert.deepEqual(b.errors, []);
+  });
+
+  await t.test('safety dashboard clarity: counts hazards (not scores), compares before and after, and works on a phone in Arabic and dark mode without changing records', async () => {
       const review = (await ui.permit('PENDING_SAFETY_REVIEW', { title: 'Clarity job' })).permit;
       const before = JSON.stringify(await sessions.admin.get(`/api/permits/${review.id}`));
       await b.goto('/safety/dashboard/');

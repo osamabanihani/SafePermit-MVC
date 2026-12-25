@@ -4,7 +4,7 @@ const {launch}=require('./browser.cjs');const root=path.resolve(__dirname,'../..
 (async()=>{const b=await launch(root),results=[];try{
  await b.command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await b.goto('/auth/login/');await b.eval(()=>{localStorage.setItem('safePermitLanguage','en');localStorage.setItem('safePermitTheme','dark');});
- const sections={risks:'Risk Register',zones:'Live Risk Map',gates:'Permit Safety Gates',conflicts:'SIMOPS',indicators:'Risk Intelligence',isolations:'Digital LOTO',passports:'Safety Passports',incidents:'Incident & Near Miss',actions:'Compliance & Actions',stopworks:'Stop-Work'};
+ const sections={risks:'Risk Register',zones:'Zone Risks',gates:'Permit Safety Gates',conflicts:'SIMOPS',indicators:'Risk Indicators',isolations:'Digital LOTO',passports:'Safety Passports',incidents:'Incident & Near Miss',actions:'Compliance & Actions',stopworks:'Stop-Work'};
  for(const [section,title]of Object.entries(sections)){
   await b.goto('/safety/risk-command-center/#'+section);assert.equal(await b.eval(()=>document.getElementById('suite-title').textContent),title);assert.equal(await b.eval(()=>document.getElementById('suite-error').hidden),true);assert.deepEqual(b.errors,[]);results.push({route:'/safety/risk-command-center/#'+section,title,passed:true});
  }

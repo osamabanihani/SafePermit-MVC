@@ -206,7 +206,7 @@
     }
     document.querySelectorAll('.sp-context-tool').forEach(link=>setText(link,text(link.dataset.contextEn,link.dataset.contextAr)));
     document.querySelectorAll('main section a[href]').forEach(link => {
-      if (link.closest('aside,[role="dialog"]')) return;
+      if (link.closest('aside,[role="dialog"],.sp-page-views')) return;
       // Journey anchors stay in this document. Adding returnTo changes the query,
       // reloads the page and loses the native keyboard focus at the destination.
       if (link.closest('.sp-journey') && (link.getAttribute('href') || '').startsWith('#')) return;

@@ -181,7 +181,7 @@
     const priorities = {
       worker: ["home", "dashboard", "create", "permits", "active", "notifications"],
       supervisor: ["home", "dashboard", "assignments", "pending", "completion", "supervision", "reviewed", "notifications"],
-      safety: ["home", "dashboard", "pending", "highRisk", "stopworks", "resume", "notifications"],
+      safety: ["home", "dashboard", "pending", "history", "gates", "risks", "stopworks", "incidents", "notifications"],
       admin: ["home", "dashboard", "pending", "active", "notifications"]
     };
     const primaryIds = new Set(priorities[role]);
@@ -273,6 +273,7 @@
     searchBox.append(searchInput, searchClose, searchResults, searchEmpty);
     searchDialog.append(searchBox);
     document.body.append(searchDialog);
+    const findable = window.SafePermitNav ? links.concat(window.SafePermitNav.viewLinks(role, projectRoot)) : links;
     let searchSelection = 0;
     let resultLinks = [];
     let permitCache = null;
@@ -310,7 +311,7 @@
       const ar = isArabic();
       const query = searchInput.value.trim().toLocaleLowerCase();
       const favorites = readList(favoritesKey);
-      const pages = links.filter(function (link) {
+      const pages = (query ? findable : links).filter(function (link) {
         return !query || [link.dataset.spNavEn, link.dataset.spNavAr, link.dataset.spNavFind].some(function (value) {
           return String(value || "").toLocaleLowerCase().includes(query);
         });
@@ -442,7 +443,7 @@
       memory.textContent = "";
       // Keep saved favorites available in Quick Find without repeating every Worker route.
       if(role==='worker'){memory.hidden=true;return;}
-      const byId = function (id) { return links.find(function (link) { return navId(link) === id; }); };
+      const byId = function (id) { return findable.find(function (link) { return navId(link) === id; }); };
       const favorites = readList(favoritesKey).map(byId).filter(Boolean);
       if (favorites.length) {
         memory.append(heading("sp-session-nav-heading sp-session-label", "Favorites", "المفضلة"));
@@ -688,7 +689,9 @@
       const arabic = document.documentElement.lang === "ar";
       if (window.SafePermitNav && nav.hasAttribute("data-sp-nav-rendered")) {
         window.SafePermitNav.localize(sidebar);
-        window.SafePermitNav.renderBreadcrumb(sidebar, role, projectRoot, links.find(function (link) { return link.classList.contains("is-active"); }) || null);
+        const active = links.find(function (link) { return link.classList.contains("is-active"); }) || null;
+        window.SafePermitNav.renderBreadcrumb(sidebar, role, projectRoot, active);
+        window.SafePermitNav.renderViews(sidebar, role, projectRoot, active);
       }
       [sidebar, workspacePanel, accountPanel].forEach(function (scope) {
         scope.querySelectorAll("[data-sp-session-en]").forEach(function (node) { node.textContent = arabic ? node.dataset.spSessionAr : node.dataset.spSessionEn; });
@@ -726,6 +729,7 @@
           else link.removeAttribute("aria-current");
         });
         window.SafePermitNav.renderBreadcrumb(sidebar, role, projectRoot, current);
+        window.SafePermitNav.renderViews(sidebar, role, projectRoot, current);
         nav.querySelectorAll(".sp-session-group").forEach(function (group) {
           if (current && group.contains(current)) group.open = true;
         });

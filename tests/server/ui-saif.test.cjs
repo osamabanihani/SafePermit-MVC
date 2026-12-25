@@ -354,11 +354,11 @@ test('Saif greets, talks and saves only after "confirm"', { timeout: 900000 }, a
 
     await t.test('a name that is not quite a page is asked back', async () => {
       await b.signOut(); await b.signIn(people.safety); await greeted(); await talk();
-      assert.match(await hear('open risk'), /^Did you mean (?=.*Risk register)(?=.*Live risk map)(?=.*Risk intelligence).*\?$/); await finish(); await listening();
+      assert.match(await hear('open risk'), /^Did you mean (?=.*Risk register)(?=.*Zone risks)(?=.*Risk indicators).*\?$/); await finish(); await listening();
       assert.equal(await b.eval(() => location.pathname), '/safety/dashboard/', 'nothing opens by itself');
       await shot('did-you-mean-en');
       await b.eval(() => window.__hear('the risk map'));
-      await b.until(() => location.pathname === '/safety/risk-command-center/' && location.hash === '#zones' && /This is Live risk map/.test(window.__spoken.at(-1)?.text), 'the chosen page');
+      await b.until(() => location.pathname === '/safety/risk-command-center/' && location.hash === '#zones' && /This is Zone risks/.test(window.__spoken.at(-1)?.text), 'the chosen page');
       await finish();
       await hear('open compliance'); await finish(); await listening();                        // the same page, another part of it
       await b.eval(() => window.__hear('yes'));

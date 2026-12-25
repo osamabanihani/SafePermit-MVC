@@ -99,7 +99,7 @@ test('Phase 2: contextual QR, role navigation, filters and safety-preserving dee
         assert.equal(await b.eval(id=>!!document.querySelector('.sp-session-priority [data-sp-nav-id="'+id+'"]'),priority),true,role);
         const restricted=await b.eval(()=>[...document.querySelectorAll('.sp-session-sidebar a')].filter(a=>/risk-command-center|controlled-resume/.test(a.href)).map(a=>a.href));
         if(role!=='safety')assert.deepEqual(restricted,[]);else assert.ok(restricted.length>0);
-        if(role==='safety')assert.equal(await b.eval(()=>!!document.querySelector('.sp-session-priority [data-sp-nav-id=resume]')),true);
+        if(role==='safety')assert.equal(await b.eval(()=>!!document.querySelector('[data-sp-nav-id=resume]')),false,'resume is a button beside the stop-work records');
       }
       assert.match(await b.eval(()=>document.querySelector('[data-sp-nav-id=active]').textContent),/permit control/i);
     assert.deepEqual(await b.eval(()=>['approved','closure','stopped'].filter(id=>document.querySelector('[data-sp-nav-id='+id+']'))),[],'the states are buttons on the page');

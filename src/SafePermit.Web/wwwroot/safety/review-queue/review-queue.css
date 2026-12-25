@@ -723,6 +723,3 @@
     padding-block: 12px;
   }
 }
-
-.safety-queue-elevated{margin:0;padding:16px 20px 0;font-size:.9375rem}
-.safety-queue-elevated a{color:var(--sp-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
