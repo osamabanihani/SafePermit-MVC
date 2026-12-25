@@ -13,7 +13,8 @@ if (!fs.existsSync(dotnet) || !fs.existsSync(application))
 
 const server = 'localhost';
 const database = 'SafePermit_Demo_MVC20261213';
-const origin = 'http://127.0.0.1:5285';
+// The host listens on this computer only. People open it by name: browsers refuse fingerprint and face sign-in on a numeric address, and every *.localhost name is this computer.
+const listen = 'http://127.0.0.1:5285', origin = 'http://safepermit.localhost:5285';
 const approved = validateTarget({ server, database });
 if (!approved.ok) throw Error('The MVC demo database target is invalid.');
 const deps = realDeps();
@@ -26,7 +27,7 @@ deps.foreground = (command, args, { env }) => {
   const result = spawnSync(dotnet, [application], {
     cwd: path.dirname(application), windowsHide: true, stdio: 'inherit',
     // The owner requested hiding the presentation banner in this MVC copy.
-    env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: origin, PublicBaseUrl: origin, Demo__Enabled: 'false',
+    env: { ...env, DOTNET_ROOT: runtime, ASPNETCORE_URLS: listen, PublicBaseUrl: origin, Demo__Enabled: 'false', Auth__Passkeys__Enabled: 'true',
       // The local usage assistant (Ollama) is opt-in: set SAFEPERMIT_ASSISTANT=1 before starting.
       ...(process.env.SAFEPERMIT_ASSISTANT === '1' ? { Assistant__Enabled: 'true', Assistant__VoiceInput: 'true' } : {}) }
   });

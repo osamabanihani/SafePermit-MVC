@@ -106,6 +106,12 @@
         document.head.appendChild(item);
       });
     }
+  /** The fingerprint or face module (passkeys.js), or null where this installation has it switched off. Used by the sign-in and profile pages. */
+  window.SafePermitLoadPasskeys = function () {
+    if (!/(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "")) return Promise.resolve(null);
+    return javascript("passkeys.js", "SafePermitPasskeys").then(function () { return window.SafePermitPasskeys.ready(); })
+      .catch(error => { console.error("Fingerprint or face sign-in unavailable", error); return null; });
+  };
   function ensureHomeNavigation() {
     if (homeNavigationAssets) return homeNavigationAssets;
     homeNavigationAssets = Promise.all([
@@ -586,7 +592,9 @@
           .catch(error => console.error("Password settings unavailable", error))
           // Two-step sign-in comes after the password section; it shows nothing where the installation has it switched off.
           .then(() => Promise.all([stylesheet("account-security.css"), javascript("account-security.js", "SafePermitAccountSecurity")]))
-          .catch(error => console.error("Two-step sign-in settings unavailable", error));
+          .catch(error => console.error("Two-step sign-in settings unavailable", error))
+          .then(() => window.SafePermitLoadPasskeys())
+          .then(passkeys => passkeys && document.querySelector(".profile-main, .admin-profile-main")?.append(passkeys.panel({ signInUrl: new URL("../../auth/login/", jsBase).href }).element));
       }
       // Read-only contextual actions and URL-backed list preferences; no safety mutations.
       Promise.all([

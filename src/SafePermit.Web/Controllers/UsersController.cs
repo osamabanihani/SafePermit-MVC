@@ -9,6 +9,7 @@ using SafePermit.Data;
 using SafePermit.Data.Entities;
 using SafePermit.Data.ReferenceData;
 using SafePermit.Web.Security;
+using SafePermit.Web.Security.Passkeys;
 
 namespace SafePermit.Web.Controllers;
 
@@ -44,7 +45,7 @@ public sealed record CreatedUserResponse(UserView User, string TemporaryPassword
 [Route("api/admin/users")]
 [AutoValidateAntiforgeryToken]
 [Authorize(Policy = Policies.UserAdmin)]
-public sealed partial class UsersController(UserManager<User> users, SafePermitDbContext db, AccessContext access, OrganizationProvider organizations, AuditWriter audit, SafePermit.Web.Email.EmailNotifier notifier) : ControllerBase
+public sealed partial class UsersController(UserManager<User> users, SafePermitDbContext db, AccessContext access, OrganizationProvider organizations, AuditWriter audit, PasskeyService passkeys, SafePermit.Web.Email.EmailNotifier notifier) : ControllerBase
 {
     private static readonly string[] Assignable = [RoleKeys.Worker, RoleKeys.Supervisor, RoleKeys.SafetyOfficer, RoleKeys.Admin];
     private static readonly string[] Statuses = ["ACTIVE", "INACTIVE", "BLOCKED"];
@@ -191,7 +192,7 @@ public sealed partial class UsersController(UserManager<User> users, SafePermitD
         var user = guard.Target!;
         var password = GenerateTemporaryPassword();
         var token = await users.GeneratePasswordResetTokenAsync(user);
-        var result = await users.ResetPasswordAsync(user, token, password);
+        var result = await passkeys.ResetPasswordAsync(user, token, password, users.GetUserId(User), cancel);
         if (!result.Succeeded) return BadRequest(new ErrorResponse("PASSWORD_REJECTED", string.Join(" ", result.Errors.Select(e => e.Description))));
         user.MustChangePassword = true;
         user.UpdatedAt = DateTime.UtcNow;
