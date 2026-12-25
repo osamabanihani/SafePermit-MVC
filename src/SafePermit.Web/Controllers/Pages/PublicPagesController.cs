@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using SafePermit.Web.Security;
 
 namespace SafePermit.Web.Controllers.Pages;
 
@@ -48,10 +49,12 @@ public sealed class PublicPagesController : PageControllerBase
 
     [AcceptVerbs("GET", "HEAD", Route = "/pricing/")]
     [AcceptVerbs("GET", "HEAD", Route = "/pricing/index.html")]
+    [PlansPage]
     public IActionResult Pricing() => Page("pricing/index");
 
     [AcceptVerbs("GET", "HEAD", Route = "/request-demo/")]
     [AcceptVerbs("GET", "HEAD", Route = "/request-demo/index.html")]
+    [PlansPage]
     public IActionResult RequestDemo() => Page("request-demo/index");
 
     [AcceptVerbs("GET", "HEAD", Route = "/resources/approval-tracking/")]

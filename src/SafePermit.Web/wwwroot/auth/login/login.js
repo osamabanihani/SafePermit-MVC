@@ -328,6 +328,36 @@
     });
   }
 
+  // The device's own fingerprint or face check instead of the password (shared/js/passkeys.js), where the installation and the device have it. The button stands
+  // inside the form, so it steps aside with the form during the second sign-in step.
+  if (window.SafePermitLoadPasskeys) window.SafePermitLoadPasskeys().then(function (passkeys) {
+    return passkeys && passkeys.signInButton({
+      after: submitButton,
+      rememberMe: function () { return !!(rememberMe && rememberMe.checked); },
+      onStart: function () {
+        if (locked() || submitButton.disabled) return false;
+        showMessage("", "");
+        setState("submitting");
+        submitButton.disabled = true;
+        scene.setProcessing(true);
+        return true;
+      },
+      onDone: function (me) {
+        const next = auth.routeFor(me);
+        if (!next.ok) { failed(next.reason); return; }
+        scene.setProcessing(false);
+        openWorkspace(next.route, next.requiresPasswordChange);
+      },
+      onFail: function (reason) {
+        setBusy(false);
+        setState("editing");
+        // Already bilingual: shown as is, not through the English runtime map.
+        message.className = "auth-message is-error";
+        message.textContent = document.documentElement.lang === "ar" ? reason.ar : reason.en;
+      }
+    });
+  });
+
   // Coming back with the browser's Back button may restore this page from the cache mid-handoff.
   window.addEventListener("pageshow", function (event) {
     if (!event.persisted) return;

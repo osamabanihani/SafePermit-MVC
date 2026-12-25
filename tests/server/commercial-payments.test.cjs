@@ -80,7 +80,10 @@ test('server-mode owner sign-in, billing page and online payment', { timeout: 90
     });
 
     await t.test('a visitor demo request is stored on the server and the owner sees it', async () => {
-      await b.eval(() => document.dispatchEvent(new CustomEvent('safepermit:signout', { cancelable: true, detail: {} }))).catch(() => {});
+      // The owner workspace signs out with its own button; the request has to come from a visitor.
+      await b.until(() => document.readyState === 'complete' && !!document.getElementById('ownerSignOut') && !document.getElementById('ownerContent')?.hidden, 'owner page ready');
+      await b.eval(() => document.getElementById('ownerSignOut').click());
+      await b.until(() => /\/login\//.test(location.pathname), 'the owner is signed out');
       await ownerApi.call('GET', '/api/owner/session');
       await b.goto('/request-demo/');
       await b.until(() => !!document.getElementById('demoRequestForm'), 'demo form');

@@ -105,6 +105,26 @@ test('QA: plans and the quotation request (public, no sign-in)', { timeout: 6000
       const claim = (again.requests || []).find(r => JSON.stringify(r).includes('QA Claim Co'));
       assert.match(claim.payload.needs, /^Plan: none\nPlan: enterprise/, 'a typed plan line without a chosen plan is not read as the package');
     });
+    await t.test('a signed-in worker sees no plans link and is sent from both pages to the dashboard; the company Admin still has them', async () => {
+      const links = () => b.eval(() => document.querySelectorAll('[data-sp-nav-pricing]').length);
+      const menu = () => b.until(() => !!document.querySelector('#shared-navbar [data-sp-nav-contact]'), 'public menu');
+      await b.goto('/about/'); await menu();
+      assert.ok(await links() > 0, 'a visitor has the link');
+      await b.signIn(trial.world.people.worker);
+      await b.goto('/about/'); await menu();
+      assert.equal(await links(), 0, 'no link for the worker');
+      for (const page of ['/pricing/', '/request-demo/?plan=business']) {
+        await b.goto(page);
+        await b.until(() => location.pathname === '/worker/dashboard/', page + ' leads to the dashboard');
+      }
+      await b.signOut();
+      await b.signIn(trial.world.people.admin);
+      await b.goto('/about/'); await menu();
+      assert.ok(await links() > 0, 'the Admin has the link');
+      await b.goto('/pricing/');
+      await b.until(() => location.pathname === '/pricing/' && document.querySelectorAll('.sp-plan').length === 3, 'the Admin opens the plans');
+      await b.signOut();
+    });
   } finally { await b.close().catch(() => {}); await trial.stop(); }
 });
 

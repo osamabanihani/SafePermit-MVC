@@ -85,7 +85,7 @@ dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
 
 هذا الملف التعريفي يعمل مع هذه القاعدة فقط، ويشغّل «سيف». اللانشر `tools/start-mvc-demo.cjs` بديل اختياري، ويحتاج runtime خاصًا ومنشورًا مبنيًا مسبقًا؛ إن لم يكونا موجودين يتوقف برسالة. [التفاصيل](docs/mvc/DATABASE-SETUP.md).
 
-افتح `http://127.0.0.1:5285/auth/login/`. حساب المدير `admin@demo.safepermit.test`. باقي الأدوار تبدأ بـ`worker` و`worker2` و`supervisor` و`safety` على النطاق نفسه. حساب `owner@demo.safepermit.test` يدخل من `/platform-owner/login/`.
+افتح `http://safepermit.localhost:5285/auth/login/`. العنوان الرقمي `127.0.0.1:5285` يعمل أيضًا، لكن المتصفح لا يسمح عليه بالدخول ببصمة الجهاز أو الوجه. لتفعيل البصمة: ادخل بكلمة المرور، ثم «إضافة هذا الجهاز» من الملف الشخصي. حساب المدير `admin@demo.safepermit.test`. باقي الأدوار تبدأ بـ`worker` و`worker2` و`supervisor` و`safety` على النطاق نفسه. حساب `owner@demo.safepermit.test` يدخل من `/platform-owner/login/`.
 
 كلمات المرور لا تُحفظ داخل المشروع. كتبتها أداة الإعداد في `%LOCALAPPDATA%/SafePermit/demo/SafePermit_Demo_MVC20261213/LOGIN-ACCOUNTS.txt`. الملف التعريفي يترك AI الخاص بالسلامة وStripe والبريد وZoom غير مفعلة. يعمل PayPal التجريبي (Sandbox) فقط إذا ضبط المالك مفاتيحه في user-secrets على هذا الجهاز.
 

@@ -9,6 +9,7 @@ using SafePermit.Data;
 using SafePermit.Data.Entities;
 using SafePermit.Web.Email;
 using SafePermit.Web.Security;
+using SafePermit.Web.Security.Passkeys;
 
 namespace SafePermit.Web.Controllers;
 
@@ -23,15 +24,15 @@ public sealed record ResetPasswordRequest([Required, MaxLength(254)] string Emai
 [ApiController]
 [Route("api/auth")]
 [AutoValidateAntiforgeryToken]
-public sealed class PasswordRecoveryController(UserManager<User> users, SafePermitDbContext db, EmailQueue queue, EmailNotifier notifier, AuditWriter audit, IConfiguration configuration, IHostEnvironment environment) : ControllerBase
+public sealed class PasswordRecoveryController(UserManager<User> users, SafePermitDbContext db, EmailQueue queue, EmailNotifier notifier, AuditWriter audit, IConfiguration configuration, IHostEnvironment environment, PasskeyService passkeys) : ControllerBase
 {
     private const int ResetMailsPerHour = 3;
     private int Minutes => Math.Max(5, configuration.GetValue("Auth:ResetTokenMinutes", 30));
 
-    /// <summary>Lets the sign-in page show "Forgot password?" only when a reset mail can actually be sent.</summary>
+    /// <summary>Lets the sign-in page show "Forgot password?" only when a reset mail can actually be sent, and the fingerprint or face button only where it is on.</summary>
     [HttpGet("capabilities")]
     [AllowAnonymous]
-    public IActionResult Capabilities() => Ok(new { passwordRecovery = queue.Enabled && PublicLinks.Base(configuration, environment, Request) is not null });
+    public IActionResult Capabilities() => Ok(new { passwordRecovery = queue.Enabled && PublicLinks.Base(configuration, environment, Request) is not null, passkeys = passkeys.Enabled });
 
     [HttpPost("forgot-password")]
     [AllowAnonymous]
@@ -76,7 +77,7 @@ public sealed class PasswordRecoveryController(UserManager<User> users, SafePerm
             users.PasswordHasher.HashPassword(new User(), request.NewPassword); // comparable work for an unknown address
             return BadRequest(invalid);
         }
-        var result = await users.ResetPasswordAsync(user, request.Token, request.NewPassword);
+        var result = await passkeys.ResetPasswordAsync(user, request.Token, request.NewPassword, user.Id, cancel);
         if (!result.Succeeded)
         {
             // The password rules are only reached after the token was accepted, so reporting them tells nothing to someone without a valid link.

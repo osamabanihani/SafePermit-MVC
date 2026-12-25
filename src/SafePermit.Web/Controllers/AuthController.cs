@@ -11,6 +11,7 @@ using SafePermit.Data.Entities;
 using SafePermit.Data.ReferenceData;
 using SafePermit.Web.Security;
 using SafePermit.Web.Security.Mfa;
+using SafePermit.Web.Security.Passkeys;
 
 namespace SafePermit.Web.Controllers;
 
@@ -36,7 +37,8 @@ public sealed class AuthController(
     SafePermitDbContext db,
     AuditWriter audit,
     MfaService mfa,
-    SessionService sessions) : ControllerBase
+    SessionService sessions,
+    PasskeyService passkeys) : ControllerBase
 {
     private static readonly ErrorResponse BadCredentials = new("INVALID_CREDENTIALS", "The email or password is not correct.");
 
@@ -137,7 +139,7 @@ public sealed class AuthController(
         if (user.PasswordHash is not null && users.PasswordHasher.VerifyHashedPassword(user, user.PasswordHash, request.NewPassword) != PasswordVerificationResult.Failed)
             return BadRequest(new ErrorResponse("PASSWORD_REUSED", "Choose a password different from the temporary one."));
         var token = await users.GeneratePasswordResetTokenAsync(user);
-        var result = await users.ResetPasswordAsync(user, token, request.NewPassword);
+        var result = await passkeys.ResetPasswordAsync(user, token, request.NewPassword, user.Id, cancel);
         if (!result.Succeeded) return BadRequest(new ErrorResponse("PASSWORD_REJECTED", string.Join(" ", result.Errors.Select(e => e.Description))));
         user.MustChangePassword = false;
         user.PasswordChangedAt = DateTime.UtcNow;

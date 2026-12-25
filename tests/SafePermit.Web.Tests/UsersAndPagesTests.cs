@@ -114,6 +114,79 @@ public sealed class WorkspacePageTests(AppFixture app)
         Assert.Equal(HttpStatusCode.Redirect, after.StatusCode);
         Assert.StartsWith("/auth/login/?reason=account-inactive", after.Headers.Location!.OriginalString);
     }
+
+    private static readonly string[] PlanPages = ["/pricing/", "/pricing/index.html", "/PRICING/", "/request-demo/", "/request-demo/index.html", "/request-demo/?plan=business"];
+
+    private static async Task AssertPlansLinkAsync(HttpClient client, bool shown)
+    {
+        foreach (var component in new[] { "navbar", "footer" })
+        {
+            using var response = await client.GetAsync($"/shared/components/{component}.html");
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.True(response.Headers.CacheControl?.NoStore, component + " differs by account, so no copy may be kept");
+            Assert.Equal(shown, (await response.Content.ReadAsStringAsync()).Contains("data-sp-nav-pricing"));
+        }
+    }
+
+    private async Task<HttpClient> SignedInAsync(string tag, string? role = null, bool mustChangePassword = false)
+    {
+        var user = role is null ? await app.CreateUserAsync(Email(tag)) : await app.CreateUserAsync(Email(tag), role, mustChangePassword: mustChangePassword);
+        var client = app.NewClient();
+        await client.LoginAsync(user.Email!);
+        return client;
+    }
+
+    [Fact]
+    public async Task Plans_and_the_request_page_are_for_visitors_the_company_Admin_and_the_platform_owner()
+    {
+        using var visitor = app.NewClient();
+        using var admin = await SignedInAsync("plans-admin", RoleKeys.Admin);
+        using var systemAdmin = await SignedInAsync("plans-system", RoleKeys.SystemAdmin);
+        using var owner = await SignedInAsync("plans-owner", RoleKeys.PlatformOwner);
+        foreach (var client in new[] { visitor, admin, systemAdmin, owner })
+        {
+            foreach (var path in PlanPages) Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(path)).StatusCode);
+            await AssertPlansLinkAsync(client, shown: true);
+        }
+    }
+
+    [Theory]
+    [InlineData(RoleKeys.Worker, "worker")]
+    [InlineData(RoleKeys.Supervisor, "supervisor")]
+    [InlineData(RoleKeys.SafetyOfficer, "safety")]
+    public async Task Other_signed_in_roles_get_neither_the_plans_link_nor_the_pages(string role, string workspace)
+    {
+        using var client = await SignedInAsync("plans-other", role);
+        foreach (var path in PlanPages)
+        {
+            using var response = await client.GetAsync(path);
+            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            Assert.Equal($"/{workspace}/dashboard/", response.Headers.Location!.OriginalString);
+        }
+        await AssertPlansLinkAsync(client, shown: false);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/about/")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Plans_follow_the_live_account_for_roleless_first_login_and_disabled_accounts()
+    {
+        using var none = await SignedInAsync("plans-none");
+        var home = await none.GetAsync("/pricing/");
+        Assert.Equal(HttpStatusCode.Redirect, home.StatusCode);
+        Assert.Equal("/", home.Headers.Location!.OriginalString);
+        await AssertPlansLinkAsync(none, shown: false);
+
+        using var pending = await SignedInAsync("plans-pending", RoleKeys.Worker, mustChangePassword: true);
+        Assert.Equal(HttpStatusCode.Redirect, (await pending.GetAsync("/pricing/")).StatusCode);
+        await AssertPlansLinkAsync(pending, shown: false);
+
+        // A disabled account is no longer signed in to anything: it is a visitor.
+        var user = await app.CreateUserAsync(Email("plans-disabled"), RoleKeys.Worker);
+        using var disabled = app.NewClient();
+        await disabled.LoginAsync(user.Email!);
+        await app.SetStatusAsync(user.Id, "DISABLED");
+        Assert.Equal(HttpStatusCode.OK, (await disabled.GetAsync("/pricing/")).StatusCode);
+    }
 }
 
 [Collection("app")]

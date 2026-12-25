@@ -23,6 +23,7 @@
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,
+      "launchUrl": "http://safepermit.localhost:5285",
       "applicationUrl": "http://127.0.0.1:5285",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
@@ -45,7 +46,8 @@
         "Email__Smtp__Password": "",
         "Email__FromAddress": "",
         "Auth__LoginRateLimitPerMinute": "60",
-        "PublicBaseUrl": "http://127.0.0.1:5285",
+        "Auth__Passkeys__Enabled": "true",
+        "PublicBaseUrl": "http://safepermit.localhost:5285",
         "DOTNET_ROOT": "C:\\Users\\user\\AppData\\Local\\SafePermit\\mvc-runtime-10.0.16",
         "DOTNET_ROOT_X64": "C:\\Users\\user\\AppData\\Local\\SafePermit\\mvc-runtime-10.0.16"
       }

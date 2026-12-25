@@ -1,3 +1,4 @@
+@model bool
 <nav class="sp-navbar" data-sp-navbar="">
 <div class="sp-container sp-navbar__inner">
 <div style="display:flex;align-items:center;gap:16px;min-width:0;">
@@ -17,7 +18,10 @@
 <a class="sp-navbar__link" data-i18n-text="shared.navbar.roles" data-sp-nav-roles="" data-letter-swap>Roles</a>
 <a class="sp-navbar__link" data-i18n-text="shared.navbar.resources" data-sp-nav-resources="" data-letter-swap>Resources</a>
 <a class="sp-navbar__link" data-i18n-text="shared.navbar.about" data-sp-nav-about="" data-letter-swap>About Us</a>
+@if (Model)
+{
 <a class="sp-navbar__link" data-i18n-text="commercial.pricing" data-sp-nav-pricing="" data-letter-swap>Plans</a>
+}
 <a class="sp-navbar__link" data-i18n-text="shared.navbar.contact" data-sp-nav-contact="" data-letter-swap>Contact Us</a>
 </div>
 <div class="sp-navbar__actions">

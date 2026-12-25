@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.RateLimiting;
 using SafePermit.Data;
 using SafePermit.Data.Entities;
 using SafePermit.Data.ReferenceData;
+using SafePermit.Web.Security.Passkeys;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace SafePermit.Web.Security;
@@ -40,7 +40,14 @@ public static class AuthSetup
         .AddPasswordValidator<MaxLengthPasswordValidator>()
         .AddSignInManager()
         .AddDefaultTokenProviders(); // the in-process reset token used by the admin password reset; never sent anywhere
-        services.AddScoped<IUserStore<User>, UserOnlyStore<User, SafePermitDbContext, string, AspNetUserClaim, AspNetUserLogin, AspNetUserToken>>();
+        services.AddScoped<IUserStore<User>, PasskeyUserStore>();
+        // Passkeys (Auth:Passkeys:Enabled): the device in the person's hand, which must check the person and offer the account by itself.
+        services.Configure<IdentityPasskeyOptions>(options =>
+        {
+            options.UserVerificationRequirement = "required";
+            options.ResidentKeyRequirement = "required";
+            options.AuthenticatorAttachment = "platform";
+        });
 
         services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies(options => { });
         services.ConfigureApplicationCookie(options =>
@@ -137,6 +144,7 @@ public static class AuthSetup
         services.AddScoped<AuditWriter>();
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<SafePermit.Web.Security.Mfa.MfaService>();
+        services.AddScoped<PasskeyService>();
         services.AddScoped<SafePermit.Web.Permits.PermitConfiguration>();
         services.AddScoped<SafePermit.Web.Permits.AuditWriterForPermits>();
         services.AddScoped<SafePermit.Web.Permits.PermitService>();

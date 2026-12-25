@@ -1,3 +1,4 @@
+@model bool
 <footer class="sp-footer">
 <div class="sp-container sp-footer__main">
 <div class="sp-footer__brand-column">
@@ -18,7 +19,10 @@
 <a class="sp-footer__link" data-i18n-text="shared.footer.features" data-sp-nav-features="">Features</a>
 <a class="sp-footer__link" data-i18n-text="shared.footer.roles" data-sp-nav-roles="">Roles</a>
 <a class="sp-footer__link" data-i18n-text="shared.footer.about" data-sp-nav-about="">About Us</a>
+@if (Model)
+{
 <a class="sp-footer__link" data-i18n-text="commercial.pricing" data-sp-nav-pricing="">Plans</a>
+}
 <a class="sp-footer__link" data-i18n-text="shared.footer.contact" data-sp-nav-contact="">Contact Us</a>
 </div>
 </div>

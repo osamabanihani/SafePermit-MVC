@@ -74,7 +74,17 @@
   t.append(E('caption',say('Collection by currency','التحصيل حسب العملة')),thead,body);wrap.append(t);return wrap;
  }
  function section(title){const s=E('section',undefined,'sp-owner__section');s.append(E('h2',title));content.append(s);return s;}
- let ownerSecurity = null;
+ let ownerSecurity = null, ownerDevices = null;
+ /** The fingerprint or face module, or null where the installation has it switched off. Loaded here because the owner profile page does not carry shared.js. */
+ function loadPasskeys() {
+  return new Promise(resolve => {
+   if (root.SafePermitPasskeys) { resolve(); return; }
+   const item = E('script');
+   item.src = new URL('../../shared/js/passkeys.js', location.href).href;
+   item.onload = item.onerror = resolve;
+   document.head.append(item);
+  }).then(() => root.SafePermitPasskeys ? root.SafePermitPasskeys.ready() : null);
+ }
  function profileView() {
   const preview = false; // there is no browser-only owner preview any more
   const role = say('Platform owner', 'مالك المنصة');
@@ -127,6 +137,16 @@
   if (!preview && root.SafePermitAccountSecurity) {
    ownerSecurity = ownerSecurity || root.SafePermitAccountSecurity.create({signInUrl: new URL('../login/', location.href).href});
    content.append(ownerSecurity.element);
+  }
+  // The owner's fingerprint or face devices: also one panel for the life of the page. Nothing is added where the installation has it switched off.
+  if (!preview) {
+   const place = E('div');
+   content.append(place);
+   loadPasskeys().then(passkeys => {
+    if (!passkeys || !place.isConnected) return;
+    ownerDevices = ownerDevices || passkeys.panel({signInUrl: new URL('../login/', location.href).href});
+    place.append(ownerDevices.element);
+   });
   }
   if (preview || typeof access.changePassword !== 'function') return;
   security.append(E('h3', say('Change password', 'تغيير كلمة المرور')));
@@ -483,6 +503,11 @@
      onDone:async()=>{try{await access.completeSignIn();try{sessionStorage.setItem('safepermit:assistant:welcome','1');}catch(_){}location.assign('../dashboard/');}catch(err){restore();show(...(err.code==='NOT_OWNER'?notOwner:['Could not sign in. Check the connection and retry.','تعذّر تسجيل الدخول. تحقّق من الاتصال وحاول مجددًا.']),true);}},
      onRestart:reason=>{restore();if(reason)show(reason.en,reason.ar,true);password.focus();}});};
    f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(!email.value.trim()||!password.value){show('Enter your email and password.','أدخل البريد الإلكتروني وكلمة المرور.',true);return;}busy=true;submit.disabled=true;submit.setAttribute('aria-busy','true');try{await access.signIn(email.value.trim(),password.value);try{sessionStorage.setItem('safepermit:assistant:welcome','1');}catch(_){}location.assign('../dashboard/');}catch(err){if(err.code==='MFA_REQUIRED'&&root.SafePermitMfa){secondStep(err.mfa);return;}const m={INVALID_CREDENTIALS:['The email or password is not correct.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'],NOT_OWNER:['This account is not a platform owner. Company staff sign in from the company page.','هذا الحساب ليس لمالك المنصة. يدخل موظفو الشركة من صفحة الشركة.']}[err.code]||['Could not sign in. Check the connection and retry.','تعذّر تسجيل الدخول. تحقّق من الاتصال وحاول مجددًا.'];show(...m,true);password.value='';busy=false;submit.disabled=false;submit.removeAttribute('aria-busy');}});
+   // The device's own fingerprint or face check instead of the password. The account must still be a platform owner: completeSignIn() signs anyone else out.
+   loadPasskeys().then(passkeys=>passkeys&&passkeys.signInButton({after:submit,
+    onStart:()=>{if(busy)return false;busy=true;submit.disabled=true;return true;},
+    onDone:async()=>{try{await access.completeSignIn();try{sessionStorage.setItem('safepermit:assistant:welcome','1');}catch(_){}location.assign('../dashboard/');}catch(err){restore();show(...(err.code==='NOT_OWNER'?notOwner:['Could not sign in. Check the connection and retry.','تعذّر تسجيل الدخول. تحقّق من الاتصال وحاول مجددًا.']),true);}},
+    onFail:reason=>{restore();show(reason.en,reason.ar,true);}}));
    return;
   }
   if(view==='login'){const b=document.getElementById('ownerEnter'),consent=document.getElementById('ownerPreviewConsent');consent.addEventListener('change',()=>b.disabled=!consent.checked);b.addEventListener('click',async()=>{if(!consent.checked||busy)return;busy=true;b.disabled=true;try{throw Object.assign(Error('SERVER_REQUIRED'),{code:'SERVER_REQUIRED'});}catch(e){error(e);busy=false;b.disabled=false;}});return;}

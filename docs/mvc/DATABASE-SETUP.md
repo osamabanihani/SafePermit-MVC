@@ -20,7 +20,7 @@ On the owner's machine, where this database exists, start the application from t
 dotnet run --project src/SafePermit.Web -c Release --launch-profile "MVC Demo"
 ```
 
-It listens on `http://127.0.0.1:5285` with the machine's installed .NET 10 SDK, and needs neither the private runtime nor the publication described below. Stop it with Ctrl+C before you build or test in Release: a running site locks those files. On any other machine this database does not exist: create a new one with the steps in [START-HERE.ar.md](../../START-HERE.ar.md) or [DEMO-SETUP.md](../deployment/DEMO-SETUP.md).
+Open `http://safepermit.localhost:5285`. The host listens on `127.0.0.1:5285` only; every `*.localhost` name is this computer, and browsers refuse fingerprint and face sign-in on a numeric address. The profile turns that sign-in on (`Auth:Passkeys:Enabled`, see [AUTH-API.md](../AUTH-API.md)); it needs no migration. The profile uses the machine's installed .NET 10 SDK, and needs neither the private runtime nor the publication described below. Stop it with Ctrl+C before you build or test in Release: a running site locks those files. On any other machine this database does not exist: create a new one with the steps in [START-HERE.ar.md](../../START-HERE.ar.md) or [DEMO-SETUP.md](../deployment/DEMO-SETUP.md).
 
 ### Optional: the launcher with a private runtime
 
@@ -39,7 +39,7 @@ The dedicated `MvcLive` build keeps the interactive app separate from Release te
 node tools/start-mvc-demo.cjs
 ```
 
-The launcher uses the existing demo tool's state/target validation and sanitized environment. It asserts the connection matches this exact database, keeps external providers off, and binds to `http://127.0.0.1:5285`. This host is separate from the original copy's localhost browser origin. It does not use `--preview`.
+The launcher uses the existing demo tool's state/target validation and sanitized environment. It asserts the connection matches this exact database, keeps external providers off, and binds to `127.0.0.1:5285`, opened as `http://safepermit.localhost:5285`. This host is separate from the original copy's localhost browser origin. It does not use `--preview`.
 
 ### Sign in
 

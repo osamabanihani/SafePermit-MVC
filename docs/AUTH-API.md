@@ -43,6 +43,28 @@ Contract, limits and open items: `docs/security/M1-ACCOUNT-SESSION-CONTRACT.md`.
 | `POST /api/auth/mfa/authenticator/start` / `confirm` | Signed in. Add or replace the factor: `{ currentPassword, code }` (code of the current factor if one exists), then `{ code }` of the new one. Ends every other session of the account. |
 | `POST /api/auth/mfa/recovery-codes` | Signed in, enrolled. `{ currentPassword, code }`. Replaces all recovery codes. |
 
+### Fingerprint or face sign-in (passkeys) — `Auth:Passkeys:Enabled`, default off
+
+The person's own device checks the finger, the face or its screen lock (Windows Hello may offer its PIN) and signs a one-time challenge. The server stores a public key and
+never receives fingerprint or face data. Optional for every role; the password keeps working. Devices are rows of `AspNetUserTokens`, so there is no migration. While the switch
+is off every address below answers 404. `GET /api/auth/capabilities` returns `passkeys`.
+
+Browsers allow this only over HTTPS or on a `localhost` name, never on a numeric address such as `127.0.0.1`. A device is tied to the host name it was added on.
+
+| Endpoint | Behaviour |
+| --- | --- |
+| `GET /api/auth/passkeys` | Signed in. `{ devices: [{ id, name, addedAt }], codeRequired }`: the person's own devices only. |
+| `POST /api/auth/passkeys/register/options` | Signed in, `{ currentPassword, code? }`; the code is required for an account with a second factor. 200 = the challenge. 400 `CURRENT_PASSWORD_INCORRECT` or `MFA_CODE_INVALID`, 423 `ACCOUNT_LOCKED`, 403 `PASSWORD_CHANGE_REQUIRED`, 409 `PASSKEY_LIMIT` (10 devices). Rate limited like the second factor. |
+| `POST /api/auth/passkeys/register` | `{ name, credential }`, within five minutes of the challenge and once. 400 `INVALID_DEVICE_NAME` or `PASSKEY_NOT_ADDED`. |
+| `DELETE /api/auth/passkeys/{id}` | 204, or 404 `PASSKEY_NOT_FOUND` (also for another person's device). |
+| `POST /api/auth/passkeys/sign-in/options` | Anonymous. The challenge; it names no account. |
+| `POST /api/auth/passkeys/sign-in` | Anonymous, `{ credential, rememberMe }`. 200 = `/me` body and the session cookie. 401 `PASSKEY_REFUSED` for every reason, including a disabled or locked account. Rate limited like the password. |
+
+- The device check counts as both steps, so an account with a second factor is not asked for a code.
+- Every password reset (by email, by an administrator, or the first password) removes the account's devices.
+- Audit: `PASSKEY_ADDED`, `PASSKEY_REMOVED`, `PASSKEYS_REMOVED`, `PASSKEY_REAUTH_FAILED` (wrong password or code while adding), and `LOGIN_SUCCEEDED` with `method: passkey`.
+- It signs a person in and does nothing else: permit decisions and permissions are unchanged.
+
 ### Server-side sessions — `Auth:Sessions:Enabled`, default off
 
 Off: the cookie alone is the session (8-hour sliding ticket; 14-day persistent ticket with RememberMe; logout clears the browser's cookie only).
