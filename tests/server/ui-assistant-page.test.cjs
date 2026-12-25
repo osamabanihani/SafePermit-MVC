@@ -98,7 +98,7 @@ test('each role has an assistant page with its own examples and a full-size conv
       };
       await ui.language('ar'); await b.goto('/admin/assistant/'); await ready('admin');
       const close = await put('كيف أغلق التصريح؟', 'written-admin-ar');
-      assert.match(close.text, /1\. افتح «التقارير النهائية والإغلاق»/); assert.ok(close.lines >= 4, 'a line for each step: ' + close.lines);
+      assert.match(close.text, /1\. افتح «التحكم بالتصاريح» واضغط «تقارير وإغلاق»/); assert.ok(close.lines >= 4, 'a line for each step: ' + close.lines);
       assert.equal(close.rtl, 'rtl'); assert.equal(close.link, '/admin/active-permits/?view=closure'); assert.equal(close.wide, false);
       await b.signOut(); await b.signIn(people.worker); await ui.phone(); await b.goto('/worker/assistant/'); await ready('worker');
       const create = await put('كيف بعمل تصريح جديد؟', 'written-worker-ar-phone');

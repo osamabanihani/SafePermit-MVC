@@ -94,14 +94,16 @@ test('Phase 2: contextual QR, role navigation, filters and safety-preserving dee
     });
 
     await t.test('all four roles expose only their own authorized navigation, with urgent tools promoted',async()=>{
-      for(const [role,priority] of [['worker','active'],['supervisor','reviewed'],['safety','stopworks'],['admin','approved']]){
+      for(const [role,priority] of [['worker','active'],['supervisor','reviewed'],['safety','stopworks'],['admin','active']]){
         await goto('/'+role+'/dashboard/');await b.delay(120);
         assert.equal(await b.eval(id=>!!document.querySelector('.sp-session-priority [data-sp-nav-id="'+id+'"]'),priority),true,role);
         const restricted=await b.eval(()=>[...document.querySelectorAll('.sp-session-sidebar a')].filter(a=>/risk-command-center|controlled-resume/.test(a.href)).map(a=>a.href));
         if(role!=='safety')assert.deepEqual(restricted,[]);else assert.ok(restricted.length>0);
         if(role==='safety')assert.equal(await b.eval(()=>!!document.querySelector('.sp-session-priority [data-sp-nav-id=resume]')),true);
       }
-      assert.match(await b.eval(()=>document.querySelector('[data-sp-nav-id=approved]').textContent),/activation checks/i);
+      assert.match(await b.eval(()=>document.querySelector('[data-sp-nav-id=active]').textContent),/permit control/i);
+    assert.deepEqual(await b.eval(()=>['approved','closure','stopped'].filter(id=>document.querySelector('[data-sp-nav-id='+id+']'))),[],'the states are buttons on the page');
+    assert.equal(await b.eval(()=>!!document.querySelector('main a[href*="active-permits/?status=approved"]')),true,'activation checks stay one press away on the dashboard');
     });
 
     await t.test('Supervisor queue preserves search/sort/risk and includes QR in desktop and mobile records',async()=>{

@@ -75,10 +75,8 @@
     admin: { en: "Admin workspace", ar: "مساحة الإدارة", items: [
       { id: "dashboard", group: "overview", en: "Admin dashboard", ar: "لوحة الإدارة", route: "admin/dashboard/", icon: "dashboard" },
       { id: "pending", group: "management", en: "Pending final approvals", ar: "موافقات نهائية معلّقة", route: "admin/pending-permits/", match: ["admin/review-permit/"], icon: "review", badge: { id: "pendingBadge", review: "admin" } },
-      { id: "active", group: "management", en: "Permit control", ar: "التحكم بالتصاريح", route: "admin/active-permits/", icon: "active" },
-      { id: "approved", group: "management", en: "Activation checks", ar: "فحوص التفعيل", route: "admin/active-permits/?status=approved", icon: "approval" },
-      { id: "closure", group: "management", en: "Final reports & closure", ar: "التقارير النهائية والإغلاق", route: "admin/active-permits/?view=closure", icon: "reports" },
-      { id: "stopped", group: "management", en: "Stopped / on hold", ar: "موقوفة / معلّقة", route: "admin/active-permits/?status=stopped", icon: "lock" },
+      { id: "active", group: "management", en: "Permit control", ar: "التحكم بالتصاريح", route: "admin/active-permits/", icon: "active",
+        find: ["Activation checks", "Awaiting activation", "Active permits", "Final reports & closure", "Stopped / on hold", "Expired", "Closed", "Cancelled", "فحوص التفعيل", "بانتظار التفعيل", "التصاريح النشطة", "التقارير النهائية والإغلاق", "موقوفة / معلّقة", "منتهية", "مغلقة", "ملغاة"] },
       { id: "messages", group: "organization", en: "Messages", ar: "الرسائل", route: "admin/messages/", icon: "mail" },
       { id: "users", group: "organization", en: "Users & roles", ar: "المستخدمون والأدوار", route: "admin/users/", icon: "users" },
       { id: "sites", group: "organization", en: "Sites & areas", ar: "المواقع والمناطق", route: "admin/sites-areas/", icon: "sites" },

@@ -8,13 +8,19 @@
 .admin-active-header p { max-width: 760px; margin: 0; color: var(--sp-text-soft); line-height: 1.6; }
 .admin-active-kicker { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sp-theme-accent-text, var(--sp-primary-700)); font-weight: 900; }
 .admin-active-header > .sp-btn { flex: 0 0 auto; white-space: nowrap; }
-.active-summary { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.active-stat, .active-card, .active-toolbar { border: 1px solid var(--sp-border); background: var(--sp-surface); box-shadow: var(--sp-shadow-xs); }
-.active-stat { min-width: 0; padding: 17px; border-radius: var(--sp-radius-md); }
-.active-stat span { color: var(--sp-muted); font-size: .68rem; font-weight: 800; line-height: 1.35; }
-.active-stat strong { display: block; margin-top: 7px; color: var(--sp-theme-heading, var(--sp-text)); font-size: 1.55rem; line-height: 1.1; }
-.active-toolbar { margin-top: 18px; padding: 14px; border-radius: var(--sp-radius-md); display: grid; grid-template-columns: minmax(220px, 1fr) minmax(180px, .6fr) auto; gap: 10px; align-items: center; }
-.active-toolbar input, .active-toolbar select { width: 100%; min-width: 0; min-height: 42px; border: 1px solid var(--sp-border-strong); border-radius: var(--radius-card); background: var(--sp-theme-surface-soft, var(--sp-surface-raised)); color: var(--sp-text); padding: 0 12px; }
+/* The states of the page: links that look like the state buttons of the worker's permit list. */
+.active-views { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.active-view { box-sizing: border-box; min-height: 44px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface); box-shadow: var(--sp-shadow-xs); color: var(--sp-text-soft); font-size: .875rem; font-weight: 700; text-decoration: none; }
+.active-view strong { color: var(--sp-theme-heading, var(--sp-primary-900)); font-size: 1rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.active-view:hover { border-color: var(--sp-border-strong); box-shadow: var(--sp-shadow-sm); }
+.active-view:focus-visible { outline: 0; border-color: var(--sp-secondary); box-shadow: var(--sp-focus-ring); }
+.active-view[aria-current="page"] { border-color: var(--sp-theme-heading, var(--sp-primary-700)); background: var(--sp-mint-50); color: var(--sp-text); }
+/* Of the original number cards only "Expiring soon" is shown, as an alert above the list. */
+.active-summary { margin-top: 14px; }
+.active-card, .active-toolbar { border: 1px solid var(--sp-border); background: var(--sp-surface); box-shadow: var(--sp-shadow-xs); }
+.active-stat { width: fit-content; max-width: 100%; padding: 8px 14px; display: flex; align-items: center; gap: 10px; border: 1px solid color-mix(in srgb, var(--sp-warning) 40%, var(--sp-border)); border-radius: var(--sp-radius-md); background: var(--sp-warning-bg); color: var(--sp-text); font-weight: 700; }
+.active-toolbar { margin-top: 18px; padding: 14px; border-radius: var(--sp-radius-md); display: flex; gap: 10px; align-items: center; }
+.active-toolbar input, .active-toolbar select { flex: 1 1 auto; width: 100%; min-width: 0; min-height: 42px; border: 1px solid var(--sp-border-strong); border-radius: var(--radius-card); background: var(--sp-theme-surface-soft, var(--sp-surface-raised)); color: var(--sp-text); padding: 0 12px; }
 .active-toolbar input:focus, .active-toolbar select:focus { border-color: var(--sp-secondary); box-shadow: var(--sp-focus-ring); outline: 0; }
 .active-list { margin-top: 16px; display: grid; gap: 12px; }
 .active-card { position: relative; padding: 18px; border-radius: var(--sp-radius-md); display: grid; grid-template-columns: minmax(190px, 1.3fr) repeat(3, minmax(120px, .62fr)) minmax(150px, auto); align-items: center; gap: 15px; transition: border-color var(--sp-transition), transform var(--sp-transition), box-shadow var(--sp-transition); }
@@ -34,9 +40,9 @@
 .admin-overlay { display: none; }
 html[data-theme="dark"] .active-toolbar input, html[data-theme="dark"] .active-toolbar select { background: var(--sp-theme-surface-soft); color: var(--sp-text); }
 @media (max-width: 1180px) { .active-card { grid-template-columns: minmax(190px, 1.15fr) repeat(2, minmax(120px, .65fr)); } .active-card .active-meta:nth-of-type(3) { grid-column: 2; } .active-actions { grid-column: 3 / -1; } }
-@media (max-width: 1000px) { .admin-active-shell { grid-template-columns: 1fr; } .admin-active-content { width: 100%; } .admin-mobile-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; } .admin-sidebar { position: fixed !important; z-index: 1400; inset-block: 0; inset-inline-start: 0; width: min(300px, 88vw); transform: translateX(-105%); } [dir="rtl"] .admin-sidebar { transform: translateX(105%); } .admin-sidebar.is-open { transform: none; } .admin-overlay.is-open { display: block; position: fixed; z-index: 1300; inset: 0; background: rgba(0,0,0,.42); } .active-summary { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (max-width: 760px) { .admin-active-header { flex-direction: column; } .admin-active-header > .sp-btn { width: 100%; justify-content: center; } .active-toolbar { grid-template-columns: 1fr; } .active-card { grid-template-columns: 1fr 1fr; } .active-card > div:first-child, .active-actions { grid-column: 1 / -1; } .active-card .active-meta:nth-of-type(3) { grid-column: auto; } .active-actions { justify-content: flex-start; } }
-@media (max-width: 480px) { .active-summary, .active-card { grid-template-columns: 1fr; } .active-card > div:first-child, .active-actions { grid-column: auto; } .active-actions .sp-btn { flex: 1 1 120px; } }
+@media (max-width: 1000px) { .admin-active-shell { grid-template-columns: 1fr; } .admin-active-content { width: 100%; } .admin-mobile-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; } .admin-sidebar { position: fixed !important; z-index: 1400; inset-block: 0; inset-inline-start: 0; width: min(300px, 88vw); transform: translateX(-105%); } [dir="rtl"] .admin-sidebar { transform: translateX(105%); } .admin-sidebar.is-open { transform: none; } .admin-overlay.is-open { display: block; position: fixed; z-index: 1300; inset: 0; background: rgba(0,0,0,.42); } }
+@media (max-width: 760px) { .admin-active-header { flex-direction: column; } .admin-active-header > .sp-btn { width: 100%; justify-content: center; } .active-card { grid-template-columns: 1fr 1fr; } .active-card > div:first-child, .active-actions { grid-column: 1 / -1; } .active-card .active-meta:nth-of-type(3) { grid-column: auto; } .active-actions { justify-content: flex-start; } }
+@media (max-width: 480px) { .active-card { grid-template-columns: 1fr; } .active-card > div:first-child, .active-actions { grid-column: auto; } .active-actions .sp-btn { flex: 1 1 120px; } }
 
 .active-status[data-status="Stopped"] { color: #a83232; background: color-mix(in srgb, #e55 15%, var(--sp-surface)); }
 .active-stop-note { margin-top: 8px; font-size: .72rem; color: #f0af76; }
@@ -70,12 +76,7 @@ html[data-theme="dark"] .active-actions [data-action="cancel"]:hover:not(:disabl
 .active-closure-request p { margin: 6px 0 0; color: var(--sp-text); font-size: .875rem; overflow-wrap: anywhere; }
 .active-actions .sp-btn:disabled { opacity: .5; cursor: not-allowed; }
 
-/* Layout polish: five summary cards on one row; every permit card shares the same columns so rows line up; actions form one tidy block. */
-.active-summary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.active-summary[data-count="1"] { grid-template-columns: minmax(0, 260px); }
-.active-summary[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 260px)); }
-@media (max-width: 1100px) { .active-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .active-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Layout polish: every permit card shares the same columns so rows line up; actions form one tidy block. */
 .active-card { grid-template-columns: minmax(190px, 1.5fr) minmax(110px, .8fr) 132px minmax(130px, .9fr) 236px; align-items: start; }
 .active-card .active-meta strong { min-height: 26px; display: flex; align-items: center; }
 .active-card .active-meta:nth-of-type(3) strong { display: block; }
@@ -92,10 +93,8 @@ html[data-theme="dark"] .active-actions [data-action="cancel"]:hover:not(:disabl
   .active-actions .sp-btn--primary { grid-column: auto; }
 }
 @media (max-width: 760px) { .active-card { grid-template-columns: minmax(0, 1fr); } .active-card .active-meta:nth-of-type(3) { grid-column: auto; } }
-[data-view] .active-toolbar { grid-template-columns: minmax(220px, 1fr) auto; }
 .active-view-note { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface); color: var(--sp-text-soft); font-size: .875rem; line-height: 1.5; }
-.active-stat { display: flex; flex-direction: column; justify-content: space-between; }
 
-.active-summary > [hidden] { display: none !important; }
+.active-summary[hidden], .active-summary > [hidden] { display: none !important; }
 
 .active-status[data-status-other="true"] { inline-size: auto; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--sp-muted); background: var(--sp-theme-surface-soft, var(--sp-surface-raised)); }

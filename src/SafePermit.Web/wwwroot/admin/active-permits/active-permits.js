@@ -9,7 +9,24 @@
   let operationPending = false;
   let readinessRun = 0, listGeneration = 0, needsReadRefresh = false;
   const reasonDrafts = new Map();
-  const closureView = new URLSearchParams(location.search).get('view') === 'closure';
+  const requestedView = new URLSearchParams(location.search).get('view');
+  const closureView = requestedView === 'closure', endedView = requestedView === 'ended';
+  // Work that has a final report or a closure request is a worklist, not a status: such a permit is also counted under Active or Expired.
+  const awaitsClosure = p => ['Active','Expired'].includes(p.status) && !!(p.report||p.closureRequest);
+  const hasEnded = p => ['Closed','Cancelled'].includes(p.status);
+  // The states of this page, in the order of the work. Each is a link to its own address, so opening one reads the records again and Back returns to the last.
+  // "All permits" also holds a permit whose status this page does not know.
+  const stateLinks = [
+    {key:'all',label:['All permits','كل التصاريح'],query:'',has:()=>true},
+    {key:'approved',label:['Awaiting activation','بانتظار التفعيل'],query:'status=approved',has:p=>p.status==='Approved'},
+    {key:'active',label:['Active','نشطة'],query:'status=active',has:p=>p.status==='Active'},
+    {key:'closure',label:['Reports & closure','تقارير وإغلاق'],query:'view=closure',has:awaitsClosure},
+    {key:'stopped',label:['Stopped','موقوفة'],query:'status=stopped',has:p=>p.status==='Stopped'},
+    {key:'expired',label:['Expired','منتهية'],query:'status=expired',has:p=>p.status==='Expired'},
+    {key:'ended',label:['Closed & cancelled','مغلقة وملغاة'],query:'view=ended',has:hasEnded}
+  ];
+  let stateNav = null, summary = null;
+  let shownFor = ''; // a permit number this page typed into the search itself, to show an unsent reason: it is not the user's search
   search.value = new URLSearchParams(location.search).get('q') || '';
   function readJson(key, fallback) {
     try { const value = JSON.parse(localStorage.getItem(key)); return value === null ? fallback : value; }
@@ -158,13 +175,14 @@
   const pager=window.SafePermitPager?window.SafePermitPager.mount({host:listEl.parentElement,after:listEl,size:PAGE_SIZE,nounEn:"permits",scrollTo:listEl,onPage:function(){render();}}):null;
   function render() {
     const query=search.value.trim().toLowerCase(),state=filter.value;
-    const matching=entries.filter(p=>(!query||[p.id,p.worker,p.site,p.type].join(' ').toLowerCase().includes(query))&&(!state||p.status===state)&&(!closureView||(['Active','Expired'].includes(p.status)&&(p.report||p.closureRequest))));
+    const matching=entries.filter(p=>(!query||[p.id,p.worker,p.site,p.type].join(' ').toLowerCase().includes(query))&&(!state||p.status===state)&&(!closureView||awaitsClosure(p))&&(!endedView||hasEnded(p)));
     for(const [id,status] of [['approvedCount','Approved'],['activeCount','Active'],['closedCount','Closed'],['stoppedCount','Stopped']]) {
       const el=document.getElementById(id);if(el)el.textContent=entries.filter(p=>p.status===status).length;
     }
     document.getElementById('expiringCount').textContent=entries.filter(isExpiring).length;
+    paintStateLinks();
     if (listEl.dataset.listState === 'error' || listEl.dataset.listState === 'loading') {if(pager)pager.hide();return;}
-    if(pager)pager.sync([query,state,closureView].join('|'));
+    if(pager)pager.sync([query,state,requestedView].join('|'));
     const slice=pager?pager.update(matching.length):{start:0,end:matching.length};
     const filtered=matching.slice(slice.start,slice.end);
     if(!matching.length){listEl.innerHTML='<div class="active-empty" data-i18n-ignore>'+activationMessage(closureView?'No final reports or closure requests in this view. Reports appear here after the worker submits them.':'No permits match the current filters.',closureView?'لا توجد تقارير نهائية أو طلبات إغلاق في هذا العرض. تظهر التقارير هنا بعد أن يرسلها العامل.':'لا تطابق أي تصاريح المرشحات الحالية.')+'</div>';return;}
@@ -196,6 +214,43 @@
     if(needsReadRefresh)listEl.querySelectorAll('[data-action]').forEach(button=>{button.disabled=true;});
     window.SafePermitI18n?.apply(listEl);
     updateReadiness();
+  }
+  // The exact status filter behind "?status=" stays in the page (hidden): the current button follows it, also after Reset.
+  function currentState() {
+    if (closureView) return 'closure';
+    if (endedView || hasEnded({status:filter.value})) return 'ended';
+    return stateLinks.find(item=>item.query==='status='+filter.value.toLowerCase())?.key || 'all';
+  }
+  function paintStateLinks() {
+    if (!stateNav) return;
+    const lang=document.documentElement.lang==='ar'?1:0,current=currentState(),query=search.value.trim();
+    // Without a completed read there is no count to state: a zero would say that nothing is stopped or waiting.
+    const known=listEl.dataset.listState==='ready';
+    stateNav.setAttribute('aria-label',activationMessage('Permit states','حالات التصاريح'));
+    stateLinks.forEach(item=>{
+      const link=item.link,params=new URLSearchParams(item.query);
+      if(query&&query!==shownFor)params.set('q',query);
+      link.href=location.pathname+(String(params)&&'?'+params);
+      if(item.key===current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+      link.querySelector('.active-view__label').textContent=item.label[lang];
+      link.querySelector('strong').textContent=known?String(entries.filter(item.has).length):'–';
+    });
+    // Expiring soon is an alert about active work, not a state of its own.
+    summary.hidden=!known||!['all','active'].includes(current)||!entries.some(isExpiring);
+  }
+  // Opening another state leaves the page, so a reason that is being written is shown again instead of being dropped.
+  function keepUnsentReason(event) {
+    if (event.ctrlKey||event.metaKey||event.shiftKey||!event.target.closest('a')) return;
+    if (operationPending) { event.preventDefault(); return; }
+    const [id]=[...reasonDrafts].find(([,draft])=>draft.value.trim())||[];
+    if (!id) return;
+    event.preventDefault();
+    // While the list is loading, or when it could not be read, the form is not on the page; it returns with the next successful read.
+    if (listEl.dataset.listState!=='ready') { operationFeedback(activationMessage('Your reason for '+id+' is still here. Reload the permits, then confirm it or dismiss it.','السبب الذي كتبته للتصريح '+id+' ما زال موجودًا. أعد تحميل التصاريح ثم أكّده أو تراجع عنه.'),true); return; }
+    const field=()=>listEl.querySelector('[data-permit="'+CSS.escape(id)+'"] textarea');
+    if (!field()) { shownFor=id; search.value=id; search.dispatchEvent(new Event('input',{bubbles:true})); }
+    operationFeedback(activationMessage('You are still writing a reason for '+id+'. Confirm it or dismiss it before you open another list.','ما زلت تكتب سببًا للتصريح '+id+'. أكّده أو تراجع عنه قبل فتح قائمة أخرى.'),true);
+    field()?.focus();
   }
   // Each report opens in place so the admin reads what the worker said before closing.
   function fillReports() {
@@ -435,31 +490,42 @@
   try{requestedStatus=(new URLSearchParams(location.search).get('status')||'').toLowerCase();}catch(_){/* no URL context: show all */}
   const option=requestedStatus&&filter.options?Array.from(filter.options).find(o=>o.value&&o.value.toLowerCase()===requestedStatus):null;
   if(option)filter.value=option.value;
-  // Three entries in the sidebar open this page; each is its own view with its own heading, list and counters, not a copy of the others.
+  // The states that call for different work have their own heading; the others keep the heading of the page.
   const views={
     approved:{status:'Approved',kicker:['ACTIVATION CHECKS','فحوص التفعيل'],title:['Approved — activation checks','المعتمدة — فحوص التفعيل'],
-      lede:['Every Approved permit with the checks that must pass before it can be activated. Approval alone never starts work.','كل التصاريح المعتمدة مع الفحوص التي يجب أن تنجح قبل تفعيلها. الاعتماد وحده لا يبدأ العمل.'],cards:['approvedCount','expiringCount']},
+      lede:['Every Approved permit with the checks that must pass before it can be activated. Approval alone never starts work.','كل التصاريح المعتمدة مع الفحوص التي يجب أن تنجح قبل تفعيلها. الاعتماد وحده لا يبدأ العمل.']},
     stopped:{status:'Stopped',kicker:['ON HOLD','قيد الإيقاف'],title:['Stopped / on hold','الموقوفة / المعلّقة'],
-      lede:['Permits stopped on site. The Safety Officer decides if work may resume; the Admin can only cancel a stopped permit.','تصاريح أُوقف العمل بها في الموقع. موظف السلامة يقرر هل يُستأنف العمل؛ والأدمن يستطيع إلغاء التصريح الموقوف فقط.'],cards:['stoppedCount']}
+      lede:['Permits stopped on site. The Safety Officer decides if work may resume; the Admin can only cancel a stopped permit.','تصاريح أُوقف العمل بها في الموقع. موظف السلامة يقرر هل يُستأنف العمل؛ والأدمن يستطيع إلغاء التصريح الموقوف فقط.']},
+    ended:{kicker:['CLOSED WORK','أعمال انتهت'],title:['Closed & cancelled permits','التصاريح المغلقة والملغاة'],
+      lede:['Permits closed after the work or cancelled before it finished. They are kept as a record and cannot be activated again.','تصاريح أُغلقت بعد انتهاء العمل أو أُلغيت قبل ذلك. تبقى للسجل ولا يمكن تفعيلها من جديد.']}
   };
-  if(closureView)views.closure={kicker:['FINAL REPORTS','التقارير النهائية'],title:['Final reports & closure review','التقارير النهائية ومراجعة الإغلاق'],lede:['Read submitted reports, identify the next responsible person, and review acknowledged reports before closure. All existing closure checks and explicit exceptions remain.','اقرأ التقارير المرسلة وحدد المسؤول التالي، وراجع التقارير المؤكدة قبل الإغلاق. تبقى فحوص الإغلاق والاستثناءات الصريحة الحالية مطلوبة.'],cards:[]};
-  const view=views[closureView?'closure':requestedStatus];
+  if(closureView)views.closure={kicker:['FINAL REPORTS','التقارير النهائية'],title:['Final reports & closure review','التقارير النهائية ومراجعة الإغلاق'],lede:['Read submitted reports, identify the next responsible person, and review acknowledged reports before closure. All existing closure checks and explicit exceptions remain.','اقرأ التقارير المرسلة وحدد المسؤول التالي، وراجع التقارير المؤكدة قبل الإغلاق. تبقى فحوص الإغلاق والاستثناءات الصريحة الحالية مطلوبة.']};
+  const view=views[closureView||endedView?requestedView:requestedStatus];
   function paintView(){if(!view)return;const lang=document.documentElement.lang==='ar'?1:0;document.querySelector('.admin-active-kicker').textContent=view.kicker[lang];document.querySelector('.admin-active-header h1').textContent=view.title[lang];document.querySelector('.admin-active-header p').textContent=view.lede[lang];document.title=view.title[lang]+' | SafePermit';}
   if(typeof document.querySelector==='function'){
   if(view){
     const language=window.document.documentElement.lang==='ar'?1:0;
-    document.querySelector('.admin-active-content').dataset.view=requestedStatus;
     document.querySelector('.admin-active-kicker').textContent=view.kicker[language];
     document.querySelector('.admin-active-header h1').textContent=view.title[language];
     document.querySelector('.admin-active-header p').textContent=view.lede[language];
     document.title=view.title[language]+' | SafePermit';
-    if(view.status){filter.value=view.status;filter.dataset.spFixedStatus=view.status;filter.hidden=true;}
-    const keep=view.cards.map(id=>document.getElementById(id)?.closest('article'));
-    document.querySelectorAll('.active-summary article').forEach(card=>{card.hidden=!keep.includes(card);});
-    document.querySelector('.active-summary').dataset.count=String(view.cards.length);
-    if(closureView)document.querySelector('.active-summary').hidden=true;
+    if(view.status){filter.value=view.status;filter.dataset.spFixedStatus=view.status;}
   }
-  // The old shortcut to the stopped list is now its own sidebar view.
+  // The buttons take the place of the status list and the number cards. The list stays in the page as the filter itself; of the cards only the expiry alert is shown.
+  filter.hidden=true;
+  summary=document.querySelector('.active-summary');
+  if(summary){
+    summary.querySelectorAll('article').forEach(card=>{card.hidden=!card.querySelector('#expiringCount');});
+    stateNav=document.createElement('nav');stateNav.className='active-views';stateNav.setAttribute('data-i18n-ignore','');
+    stateLinks.forEach(item=>{
+      const link=item.link=document.createElement('a'),label=document.createElement('span');
+      link.className='active-view';link.dataset.viewKey=item.key;label.className='active-view__label';
+      link.append(label,document.createElement('strong'));stateNav.append(link);
+    });
+    stateNav.addEventListener('click',keepUnsentReason);
+    summary.before(stateNav);
+  }
+  // The old shortcut to the stopped list is one of the state buttons.
   document.querySelector('p[style*="margin:14px 0"] a[href="?status=Stopped"]')?.parentElement.remove();
   }
   const refreshButton=document.createElement('button');refreshButton.type='button';refreshButton.className='sp-btn sp-btn--secondary';refreshButton.textContent=activationMessage('Refresh permits','تحديث التصاريح');refreshButton.onclick=()=>{if(!operationPending)refresh();};document.querySelector('.admin-active-header').append(refreshButton);

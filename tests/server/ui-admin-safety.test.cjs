@@ -19,20 +19,92 @@ test('admin and safety workspaces against the real server', { timeout: 900000 },
     const stopped = (await ui.permit('STOPPED', { title: 'View stopped' })).permit;
     const active = (await ui.permit('ACTIVE', { title: 'View active' })).permit;
 
-    await t.test('admin permit views: the three sidebar entries are separate views with their own heading, counters and list', async () => {
+    await t.test('admin permit views: one menu entry, and every state is a button with its own address, count, list and heading', async () => {
+      const cancelled = (await ui.permit('APPROVED', { title: 'View cancelled' })).permit;
+      await sessions.admin.call('POST', `/api/permits/${cancelled.id}/cancel`, { reason: 'Not needed any more.' });
+      const reported = (await ui.permit('ACTIVE', { title: 'View reported' })).permit;
+      await sessions.worker.call('POST', `/api/permits/${reported.id}/report`, { workCompleted: 'yes', hazards: reported.hazards.map(() => ({ controlsWorked: 'yes' })), unplannedHad: 'none', incidentLevel: 'none', siteSafe: true, notes: 'Synthetic completion report.' });
+      const named = { approved: [approved], active: [active, reported], closure: [reported], stopped: [stopped], expired: [], ended: [cancelled] };
       await b.signIn(people.admin);
-      const view = async query => {
-        await b.goto('/admin/active-permits/' + query);
-        await until(() => document.querySelectorAll('.active-card h3').length >= 1 && document.readyState === 'complete', 'permit cards ' + query);
-        return b.eval(() => ({ cards: [...document.querySelectorAll('.active-summary article')].filter(e => e.offsetParent !== null).length, permits: [...document.querySelectorAll('.active-card h3')].map(e => e.textContent.trim()), title: document.querySelector('.admin-active-header h1').textContent, select: document.getElementById('statusFilter').offsetParent !== null }));
-      };
-      const all = await view('');
-      assert.equal(all.cards, 5); assert.equal(all.select, true);
-      for (const p of [approved, stopped, active]) assert.ok(all.permits.some(x => x.includes(p.permitNumber)), 'all view lists ' + p.permitNumber);
-      const onlyApproved = await view('?status=approved');
-      assert.equal(onlyApproved.cards, 2); assert.equal(onlyApproved.permits.length, 1); assert.ok(onlyApproved.permits[0].includes(approved.permitNumber)); assert.notEqual(onlyApproved.title, all.title); assert.equal(onlyApproved.select, false);
-      const onlyStopped = await view('?status=stopped');
-      assert.equal(onlyStopped.cards, 1); assert.equal(onlyStopped.permits.length, 1); assert.ok(onlyStopped.permits[0].includes(stopped.permitNumber)); assert.notEqual(onlyStopped.title, onlyApproved.title);
+      const ready = query => until(() => document.getElementById('activePermitList')?.dataset.listState === 'ready' && !!document.querySelector('#adminSidebar a[aria-current=page]'), 'permit list ' + query);
+      const look = () => b.eval(() => ({ permits: [...document.querySelectorAll('.active-card h3')].map(e => e.textContent.trim()).sort(), title: document.querySelector('.admin-active-header h1').textContent,
+        address: location.search, menu: document.querySelector('#adminSidebar a[aria-current=page]').dataset.spNavId, current: [...document.querySelectorAll('.active-views a[aria-current=page]')].map(a => a.dataset.viewKey).join(),
+        second: [...document.querySelectorAll('.active-summary article, #statusFilter')].filter(e => e.offsetParent !== null).length }));
+      const press = async key => { await b.eval(key => { document.getElementById('activePermitList').dataset.listState = 'left'; document.querySelector('.active-views a[data-view-key=' + key + ']').click(); }, key); await ready(key); return look(); };
+      await b.goto('/admin/active-permits/'); await ready('all');
+      const all = await look();
+      assert.deepEqual([all.permits.length, all.current, all.menu, all.second], [5, 'all', 'active', 0]);
+      const buttons = await b.eval(() => [...document.querySelectorAll('.active-views a')].map(a => [a.dataset.viewKey, a.querySelector('.active-view__label').textContent, Number(a.querySelector('strong').textContent), a.getBoundingClientRect().height >= 44]));
+      assert.deepEqual(buttons, [['all', 'All permits', 5, true], ['approved', 'Awaiting activation', 1, true], ['active', 'Active', 2, true], ['closure', 'Reports & closure', 1, true], ['stopped', 'Stopped', 1, true], ['expired', 'Expired', 0, true], ['ended', 'Closed & cancelled', 1, true]]);
+      for (const [key, permits] of Object.entries(named)) {
+        const one = await press(key);
+        assert.deepEqual(one.permits, permits.map(p => p.permitNumber).sort(), key);
+        assert.deepEqual([one.current, one.menu, one.second, one.permits.length], [key, 'active', 0, buttons.find(x => x[0] === key)[2]], key);
+        assert.equal(one.address, ['closure', 'ended'].includes(key) ? '?view=' + key : '?status=' + key);
+      }
+      await b.eval(() => { document.getElementById('activePermitList').dataset.listState = 'left'; history.back(); }); await ready('back');
+      assert.equal((await look()).current, 'expired', 'the browser Back button returns to the previous state');
+      assert.equal((await press('all')).permits.length, 5);
+      await ui.language('ar');
+      assert.deepEqual(await b.eval(() => [...document.querySelectorAll('.active-views .active-view__label')].map(x => x.textContent)), ['كل التصاريح', 'بانتظار التفعيل', 'نشطة', 'تقارير وإغلاق', 'موقوفة', 'منتهية', 'مغلقة وملغاة']);
+      await ui.language('en');
+    });
+
+    await t.test('admin permit views: Reset keeps a named view and clears a plain state, the search travels with the buttons, and an unsent closure note is never lost', async () => {
+      const ready = query => until(() => document.getElementById('activePermitList')?.dataset.listState === 'ready', 'permit list ' + query);
+      const current = () => b.eval(() => { const own = new URLSearchParams(location.search); own.delete('_phase1_test'); // a number the harness adds to every address it opens
+        return [document.querySelector('.active-views a[aria-current=page]').dataset.viewKey, String(own), document.querySelectorAll('.active-card').length]; });
+      for (const [query, after] of [['?status=approved', ['approved', 'status=approved', 1]], ['?status=stopped', ['stopped', 'status=stopped', 1]], ['?view=closure', ['closure', 'view=closure', 1]], ['?view=ended', ['ended', 'view=ended', 1]], ['?status=active', ['all', '', 5]]]) {
+        await b.goto('/admin/active-permits/' + query); await ready(query);
+        // The button is disabled until there is something to clear, so a search is typed first.
+        await b.eval(() => { permitSearch.value = 'no-such-permit'; permitSearch.dispatchEvent(new Event('input', { bubbles: true })); });
+        await until(() => new URLSearchParams(location.search).has('q') && !document.getElementById('resetFilters').disabled && !document.querySelector('.active-card'), 'a search to clear in ' + query);
+        await b.eval(() => document.getElementById('resetFilters').click());
+        assert.deepEqual([...await current(), await b.eval(() => permitSearch.value)], [...after, ''], 'Reset in ' + query);
+      }
+      await b.goto('/admin/active-permits/?status=active'); await ready('active');
+      await b.eval(number => { permitSearch.value = number; permitSearch.dispatchEvent(new Event('input', { bubbles: true })); }, active.permitNumber);
+      assert.equal(await b.eval(() => new URL(document.querySelector('.active-views a[data-view-key=stopped]').href).searchParams.get('q')), active.permitNumber);
+      assert.equal(await b.eval(() => document.querySelector('.active-views a[data-view-key=active] strong').textContent), '2', 'a search narrows the list, never the counts');
+      await b.eval(() => { document.querySelector('[data-action=close]').click(); const field = document.querySelector('.active-cancel textarea'); field.value = 'Half-written closure note'; field.dispatchEvent(new Event('input', { bubbles: true })); });
+      // The permit with the note is not even in the list any more when the button is pressed.
+      await b.eval(() => { permitSearch.value = 'no-such-permit'; permitSearch.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.active-views a[data-view-key=stopped]').click(); }); await ui.delay(300);
+      assert.equal((await current())[0], 'active', 'the page did not leave');
+      assert.deepEqual(await b.eval(() => [document.activeElement.tagName, document.activeElement.value]), ['TEXTAREA', 'Half-written closure note'], 'the note is shown and focused');
+      assert.match(await b.eval(() => activationFeedback.textContent), new RegExp(active.permitNumber));
+      // The records cannot be read: there is no form to confirm or dismiss, so the page says where the note is and gives it back with the next successful read.
+      await b.command('Fetch.enable', { patterns: [{ urlPattern: '*/api/permits', requestStage: 'Request' }] });
+      const work = [], unlisten = b.on('Fetch.requestPaused', e => work.push(b.command('Fetch.fulfillRequest', { requestId: e.params.requestId, responseCode: 503, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }], body: Buffer.from('{}').toString('base64') })));
+      try {
+        await b.eval(() => window.dispatchEvent(new CustomEvent('safepermit:permits-updated')));
+        await until(() => activePermitList.dataset.listState === 'error', 'the read failed');
+        assert.deepEqual(await b.eval(() => [...document.querySelectorAll('.active-views strong')].map(x => x.textContent).join('')), '–––––––', 'a failed read states no counts');
+        await b.eval(() => document.querySelector('.active-views a[data-view-key=stopped]').click()); await ui.delay(200);
+        assert.equal((await current())[0], 'active', 'the page did not leave');
+        assert.match(await b.eval(() => activationFeedback.textContent), new RegExp(active.permitNumber + ' is still here'));
+      } finally { await Promise.all(work); unlisten(); await b.command('Fetch.disable'); }
+      await b.eval(() => [...activePermitList.querySelectorAll('button')].find(x => /Retry/.test(x.textContent)).click()); await ready('after retry');
+      assert.equal(await b.eval(() => document.querySelector('.active-cancel textarea').value), 'Half-written closure note', 'the note is back');
+      await b.eval(() => document.querySelector('[data-action=dismiss-cancel]').click());
+      // The page itself typed the permit number into the search to show the note; that must not follow the Admin to the next list.
+      assert.equal(await b.eval(() => permitSearch.value), active.permitNumber);
+      await b.eval(() => { activePermitList.dataset.listState = 'left'; document.querySelector('.active-views a[data-view-key=stopped]').click(); }); await ready('stopped');
+      assert.deepEqual(await current(), ['stopped', 'status=stopped', 1], 'once the note is dismissed the button works again');
+      assert.equal((await sessions.admin.get('/api/permits/' + active.id)).status, 'ACTIVE', 'nothing was closed');
+    });
+
+    await t.test('admin menu: Permit control is one entry, the empty group is gone, and Quick Find still understands the old names', async () => {
+      await b.goto('/admin/dashboard/'); await until(() => !!document.querySelector('#adminSidebar .sp-session-nav a[aria-current=page]'), 'admin menu');
+      const menu = await b.eval(() => ({ quick: [...document.querySelectorAll('#adminSidebar .sp-session-priority a')].map(a => a.dataset.spNavId), groups: [...document.querySelectorAll('#adminSidebar .sp-session-group')].map(g => g.dataset.spSessionGroup), routes: [...document.querySelectorAll('#adminSidebar .sp-session-nav a')].map(a => a.pathname + a.hash) }));
+      assert.deepEqual(menu.quick, ['home', 'dashboard', 'pending', 'active', 'notifications']);
+      assert.equal(menu.groups.includes('management'), false, menu.groups.join());
+      assert.equal(new Set(menu.routes).size, menu.routes.length, 'no page twice: ' + menu.routes.join(' '));
+      for (const word of ['activation checks', 'final reports', 'on hold', 'فحوص التفعيل', 'التقارير النهائية', 'موقوفة', 'expired']) {
+        const found = await b.eval(word => { if (document.querySelector('.sp-session-search-dialog').hidden) document.querySelector('.sp-session-search').click();
+          const input = document.querySelector('.sp-session-search-input'); input.value = word; input.dispatchEvent(new Event('input', { bubbles: true }));
+          return [...document.querySelectorAll('.sp-session-search-result')].map(a => new URL(a.href).pathname); }, word);
+        assert.ok(found.includes('/admin/active-permits/'), word + ': ' + found.join());
+      }
     });
 
     await t.test('admin cycle: no self-lockout, only real pending approvals, no sample events on the audit page', async () => {

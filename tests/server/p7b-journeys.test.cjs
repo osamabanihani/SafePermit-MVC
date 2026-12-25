@@ -142,7 +142,7 @@ test('P7-B Safety and Admin journeys preserve LEGACY gates and recover safely', 
       await until(() => !!document.querySelector('[data-action=close]'), 'closure worklist');
       assert.match(await b.eval(() => document.querySelector('.admin-active-header h1').textContent), /report|closure/i);
       assert.match(await b.eval(() => activePermitList.textContent), /remaining closure checks/);
-      assert.equal(await b.eval(() => document.querySelector('[data-sp-nav-id=closure]')?.getAttribute('aria-current')), 'page');
+      assert.equal(await b.eval(() => document.querySelector('[data-sp-nav-id=active]')?.getAttribute('aria-current')), 'page');
       await shot('after-admin-closure-en');
       await b.eval(() => { document.querySelector('[data-action=close]').click(); const field = document.querySelector('.active-cancel textarea'); field.value = 'Work complete; site left safe after handback inspection.'; field.dispatchEvent(new Event('input', { bubbles: true })); });
       await ui.language('ar');
