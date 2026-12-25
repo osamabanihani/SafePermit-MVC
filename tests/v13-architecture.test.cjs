@@ -36,9 +36,10 @@ test('D6: safety controls are only in the Safety Officer sidebar',()=>{
   assert.ok(!read(role+'/dashboard/index.html').includes('position:fixed;bottom:18px'),role+' dashboard still has the floating Command Center link');
 });
 test('every role page is reachable from its sidebar or from a permit row',()=>{
- const contextual=new Set(['safety/risk-overview/index.html' /* linked from the Pending safety reviews page, not the sidebar */,'supervisor/permit-details/index.html','safety/permit-details/index.html','worker/permit-details/index.html','supervisor/review-permit/index.html','safety/review-permit/index.html','admin/review-permit/index.html','worker/create-permit/basic-info/index.html','worker/create-permit/risk-assessment/index.html','worker/create-permit/safety-checklist/index.html','worker/create-permit/review-submit/index.html']);
+ const contextual=new Set(['safety/risk-overview/index.html' /* linked from the Pending safety reviews page, not the sidebar */,'supervisor/permit-details/index.html','safety/permit-details/index.html','worker/permit-details/index.html','worker/approval-tracking/index.html' /* "Track permit" on each permit row and in the permit */,'supervisor/review-permit/index.html','safety/review-permit/index.html','admin/review-permit/index.html','worker/create-permit/basic-info/index.html','worker/create-permit/risk-assessment/index.html','worker/create-permit/safety-checklist/index.html','worker/create-permit/review-submit/index.html']);
  const linked=new Set(Object.values(nav.roles).flatMap(c=>c.items.map(i=>routeFile(i.route))));
  const redirects=new Set(['admin/resume-permit/index.html']);
+ assert.ok(read('shared/js/permit-context.js').includes('new URL("worker/approval-tracking/", base)'),'each worker permit row links to its tracking page');
  for(const f of files.filter(f=>/^(worker|supervisor|safety|admin)\/.+\/index\.html$/.test(f))){
   if(redirects.has(f)||contextual.has(f))continue;
   assert.ok(linked.has(f),'unreachable from navigation: '+f);

@@ -94,7 +94,7 @@ test('Phase 2: contextual QR, role navigation, filters and safety-preserving dee
     });
 
     await t.test('all four roles expose only their own authorized navigation, with urgent tools promoted',async()=>{
-      for(const [role,priority] of [['worker','drafts'],['supervisor','reviewed'],['safety','stopworks'],['admin','approved']]){
+      for(const [role,priority] of [['worker','active'],['supervisor','reviewed'],['safety','stopworks'],['admin','approved']]){
         await goto('/'+role+'/dashboard/');await b.delay(120);
         assert.equal(await b.eval(id=>!!document.querySelector('.sp-session-priority [data-sp-nav-id="'+id+'"]'),priority),true,role);
         const restricted=await b.eval(()=>[...document.querySelectorAll('.sp-session-sidebar a')].filter(a=>/risk-command-center|controlled-resume/.test(a.href)).map(a=>a.href));

@@ -3377,6 +3377,7 @@ html[data-theme="dark"] .permits-header h1 {
 }
 
 html[data-theme="dark"] .summary-card.is-active {
+  border-color: var(--sp-theme-heading);
   background: linear-gradient(180deg, var(--sp-mint-50), var(--sp-surface));
 }
 

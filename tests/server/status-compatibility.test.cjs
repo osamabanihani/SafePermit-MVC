@@ -147,6 +147,12 @@ test('S3 status display remains safe across workspaces, reports, notifications a
     await t.test('Worker filtering, sorting, empty search, refresh and details keep unknown states neutral', async () => {
       status = 'FUTURE_REVIEW';
       await b.signIn(people.worker);
+      // Without a chosen state the button still appears by itself, and the visible buttons add up to every permit.
+      await b.goto('/worker/permits/');
+      await b.until(() => document.getElementById('permitTableBody')?.dataset.listState === 'ready' && document.querySelector('button[data-status-filter=other]')?.hidden === false, 'unknown states get their own button');
+      const counts = await b.eval(() => [...document.querySelectorAll('button[data-status-filter]')].filter(x => !x.hidden).map(x => [x.dataset.statusFilter, Number(x.querySelector('strong').textContent)]));
+      assert.ok(counts.find(x => x[0] === 'other')[1] > 0, JSON.stringify(counts));
+      assert.equal(counts.filter(x => x[0] !== 'all').reduce((sum, x) => sum + x[1], 0), counts.find(x => x[0] === 'all')[1], JSON.stringify(counts));
       await b.goto('/worker/permits/?status=other');
       await b.until(() => document.querySelector('button[data-status-filter=other]')?.hidden === false, 'other filter');
       assert.equal(await b.eval(() => [...document.querySelectorAll('#permitTableBody .permit-item')].filter(n => !n.classList.contains('is-hidden')).length), 1);

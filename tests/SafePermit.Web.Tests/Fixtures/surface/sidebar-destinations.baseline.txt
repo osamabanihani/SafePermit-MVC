@@ -24,7 +24,6 @@ supervisor/history
 supervisor/notifications
 supervisor/profile
 supervisor/review-queue
-worker/approval-tracking
 worker/dashboard
 worker/notifications
 worker/permits

@@ -179,7 +179,7 @@
     // Progressive disclosure: priority actions remain one click away, while the full
     // original navigation survives inside native accessible <details> groups.
     const priorities = {
-      worker: ["home", "dashboard", "create", "permits", "drafts", "returned", "notifications"],
+      worker: ["home", "dashboard", "create", "permits", "active", "notifications"],
       supervisor: ["home", "dashboard", "assignments", "pending", "completion", "supervision", "reviewed", "notifications"],
       safety: ["home", "dashboard", "pending", "highRisk", "stopworks", "resume", "notifications"],
       admin: ["home", "dashboard", "pending", "active", "approved", "closure", "notifications"]
@@ -229,32 +229,17 @@
       sidebar.dataset.spWorkerNav='true';
       nav.replaceChildren();
       const main=element('div','sp-session-priority sp-worker-navigation');
-      const used=new Set();
-      const sections=[
-        ['My work','عملي',['dashboard','create','permits','tracking','notifications']],
-        ['Current work','العمل الحالي',['active','stopped']],
-        ['Filter permits','تصفية التصاريح',['drafts','returned','rejected','ready'],true]
-      ];
-      sections.forEach(function([en,ar,ids,folded]){
-        const section=element(folded?'details':'div',folded?'sp-session-group sp-worker-filters':'sp-worker-nav-section');
-        let contents=section;
-        if(folded){
-          section.dataset.spSessionGroup='workerFilters';
-          const summary=element('summary','sp-session-group-toggle');
-          summary.append(icon('permits'),localized('span','sp-session-group-name sp-session-label',en,ar));
-          const caret=icon('chevrons');caret.classList.add('sp-session-filter-caret');summary.append(caret);
-          section.append(summary);contents=element('div','sp-session-group-links');section.append(contents);
-        }else section.append(localized('span','sp-session-nav-heading sp-session-label',en,ar));
-        ids.forEach(function(id){const link=links.find(link=>link.dataset.spNavId===id);if(link){used.add(id);contents.append(link);}});
-        main.append(section);
-      });
-      nav.append(main);
+      const daily=['dashboard','create','permits','active','notifications'];
+      const section=element('div','sp-worker-nav-section');
+      section.append(localized('span','sp-session-nav-heading sp-session-label','My work','عملي'));
+      daily.forEach(function(id){const link=links.find(link=>link.dataset.spNavId===id);if(link)section.append(link);});
+      main.append(section);nav.append(main);
       const support=element('details','sp-session-group sp-worker-support');support.dataset.spSessionGroup='workerSupport';
       const summary=element('summary','sp-session-group-toggle');
       summary.append(icon('info'),localized('span','sp-session-group-name sp-session-label','Help & account','المساعدة والحساب'));
       const caret=element('span','sp-session-caret');caret.setAttribute('aria-hidden','true');caret.textContent='⌄';summary.append(caret);
       const contents=element('div','sp-session-group-links');
-      links.filter(link=>!used.has(link.dataset.spNavId)).forEach(link=>contents.append(link));
+      links.filter(link=>!daily.includes(link.dataset.spNavId)).forEach(link=>contents.append(link));
       support.append(summary,contents);nav.append(support);
     }
 
@@ -326,7 +311,7 @@
       const query = searchInput.value.trim().toLocaleLowerCase();
       const favorites = readList(favoritesKey);
       const pages = links.filter(function (link) {
-        return !query || [link.dataset.spNavEn, link.dataset.spNavAr].some(function (value) {
+        return !query || [link.dataset.spNavEn, link.dataset.spNavAr, link.dataset.spNavFind].some(function (value) {
           return String(value || "").toLocaleLowerCase().includes(query);
         });
       }).slice(0, 10);

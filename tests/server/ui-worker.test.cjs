@@ -36,12 +36,13 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
 
     await t.test('navigation states: every status filter shows exactly its permits and the counters follow', async () => {
       await b.signIn(people.worker);
-      const lifecycle = { active: ['Active'], stopped: ['Stopped'], returned: ['Returned for Correction'], draft: ['Draft'], pending: ['Pending Supervisor Review'] };
+      const lifecycle = { active: ['Active'], stopped: ['Stopped'], returned: ['Returned for Correction'], draft: ['Draft'], pending: ['Pending Supervisor Review'], ready: ['Approved'], rejected: ['Rejected'], ended: ['Closed'] };
       for (const [filter, expected] of Object.entries(lifecycle)) {
         await b.goto('/worker/permits/?status=' + filter);
         await until(() => Number(document.getElementById('permitTableBody').dataset.listTotal) >= 8, 'permit list loaded (' + filter + ')'); // the list states its total; only the rows that pass the filter are in the page
         assert.deepEqual(await b.eval(() => [...document.querySelectorAll('#permitTableBody .permit-item:not(.is-hidden)')].map(row => row.dataset.lifecycle || 'Draft')), expected, filter);
-        if (filter === 'pending') assert.equal(await b.eval(() => document.querySelector('[data-status-filter=pending] strong').textContent), '1');
+        assert.equal(await b.eval(f => document.querySelector('[data-status-filter=' + f + '] strong').textContent, filter), '1', filter + ' counter');
+        assert.deepEqual(await b.eval(() => [...document.querySelectorAll('[data-status-filter][aria-pressed=true]')].map(x => x.dataset.statusFilter)), [filter], filter + ' is the only pressed button');
       }
       await b.goto('/worker/permits/');
       await until(() => !!document.querySelector('[data-lifecycle=Rejected]'), 'rejected row');
@@ -53,20 +54,56 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
       assert.equal(await b.eval(async () => (await fetch('/api/auth/me', { credentials: 'same-origin' })).status), 200);
     });
 
+    await t.test('My permits holds every state as a button: each permit is counted once, a press changes the list, the title, the address and the menu, and the old address still works', async () => {
+      await b.goto('/worker/permits/');
+      await until(() => Number(document.getElementById('permitTableBody').dataset.listTotal) >= 8, 'permit list loaded');
+      const bar = () => b.eval(() => [...document.querySelectorAll('[data-status-filter]')].filter(x => !x.hidden).map(x => [x.dataset.statusFilter, x.querySelector('.summary-card__label').textContent, Number(x.querySelector('strong').textContent)]));
+      const all = await bar();
+      assert.deepEqual(all.map(x => x[0]), ['all', 'draft', 'pending', 'returned', 'ready', 'active', 'stopped', 'rejected', 'ended']);
+      assert.equal(all.slice(1).reduce((sum, x) => sum + x[2], 0), all[0][2], 'the states add up to all permits: ' + JSON.stringify(all));
+      assert.equal(await b.eval(() => [...document.querySelectorAll('[data-status-filter]')].filter(x => !x.hidden).every(x => x.getBoundingClientRect().height >= 44)), true, 'touch-sized buttons');
+      const press = async id => { await b.eval(f => document.querySelector('[data-status-filter=' + f + ']').click(), id); await ui.delay(80);
+        return b.eval(() => [document.querySelector('.permits-header h1').textContent, new URLSearchParams(location.search).get('status'), document.querySelector('#workerSidebar a[aria-current=page]').dataset.spNavId, [...document.querySelectorAll('#permitTableBody .permit-item')].map(r => r.dataset.lifecycle).join()]); };
+      assert.deepEqual(await press('stopped'), ['Stopped work', 'stopped', 'permits', 'Stopped']);
+      assert.deepEqual(await press('active'), ['Active work', 'active', 'active', 'Active']);
+      assert.deepEqual((await press('all')).slice(0, 3), ['My permits', null, 'permits']);
+      await ui.language('ar');
+      assert.deepEqual((await bar()).map(x => x[1]), ['كل التصاريح', 'المسودات', 'قيد المراجعة', 'مطلوب تصحيح', 'بانتظار التفعيل', 'العمل النشط', 'أعمال تم إيقافها', 'المرفوضة', 'المغلقة والمنتهية']);
+      await ui.language('en');
+      await b.goto('/worker/permits/?status=approved');                                    // an address saved before the states moved here
+      await until(() => Number(document.getElementById('permitTableBody').dataset.listTotal) >= 8, 'permit list loaded (approved)');
+      assert.deepEqual(await b.eval(() => [...document.querySelectorAll('#permitTableBody .permit-item')].map(r => r.dataset.lifecycle).sort()), ['Active', 'Approved', 'Closed']);
+      assert.deepEqual(await b.eval(() => [...document.querySelectorAll('[data-status-filter][aria-pressed=true]')].map(x => [x.dataset.statusFilter, x.hidden])), [['approved', false]]);
+    });
+
+    await t.test('tracking opens from the permit, not from the menu, and Quick Find still understands the names that left the menu', async () => {
+      await b.goto('/worker/permits/?status=pending');
+      await until(() => !!document.querySelector('#permitTableBody a[href*="approval-tracking"]'), 'track action on the permit');
+      await b.eval(() => document.querySelector('#permitTableBody a[href*="approval-tracking"]').click());
+      await until(() => location.pathname.endsWith('/worker/approval-tracking/') && !!document.querySelector('#workerSidebar a[aria-current=page]'), 'tracking page');
+      assert.equal(await b.eval(() => document.querySelector('#workerSidebar a[aria-current=page]').dataset.spNavId), 'permits');
+      assert.deepEqual(await b.eval(() => [...document.querySelectorAll('.sp-breadcrumb a')].map(a => a.pathname + a.search)), ['/worker/dashboard/', '/worker/permits/?status=pending'], 'the way back leads to the same list');
+      for (const [word, id] of [['approval tracking', 'permits'], ['المسودات', 'permits'], ['stopped', 'permits'], ['active work', 'active']]) {
+        const found = await b.eval(word => { if (document.querySelector('.sp-session-search-dialog').hidden) document.querySelector('.sp-session-search').click();
+          const input = document.querySelector('.sp-session-search-input'); input.value = word; input.dispatchEvent(new Event('input', { bubbles: true }));
+          return [...document.querySelectorAll('.sp-session-search-result')].map(a => a.href); }, word);
+        assert.ok(found.includes(await b.eval(id => document.querySelector('#workerSidebar [data-sp-nav-id="' + id + '"]').href, id)), word + ' finds ' + id + ': ' + found.join());
+      }
+    });
+
     await t.test('sidebar: every destination once, the cycle first, status shortcuts mark the right item, phone layout in Arabic and dark mode', async () => {
       await ui.task();                                                                    // a released task to prepare a permit for
       await b.goto('/worker/tasks/');
       await until(() => !!document.querySelector('#workerSidebar .sp-session-nav a') && !!document.querySelector('.sp-worker-task__actions .sp-btn'), 'tasks page with a task');
       const state = await b.eval(() => { const links = [...document.querySelectorAll('#workerSidebar .sp-session-nav a')]; return { ids: links.map(a => a.dataset.spNavId).sort(), routes: links.map(a => a.pathname + a.search + a.hash), sections: document.querySelectorAll('.sp-worker-nav-section').length, memory: document.querySelectorAll('#workerSidebar .sp-session-memory a').length }; });
       assert.deepEqual(state.ids, ['home', ...await b.eval(() => SafePermitNav.roles.worker.items.map(e => e.id))].sort());
-      assert.equal(new Set(state.routes).size, state.routes.length, 'no destination twice'); assert.equal(state.sections, 2); assert.equal(state.memory, 0);
-      for (const id of ['dashboard', 'create', 'notifications', 'permits', 'drafts', 'returned', 'rejected', 'ready', 'active', 'stopped']) assert.equal(await b.eval(x => !!document.querySelector('.sp-worker-navigation [data-sp-nav-id="' + x + '"]'), id), true, id);
-      assert.equal(await b.eval(() => !!document.querySelector('.sp-worker-navigation [data-sp-nav-id=tracking]')), true);
-      assert.equal(await b.eval(() => { const icon = id => (document.querySelector('#workerSidebar [data-sp-nav-id="' + id + '"] svg') || {}).innerHTML || ''; return !!icon('ready') && icon('ready') !== icon('tracking'); }), true, 'awaiting activation has its own icon');
+      assert.equal(new Set(state.routes).size, state.routes.length, 'no destination twice'); assert.equal(state.sections, 1); assert.equal(state.memory, 0);
+      assert.deepEqual(await b.eval(() => [...document.querySelectorAll('.sp-worker-navigation a')].map(a => a.dataset.spNavId)), ['dashboard', 'create', 'permits', 'active', 'notifications'], 'daily work, in this order');
+      assert.equal(await b.eval(() => document.querySelectorAll('.sp-worker-filters').length), 0, 'the states are buttons in My permits, not menu items');
       assert.deepEqual(await b.eval(() => { const first = document.querySelector('.sp-worker-navigation .sp-worker-nav-section a'); return [first.dataset.spNavId, first.textContent.trim(), !!document.querySelector('.sp-worker-support [data-sp-nav-id=home]')]; }), ['dashboard', 'Dashboard', true]);
       assert.equal(await b.eval(() => document.querySelector('.sp-worker-task__actions .sp-btn').getBoundingClientRect().height >= 44), true, 'touch-sized primary action');
       assert.equal(await b.eval(() => document.querySelector('.sp-worker-task__actions .sp-btn').textContent), 'Prepare my permit');
-      for (const [id, status] of [['ready', 'ready'], ['active', 'active'], ['stopped', 'stopped'], ['returned', 'returned']]) {
+      for (const [id, status] of [['permits', 'ready'], ['active', 'active'], ['permits', 'stopped'], ['permits', 'returned']]) {
         await b.goto('/worker/permits/?status=' + status);
         await until(() => !!document.querySelector('#workerSidebar a[aria-current=page]'), 'current item (' + status + ')');
         assert.equal(await b.eval(() => document.querySelector('#workerSidebar a[aria-current=page]').dataset.spNavId), id, status);
@@ -76,7 +113,7 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
       await b.eval(() => document.getElementById('sidebarOpen').click()); await ui.delay(150);
       assert.equal(await b.eval(() => document.getElementById('workerSidebar').inert), false, 'the opened sidebar is reachable');
       assert.equal(await b.eval(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no sideways scroll on a phone');
-      assert.equal(await b.eval(() => document.querySelectorAll('.sp-worker-nav-section .sp-session-nav-heading').length), 2);
+      assert.equal(await b.eval(() => document.querySelectorAll('.sp-worker-nav-section .sp-session-nav-heading').length), 1);
       assert.equal(await b.eval(() => document.documentElement.dir), 'rtl');
       await ui.language('en'); await ui.theme('light'); await ui.desktop();
       await b.goto('/worker/dashboard/'); await b.signOut();

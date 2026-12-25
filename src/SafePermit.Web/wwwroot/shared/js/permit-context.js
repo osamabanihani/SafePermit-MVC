@@ -139,7 +139,7 @@
     if(route==='worker/permits/'&&state==='filtered'&&!new URLSearchParams(location.search).has('q')&&!new URLSearchParams(location.search).has('risk')){
       const view=source.dataset.workerView;
       const empty={ready:text('No approved permits awaiting activation.','لا توجد تصاريح معتمدة بانتظار التفعيل.'),rejected:text('No rejected permits for your account.','لا توجد تصاريح مرفوضة لحسابك.'),active:text('No active work. Permits under review or approved but not activated do not appear here.','لا يوجد عمل نشط. الطلبات قيد المراجعة أو المعتمدة دون تفعيل لا تظهر هنا.'),
-        stopped:text('No stopped permits for your account.','لا توجد تصاريح موقوفة لحسابك.'),returned:text('No permits awaiting your correction.','لا توجد تصاريح تنتظر تصحيحك.'),draft:text('No saved drafts. Start from an assigned task.','لا توجد مسودات محفوظة. ابدأ من مهمة مكلّف بها.')};
+        stopped:text('No stopped permits for your account.','لا توجد تصاريح موقوفة لحسابك.'),returned:text('No permits awaiting your correction.','لا توجد تصاريح تنتظر تصحيحك.'),draft:text('No saved drafts. Start from an assigned task.','لا توجد مسودات محفوظة. ابدأ من مهمة مكلّف بها.'),pending:text('No permits under review.','لا توجد تصاريح قيد المراجعة.'),ended:text('No closed, expired or cancelled permits.','لا توجد تصاريح مغلقة أو منتهية الصلاحية أو ملغاة.')};
       if(empty[view])labels[state]=empty[view];
     }
     setText(message, labels[state]);

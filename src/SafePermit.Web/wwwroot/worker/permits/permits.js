@@ -7,11 +7,34 @@
   const searchInput = document.getElementById("permitSearch");
   const riskFilter = document.getElementById("riskFilter");
   const sortFilter = document.getElementById("sortFilter");
-  const summaryButtons = Array.from(document.querySelectorAll("[data-status-filter]"));
-  const otherButton = document.createElement('button');
-  otherButton.type = 'button'; otherButton.className = 'summary-card'; otherButton.dataset.statusFilter = 'other';
-  otherButton.innerHTML = '<span class="summary-card__label">Other permit statuses</span><strong>0</strong>';
-  otherButton.hidden = true; summaryButtons[0]?.parentElement.append(otherButton); summaryButtons.push(otherButton);
+  // One button for each state, so a permit is counted once. Two stay hidden until they are needed: "approved" is the former group of approved, active and closed
+  // permits, kept for saved addresses, and "other" is for a status this page does not know.
+  const statusViews = {
+    all:["All permits","كل التصاريح"],
+    draft:["Drafts","المسودات"],
+    pending:["Under review","قيد المراجعة"],
+    returned:["Needs correction","مطلوب تصحيح"],
+    ready:["Awaiting activation","بانتظار التفعيل"],
+    active:["Active work","العمل النشط"],
+    stopped:["Stopped work","أعمال تم إيقافها"],
+    rejected:["Rejected","المرفوضة"],
+    ended:["Closed & expired","المغلقة والمنتهية"],
+    approved:["Approval & work history","الاعتماد وسجل العمل"],
+    other:["Other permit statuses","حالات أخرى"]
+  };
+  const summaryBar = document.querySelector(".permits-summary");
+  const summaryButtons = Object.keys(statusViews).map(function(view){
+    let button = summaryBar.querySelector('[data-status-filter="' + view + '"]');
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button"; button.className = "summary-card"; button.dataset.statusFilter = view;
+      button.innerHTML = '<span class="summary-card__label"></span><strong>0</strong>';
+    }
+    const label = button.querySelector(".summary-card__label");
+    label.removeAttribute("data-i18n-text"); label.setAttribute("data-i18n-ignore", "");
+    summaryBar.append(button);
+    return button;
+  });
   const emptyState = document.getElementById("permitsEmpty");
   const resultsCount = document.getElementById("resultsCount");
   const tableBody = document.getElementById("permitTableBody");
@@ -101,18 +124,29 @@
     });
   }
 
-  // "active" is a lifecycle state inside the approved group; other values are summary groups.
-  function statusMatches(item){
-    if(activeStatus==="all")return true;
-    if(activeStatus==="ready")return (item.dataset.lifecycle||"")==="Approved";
-    if(activeStatus==="active")return (item.dataset.lifecycle||"")==="Active";
-    return item.dataset.status===activeStatus;
+  // Counters and list use this same rule. Approved and Active are separate states: approval alone never allows work.
+  function statusMatches(item,view){
+    const lifecycle=item.dataset.lifecycle||"";
+    if(view==="all")return true;
+    if(view==="ready")return lifecycle==="Approved";
+    if(view==="active")return lifecycle==="Active";
+    if(view==="ended")return lifecycle==="Closed"||item.dataset.status==="cancelled";
+    return item.dataset.status===view;
+  }
+  function syncStatusButtons(){
+    const ar=document.documentElement.lang==="ar";
+    summaryButtons.forEach(function(button){
+      const view=button.dataset.statusFilter,on=view===activeStatus;
+      button.classList.toggle("is-active",on);button.setAttribute("aria-pressed",String(on));
+      button.querySelector(".summary-card__label").textContent=statusViews[view][ar?1:0];
+      if(view==="approved")button.hidden=!on;
+      if(view==="other")button.hidden=!on&&!entries.some(function(entry){return statusMatches(entry.row,view);});
+    });
   }
   function applyStatusFromUrl(){
     const requested=(new URLSearchParams(window.location.search).get("status")||"").toLowerCase();
-    if(!["pending","approved","returned","draft","active","stopped","ready","rejected","other"].includes(requested))return;
-    activeStatus=requested;
-    summaryButtons.forEach(function(item){item.classList.toggle("is-active",item.dataset.statusFilter===requested);});
+    if(Object.hasOwn(statusViews,requested))activeStatus=requested;
+    syncStatusButtons();
   }
   function updateViewCopy(){
     const ar=document.documentElement.lang==='ar';
@@ -124,16 +158,13 @@
       ready:['Approved — awaiting activation','معتمدة — بانتظار التفعيل','Final approval is complete. Admin must activate the permit before work starts.','اكتمل الاعتماد النهائي. يلزم أن يفعّل الأدمن التصريح قبل بدء العمل.'],
       rejected:['Rejected permits','تصاريح مرفوضة','Rejected requests cannot be corrected or used for work. Review the reason with your supervisor.','الطلبات المرفوضة لا تسمح بالعمل ولا تُعدّل كطلبات معادة للتصحيح. راجع سبب الرفض مع مشرفك.'],
       stopped:['Stopped work','أعمال تم إيقافها','Work stays stopped until the controlled review and activation process is complete.','يبقى العمل موقوفًا حتى اكتمال المراجعة وإجراءات التفعيل.'],
+      ended:['Closed and expired permits','التصاريح المغلقة والمنتهية','Closed, expired and cancelled permits. None of them allows work.','تصاريح مغلقة أو منتهية الصلاحية أو ملغاة. لا يسمح أي منها بالعمل.'],
       approved:['Approved permits and history','التصاريح المعتمدة وسجل العمل','Approval, activation and closure are separate stages. Check the exact permit status.','الاعتماد والتفعيل والإغلاق مراحل منفصلة. تحقق من حالة التصريح المحددة.']};
     const values=copy[activeStatus]||copy.all;
     const heading=document.querySelector('.permits-header h1'),description=document.querySelector('.permits-header p'),cta=document.querySelector('.permits-create');
     [heading,description,cta].forEach(el=>el?.removeAttribute('data-i18n-text'));
     heading.textContent=values[ar?1:0];description.textContent=values[ar?3:2];cta.textContent=ar?'مهام العمل المكلّف بها':'My work assignments';
-    const approved=document.querySelector('[data-status-filter=approved]');
-    const approvedLabel=approved?.querySelector('.summary-card__label'),approvedHint=approved?.querySelector('small');
-    [approvedLabel,approvedHint].forEach(el=>el?.removeAttribute('data-i18n-text'));
-    if(approvedLabel)approvedLabel.textContent=ar?'الاعتماد وسجل العمل':'Approval & work history';
-    if(approvedHint)approvedHint.textContent=ar?'معتمدة، نشطة، ومغلقة':'Approved, active and closed';
+    syncStatusButtons();
     // Table rows and mobile cards share the same action wording; a bare arrow tells the worker nothing.
     [...tableBody.querySelectorAll('.permit-item'),...cardsContainer.querySelectorAll('.permit-item')].forEach(row=>{
       const a=row.querySelector('.permit-open');if(!a)return;const status=row.dataset.lifecycle;
@@ -142,7 +173,7 @@
     });
     tableBody.dataset.workerView=activeStatus;
   }
-  function matches(entry){const row=entry.row;return row.dataset.search.toLowerCase().includes(searchInput.value.trim().toLowerCase())&&statusMatches(row)&&(riskFilter.value==="all"||row.dataset.risk===riskFilter.value);}
+  function matches(entry){const row=entry.row;return row.dataset.search.toLowerCase().includes(searchInput.value.trim().toLowerCase())&&statusMatches(row,activeStatus)&&(riskFilter.value==="all"||row.dataset.risk===riskFilter.value);}
   function compareEntries(a,b){const sortValue=sortFilter.value,riskOrder={low:1,medium:2,high:3,critical:4};if(sortValue==="oldest")return new Date(a.row.dataset.date)-new Date(b.row.dataset.date);if(sortValue==="risk-high")return riskOrder[b.row.dataset.risk]-riskOrder[a.row.dataset.risk];return new Date(b.row.dataset.date)-new Date(a.row.dataset.date);}
   function setResultsText(total){
     const ar=document.documentElement.lang==='ar';
@@ -167,7 +198,7 @@
   function filterKey(){return [searchInput.value.trim().toLowerCase(),activeStatus,riskFilter.value,sortFilter.value].join("|");}
   function firstPage(){if(pager&&lastFilterKey!==null&&filterKey()!==lastFilterKey)pager.reset();}
 
-  summaryButtons.forEach(function(button){button.addEventListener("click",function(){summaryButtons.forEach(function(item){item.classList.remove("is-active");});button.classList.add("is-active");activeStatus=button.dataset.statusFilter;firstPage();applyFilters();});});
+  summaryButtons.forEach(function(button){button.addEventListener("click",function(){activeStatus=button.dataset.statusFilter;firstPage();applyFilters();});});
   searchInput.addEventListener("input",function(){firstPage();applyFilters();});riskFilter.addEventListener("change",function(){firstPage();applyFilters();});sortFilter.addEventListener("change",function(){firstPage();applyFilters();});
   const personalAccount = window.SafePermitAccountData && !window.SafePermitAccountData.samplesAllowed();
   if (personalAccount) {
@@ -185,13 +216,10 @@
       entries.splice(0,entries.length,...entries.filter(entry=>!entry.dynamic));
       initialCounts.forEach(([button,count])=>{if(button.querySelector("strong"))button.querySelector("strong").textContent=count;});
       injectSubmittedPermits();injectPersonalDraft();
-      {
-        summaryButtons.forEach(button => {
-          const count = button.querySelector('strong'), group = button.dataset.statusFilter;
-          if (count) count.textContent = String(group === 'all' ? entries.length : entries.filter(entry => entry.row.dataset.status === group).length);
-        });
-      }
-      otherButton.hidden = !entries.some(entry => entry.row.dataset.status === 'other') && activeStatus !== 'other';
+      summaryButtons.forEach(button => {
+        const count = button.querySelector('strong');
+        if (count) count.textContent = String(entries.filter(entry => statusMatches(entry.row, button.dataset.statusFilter)).length);
+      });
       sortPermits();tableBody.dataset.listState="ready";
     }catch(_){tableBody.dataset.listState="error";}
   }

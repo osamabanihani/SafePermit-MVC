@@ -4,7 +4,8 @@
  * rules in data-adapter.js / safety-workflow.js and, in production, a backend.
  *
  * Item fields: id, en/ar label, route (relative to the project root),
- * match (extra path prefixes that mark the item active), icon, badge.
+ * match (extra path prefixes that mark the item active), icon, badge,
+ * find (other names Quick Find accepts for the item).
  */
 (function (root) {
   "use strict";
@@ -31,14 +32,10 @@
     worker: { en: "Worker workspace", ar: "مساحة العامل", items: [
       { id: "dashboard", group: "overview", en: "Dashboard", ar: "لوحة التحكم", route: "worker/dashboard/", icon: "dashboard" },
       { id: "create", group: "permits", en: "Work assignments", ar: "تكليفات العمل", route: "worker/tasks/", match: ["worker/create-permit/", "worker/tasks/"], icon: "create" },
-      { id: "permits", group: "permits", en: "All my permits", ar: "كل تصاريحي", route: "worker/permits/", match: ["worker/permit-details/"], icon: "permits" },
-      { id: "drafts", group: "permits", en: "Drafts", ar: "المسودات", route: "worker/permits/?status=draft", icon: "create" },
-      { id: "tracking", group: "permits", en: "Approval tracking", ar: "تتبع الموافقات", route: "worker/approval-tracking/", icon: "tracking" },
-      { id: "returned", group: "permits", en: "Needs correction", ar: "مطلوب تصحيح", route: "worker/permits/?status=returned", icon: "returned" },
-      { id: "rejected", group: "permits", en: "Rejected", ar: "المرفوضة", route: "worker/permits/?status=rejected", icon: "lock" },
-      { id: "ready", group: "work", en: "Awaiting activation", ar: "بانتظار التفعيل", route: "worker/permits/?status=ready", icon: "clock" },
+      // The other permit states are buttons in this page, and tracking opens from a permit there.
+      { id: "permits", group: "permits", en: "My permits", ar: "تصاريحي", route: "worker/permits/", match: ["worker/permit-details/", "worker/approval-tracking/"], icon: "permits",
+        find: ["All my permits", "Drafts", "Needs correction", "Awaiting activation", "Stopped work", "Rejected", "Approval tracking", "كل تصاريحي", "المسودات", "مطلوب تصحيح", "بانتظار التفعيل", "أعمال تم إيقافها", "المرفوضة", "تتبع الموافقات"] },
       { id: "active", group: "work", en: "Active work", ar: "العمل النشط", route: "worker/permits/?status=active", icon: "active" },
-      { id: "stopped", group: "work", en: "Stopped work", ar: "أعمال تم إيقافها", route: "worker/permits/?status=stopped", icon: "lock" },
       { id: "guidance", group: "work", en: "Safety guidance", ar: "إرشادات السلامة", route: "worker/safety-guidance/", icon: "helmet" },
       { id: "notifications", group: "account", en: "Notifications", ar: "الإشعارات", route: "worker/notifications/", icon: "notifications", badge: { id: "sidebarUnreadBadge" } },
       { id: "ai", group: "account", en: "Review help", ar: "مساعدة المراجعة", route: "worker/dashboard/#ai-assistant-entry", icon: "ai", ai: true },
@@ -138,6 +135,7 @@
       link.dataset.spNavEn = item.en;
       link.dataset.spNavAr = item.ar;
       link.dataset.spNavIcon = item.icon;
+      if (item.find) link.dataset.spNavFind = item.find.join("|");
       if (item.match) link.dataset.spNavMatch = item.match.map(m => new URL(m, projectRoot).pathname).join(" ");
       link.setAttribute("data-i18n-ignore", "");
       link.appendChild(root.document.createTextNode(arabic() ? item.ar : item.en));

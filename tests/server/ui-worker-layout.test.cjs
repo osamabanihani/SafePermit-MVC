@@ -114,8 +114,10 @@ test('worker workspace layout against the real server', { timeout: 900000 }, asy
     await t.test('navigation: every worker sidebar destination loads with a sound layout; back, forward and refresh keep it', async () => {
       await open('/worker/dashboard/');
       const links = await b.eval(() => [...new Set([...document.querySelectorAll('aside.sp-session-sidebar a[href]')].map(a => new URL(a.href).pathname + new URL(a.href).search).filter(p => p.startsWith('/worker/')))]);
-      assert.ok(links.length >= 8, 'the sidebar offers the worker destinations: ' + links.join(', '));
-      for (const link of links) {
+      assert.deepEqual([...links].sort(), ['/worker/dashboard/', '/worker/notifications/', '/worker/permits/', '/worker/permits/?status=active', '/worker/profile/', '/worker/safety-guidance/', '/worker/tasks/'], 'the sidebar offers the worker destinations');
+      // These left the menu on 2026-12-25 (buttons in My permits, tracking from a permit); their addresses must keep working.
+      const saved = [...['draft', 'returned', 'rejected', 'ready', 'stopped'].map(s => '/worker/permits/?status=' + s), '/worker/approval-tracking/'];
+      for (const link of [...links, ...saved]) {
         await open(link);
         const r = await b.eval(CALL(inspect));
         assert.deepEqual(r.problems, [], `${link}: ${r.problems.join('; ')}`);

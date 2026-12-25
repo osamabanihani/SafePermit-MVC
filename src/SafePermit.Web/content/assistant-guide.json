@@ -94,8 +94,8 @@
         "ar": "متابعة تصاريحك"
       },
       "text": {
-        "en": "\"My permits\" lists your permits and their status. Open a permit to see each decision, the reviewer and the reason. \"Approval tracking\" shows where it is in the review order.",
-        "ar": "صفحة «تصاريحي» تعرض تصاريحك وحالتها. افتح التصريح لترى كل قرار ومن راجعه وسببه. «تتبع الموافقات» يبين أين وصل في ترتيب المراجعة."
+        "en": "\"My permits\" lists your permits and their status. Open a permit to see each decision, the reviewer and the reason. \"Track permit\" beside the permit shows where it is in the review order.",
+        "ar": "صفحة «تصاريحي» تعرض تصاريحك وحالتها. افتح التصريح لترى كل قرار ومن راجعه وسببه. زر «تتبّع التصريح» بجانب التصريح يبين أين وصل في ترتيب المراجعة."
       },
       "keywords": [
         "status",
@@ -622,8 +622,8 @@
         "ar": "قوائم تصاريحك"
       },
       "text": {
-        "en": "The side menu has: All my permits, Drafts, Approval tracking, Needs correction, Rejected, Awaiting activation, Active work and Stopped work.",
-        "ar": "في القائمة الجانبية: «كل تصاريحي»، «المسودات»، «تتبع الموافقات»، «مطلوب تصحيح»، «المرفوضة»، «بانتظار التفعيل»، «العمل النشط»، «أعمال تم إيقافها»."
+        "en": "Open \"My permits\" from the side menu. The buttons above the list show each state with its count: Drafts, Under review, Needs correction, Awaiting activation, Active work, Stopped work, Rejected, and Closed & expired. \"Active work\" also has its own place in the side menu.",
+        "ar": "افتح «تصاريحي» من القائمة الجانبية. الأزرار فوق القائمة تعرض كل حالة مع عددها: «المسودات»، «قيد المراجعة»، «مطلوب تصحيح»، «بانتظار التفعيل»، «العمل النشط»، «أعمال تم إيقافها»، «المرفوضة»، «المغلقة والمنتهية». و«العمل النشط» موجود أيضًا في القائمة الجانبية."
       },
       "keywords": [
         "list",
@@ -650,8 +650,8 @@
         "ar": "تصحيح تصريح مُعاد"
       },
       "text": {
-        "en": "Open \"Needs correction\", open the permit and read the reviewer's reason, edit what they asked for, then send it again. The review starts again from the supervisor.",
-        "ar": "افتح «مطلوب تصحيح»، ثم التصريح واقرأ سبب المراجع، عدّل المطلوب ثم أعد إرساله. تبدأ المراجعة من المشرف من جديد."
+        "en": "In \"My permits\" press \"Needs correction\", open the permit and read the reviewer's reason, edit what they asked for, then send it again. The review starts again from the supervisor.",
+        "ar": "اضغط «مطلوب تصحيح» في صفحة «تصاريحي»، ثم افتح التصريح واقرأ سبب المراجع، عدّل المطلوب ثم أعد إرساله. تبدأ المراجعة من المشرف من جديد."
       },
       "keywords": [
         "returned",
@@ -681,8 +681,8 @@
         "ar": "المسودات"
       },
       "text": {
-        "en": "A permit you started but did not send is kept under \"Drafts\". Open it there to continue and send it.",
-        "ar": "التصريح الذي بدأته ولم ترسله يبقى في «المسودات». افتحه من هناك لتكمله وترسله."
+        "en": "A permit you started but did not send is kept under \"Drafts\" in \"My permits\". Open it there to continue and send it.",
+        "ar": "التصريح الذي بدأته ولم ترسله يبقى في «المسودات» داخل صفحة «تصاريحي». افتحه من هناك لتكمله وترسله."
       },
       "keywords": [
         "draft",
@@ -1498,7 +1498,7 @@
       "title": "مطلوب تصحيح",
       "asks": ["رجعولي|رجعلي|رجعوا|رجع|معاد|معاده|انعاد|عادوا|عاده|ارجعوا|ارجاع & {do}|{how}|{why} & تصريح|تصاريح|برمت|تصريحي"],
       "not": "رفض|شغل|موقوف|وقف|فرق|ما رجع|ما عاد|لسا",
-      "text": "أعاده المراجع لتصحّحه، ولم يُرفض.\n1. افتح «مطلوب تصحيح» ثم التصريح.\n2. اقرأ سبب الإرجاع.\n3. عدّل المطلوب ثم أعد الإرسال.\nتبدأ المراجعة من جديد من المشرف."
+      "text": "أعاده المراجع لتصحّحه، ولم يُرفض.\n1. اضغط «مطلوب تصحيح» في صفحة «تصاريحي» ثم افتح التصريح.\n2. اقرأ سبب الإرجاع.\n3. عدّل المطلوب ثم أعد الإرسال.\nتبدأ المراجعة من جديد من المشرف."
     },
     {
       "id": "edit-after-submit",
@@ -1561,7 +1561,7 @@
       "title": "تصاريحي",
       "asks": ["{what} & بصير|يصير|بيصير|يحدث|بحصل|صار & بعد & ارسل|رسل|بعت|قدم|ارسال"],
       "not": "تقرير",
-      "text": "يراجعه المشرف، ثم مسؤول السلامة، ثم الإداري. كل واحد منهم يوافق أو يعيده للتصحيح أو يرفضه مع السبب.\nبعد الموافقات الثلاث يصبح «معتمدًا»، ثم يفعّله الإداري. لا عمل قبل أن يصبح «نشطًا».\nتابعه من «تتبع الموافقات»."
+      "text": "يراجعه المشرف، ثم مسؤول السلامة، ثم الإداري. كل واحد منهم يوافق أو يعيده للتصحيح أو يرفضه مع السبب.\nبعد الموافقات الثلاث يصبح «معتمدًا»، ثم يفعّله الإداري. لا عمل قبل أن يصبح «نشطًا».\nتابعه من زر «تتبّع التصريح» في صفحة «تصاريحي»."
     },
     {
       "id": "assign",

@@ -54,7 +54,7 @@ test('server-mode lists, review dialogs, notifications and references', { timeou
       await b.signOut();
       await b.signIn(people.worker);
       await b.goto('/worker/permits/?status=draft&q=1022');
-      assert.equal(await b.eval(() => document.querySelector('.sp-session-link[aria-current=page]').dataset.spNavId), 'drafts');
+      assert.equal(await b.eval(() => document.querySelector('.sp-session-link[aria-current=page]').dataset.spNavId), 'permits');
       assert.deepEqual(b.errors, []);
       await b.signOut();
     });

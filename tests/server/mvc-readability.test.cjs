@@ -48,12 +48,10 @@ test('MVC workspaces remain readable and keyboard accessible in English and Arab
     await b.eval(()=>window.scrollTo(0,0));await inspect(role+'-'+lang);
    }
    if(role==='worker'){
-    assert.equal(await b.eval(()=>document.querySelector('.sp-worker-filters').open),false,'duplicate status shortcuts start folded');
-    assert.equal(await b.eval(()=>document.querySelectorAll('.sp-worker-filters a').length),4);
-    assert.equal(await b.eval(()=>!!document.querySelector('.sp-worker-navigation [data-sp-nav-id=tracking]')),true,'tracking remains in daily work');
+    assert.equal(await b.eval(()=>document.querySelectorAll('.sp-worker-filters').length),0,'no status shortcuts repeat My permits in the menu');
     const ids=await b.eval(()=>[...document.querySelectorAll('#workerSidebar .sp-session-nav a')].map(a=>a.dataset.spNavId));
-    assert.equal(ids.length,new Set(ids).size);assert.equal(ids.length,15,'all existing destinations retained once');
-    await b.goto('/worker/permits/?status=returned');await b.until(()=>document.querySelector('.sp-worker-filters')?.open,'active filter auto expands');
+    assert.equal(ids.length,new Set(ids).size);assert.equal(ids.length,9,'each destination once');
+    await b.goto('/worker/permits/?status=returned');await b.until(()=>document.querySelector('[data-status-filter=returned][aria-pressed=true]'),'the state is a pressed button in the page');
    }
    if(role==='admin')for(const lang of ['en','ar']){
     if(lang==='ar')await ui.phone();else await ui.desktop();await b.goto('/admin/settings/');await ui.language(lang);await ui.theme(lang==='ar'?'dark':'light');

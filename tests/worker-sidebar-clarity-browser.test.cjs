@@ -13,26 +13,23 @@ test('Worker sidebar keeps every destination once, prioritizes the cycle and pre
   await b.goto('/worker/tasks/');
   const state=await b.eval(()=>{const links=[...document.querySelectorAll('#workerSidebar .sp-session-nav a')];return {ids:links.map(a=>a.dataset.spNavId).sort(),routes:links.map(a=>a.pathname+a.search+a.hash),sections:document.querySelectorAll('.sp-worker-nav-section').length,memory:document.querySelectorAll('#workerSidebar .sp-session-memory a').length};});
   assert.deepEqual(state.ids,['home',...await b.eval(()=>SafePermitNav.roles.worker.items.map(e=>e.id))].sort());
-  assert.equal(new Set(state.routes).size,state.routes.length);assert.equal(state.sections,2);assert.equal(state.memory,0);
+  assert.equal(new Set(state.routes).size,state.routes.length);assert.equal(state.sections,1);assert.equal(state.memory,0);
   assert.deepEqual(await b.eval(()=>JSON.parse(SafePermitAccountData.storage.getItem('safePermitFavorites:worker'))),['permits','notifications']);
-  for(const id of ['dashboard','create','notifications','permits','drafts','returned','rejected','ready','active','stopped'])assert.equal(await b.eval(id=>!!document.querySelector('.sp-worker-navigation [data-sp-nav-id="'+id+'"]'),id),true);
-  assert.equal(await b.eval(()=>!!document.querySelector('.sp-worker-navigation [data-sp-nav-id=tracking]')),true);
+  assert.deepEqual(await b.eval(()=>[...document.querySelectorAll('.sp-worker-navigation a')].map(a=>a.dataset.spNavId)),['dashboard','create','permits','active','notifications']);
   // Daily work leads the navigation; the public Home destination remains available in Help & account.
-  assert.equal(await b.eval(()=>document.querySelector('.sp-worker-filters').open),false);
-  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-worker-filters a').length),4);
-  // Awaiting activation must not borrow Approval tracking's icon.
-  assert.equal(await b.eval(()=>{const icon=id=>document.querySelector('#workerSidebar [data-sp-nav-id="'+id+'"] svg')?.innerHTML||'';return !!icon('ready')&&icon('ready')!==icon('tracking')}),true);
+  // The permit states are buttons in My permits; the menu does not repeat them.
+  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-worker-filters').length),0);
   assert.deepEqual(await b.eval(()=>{const first=document.querySelector('.sp-worker-navigation .sp-worker-nav-section a');return [first.dataset.spNavId,first.textContent.trim(),!!document.querySelector('.sp-worker-support [data-sp-nav-id=home]')]}),['dashboard','Dashboard',true]);
   assert.equal(await b.eval(()=>document.querySelector('.sp-worker-task__actions .sp-btn').getBoundingClientRect().height>=44),true);
   assert.equal(await b.eval(()=>document.querySelector('.sp-worker-task__actions .sp-btn').textContent),'Prepare my permit');await shot('tasks-desktop');
-  for(const[id,status]of [['ready','ready'],['active','active'],['stopped','stopped'],['returned','returned']]){
+  for(const[id,status]of [['permits','ready'],['active','active'],['permits','stopped'],['permits','returned']]){
    await b.goto('/worker/permits/?status='+status);assert.equal(await b.eval(()=>document.querySelector('#workerSidebar a[aria-current=page]').dataset.spNavId),id);
    assert.equal(await b.eval(()=>document.getElementById('workerStatusShortcuts')),null);
   }
   await b.goto('/worker/tasks/');await b.command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await b.eval(()=>{SafePermitI18n.setLanguage('ar');SafePermitTheme.setTheme('dark');});await b.delay(100);await b.eval(()=>document.getElementById('sidebarOpen').click());await b.delay(100);
   assert.equal(await b.eval(()=>document.getElementById('workerSidebar').inert),false);
   assert.equal(await b.eval(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-worker-nav-section .sp-session-nav-heading').length),2);await shot('sidebar-mobile-ar');
+  assert.equal(await b.eval(()=>document.querySelectorAll('.sp-worker-nav-section .sp-session-nav-heading').length),1);await shot('sidebar-mobile-ar');
   await b.eval(()=>{sessionStorage.removeItem('safePermitAccountSession:v1');});await b.goto('/supervisor/dashboard/');
   assert.equal(await b.eval(()=>document.getElementById('supervisorSidebar').hasAttribute('data-sp-worker-nav')),false);
   assert.equal(await b.eval(()=>!!document.querySelector('.sp-session-priority [data-sp-nav-id=pending]')),true);
