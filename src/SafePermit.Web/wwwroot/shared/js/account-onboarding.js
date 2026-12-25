@@ -199,7 +199,10 @@
   }
   async function serverChangePassword(currentPassword, newPassword) {
     const response = await serverPost("change-password", { currentPassword, newPassword });
-    if (!response.ok) throw await errorFrom(response, "The password could not be changed. Please try again.");
+    if (response.ok) return;
+    const error = await errorFrom(response, "The password could not be changed. Please try again.");
+    if (error.code === "CURRENT_PASSWORD_INCORRECT") error.code = "CURRENT_PASSWORD"; // the API's name for it; callers know one code in both modes
+    throw error;
   }
   function changePassword(currentPassword, newPassword) {
     if (serverMode) return serverChangePassword(currentPassword, newPassword);
