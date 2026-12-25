@@ -18,12 +18,13 @@
    if(!session){try{await call('POST','auth/logout');}catch(_){/* already signed out */}throw failWith('NOT_OWNER',403);}
    return session;
   }
+  const ownerView=s=>s&&s.scope==='platform-owner'?{...s,mode:'server'}:null;
   async function getSession(background){
    // background: the periodic re-check, which must never extend the session (when server-side sessions are on).
    const response=await root.fetch(base+'owner/session',{credentials:'same-origin',headers:background?{Accept:'application/json','X-SafePermit-Background':'1'}:{Accept:'application/json'}});
    if(response.status===401||response.status===403)return null;
    if(!response.ok)throw failWith('SESSION_UNAVAILABLE',response.status);
-   const s=await response.json();return s&&s.scope==='platform-owner'?{...s,mode:'server'}:null;
+   return ownerView(await response.json());
   }
   root.SafePermitOwnerAccess=Object.freeze({mode:'server',getSession,
    async signIn(email,password){
@@ -35,8 +36,15 @@
    },
    completeSignIn:()=>ownerSessionOrSignOut(),
    async signOut(){try{await call('DELETE','owner/session');}catch(_){/* the cookie is gone either way */}},
-   async updateProfile(payload){await call('PATCH','owner/profile',{displayName:payload.displayName});},
-   async changePassword(payload){await call('POST','owner/password',{currentPassword:payload.currentPassword,newPassword:payload.newPassword});}
+   // Both answer with the session view the profile page shows next.
+   async updateProfile(payload){return ownerView(await call('PATCH','owner/profile',{displayName:payload.displayName}));},
+   async changePassword(payload){
+    // The view holds nothing the password changes, so it is read first: once the server has stored the change, no later read can fail and report it as not saved.
+    const session=await getSession();
+    try{await call('POST','owner/password',{currentPassword:payload.currentPassword,newPassword:payload.newPassword});}
+    catch(e){throw e.code==='CURRENT_PASSWORD_INCORRECT'?failWith('CURRENT_PASSWORD',e.status):e;}
+    return session;
+   }
   });
   return;
  }
