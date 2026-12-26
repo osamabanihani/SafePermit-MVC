@@ -48,10 +48,6 @@ public sealed class AdminPagesController : PageControllerBase
     [AcceptVerbs("GET", "HEAD", Route = "/admin/reports-audit/index.html")]
     public IActionResult ReportsAudit() => Page("admin/reports-audit/index");
 
-    [AcceptVerbs("GET", "HEAD", Route = "/admin/resume-permit/")]
-    [AcceptVerbs("GET", "HEAD", Route = "/admin/resume-permit/index.html")]
-    public IActionResult ResumePermit() => Page("admin/resume-permit/index");
-
     [AcceptVerbs("GET", "HEAD", Route = "/admin/review-permit/")]
     [AcceptVerbs("GET", "HEAD", Route = "/admin/review-permit/index.html")]
     public IActionResult ReviewPermit() => Page("admin/review-permit/index");

@@ -24,7 +24,7 @@ const ROLE_PAGES = {
   worker: ['dashboard', 'tasks', 'permits', 'create-permit', 'approval-tracking', 'permit-details', 'notifications', 'safety-guidance', 'profile'],
   supervisor: ['dashboard', 'review-queue', 'review-permit', 'active-supervision', 'assignments', 'history', 'permit-details', 'notifications', 'profile'],
   safety: ['dashboard', 'review-queue', 'review-permit', 'controlled-resume', 'risk-command-center', 'risk-overview', 'history', 'permit-details', 'notifications', 'profile'],
-  admin: ['dashboard', 'pending-permits', 'active-permits', 'review-permit', 'resume-permit', 'permit-types', 'sites-areas', 'users', 'messages', 'notifications',
+  admin: ['dashboard', 'pending-permits', 'active-permits', 'review-permit', 'permit-types', 'sites-areas', 'users', 'messages', 'notifications',
     'reports', 'reports-audit', 'ptw-readiness', 'settings', 'subscription', 'profile'],
 };
 const OWNER_PAGES = ['dashboard', 'companies', 'requests', 'quotes', 'subscriptions', 'invoices', 'reports', 'audit', 'profile'];

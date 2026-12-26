@@ -10,12 +10,11 @@ namespace SafePermit.Web.Security;
 public static class Hardening
 {
     /// <summary>
-    /// SHA-256 hashes of the only inline scripts the site has (two redirect pages and the theme bootstrap in index.html). tests/SafePermit.Web.Tests/HardeningTests
+    /// SHA-256 hashes of the only inline scripts the site has (the home-preview redirect and the theme bootstrap in index.html; the admin resume redirect was removed with gap N1). tests/SafePermit.Web.Tests/HardeningTests
     /// scans wwwroot (hashing the text with line endings normalised to LF, as browsers do) and fails if a page gains an inline script that is not listed here, so the policy cannot silently drift from the pages.
     /// </summary>
     public static readonly string[] InlineScriptHashes =
     [
-        "sha256-Hs5PV/HhNBOCdVT7ngxTDqw6j0n2pn2csNYOSt3lA5E=",
         "sha256-JBnkdF6EjPB3qhPgLCTZSA/oLyxzPgGRmp2fld8avy0=",
         "sha256-HLEOgmKaeN7DbnZFjrr7olxslMORc9xnsPcXyZ1v+V4=",
     ];

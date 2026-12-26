@@ -8,7 +8,6 @@ admin/permit-types
 admin/profile
 admin/reports
 admin/reports-audit
-admin/resume-permit
 admin/review-permit
 admin/settings
 admin/sites-areas

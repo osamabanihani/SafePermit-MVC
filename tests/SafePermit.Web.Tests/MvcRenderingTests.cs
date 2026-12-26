@@ -77,7 +77,7 @@ public sealed class MvcRenderingTests
     {
         using var app = new MvcRenderingFactory();
         using var client = Client(app);
-        Assert.Equal(78, PageCatalog.All.Count); // the 74 converted pages, and the assistant page of the four company roles
+        Assert.Equal(77, PageCatalog.All.Count); // the 74 converted pages, the assistant page of the four company roles, less the removed admin resume redirect (gap N1)
         // Approved MVC copy/layout changes have their own expectations. Keep the
         // original prototype frozen, and continue comparing every head and script.
         var refreshedPages = new HashSet<string> { "/", "/platform-owner/audit/", "/platform-owner/companies/", "/platform-owner/dashboard/", "/platform-owner/invoices/", "/platform-owner/quotes/", "/platform-owner/reports/", "/platform-owner/requests/", "/platform-owner/subscriptions/", "/auth/login/", "/worker/dashboard/", "/supervisor/dashboard/", "/safety/dashboard/", "/admin/dashboard/", "/admin/settings/", "/admin/permit-types/", "/pricing/", "/request-demo/", "/admin/subscription/", "/worker/assistant/", "/worker/permits/", "/supervisor/assistant/", "/safety/assistant/", "/admin/assistant/", "/supervisor/permit-details/", "/safety/permit-details/", "/safety/review-queue/", "/errors/404/" };
@@ -158,6 +158,19 @@ public sealed class MvcRenderingTests
     }
 
     [Fact]
+    public async Task The_removed_admin_resume_redirect_is_no_longer_published()
+    {
+        // Gap N1: the old admin address only redirected to Controlled Resume, which an admin may not open, and nothing linked to it.
+        using var app = new MvcRenderingFactory();
+        using var client = Client(app);
+        Assert.DoesNotContain(PageCatalog.All, p => p.Route.StartsWith("/admin/resume-permit", StringComparison.Ordinal));
+        foreach (var path in new[] { "/admin/resume-permit/", "/admin/resume-permit/index.html" })
+            Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(path)).StatusCode);
+        Assert.Contains("Page not found", await (await client.GetAsync("/admin/resume-permit/")).Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/safety/controlled-resume/")).StatusCode);
+    }
+
+    [Fact]
     public async Task Server_mode_still_guards_every_private_page_and_html_alias_before_rendering()
     {
         using var app = new MvcRenderingFactory(serverMode: true);
@@ -210,6 +223,6 @@ public sealed class MvcRenderingTests
                 count++;
             }
         }
-        Assert.True(count >= 3);
+        Assert.True(count >= 2); // the removed admin resume redirect (gap N1) carried the third inline script
     }
 }

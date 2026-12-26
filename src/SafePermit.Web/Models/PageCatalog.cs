@@ -16,7 +16,6 @@ public static class PageCatalog
         new("admin/ptw-readiness/index", "/admin/ptw-readiness/", "/admin/ptw-readiness/index.html", "~/Views/Admin/PtwReadiness.cshtml", "en", null, null, "admin-settings-body sp-refined sp-ptw-ready", null, null),
         new("admin/reports/index", "/admin/reports/", "/admin/reports/index.html", "~/Views/Admin/Reports.cshtml", "en", null, null, "admin-audit-body sp-refined", null, "admin"),
         new("admin/reports-audit/index", "/admin/reports-audit/", "/admin/reports-audit/index.html", "~/Views/Admin/ReportsAudit.cshtml", "en", null, null, "admin-audit-body sp-refined", null, null),
-        new("admin/resume-permit/index", "/admin/resume-permit/", "/admin/resume-permit/index.html", "~/Views/Admin/ResumePermit.cshtml", "en", null, null, null, null, null),
         new("admin/review-permit/index", "/admin/review-permit/", "/admin/review-permit/index.html", "~/Views/Admin/ReviewPermit.cshtml", "en", null, null, "admin-review-body sp-refined", null, null),
         new("admin/settings/index", "/admin/settings/", "/admin/settings/index.html", "~/Views/Admin/Settings.cshtml", "en", null, null, "admin-settings-body sp-refined", null, null),
         new("admin/sites-areas/index", "/admin/sites-areas/", "/admin/sites-areas/index.html", "~/Views/Admin/SitesAreas.cshtml", "en", null, null, "admin-sites-body sp-refined", null, null),
