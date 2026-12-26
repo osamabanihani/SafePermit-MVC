@@ -18,27 +18,12 @@
 .sp-inbox-tools p {margin:0;font-weight:700;}
 .sp-inbox-tools label {display:flex;gap:12px;align-items:center;font-size:13px;}
 .sp-inbox-tools select {min-height:44px;padding:10px 12px;border:1px solid var(--color-line-strong);background:var(--color-surface);color:var(--color-text);font:inherit;border-radius:var(--radius-control);}
-.sp-inbox-layout {display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-surface);min-height:360px;align-items:start;}
-.sp-inbox-list {padding:12px;min-width:0;max-height:65vh;overflow:auto;border-inline-end:1px solid var(--color-line);}
-.sp-inbox-list button {display:grid;gap:7px;text-align:start;width:100%;padding:16px;margin:0 0 8px;border:1px solid transparent;background:transparent;color:var(--color-text);font:inherit;cursor:pointer;border-radius:var(--radius-control);overflow-wrap:anywhere;}
-.sp-inbox-list button[aria-pressed=true] {background:var(--color-surface-raised);border-color:var(--color-accent-text);}
-.sp-inbox-list button:hover {background:var(--color-surface-raised);}
-.sp-inbox-list button span {color:var(--color-text-soft);font-size:13px;}
-.sp-inbox-list button em {font-size:12px;color:var(--color-accent-text);font-style:normal;font-weight:700;}
-.sp-inbox-list>p {padding:16px;color:var(--color-text-soft);}
-.sp-inbox-detail {min-height:360px;padding:clamp(22px,3vw,36px);min-width:0;overflow-wrap:anywhere;}
-.sp-inbox-detail h2 {font-size:24px;line-height:1.5;margin:0 0 22px;}
-.sp-inbox-detail dl {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:13px;margin-bottom:26px;}
-.sp-inbox-detail dt {color:var(--color-text-soft);}
-.sp-inbox-detail dd {margin:0;}
-.sp-inbox-detail .sp-inbox-message {white-space:pre-wrap;line-height:1.9;font-size:16px;}
-.sp-inbox-detail button {margin-top:24px;}
 .sp-inbox-feedback:empty {display:none;}
 .sp-inbox-feedback {padding:14px 16px;border:1px solid var(--color-line-strong);border-radius:var(--radius-control);}
 .sp-inbox-feedback[role=alert] {color:var(--color-danger-text);}
 .sp-inbox-main :is(button,select):focus-visible {outline:2px solid var(--color-accent-text);outline-offset:3px;}
 html[lang=ar] .sp-inbox-main,html[lang=ar] .sp-inbox-heading h1 {font-family:var(--font-arabic);}
-@media(max-width:1000px) {.sp-inbox-shell {grid-template-columns:210px minmax(0,1fr);gap:22px;}.sp-inbox-layout {grid-template-columns:1fr;}.sp-inbox-list {border-inline-end:0;border-bottom:1px solid var(--color-line);max-height:350px;overflow:auto;}}
+@media(max-width:1000px) {.sp-inbox-shell {grid-template-columns:210px minmax(0,1fr);gap:22px;}}
 @media(max-width:760px) {.sp-inbox-shell {grid-template-columns:1fr;}.sp-inbox-heading {flex-wrap:wrap;}.sp-inbox-tools {align-items:start;flex-direction:column;}.sp-inbox-app {padding-top:20px;}}
 
 /* Summary cards double as the filter, so the separate select and counts line are not shown. */
@@ -51,17 +36,40 @@ html[lang=ar] .sp-inbox-main,html[lang=ar] .sp-inbox-heading h1 {font-family:var
 .sp-inbox-stats strong {font:800 30px/1.1 var(--font-display);}
 .sp-inbox-tools {position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);}
 .sp-inbox-tools label {display:none;}
-.sp-inbox-layout {align-items:stretch;}
-.sp-inbox-list button em {justify-self:start;padding:2px 10px;border:1px solid var(--color-line-strong);border-radius:999px;font-style:normal;font-size:12px;}
-.sp-inbox-detail:has(>h2:only-child) {display:grid;place-content:center;text-align:center;color:var(--color-text-soft);}
-.sp-inbox-detail>h2:only-child {font-size:18px;font-weight:600;}
-.sp-inbox-layout[data-empty=true] {grid-template-columns:minmax(0,1fr);}
-.sp-inbox-layout[data-empty=true] .sp-inbox-detail {display:none;}
-.sp-inbox-layout[data-empty=true] .sp-inbox-list {border:0;max-height:none;}
 .sp-inbox-empty {display:grid;justify-items:center;gap:12px;padding:56px 20px;text-align:center;}
 .sp-inbox-empty h2 {margin:0;font-size:22px;}
 .sp-inbox-empty p {margin:0;color:var(--color-text-soft);}
-@media (max-width:640px){.sp-inbox-stats {grid-template-columns:minmax(0,1fr);}}
-.sp-inbox-shell .sp-inbox-layout>.sp-inbox-list {border-inline-end:1px solid var(--color-line);}
-.sp-inbox-shell .sp-inbox-layout[data-empty=true]>.sp-inbox-list {border:0;}
-@media(max-width:1000px){.sp-inbox-shell .sp-inbox-layout>.sp-inbox-list {border-inline-end:0;}}
+@media (max-width:640px){.sp-inbox-stats {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.sp-inbox-stats button {padding:12px;}.sp-inbox-stats strong {font-size:24px;}}
+
+/* One full-width inbox: each message is a row (sender, topic, the start of the message, when) and opens directly under itself */
+.sp-inbox-layout {border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-surface);overflow:hidden;}
+.sp-inbox-list {min-width:0;}
+.sp-inbox-list>p {margin:0;padding:20px;color:var(--color-text-soft);}
+.sp-inbox-row {display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(110px,auto) minmax(0,2.2fr) auto;align-items:center;gap:6px 20px;width:100%;min-height:72px;padding:14px 20px;border:0;border-top:1px solid var(--color-line);border-inline-start:3px solid transparent;background:transparent;color:var(--color-text);font:inherit;text-align:start;cursor:pointer;}
+.sp-inbox-list>.sp-inbox-row:first-child {border-top:0;}
+.sp-inbox-row:hover {background:var(--color-surface-raised);}
+.sp-inbox-row[aria-expanded=true] {border-inline-start-color:var(--color-accent-text);background:var(--color-surface-raised);}
+.sp-inbox-row__who {display:grid;min-width:0;}
+.sp-inbox-row__who strong {font-weight:700;overflow-wrap:anywhere;}
+.sp-inbox-row[data-unread=true] .sp-inbox-row__who strong {font-weight:800;}
+.sp-inbox-row__email {color:var(--color-text-soft);font-size:13px;overflow-wrap:anywhere;text-align:start;}
+.sp-inbox-row__topic {justify-self:start;padding:2px 10px;border:1px solid var(--color-line-strong);border-radius:999px;color:var(--color-text-soft);font-size:12px;font-weight:700;white-space:nowrap;}
+.sp-inbox-row__preview {min-width:0;overflow:hidden;color:var(--color-text-soft);font-size:14px;white-space:nowrap;text-overflow:ellipsis;}
+.sp-inbox-row__meta {display:grid;justify-items:end;gap:4px;}
+.sp-inbox-row__date {color:var(--color-text-soft);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.sp-inbox-row em {padding:1px 10px;border:1px solid var(--color-line-strong);border-radius:999px;color:var(--color-text-soft);font-size:12px;font-style:normal;font-weight:700;white-space:nowrap;}
+.sp-inbox-row[data-unread=true] em {border-color:var(--color-accent-text);color:var(--color-accent-text);}
+/* Inside the row: the list clips anything drawn outside it. More specific than the shared focus rule in refinement.css,
+   which loads later and puts the ring 3px outside. */
+.sp-inbox-main .sp-inbox-list .sp-inbox-row:focus-visible {outline:2px solid var(--color-accent-text);outline-offset:-3px;}
+.sp-inbox-list>.sp-inbox-detail {padding-block:4px 22px;padding-inline:23px 20px;border-inline-start:3px solid var(--color-accent-text);background:var(--color-surface-raised);overflow-wrap:anywhere;}
+.sp-inbox-detail[hidden] {display:none;}
+.sp-inbox-detail:focus {outline:none;}
+.sp-inbox-detail .sp-inbox-message {max-width:75ch;margin:0 0 16px;padding:16px 18px;border:1px solid var(--color-line);border-radius:var(--radius-control);background:var(--color-surface);font-size:16px;line-height:1.9;white-space:pre-wrap;}
+.sp-inbox-detail dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 16px;font-size:13px;}
+.sp-inbox-detail dl>dt {color:var(--color-text-soft);}
+.sp-inbox-detail dl>dd {margin:0;font-weight:700;}
+.sp-inbox-detail .sp-inbox-state {margin:0;color:var(--color-text-soft);font-size:13px;font-weight:700;}
+.sp-inbox-layout[data-empty=true] .sp-inbox-list>p {display:none;}
+@media(max-width:1100px){.sp-inbox-row {grid-template-columns:minmax(0,1fr) auto;}.sp-inbox-row__topic {grid-row:2;}.sp-inbox-row__preview {grid-column:1 / -1;grid-row:3;}.sp-inbox-row__meta {grid-column:2;grid-row:1 / span 2;align-self:start;}}
+@media(max-width:560px){.sp-inbox-row {padding-inline:14px;}.sp-inbox-row__preview {white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}.sp-inbox-list>.sp-inbox-detail {padding-inline:17px 14px;}}

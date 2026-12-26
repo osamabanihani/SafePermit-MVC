@@ -47,4 +47,13 @@
 .sp-report__nav ul { display: flex; flex-wrap: wrap; }
 .sp-report__nav button { inline-size: auto; }
 .sp-report__table td.is-date { white-space: nowrap; }
+
+/* The filters share the whole row and the buttons sit at its end, so no white band is left beside them; on a narrow screen they wrap. */
+.sp-report { margin-block-start: 18px; }
+.sp-report__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.sp-report__field { flex: 1 1 130px; min-inline-size: 0; }
+.sp-report__field :is(input, select) { inline-size: 100%; min-block-size: 44px; }
+.sp-report__actions { flex: 0 1 auto; margin-inline-start: auto; }
+.sp-report__actions .sp-btn { min-block-size: 44px; }
+@media (max-width: 560px) { .sp-report__field { flex-basis: 140px; } .sp-report__actions { flex: 1 1 100%; } }
 @media (max-width: 820px) { .sp-report__nav ul { flex-wrap: nowrap; } }

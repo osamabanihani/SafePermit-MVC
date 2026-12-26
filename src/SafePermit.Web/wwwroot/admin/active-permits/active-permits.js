@@ -297,8 +297,9 @@
           activationMessage('Valid Basic Info, schedule and worker count (1–50).','المعلومات الأساسية والجدول وعدد العمال (١–٥٠) صالحة.')]);
         const review = await window.SafePermitWorkflow?.getReview(id);
         if (!review || !Array.isArray(review.blockers)) throw Error(activationMessage('Integrated safety checks unavailable.','فحوص السلامة المتكاملة غير متاحة.'));
+        // The third value only splits the open blockers into one row each on screen; the check itself stays one condition.
         checks.push([review.eligibleForDemoApproval === true && !review.blockers.length,
-          review.blockers.length ? review.blockers.join('; ') : activationMessage('Integrated safety checks cleared.','تم اجتياز فحوص السلامة المتكاملة.')]);
+          review.blockers.length ? review.blockers.join('; ') : activationMessage('Integrated safety checks cleared.','تم اجتياز فحوص السلامة المتكاملة.'), review.blockers.length ? review.blockers : null]);
       } catch (e) { failed = true; checks.push([false,String(e.message || e)]); }
       if (run !== readinessRun || !box.isConnected) return;
       const ready = !failed && checks.every(([ok]) => ok);
@@ -307,11 +308,26 @@
       if (activate && activate.isConnected) { activate.disabled = !ready || operationPending || needsReadRefresh; activate.title = ready ? activationMessage('Current checks passed; activation rereads the server.','اجتازت اللقطة الفحوص؛ يعيد التفعيل القراءة من الخادم.') : checks.filter(([ok])=>!ok).map(([,text])=>text).join('; '); }
       const tr = text => window.SafePermitI18n?.translateValue ? window.SafePermitI18n.translateValue(text) : text;
       box.setAttribute('aria-label', activationMessage('Activation checks','فحوص التفعيل'));
-      box.innerHTML = '<h4>'+activationMessage('Activation checks','فحوص التفعيل')+'</h4><p role="status">'+
+      // One look tells the state: a pill and a count in the header, the unmet conditions first (one row each),
+      // and the met ones folded into a short two-column list. "Passed:" / "Blocked:" stay as hidden words for screen readers.
+      // After a failure the checks stopped partway, so no count and no met list are shown.
+      const row = (ok, text) => '<li data-check="'+(ok?'passed':'blocked')+'"><span class="readiness-sr">'+escapeText(activationMessage(ok?'Passed: ':'Blocked: ',ok?'مستوفى: ':'غير مستوفى: '))+'</span>'+escapeText(tr(text))+'</li>';
+      const unmet = checks.filter(([ok])=>!ok), met = failed ? [] : checks.filter(([ok])=>ok);
+      const unmetRows = unmet.flatMap(([, text, parts]) => (parts || [text]).map(part => row(false, part)));
+      const count = unmetRows.length;
+      const pill = failed ? activationMessage('Checks failed','فشلت الفحوص') : ready ? activationMessage('Ready to activate','جاهز للتفعيل')
+        : activationMessage(count === 1 ? '1 condition not met' : count+' conditions not met', count === 1 ? 'شرط واحد غير مستوفى' : count === 2 ? 'شرطان غير مستوفيين' : count <= 10 ? count+' شروط غير مستوفاة' : count+' شرطًا غير مستوفى');
+      box.innerHTML = '<div class="readiness-head"><h4>'+activationMessage('Activation checks','فحوص التفعيل')+'</h4>'+
+        '<span class="readiness-pill">'+escapeText(pill)+'</span>'+
+        // The count and the pill count the same rows: each blocker is its own unmet condition.
+        (failed ? '' : '<span class="readiness-count">'+escapeText(activationMessage(met.length+' of '+(met.length+count)+' met', met.length+' من '+(met.length+count)+' مستوفاة'))+'</span>')+
+        '<button type="button" class="sp-btn sp-btn--secondary" data-action="recheck">'+activationMessage('Recheck readiness','إعادة فحص الجاهزية')+'</button></div>'+
+        '<p role="status" class="readiness-summary">'+
         activationMessage(failed?'Checks failed. Retry before attempting activation.':ready?'Checks passed for this snapshot. Activate rechecks immediately before saving.':'Activation blocked. Review the failed conditions below.',
-          failed?'فشلت الفحوص. أعد المحاولة قبل التفعيل.':ready?'اجتازت هذه اللقطة الفحوص. يعاد التحقق فورًا قبل حفظ التفعيل.':'التفعيل محظور. راجع الشروط غير المستوفاة أدناه.')+'</p><ul>'+checks.map(([ok,text])=>'<li data-check="'+(ok?'passed':'blocked')+'">'+escapeText(activationMessage(ok?'Passed: ':'Blocked: ',ok?'مستوفى: ':'غير مستوفى: ')+tr(text))+'</li>').join('')+'</ul>'+
-        '<p>'+(/(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "") ? activationMessage('These checks do not authorize site work. Correct evidence through its existing review workflow.','هذه الفحوص لا تجيز العمل في الموقع. صحح الأدلة عبر مسار المراجعة المعتمد.') : activationMessage('Prototype checks do not authorize site work. Correct evidence through its existing review workflow.','فحوص النموذج لا تجيز العمل في الموقع. صحح الأدلة عبر مسار المراجعة المعتمد.'))+'</p>'+
-        '<button type="button" class="sp-btn sp-btn--secondary" data-action="recheck">'+activationMessage('Recheck readiness','إعادة فحص الجاهزية')+'</button>';
+          failed?'فشلت الفحوص. أعد المحاولة قبل التفعيل.':ready?'اجتازت هذه اللقطة الفحوص. يعاد التحقق فورًا قبل حفظ التفعيل.':'التفعيل محظور. راجع الشروط غير المستوفاة أدناه.')+'</p>'+
+        (unmetRows.length ? '<ul class="readiness-unmet">'+unmetRows.join('')+'</ul>' : '')+
+        (met.length ? '<details class="readiness-met"><summary>'+escapeText(activationMessage('Met conditions ('+met.length+')','الشروط المستوفاة ('+met.length+')'))+'</summary><ul>'+met.map(([ok,text])=>row(ok,text)).join('')+'</ul></details>' : '')+
+        '<p class="readiness-note">'+(/(?:^|;\s*)safepermit_mode=server/.test(document.cookie || "") ? activationMessage('These checks do not authorize site work. Correct evidence through its existing review workflow.','هذه الفحوص لا تجيز العمل في الموقع. صحح الأدلة عبر مسار المراجعة المعتمد.') : activationMessage('Prototype checks do not authorize site work. Correct evidence through its existing review workflow.','فحوص النموذج لا تجيز العمل في الموقع. صحح الأدلة عبر مسار المراجعة المعتمد.'))+'</p>';
       if (restoreFocus) box.querySelector('[data-action=recheck]').focus({preventScroll:true});
     }));
   }

@@ -129,9 +129,20 @@
   if(actions.childElementCount)card.append(actions);
  }
  // The sections follow the stage: before an invoice exists the request comes first; afterwards the invoice does.
+ // On the billing page the work reads in two columns on a wide screen: invoices, payments and quotations in the main one,
+ // the agreement (and the billing details once saved) beside them. The sections keep their own content and ids.
+ const wide=root.matchMedia('(min-width:1280px)');
+ function arrange(){const next=byId('nextStep');if(!next||host.dataset.commercialPage!=='billing'||host.querySelector(':scope > .sp-billing'))return;const grid=el('div',undefined,'sp-billing'),main=el('div',undefined,'sp-billing__main'),side=el('div',undefined,'sp-billing__side');[...host.children].filter(n=>n.tagName==='SECTION'&&n!==next).forEach(n=>main.append(n));grid.append(main,side);next.after(grid);}
  function orderSections(){
   const order=(billing.invoices.length?['invoicesTitle','agreementTitle','paymentsTitle','quotesTitle','requestTitle','profileTitle']:billing.profile?['quotesTitle','agreementTitle','requestTitle','invoicesTitle','paymentsTitle','profileTitle']:['profileTitle','requestTitle','quotesTitle','agreementTitle','invoicesTitle','paymentsTitle']).map(id=>byId(id)?.closest('section')).filter(Boolean);
   if(!billing.invoices.length&&billing.profile&&!(billing.quotes||[]).length&&!billing.subscription)order.sort((a,b)=>(b===byId('requestTitle').closest('section'))-(a===byId('requestTitle').closest('section')));
+  const grid=host.querySelector(':scope > .sp-billing');
+  // Narrower than the two-column layout, everything stays in the stage order in one column (the agreement, with its overdue
+  // and renewal notices, right after the invoices).
+  if(grid){const side=wide.matches?[byId('agreementTitle'),billing.profile&&byId('profileTitle')].map(n=>n&&n.closest('section')).filter(Boolean):[],focused=document.activeElement;
+   const place=(box,list)=>{const now=[...box.children].filter(n=>list.includes(n));if(now.length===list.length&&now.every((n,i)=>n===list[i]))return;list.forEach(n=>box.append(n));};
+   place(grid.querySelector('.sp-billing__side'),side);place(grid.querySelector('.sp-billing__main'),order.filter(n=>!side.includes(n)));
+   if(focused&&focused!==document.activeElement&&host.contains(focused))focused.focus({preventScroll:true});return;}
   const now=[...host.children].filter(n=>order.includes(n));if(now.every((n,i)=>n===order[i]))return;
   const focused=document.activeElement;let after=byId('nextStep');if(!after)return;
   order.forEach(n=>{after.after(n);after=n;});
@@ -338,7 +349,7 @@
   if(form){requestedPlan(form.elements.plan);quotationWording(form.elements.plan?.value);summaries();ownMessages(form);form.addEventListener('input',summaries);form.addEventListener('change',summaries);
    form.addEventListener('submit',e=>{e.preventDefault();if(!checkForm(form))return;run(form.querySelector('[type=submit]'),async()=>{const data=formData(form);data.consent=form.elements.consent.checked;const result=await repo.submitDemo(data,keys.demo);saved(result,['SafePermit reviews it and contacts you using the details you gave. Nothing was charged.','تراجعه SafePermit وتتواصل معك باستخدام البيانات التي أدخلتها. لم يُخصم أي مبلغ.']);form.hidden=true;document.getElementById('newRequest').hidden=false;});});document.getElementById('newRequest').addEventListener('click',e=>{form.reset();form.hidden=false;e.currentTarget.hidden=true;keys.demo=crypto.randomUUID();document.getElementById('commercialFeedback').textContent='';lastFeedback=null;summaries();form.elements.company.focus();});}
   const profile=document.getElementById('billingProfileForm');if(profile){
-   const plan=byId('requestPlan'),broken=byId('billingLoadError');requestedPlan(plan);summaries();ownMessages(profile);
+   const plan=byId('requestPlan'),broken=byId('billingLoadError');arrange();wide.addEventListener('change',()=>{if(billing)orderSections();});requestedPlan(plan);summaries();ownMessages(profile);
    // A different plan is a different request: it must not replay the earlier one.
    plan.addEventListener('change',()=>{keys.quotation=crypto.randomUUID();keys.renewal=crypto.randomUUID();summaries();if(billing)renderNext();});
    const controls=()=>[...host.querySelectorAll('button,input,select')].filter(n=>n.id!=='billingRetry');

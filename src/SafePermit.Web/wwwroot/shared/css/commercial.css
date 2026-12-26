@@ -53,12 +53,12 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
 @media (max-width: 700px) { main.sp-commercial { padding-top: 96px; } }
 
 /* Billing workspace: one card per section. */
-[data-commercial-page="billing"]>section {margin:0 0 20px !important;padding:22px 24px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface-raised);}
-[data-commercial-page="billing"]>section>h2 {margin:0 0 16px;font-size:22px;}
-[data-commercial-page="billing"]>section .sp-commercial__account {margin:0;border-block:0;gap:14px;padding:0;}
-[data-commercial-page="billing"]>section .sp-commercial__account>div {padding:14px 16px;border:1px solid var(--sp-border);border-radius:var(--radius-card);}
-[data-commercial-page="billing"]>section .sp-commercial__form {margin:0;padding:0;border:0;background:transparent;}
-[data-commercial-page="billing"]>section .sp-commercial__empty {max-width:none;margin:0;padding:0;border:0;}
+[data-commercial-page="billing"]>section,[data-commercial-page="billing"]>.sp-billing>div>section {margin:0 0 20px !important;padding:22px 24px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface-raised);}
+[data-commercial-page="billing"]>section>h2,[data-commercial-page="billing"]>.sp-billing>div>section>h2 {margin:0 0 16px;font-size:22px;}
+[data-commercial-page="billing"]>section .sp-commercial__account,[data-commercial-page="billing"]>.sp-billing>div>section .sp-commercial__account {margin:0;border-block:0;gap:14px;padding:0;}
+[data-commercial-page="billing"]>section .sp-commercial__account>div,[data-commercial-page="billing"]>.sp-billing>div>section .sp-commercial__account>div {padding:14px 16px;border:1px solid var(--sp-border);border-radius:var(--radius-card);}
+[data-commercial-page="billing"]>section .sp-commercial__form,[data-commercial-page="billing"]>.sp-billing>div>section .sp-commercial__form {margin:0;padding:0;border:0;background:transparent;}
+[data-commercial-page="billing"]>section .sp-commercial__empty,[data-commercial-page="billing"]>.sp-billing>div>section .sp-commercial__empty {max-width:none;margin:0;padding:0;border:0;}
 
 /* Embedded card form: one card under the invoices, the provider's iframe fills it. */
 .sp-commercial__embedded {margin:0 0 20px;padding:22px 24px;border:1px solid var(--color-line);border-top:3px solid var(--color-accent-text);border-radius:var(--radius-card);background:var(--color-surface);}
@@ -167,3 +167,22 @@ html[lang=ar] .sp-commercial h1 {font-family:var(--font-arabic);line-height:1.3}
 
 /* Public pages sit under the floating navigation bar. */
 @media (min-width:760px){.sp-commercial[data-commercial-page=pricing],.sp-commercial[data-commercial-page=request] {padding-top:112px}}
+/* Subscription and invoices: on a wide screen the money work (invoices, payments, quotations) fills the main column and the
+   agreement and billing details stay beside it, so nothing important is a long scroll away. One column below that. */
+[data-commercial-page="billing"]>.sp-billing {display:grid;gap:0 20px;align-items:start}
+.sp-billing__main,.sp-billing__side {min-width:0}
+.sp-billing__side:empty {display:none}
+@media(min-width:1280px){[data-commercial-page="billing"]>.sp-billing {grid-template-columns:minmax(0,1fr) minmax(300px,360px)}}
+.sp-billing__side>section {padding:20px}
+.sp-billing__side>section>h2 {margin-bottom:12px;font-size:18px}
+.sp-billing__side :is(.sp-commercial__states,.sp-commercial__facts) {grid-template-columns:minmax(0,1fr);gap:10px}
+.sp-billing__side .sp-commercial__states {margin-bottom:16px;padding-bottom:16px}
+/* The three states read as label and value on one line; the agreement figures keep the whole width under their label,
+   so a value such as "40 · 5 registered now" never leaves a lone number on the next line. */
+.sp-billing__side .sp-commercial__states>div {display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sp-billing__side .sp-commercial__states dt {flex:0 1 auto;margin:0}
+.sp-billing__side .sp-commercial__states dd {text-align:end}
+/* The card that says what to do now carries the figures that matter: which invoice, how much, by when. */
+[data-commercial-page="billing"]>.sp-commercial__nextstep[data-state=act] {border-inline-start:4px solid var(--color-accent)}
+.sp-commercial__nextstep>.sp-commercial__facts {padding:16px 0;border-block:1px solid var(--color-line)}
+.sp-commercial__nextstep>.sp-commercial__facts dd {font-size:1.3rem;font-variant-numeric:tabular-nums}
