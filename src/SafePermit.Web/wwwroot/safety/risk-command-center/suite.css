@@ -1,5 +1,5 @@
 /* Safety & Risk Command Center — content styles on v13 tokens. Shell: shared/css/app-shell.css.
-   Every module shares one calm layout (summary cards, toolbar, table); only the columns differ. Colours come from the site tokens only. */
+   Every module shares one calm layout (quick filters, toolbar, table); only the columns differ. Colours come from the site tokens only. */
 .sp-app-content :is(button:not(.sp-button), input, select, textarea), .overlay :is(button:not(.sp-button), input, select, textarea) { font: inherit; }
 .sp-app-content button, .overlay button { cursor: pointer; }
 
@@ -11,10 +11,14 @@
 .visual h2, .visual h3, .incident-inline h3 { margin: 0 0 6px; color: var(--sp-theme-heading); font-size: var(--type-section); }
 .visual p { color: var(--color-text-soft); }
 
-.insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 240px)); gap: 12px; margin: 22px 0; }
-.stat { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
-.stat span { color: var(--color-text-soft); font-size: var(--type-caption); font-weight: 700; }
-.stat strong { color: var(--sp-theme-heading); font-size: 1.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+/* Quick filters at the top of the records (they replace the lone summary cards): each button counts the rows it shows */
+.suite-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.suite-quick[hidden] { display: none; }
+.suite-quick__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font-size: .875rem; font-weight: 600; }
+.suite-quick__btn strong { font-weight: 800; font-variant-numeric: tabular-nums; }
+.suite-quick__btn[aria-pressed="true"] { border-color: var(--sp-theme-heading); background: var(--sp-theme-heading); color: var(--color-surface); }
+.suite-quick__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (max-width: 600px) { .suite-quick__btn { flex: 1 1 auto; justify-content: center; } }
 
 .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .toolbar input, .toolbar select { min-height: 42px; padding: 9px 11px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: var(--color-surface-raised); color: var(--color-text); }
@@ -68,20 +72,15 @@ html[data-theme="dark"] .sp-button--danger { color: var(--color-danger); }
 
 .risk-warning { margin: 0; padding: 10px 12px; border-inline-start: 3px solid var(--color-warning); border-radius: var(--radius-control); background: var(--color-warning-bg); color: var(--color-warning-text); font-size: var(--type-caption); line-height: 1.5; }
 
-/* Risk register matrix and zone level counts: site risk colours only */
+/* Risk levels (the register rows and the zone level counts): site risk colours only */
 .lvl-low { --lvl: var(--color-success); } .lvl-medium { --lvl: var(--color-warning); } .lvl-high { --lvl: var(--color-accent); } .lvl-critical { --lvl: var(--color-danger); } .lvl-unrated { --lvl: var(--color-text-muted); }
-.matrix-box { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; width: min(100%, 300px); }
-.matrix-y { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: var(--color-text-muted); font-size: var(--type-caption); font-weight: 700; }
-html[dir="rtl"] .matrix-y { transform: none; }
-.matrix-x { grid-column: 2; text-align: center; color: var(--color-text-muted); font-size: var(--type-caption); font-weight: 700; }
-.matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-.matrix-cell { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-control); background: color-mix(in srgb, var(--lvl) 22%, var(--color-surface)); color: var(--sp-theme-heading); font-weight: 800; }
-.matrix-note { margin: 8px 0 0; font-size: var(--type-caption); }
 .level-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
 .level-tile { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
 .level-tile span { color: var(--color-text-soft); font-size: var(--type-caption); font-weight: 700; }
 .level-tile span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; border-radius: var(--radius-round); background: var(--lvl); }
 .level-tile strong { color: var(--sp-theme-heading); font-size: 1.6rem; }
+/* Each risk row carries a dot in its level colour; the words still name the level, so colour is never the only cue */
+.risk-label::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; border-radius: var(--radius-round); background: var(--lvl, transparent); }
 
 .incident-action, .incident-inline { margin: 14px 0; padding: 15px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface-raised); }
 .incident-action p { color: var(--color-text-soft); overflow-wrap: anywhere; }
