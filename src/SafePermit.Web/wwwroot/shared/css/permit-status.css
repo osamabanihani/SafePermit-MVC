@@ -91,6 +91,9 @@ html[data-theme="dark"] .sp-pstatus__index { background: var(--color-text); colo
 .sp-pstatus__step-role { font-weight: 700; color: var(--color-text); }
 .sp-pstatus__step-state { font-weight: 700; color: var(--tone); text-align: end; }
 .sp-pstatus__step[data-tone="muted"] .sp-pstatus__step-state { color: var(--color-text-muted); }
+/* Small text needs the darker text shade of its tone (the accent shade measured 3.6:1 on light). */
+.sp-pstatus__step[data-tone="warning"] .sp-pstatus__step-state { color: var(--color-warning-text); }
+.sp-pstatus__step[data-tone="danger"] .sp-pstatus__step-state { color: var(--color-danger-text); }
 .sp-pstatus__step-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); color: var(--color-text-soft); font-size: var(--text-min); }
 
 .sp-pstatus__blocker {

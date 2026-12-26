@@ -23,7 +23,12 @@ test('P7-A real Worker/Supervisor journeys on guarded disposable SQL', { timeout
     await t.test('worker filters, server drafts, correction and activation guidance remain distinct after refresh and relogin', async () => {
       await b.signIn(people.worker); await b.goto('/worker/tasks/');
       await until(() => document.querySelectorAll('.sp-worker-task').length === 5, 'five assignments');
-      assert.match(await cardText(), /Approved is not Active/); assert.match(await cardText(), /Work must remain stopped/);
+      assert.match(await cardText(), /Awaiting activation/); assert.match(await cardText(), /Work must remain stopped/);
+      // The row says it in two words; the task's own page explains it.
+      await b.goto(await b.eval(() => { const a = [...document.querySelectorAll('.sp-worker-task')].find(x => x.textContent.includes('Awaiting activation only')).querySelector('[data-task-details]'); return a.pathname + a.search; }));
+      await until(() => document.querySelectorAll('.sp-worker-task').length === 1, 'the approved task on its own page');
+      assert.match(await cardText(), /Approved is not Active/);
+      await b.goto('/worker/tasks/'); await until(() => document.querySelectorAll('.sp-worker-task').length === 5, 'five assignments again');
       const link = await b.eval(id => [...document.querySelectorAll('.sp-worker-task')].find(x => x.textContent.includes(id)).querySelector('.sp-worker-task__actions a').getAttribute('href'), draft.permit.permitNumber);
       assert.match(link, /create-permit\/basic-info\/\?task=/);
       await shot('after-worker-assignments');

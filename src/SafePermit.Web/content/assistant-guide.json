@@ -94,8 +94,8 @@
         "ar": "متابعة تصاريحك"
       },
       "text": {
-        "en": "\"My permits\" lists your permits and their status. Open a permit to see each decision, the reviewer and the reason. \"Track permit\" beside the permit shows where it is in the review order.",
-        "ar": "صفحة «تصاريحي» تعرض تصاريحك وحالتها. افتح التصريح لترى كل قرار ومن راجعه وسببه. زر «تتبّع التصريح» بجانب التصريح يبين أين وصل في ترتيب المراجعة."
+        "en": "\"My permits\" lists your permits and their status. Open a permit to see each decision, the reviewer and the reason. On the permit page, \"Open Approval Tracking\" shows where it is in the review order.",
+        "ar": "صفحة «تصاريحي» تعرض تصاريحك وحالتها. افتح التصريح لترى كل قرار ومن راجعه وسببه. ومن صفحة التصريح يبيّن «فتح تتبع الموافقات» أين وصل في ترتيب المراجعة."
       },
       "keywords": [
         "status",
@@ -189,8 +189,8 @@
         "ar": "إيقاف العمل واستئنافه"
       },
       "text": {
-        "en": "Stop unsafe work immediately. A worker then opens the Active permit's details page, writes the reason under \"Unsafe conditions? Stop work\" and presses \"Stop work and report\"; the supervisor and safety officer see it. This freezes the permit and opens a case. Closing the case does not resume work: a resume request and a safety officer decision are needed, and the permit goes back to safety review, never straight to Active. After that it still needs the administrator approval and a new activation before any work.",
-        "ar": "أوقف العمل غير الآمن فورًا. ثم يفتح العامل صفحة تفاصيل تصريحه «النشط»، ويكتب السبب تحت «ظروف غير آمنة؟ أوقف العمل» ويضغط «إيقاف العمل وتسجيل بلاغ»، ويراه المشرف ومسؤول السلامة. يتجمّد التصريح وتُفتح حالة. إغلاق الحالة لا يستأنف العمل: يلزم طلب استئناف وقرار من مسؤول السلامة، ويعود التصريح إلى مراجعة السلامة وليس إلى «نشط» مباشرة. وبعدها يحتاج موافقة الإداري ثم تفعيلًا جديدًا قبل أي عمل."
+        "en": "Stop unsafe work immediately. A worker then opens the Active permit's details page, writes the reason under \"Unsafe conditions? Stop work\" and presses \"Stop work and report\"; the supervisor and safety officer see it. The assigned supervisor has the same form on the details page of an Approved or Active permit, and the administrator has \"Stop work\" on the permit's card in Permit control. This freezes the permit and opens a case. Closing the case does not resume work: a resume request and a safety officer decision are needed, and the permit goes back to safety review, never straight to Active. After that it still needs the administrator approval and a new activation before any work.",
+        "ar": "أوقف العمل غير الآمن فورًا. ثم يفتح العامل صفحة تفاصيل تصريحه «النشط»، ويكتب السبب تحت «ظروف غير آمنة؟ أوقف العمل» ويضغط «إيقاف العمل وتسجيل بلاغ»، ويراه المشرف ومسؤول السلامة. وللمشرف المعيّن النموذج نفسه في صفحة تفاصيل التصريح المعتمد أو النشط، وللإداري زر «إيقاف العمل» على بطاقة التصريح في «التحكم بالتصاريح». يتجمّد التصريح وتُفتح حالة. إغلاق الحالة لا يستأنف العمل: يلزم طلب استئناف وقرار من مسؤول السلامة، ويعود التصريح إلى مراجعة السلامة وليس إلى «نشط» مباشرة. وبعدها يحتاج موافقة الإداري ثم تفعيلًا جديدًا قبل أي عمل."
       },
       "keywords": [
         "stop",
@@ -573,8 +573,8 @@
         "ar": "الإشعارات"
       },
       "text": {
-        "en": "Open \"Notifications\" from the side menu to see what changed on your permits and tasks. \"Mark all as read\" clears the unread count.",
-        "ar": "افتح «الإشعارات» من القائمة الجانبية لترى ما تغيّر على تصاريحك ومهامك. «تعيين الكل كمقروء» يصفّر عدد غير المقروء."
+        "en": "Open \"Notifications\" from the side menu to see what changed on your permits and tasks. \"Details\" opens one in full and marks it as read. \"Mark all as read\" clears the unread count.",
+        "ar": "افتح «الإشعارات» من القائمة الجانبية لترى ما تغيّر على تصاريحك ومهامك. زر «التفاصيل» يفتح الإشعار كاملًا ويعدّه مقروءًا. «تعيين الكل كمقروء» يصفّر عدد غير المقروء."
       },
       "keywords": [
         "notification",
@@ -1561,7 +1561,7 @@
       "title": "تصاريحي",
       "asks": ["{what} & بصير|يصير|بيصير|يحدث|بحصل|صار & بعد & ارسل|رسل|بعت|قدم|ارسال"],
       "not": "تقرير",
-      "text": "يراجعه المشرف، ثم مسؤول السلامة، ثم الإداري. كل واحد منهم يوافق أو يعيده للتصحيح أو يرفضه مع السبب.\nبعد الموافقات الثلاث يصبح «معتمدًا»، ثم يفعّله الإداري. لا عمل قبل أن يصبح «نشطًا».\nتابعه من زر «تتبّع التصريح» في صفحة «تصاريحي»."
+      "text": "يراجعه المشرف، ثم مسؤول السلامة، ثم الإداري. كل واحد منهم يوافق أو يعيده للتصحيح أو يرفضه مع السبب.\nبعد الموافقات الثلاث يصبح «معتمدًا»، ثم يفعّله الإداري. لا عمل قبل أن يصبح «نشطًا».\nلمتابعته افتح «تصاريحي»، ثم «التفاصيل»، ثم «فتح تتبع الموافقات»."
     },
     {
       "id": "assign",

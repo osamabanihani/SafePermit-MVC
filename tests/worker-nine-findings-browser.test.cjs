@@ -17,7 +17,7 @@ test('Nine worker findings: real update feed, independent task context, immutabl
   assert.equal(await b.eval(()=>document.querySelectorAll('[data-event-id]').length),2);
   assert.equal(await b.eval(()=>document.getElementById('unreadCount').textContent),'2');
   const event=await b.eval(()=>document.querySelector('[data-event-id]').dataset.eventId);
-  await b.eval(()=>document.querySelector('[data-event-id] button').click());await b.goto('/worker/notifications/');
+  await b.eval(()=>document.querySelector('[data-event-id] .sp-wt__actions a').click());for(let i=0;i<50&&!await b.eval(()=>!!document.querySelector('.sp-wt-card'));i++)await b.delay(40);await b.goto('/worker/notifications/');
   assert.equal(await b.eval(id=>document.querySelector('[data-event-id="'+id+'"]').dataset.read,event),'true');
   assert.equal(await b.eval(()=>document.getElementById('unreadCount').textContent),'1');
   assert.equal(await b.eval(()=>{const before=SafePermitAccountData.storage.getItem('safePermitWorkerNotificationsRead:v2'),set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.includes('safePermitWorkerNotificationsRead:v2'))throw Error('Quota');return set.call(this,key,value);};let failed=false;try{SafePermitWorkerUpdates.mark(SafePermitWorkerUpdates.list().map(e=>e.id));}catch(_){failed=true;}finally{Storage.prototype.setItem=set;}return failed&&SafePermitAccountData.storage.getItem('safePermitWorkerNotificationsRead:v2')===before;}),true);

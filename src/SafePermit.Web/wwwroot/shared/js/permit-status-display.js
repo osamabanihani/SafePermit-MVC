@@ -38,8 +38,15 @@
     const item = describe(value);
     return (language || root.document?.documentElement.lang) === 'ar' ? item.ar : item.en;
   }
+  // Colour family of a status mark. Approved never shares the colour of Active, and a status this build does not know stays neutral.
+  const tones = { ACTIVE: 'go', APPROVED: 'info', RETURNED_FOR_CORRECTION: 'act', STOPPED: 'stop', REJECTED: 'stop' };
+  function tone(value) {
+    const item = describe(value);
+    if (!item.legacy) return 'quiet';
+    return item.group === 'pending' ? 'wait' : tones[item.code] || 'quiet';
+  }
   root.SafePermitStatusDisplay = Object.freeze({
-    describe, label,
+    describe, label, tone,
     value: value => describe(value).en,
     group: value => describe(value).group,
     isLegacy: value => describe(value).legacy,

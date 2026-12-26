@@ -78,11 +78,18 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
 
     await t.test('tracking opens from the permit, not from the menu, and Quick Find still understands the names that left the menu', async () => {
       await b.goto('/worker/permits/?status=pending');
-      await until(() => !!document.querySelector('#permitTableBody a[href*="approval-tracking"]'), 'track action on the permit');
-      await b.eval(() => document.querySelector('#permitTableBody a[href*="approval-tracking"]').click());
+      await until(() => document.getElementById('permitTableBody').dataset.listState === 'ready' && !!document.querySelector('#permitTableBody .permit-open'), 'a permit in the list');
+      await b.eval(() => document.querySelector('#permitTableBody .permit-open').click());   // the row opens the permit, and the permit page holds the tracking link
+      await until(() => location.pathname.endsWith('/worker/permit-details/') && /[?&]id=.*[?&]returnTo=/.test(document.querySelector('.details-track-link')?.href || ''), 'track action on the permit page, with its way back');
+      await b.eval(() => document.querySelector('.details-track-link').click());
       await until(() => location.pathname.endsWith('/worker/approval-tracking/') && !!document.querySelector('#workerSidebar a[aria-current=page]'), 'tracking page');
       assert.equal(await b.eval(() => document.querySelector('#workerSidebar a[aria-current=page]').dataset.spNavId), 'permits');
-      assert.deepEqual(await b.eval(() => [...document.querySelectorAll('.sp-breadcrumb a')].map(a => a.pathname + a.search)), ['/worker/dashboard/', '/worker/permits/?status=pending'], 'the way back leads to the same list');
+      const crumbs = () => b.eval(() => [...document.querySelectorAll('.sp-breadcrumb a')].map(a => [a.pathname, new URLSearchParams(a.search).get('returnTo') || a.search, a.textContent]));
+      const permitPage = (await crumbs())[1];
+      assert.deepEqual([(await crumbs())[0][0], ...permitPage], ['/worker/dashboard/', '/worker/permit-details/', 'worker/permits/?status=pending', 'Back to permit'], 'the way back leads to the permit first');
+      await b.eval(() => document.querySelectorAll('.sp-breadcrumb a')[1].click());
+      await until(() => location.pathname.endsWith('/worker/permit-details/') && [...document.querySelectorAll('.sp-breadcrumb a')].some(a => a.search === '?status=pending'), 'back on the permit page');
+      assert.deepEqual((await crumbs()).map(([path, query]) => path + (path.endsWith('/permits/') ? query : '')), ['/worker/dashboard/', '/worker/permits/?status=pending'], 'and from there to the same list');
       for (const [word, id] of [['approval tracking', 'permits'], ['المسودات', 'permits'], ['stopped', 'permits'], ['active work', 'active']]) {
         const found = await b.eval(word => { if (document.querySelector('.sp-session-search-dialog').hidden) document.querySelector('.sp-session-search').click();
           const input = document.querySelector('.sp-session-search-input'); input.value = word; input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -130,7 +137,8 @@ test('worker workspace against the real server', { timeout: 900000 }, async t =>
       const total = await b.eval(() => document.querySelectorAll('[data-event-id]').length);
       assert.equal(await b.eval(() => document.getElementById('unreadCount').textContent), String(total), 'everything starts unread');
       const event = await b.eval(() => document.querySelector('[data-event-id]').dataset.eventId);
-      await b.eval(() => document.querySelector('[data-event-id] button').click());
+      await b.eval(() => document.querySelector('[data-event-id] .sp-wt__actions a').click());   // opening an update is reading it
+      await until(() => !!document.querySelector('.sp-wt-card'), 'the update on its own page');
       await b.goto('/worker/notifications/');
       await until(() => document.querySelectorAll('[data-event-id]').length >= 2, 'feed after reload');
       assert.equal(await b.eval(id => document.querySelector('[data-event-id="' + id + '"]').dataset.read, event), 'true');

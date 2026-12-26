@@ -150,7 +150,7 @@
     clear.disabled = !["q","risk","status","sort","start","site","decision","checklist"].some(key => params.has(key));
     if(route==='worker/permits/')clear.disabled=!["q","risk","sort"].some(key=>params.has(key));
     const targets = [table?.closest("table"), cards,
-      document.querySelector('#permitCards,#queueMobileList,#pendingMobileList,#historyMobileList,#activeMobileList')].filter(Boolean);
+      document.querySelector('#queueMobileList,#pendingMobileList,#historyMobileList,#activeMobileList')].filter(Boolean);
     targets.forEach(target => {
       if (unavailable || loading) { if (!target.hasAttribute("data-sp-unavailable")) target.setAttribute("data-sp-unavailable", ""); }
       else target.removeAttribute("data-sp-unavailable");
@@ -166,7 +166,7 @@
         const heading = missing.querySelector('h1'), description = missing.querySelector('.sp-permit-state__text');
         heading.setAttribute("data-i18n-ignore", ""); description.setAttribute("data-i18n-ignore", "");
         setText(heading,text("Choose a permit to track","اختر تصريحًا لتتبّعه"));
-        setText(description,text("Open My permits, then choose Track permit on the record you need. No permit is selected automatically.","افتح تصاريحي ثم اختر تتبّع التصريح في السجل المطلوب. لا يتم اختيار أي تصريح تلقائيًا."));
+        setText(description,text("Open My permits, open the details of the record you need, then choose Open Approval Tracking. No permit is selected automatically.","افتح تصاريحي، ثم تفاصيل السجل المطلوب، ثم اختر فتح تتبع الموافقات. لا يتم اختيار أي تصريح تلقائيًا."));
       }
     }
     document.querySelectorAll('[data-sp-context-label]').forEach(element => {
@@ -229,19 +229,6 @@
         setText(link, new URL(returnUrl).searchParams.has("id") ? text("Back to permit", "العودة إلى التصريح") : text("Back to results", "العودة إلى النتائج"));
       }
     });
-    // Each Worker row gets a record-specific tracking link, not a bare tracking page.
-    if (route === "worker/permits/") document.querySelectorAll('tr,article.permit-mobile-card').forEach(row => {
-      const detail = row.querySelector('a[href*="permit-details/"]');
-      if (!detail || row.querySelector('.sp-context-track')) return;
-      const url = new URL(detail.href);
-      if (!url.searchParams.get("id")) return;
-      url.pathname = new URL("worker/approval-tracking/", base).pathname;
-      const link = document.createElement("a");
-      link.href = url.href; link.className = "sp-context-track"; link.setAttribute("data-i18n-ignore", "");
-      setText(link, text("Track permit", "تتبّع التصريح"));
-      detail.parentElement.append(link);
-    });
-    document.querySelectorAll('.sp-context-track').forEach(link => setText(link, text("Track permit", "تتبّع التصريح")));
     if (returnUrl && !isList && !document.querySelector('[data-sp-context-back]')) {
       const heading = document.querySelector('main h1');
       if (heading) {

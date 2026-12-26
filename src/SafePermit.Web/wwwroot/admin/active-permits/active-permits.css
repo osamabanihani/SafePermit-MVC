@@ -63,11 +63,11 @@ html[data-theme="dark"] .active-toolbar input, html[data-theme="dark"] .active-t
 .active-actions:not(:has(.sp-btn--primary))::before { display: none; }
 .active-actions .sp-btn--primary { order: -2; }
 .active-actions .sp-qr-entry { order: 1; min-height: 36px; margin: 0; padding: 0 12px; font-size: .85rem; white-space: nowrap; }
-.active-actions [data-action="cancel"] { order: 2; color: var(--sp-danger); border-color: color-mix(in srgb, var(--sp-danger) 45%, var(--sp-border)); }
-.active-actions [data-action="cancel"]:hover:not(:disabled) { color: var(--sp-danger); border-color: var(--sp-danger); background: var(--sp-danger-bg); }
-html[data-theme="dark"] .active-actions [data-action="cancel"] { color: color-mix(in srgb, var(--sp-danger) 60%, #fff); border-color: color-mix(in srgb, var(--sp-danger) 55%, transparent); }
+.active-actions :is([data-action="cancel"], [data-action="stop"]) { order: 2; color: var(--sp-danger); border-color: color-mix(in srgb, var(--sp-danger) 45%, var(--sp-border)); }
+.active-actions :is([data-action="cancel"], [data-action="stop"]):hover:not(:disabled) { color: var(--sp-danger); border-color: var(--sp-danger); background: var(--sp-danger-bg); }
+html[data-theme="dark"] .active-actions :is([data-action="cancel"], [data-action="stop"]) { color: color-mix(in srgb, var(--sp-danger) 60%, #fff); border-color: color-mix(in srgb, var(--sp-danger) 55%, transparent); }
 html[data-theme="dark"] .active-cancel .sp-btn--danger { color: #240c0c; }
-html[data-theme="dark"] .active-actions [data-action="cancel"]:hover:not(:disabled) { border-color: var(--sp-danger); background: color-mix(in srgb, var(--sp-danger) 16%, transparent); }
+html[data-theme="dark"] .active-actions :is([data-action="cancel"], [data-action="stop"]):hover:not(:disabled) { border-color: var(--sp-danger); background: color-mix(in srgb, var(--sp-danger) 16%, transparent); }
 #activationFeedback:empty { display: none; }
 #activationFeedback { padding: 14px; border-inline-start: 3px solid var(--color-accent); background: var(--color-surface); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .active-card { transition: none; } .active-card:hover { transform: none; } }

@@ -38,7 +38,10 @@
   const emptyState = document.getElementById("permitsEmpty");
   const resultsCount = document.getElementById("resultsCount");
   const tableBody = document.getElementById("permitTableBody");
-  const cardsContainer = document.getElementById("permitCards");
+  // One table for every screen width; a row holds what tells permits apart, and the permit's own page holds the rest (QR code, tracking, decisions).
+  const table = tableBody.closest("table");
+  table.classList.add("sp-worker-table"); table.dataset.spRowQr = "off";
+  table.querySelectorAll("thead th").forEach(function(th,index){th.scope="col";if([1,2,4].includes(index))th.classList.add("sp-wt__more");});
   let activeStatus = "all";
   // The list is kept as data (entries); only one bounded page of rows is in the document at a time. Counts, search, filters and sort cover every entry.
   const entries = [];
@@ -54,7 +57,9 @@
   function riskFromScore(score){if(score===null)return"unknown";if(score>=17)return"critical";if(score>=10)return"high";if(score>=5)return"medium";return"low";}
   function statusGroup(status){if(window.SafePermitStatusDisplay)return window.SafePermitStatusDisplay.group(status);if(status==="Approved"||status==="Active"||status==="Closed")return"approved";if(status==="Stopped")return"stopped";if(status==="Rejected")return"rejected";if(status==="Returned for Correction")return"returned";if(status==="Draft")return"draft";if(status==="Cancelled"||status==="Expired")return"cancelled";return"other";}
   function statusClass(group){return "status-badge--"+group;}
-  function formatDate(value){const d=new Date(value);if(Number.isNaN(d.getTime()))return{date:"—",time:"—",sort:"1970-01-01"};return{date:d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),time:d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}),sort:d.toISOString().slice(0,10)};}
+  function formatDate(value){const at=window.SafePermitWorkerUpdates.stamp(value);return at?{date:at.date,time:at.time,sort:at.iso}:{date:"—",time:"",sort:"1970-01-01"};}
+  function tone(status){return window.SafePermitStatusDisplay?.tone(status)||"quiet";}
+  function actionCell(href,id){return '<td class="sp-wt__actions"><a class="permit-open sp-btn" data-i18n-ignore href="'+escapeHTML(href)+'"'+(id?' data-permit-number="'+escapeHTML(id)+'"':'')+'></a></td>';}
 
   function openSidebar(){sidebar.classList.add("is-open");overlay.classList.add("is-open");document.body.style.overflow="hidden";}
   function closeSidebar(){sidebar.classList.remove("is-open");overlay.classList.remove("is-open");document.body.style.overflow="";}
@@ -79,12 +84,12 @@
     readSubmittedPermits().forEach(function(permit){
       if(!permit||!permit.id||existing.has(permit.id))return;
       const b=permit.basicInfo||{};const type=permitTypeLabels[b.permitType]||titleCase(b.permitType);const site=siteLabels[b.site]||titleCase(b.site);const area=titleCase(b.area);const risk=riskFromScore(highestResidual(permit.riskAssessment));const group=statusGroup(permit.status || "Unknown permit status");const stamp=formatDate(permit.submittedAt||new Date().toISOString());
-      const row=document.createElement("tr");row.className="permit-item";row.dataset.search=(permit.id+" "+type+" "+site+" "+area).toLowerCase();row.dataset.status=group;row.dataset.lifecycle=permit.status||"";row.dataset.risk=risk;row.dataset.date=stamp.sort;
-      row.innerHTML='<td><div class="permit-cell-main"><div><strong>'+escapeHTML(type)+'</strong><small>'+escapeHTML(permit.id)+'</small></div></div></td><td><strong class="permit-location">'+escapeHTML(site)+'</strong><small>'+escapeHTML(area)+'</small></td><td><span class="risk-badge risk-badge--'+risk+'">'+escapeHTML(titleCase(risk))+'</span></td><td><span class="status-badge '+statusClass(group)+'">'+escapeHTML(permit.status || "Unknown permit status")+'</span></td><td><strong class="permit-date">'+escapeHTML(stamp.date)+'</strong><small>'+escapeHTML(stamp.time)+'</small></td><td><a class="permit-open" href="../permit-details/?id='+encodeURIComponent(permit.id)+'" aria-label="Open '+escapeHTML(permit.id)+'">→</a></td>';
+      const row=document.createElement("tr");row.className="permit-item";const title=String(b.workTitle||"").trim();row.dataset.search=(permit.id+" "+title+" "+type+" "+site+" "+area).toLowerCase();row.dataset.status=group;row.dataset.lifecycle=permit.status||"";row.dataset.risk=risk;row.dataset.date=stamp.sort;
+      // The work's own title comes first: many permits share a work type. The number stays alone in the first small element.
+      const heading=title?'<strong data-i18n-ignore dir="auto">'+escapeHTML(title)+'</strong>':'<strong>'+escapeHTML(type)+'</strong>';
+      row.innerHTML='<td class="sp-wt__name">'+heading+'<small dir="ltr">'+escapeHTML(permit.id)+'</small>'+(title?'<span class="sp-wt__type">'+escapeHTML(type)+'</span>':'')+'</td><td class="sp-wt__more"><strong class="permit-location">'+escapeHTML(site)+'</strong><small>'+escapeHTML(area)+'</small></td><td class="sp-wt__more"><span class="risk-badge risk-badge--'+risk+'">'+escapeHTML(titleCase(risk))+'</span></td><td class="sp-wt__state"><span class="status-badge sp-wt__status '+statusClass(group)+'" data-tone="'+tone(permit.status)+'">'+escapeHTML(permit.status || "Unknown permit status")+'</span></td><td class="sp-wt__more" data-i18n-ignore><strong class="permit-date">'+escapeHTML(stamp.date)+'</strong><small dir="ltr">'+escapeHTML(stamp.time)+'</small></td>'+actionCell('../permit-details/?id='+encodeURIComponent(permit.id),permit.id);
       row.dataset.dynamic="true";
-      const card=document.createElement("article");card.className="permit-mobile-card permit-item";card.dataset.search=row.dataset.search;card.dataset.status=group;card.dataset.lifecycle=permit.status||"";card.dataset.risk=risk;card.dataset.date=stamp.sort;
-      card.innerHTML='<div class="permit-mobile-card__top"><div class="permit-cell-main"><div><strong>'+escapeHTML(type)+'</strong><small>'+escapeHTML(permit.id)+'</small></div></div><span class="risk-badge risk-badge--'+risk+'">'+escapeHTML(titleCase(risk))+'</span></div><div class="permit-mobile-card__details"><span><b>Location:</b> '+escapeHTML(site)+' · '+escapeHTML(area)+'</span><span><b>Updated:</b> '+escapeHTML(stamp.date)+'</span></div><div class="permit-mobile-card__bottom"><span class="status-badge '+statusClass(group)+'">'+escapeHTML(permit.status || "Unknown permit status")+'</span><a class="permit-open" href="../permit-details/?id='+encodeURIComponent(permit.id)+'">→</a></div>';
-      card.dataset.dynamic="true";entries.unshift({row:row,card:card,dynamic:true});existing.add(permit.id);added+=1;addedByGroup[group]+=1;
+      entries.unshift({row:row,dynamic:true});existing.add(permit.id);added+=1;addedByGroup[group]+=1;
     });
     if(added){
       Array.from(summaryButtons).forEach(function(button){
@@ -107,20 +112,14 @@
     // A saved wizard is a draft, never a fabricated submitted permit/ID.
     const ar = document.documentElement.lang === 'ar';
     const title = basic.workTitle || (ar ? 'مسودة غير مُرسلة' : 'Unsubmitted draft');
-    const label = ar ? 'متابعة المسودة' : 'Continue draft';
     const row = document.createElement('tr');
     row.className = 'permit-item'; row.dataset.dynamic = 'true'; row.dataset.status = 'draft';
     row.dataset.lifecycle = 'Draft'; row.dataset.risk = 'unknown'; row.dataset.date = basic._draftMeta?.savedAt || '1970-01-01';
     row.dataset.search = [title,basic.site,basic.area].join(' ').toLowerCase();
-    // Same cell structure as submitted rows so a draft aligns with them: badge status and a real action button.
+    // Same cell structure as submitted rows so a draft aligns with them: status mark and a real action button.
     const draftArea = basic.area ? titleCase(basic.area) : '';
-    row.innerHTML = '<td><div class="permit-cell-main"><div><strong'+(!basic.workTitle ? ' data-i18n-text="worker.permits.unsubmitted_draft"' : '')+'>'+escapeHTML(title)+'</strong><small>'+(ar ? 'غير مُرسلة' : 'Not submitted')+'</small></div></div></td><td><strong class="permit-location">'+escapeHTML(siteLabels[basic.site] || basic.site || '—')+'</strong>'+(draftArea ? '<small>'+escapeHTML(draftArea)+'</small>' : '')+'</td><td>—</td><td><span class="status-badge '+statusClass('draft')+'">'+ (ar ? 'مسودة' : 'Draft') +'</span></td><td>—</td><td><a class="permit-open" data-i18n-text="worker.permits.continue_draft" href="../create-permit/basic-info/">'+label+'</a></td>';
-    const card = document.createElement('article'); card.className='permit-mobile-card permit-item';
-    Object.assign(card.dataset,row.dataset);
-    card.innerHTML='<div class="permit-mobile-card__top"><div class="permit-cell-main"><div><strong'+(!basic.workTitle ? ' data-i18n-text="worker.permits.unsubmitted_draft"' : '')+'>'+escapeHTML(title)+'</strong><small>'+(ar ? 'غير مُرسلة' : 'Not submitted')+'</small></div></div></div><div class="permit-mobile-card__bottom"><span class="status-badge '+statusClass('draft')+'">'+(ar ? 'مسودة' : 'Draft')+'</span><a class="permit-open" data-i18n-text="worker.permits.continue_draft" href="../create-permit/basic-info/">'+label+'</a></div>';
-    const href='../create-permit/basic-info/'+(basic.assignmentId?'?task='+encodeURIComponent(basic.assignmentId):'');
-    row.querySelector('a').href=href;card.querySelector('a').href=href;
-    entries.unshift({row:row,card:card,dynamic:true});
+    row.innerHTML = '<td class="sp-wt__name"><strong'+(!basic.workTitle ? ' data-i18n-text="worker.permits.unsubmitted_draft"' : ' data-i18n-ignore dir="auto"')+'>'+escapeHTML(title)+'</strong><small>'+(ar ? 'غير مُرسلة' : 'Not submitted')+'</small></td><td class="sp-wt__more"><strong class="permit-location">'+escapeHTML(siteLabels[basic.site] || basic.site || '—')+'</strong>'+(draftArea ? '<small>'+escapeHTML(draftArea)+'</small>' : '')+'</td><td class="sp-wt__more">—</td><td class="sp-wt__state"><span class="status-badge sp-wt__status '+statusClass('draft')+'" data-tone="quiet">'+ (ar ? 'مسودة' : 'Draft') +'</span></td><td class="sp-wt__more">—</td>'+actionCell('../create-permit/basic-info/'+(basic.assignmentId?'?task='+encodeURIComponent(basic.assignmentId):''));
+    entries.unshift({row:row,dynamic:true});
     });
   }
 
@@ -165,12 +164,14 @@
     [heading,description,cta].forEach(el=>el?.removeAttribute('data-i18n-text'));
     heading.textContent=values[ar?1:0];description.textContent=values[ar?3:2];cta.textContent=ar?'مهام العمل المكلّف بها':'My work assignments';
     syncStatusButtons();
-    // Table rows and mobile cards share the same action wording; a bare arrow tells the worker nothing.
-    [...tableBody.querySelectorAll('.permit-item'),...cardsContainer.querySelectorAll('.permit-item')].forEach(row=>{
-      const a=row.querySelector('.permit-open');if(!a)return;const status=row.dataset.lifecycle;
-      const label=status==='Draft'?(ar?'متابعة المسودة':'Continue draft'):status==='Returned for Correction'?(ar?'قراءة الملاحظات والتصحيح':'Read comments & correct'):status==='Rejected'?(ar?'قراءة سبب الرفض':'Read rejection reason'):status==='Cancelled'?(ar?'قراءة سبب الإلغاء':'Read cancellation reason'):status==='Approved'?(ar?'عرض الاعتماد وانتظار التفعيل':'View approval; awaiting activation'):(ar?'فتح التصريح':'Open permit');
-      if(a.textContent!==label)a.textContent=label;a.setAttribute('aria-label',label);
+    // The button stands out only where the worker has something to do: finish a draft or correct a returned request. Every other row opens the details.
+    tableBody.querySelectorAll('.permit-item').forEach(row=>{
+      const a=row.querySelector('.permit-open');if(!a)return;const status=row.dataset.lifecycle,mine=status==='Draft'||status==='Returned for Correction';
+      const label=status==='Draft'?(ar?'متابعة المسودة':'Continue draft'):mine?(ar?'قراءة وتصحيح':'Read & correct'):(ar?'التفاصيل':'Details');
+      if(a.textContent!==label)a.textContent=label;a.classList.toggle('sp-btn--primary',mine);a.classList.toggle('sp-btn--secondary',!mine);
+      a.setAttribute('aria-label',label+': '+[row.querySelector('strong')?.textContent,a.dataset.permitNumber].filter(Boolean).join(' · '));
     });
+    const actionHead=table.querySelector('thead th:last-child');actionHead.setAttribute('data-i18n-ignore','');actionHead.textContent=ar?'الإجراء':'Action';
     tableBody.dataset.workerView=activeStatus;
   }
   function matches(entry){const row=entry.row;return row.dataset.search.toLowerCase().includes(searchInput.value.trim().toLowerCase())&&statusMatches(row,activeStatus)&&(riskFilter.value==="all"||row.dataset.risk===riskFilter.value);}
@@ -188,7 +189,6 @@
     const shown=matching.slice(slice.start,slice.end);
     tableBody.dataset.listTotal=String(entries.length);tableBody.dataset.listMatching=String(matching.length);
     tableBody.replaceChildren.apply(tableBody,shown.map(function(entry){return entry.row;}));
-    cardsContainer.replaceChildren.apply(cardsContainer,shown.map(function(entry){return entry.card;}));
     updateViewCopy();
     emptyState.hidden=matching.length!==0;setResultsText(matching.length);lastFilterKey=filterKey();
   }
@@ -207,7 +207,7 @@
   }
   // Static demo rows carry their lifecycle in the badge text.
   Array.from(document.querySelectorAll(".permit-item")).forEach(function(item){if(item.dataset.lifecycle==null){const badge=item.querySelector("[class*='status-badge']");item.dataset.lifecycle=badge?badge.textContent.trim():"";}});
-  (function captureStaticRows(){const rows=Array.from(tableBody.querySelectorAll(".permit-item")),cards=Array.from(cardsContainer.querySelectorAll(".permit-item"));rows.forEach(function(row,i){entries.push({row:row,card:cards[i]||document.createElement("article"),dynamic:false});row.remove();if(cards[i])cards[i].remove();});})();
+  (function captureStaticRows(){Array.from(tableBody.querySelectorAll(".permit-item")).forEach(function(row){entries.push({row:row,dynamic:false});row.remove();});})();
   if(window.SafePermitPager)pager=window.SafePermitPager.mount({host:emptyState.parentElement,after:emptyState,size:PAGE_SIZE,nounEn:"permits",scrollTo:document.querySelector(".permits-table-wrap"),onPage:applyFilters});
   const initialCounts=Array.from(summaryButtons).map(button=>[button,button.querySelector("strong")?.textContent]);
   function refreshPermits(){
@@ -223,7 +223,8 @@
       sortPermits();tableBody.dataset.listState="ready";
     }catch(_){tableBody.dataset.listState="error";}
   }
-  document.addEventListener('safepermit:languagechange',function(){updateViewCopy();setResultsText(Number(resultsCount.dataset.total||0));});
+  // Rows carry dates written for one language, so a language change draws them again.
+  document.addEventListener('safepermit:languagechange',refreshPermits);
   applyStatusFromUrl();refreshPermits();
   window.addEventListener("safepermit:permits-updated",refreshPermits);
   window.addEventListener("storage",refreshPermits);

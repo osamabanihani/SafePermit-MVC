@@ -42,8 +42,10 @@ test('the Content Security Policy blocks nothing the site needs', { timeout: 600
     await t.test('a permit page, its QR dialog and the verification page', async () => {
       await b.signIn(world.people.worker);
       await visit('/worker/permits/?q=' + permit.permitNumber.toLowerCase());
-      await b.until(() => !!document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-qr-entry'), 'QR entry');
-      await b.eval(() => document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-qr-entry').click());
+      await b.until(() => !!document.querySelector('#permitTableBody tr:not(.is-hidden) .permit-open'), 'the permit in the list');
+      await visit('/worker/permit-details/?id=' + permit.permitNumber);
+      await b.until(() => !!document.querySelector('.sp-qr-detail-action'), 'QR entry');
+      await b.eval(() => document.querySelector('.sp-qr-detail-action').click());
       await b.until(() => !!document.querySelector('.sp-qr-panel img'), 'QR image under the policy');
       const href = await b.eval(() => [...document.querySelectorAll('.sp-qr-panel a')].find(a => !a.hidden).href);
       assert.deepEqual(await b.eval(() => window.__csp), [], 'QR dialog: policy violations');

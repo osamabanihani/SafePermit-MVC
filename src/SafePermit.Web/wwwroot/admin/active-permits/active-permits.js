@@ -206,7 +206,8 @@
       '<div class="active-actions"><a class="sp-btn sp-btn--secondary" href="../review-permit/?id='+encodeURIComponent(p.id)+'">'+activationMessage('View permit & evidence','عرض التصريح والأدلة')+'</a>'+
       (p.status==='Approved'?'<button class="sp-btn sp-btn--primary" data-action="activate" data-id="'+escapeText(p.id)+'"'+' disabled title="'+escapeText(activateBlock?activateBlock.reason:activationMessage('Wait for current activation checks.','انتظر فحوص التفعيل الحالية.'))+'"'+'>Activate</button>':'')+
       (p.status==='Active'?'<button class="sp-btn sp-btn--primary" data-action="close" data-id="'+escapeText(p.id)+'">Close Permit</button>':'')+
-      (p.status==='Approved'||p.status==='Stopped'?'<button class="sp-btn sp-btn--secondary" data-action="cancel" data-id="'+escapeText(p.id)+'" data-i18n-ignore>'+activationMessage('Cancel permit','إلغاء التصريح')+'</button>':'')+'</div>'+(p.status==='Approved'?'<section class="activation-readiness" data-readiness="'+escapeText(p.id)+'" aria-label="Activation checks" data-i18n-ignore><p role="status">'+activationMessage('Pending activation checks…','فحوص التفعيل قيد الانتظار…')+'</p></section>':'')+request+'</article>';
+      (p.status==='Approved'||p.status==='Stopped'?'<button class="sp-btn sp-btn--secondary" data-action="cancel" data-id="'+escapeText(p.id)+'" data-i18n-ignore>'+activationMessage('Cancel permit','إلغاء التصريح')+'</button>':'')+
+      (p.status==='Approved'||p.status==='Active'?'<button class="sp-btn sp-btn--secondary" data-action="stop" data-id="'+escapeText(p.id)+'" data-i18n-ignore>'+activationMessage('Stop work','إيقاف العمل')+'</button>':'')+'</div>'+(p.status==='Approved'?'<section class="activation-readiness" data-readiness="'+escapeText(p.id)+'" aria-label="Activation checks" data-i18n-ignore><p role="status">'+activationMessage('Pending activation checks…','فحوص التفعيل قيد الانتظار…')+'</p></section>':'')+request+'</article>';
     }).join('');
     fillReports();
     if (window.SafePermitJourney) listEl.querySelectorAll('.active-card').forEach((card,index)=>{const entry=filtered[index];card.append(window.SafePermitJourney.summary(entry,'admin'));});
@@ -340,23 +341,38 @@
     } finally { if(token===listGeneration)listEl.setAttribute('aria-busy','false'); }
   }
 
-  // One inline form for the two actions that need a written reason: cancelling and closing.
+  // One inline form for the actions that need a written reason: cancelling, closing and stopping.
   const reasonForms = {
     cancel: {action:'confirm-cancel', min:3, danger:true,
       label:['Reason for cancelling this permit','سبب إلغاء هذا التصريح'],
       note:['Cancelling is final. The permit cannot be activated afterwards.','الإلغاء نهائي ولا يمكن تفعيل التصريح بعده.'],
+      missing:['Enter the reason for cancelling this permit.','أدخل سبب إلغاء التصريح.'],
       confirm:['Confirm cancellation','تأكيد الإلغاء'], keep:['Keep permit','إبقاء التصريح']},
     close: {action:'confirm-close', min:10, danger:false,
       label:['Closure note: what was completed and the state the site was left in','ملاحظة الإغلاق: ما أُنجز وحالة الموقع عند التسليم'],
       note:['Closing is final. Stop-work cases must be resolved and isolation released first.','الإغلاق نهائي. يجب معالجة حالات إيقاف العمل وفكّ العزل أولًا.'],
-      confirm:['Confirm closure','تأكيد الإغلاق'], keep:['Keep permit active','إبقاء التصريح فعّالًا']}
+      missing:['Enter a closure note of at least 10 characters.','أدخل ملاحظة إغلاق لا تقل عن 10 أحرف.'],
+      confirm:['Confirm closure','تأكيد الإغلاق'], keep:['Keep permit active','إبقاء التصريح فعّالًا']},
+    stop: {action:'confirm-stop', min:3, danger:true,
+      label:['Reason for stopping work: what is unsafe','سبب إيقاف العمل: ما الخطر'],
+      note:['Stop the work on site first. This freezes the permit and opens a case for the Safety Officer. Only an authorized review can resume it.','أوقف العمل في الموقع أولًا. يتجمّد التصريح وتُفتح حالة لدى مسؤول السلامة، ولا يُستأنف العمل إلا بمراجعة معتمدة.'],
+      missing:['Enter the reason for stopping work.','أدخل سبب إيقاف العمل.'],
+      confirm:['Stop work and report','إيقاف العمل وتسجيل بلاغ'], keep:['Go back','تراجع']}
   };
   function openReasonForm(button, kind, focus = true) {
     const cfg = reasonForms[kind];
     const card = button.closest('.active-card');
     if (!card || !cfg) return;
     const open = card.querySelector('.active-cancel');
-    if (open) { open.querySelector('textarea').focus(); return; }
+    if (open) {
+      const area = open.querySelector('textarea'), other = open.dataset.kind !== kind;
+      if (!other || area.value.trim()) {
+        // A reason written for one action must not be sent as the reason of another, and must not be dropped either.
+        if (other) operationFeedback(activationMessage('Another form is open on this permit and holds your text (“'+reasonForms[open.dataset.kind].label[0]+'”). Confirm it or dismiss it first.','يوجد نموذج آخر مفتوح على هذا التصريح وفيه نص كتبته («'+reasonForms[open.dataset.kind].label[1]+'»). أكّده أو تراجع عنه أولًا.'),true);
+        area.focus(); return;
+      }
+      open.remove();
+    }
     const make = (tag, text, props) => Object.assign(document.createElement(tag), props || {}, text == null ? {} : {textContent: text});
     const form = make('section', null, {className: 'active-cancel'});
     form.dataset.permit=button.dataset.id;form.dataset.kind=kind;
@@ -384,6 +400,20 @@
     form.addEventListener('input',remember);form.addEventListener('change',remember);
     card.append(form);
     if(focus)area.focus();
+  }
+  // Stopping is not a status change made here: the server freezes the permit and opens the stop-work case together.
+  async function stopWork(id,reason) {
+    await window.SafePermitWorkflow.recordStopWork({permitId:id,title:'Admin stopped the work',area:entries.find(p=>p.id===id)?.site,controls:reason,reason});
+    listEl.querySelector('[data-permit="'+CSS.escape(id)+'"]')?.remove();reasonDrafts.delete(id);
+    return refresh();
+  }
+  // A stop that was not stored must never look recorded, and without a clear refusal the record may exist: do not claim either way.
+  function stopFailure(error) {
+    const refused=error.status>=400&&error.status<500;
+    return (refused?activationMessage('Stop-Work was NOT recorded.','لم يُسجَّل إيقاف العمل.'):activationMessage('Stop-Work is NOT confirmed.','لم يتأكد تسجيل إيقاف العمل.'))+' '+
+      activationMessage('Keep the work stopped on site and tell the Safety Officer directly. ','أبقِ العمل متوقفًا في الموقع وأبلغ مسؤول السلامة مباشرة. ')+
+      (error.status===401?activationMessage('Your session has ended: sign in from a new tab, then press the button again. Your reason is still here.','انتهت جلستك: سجّل الدخول من تبويب جديد ثم اضغط الزر مرة أخرى. السبب الذي كتبته باقٍ هنا.')
+        :activationMessage('Your reason is still here; try again, or refresh the permits to see the current status.','السبب الذي كتبته باقٍ هنا؛ حاول مرة أخرى، أو حدّث التصاريح لترى الحالة الحالية.'));
   }
   async function saveStatus(id,status,extra) {
     const record=entries.find(p=>p.id===id);
@@ -426,7 +456,7 @@
     const action=button.dataset.action;
     if(needsReadRefresh && !['recheck','dismiss-cancel'].includes(action))return;
     if(action==='recheck') { await updateReadiness(); return; }
-    if(action==='cancel' || action==='close') { openReasonForm(button, action); return; }
+    if(action==='cancel' || action==='close' || action==='stop') { openReasonForm(button, action); return; }
     if(action==='dismiss-cancel') {
       const card=button.closest('.active-card');
       reasonDrafts.delete(card?.querySelector('[data-id]')?.dataset.id);button.closest('.active-cancel')?.remove();
@@ -434,13 +464,13 @@
       return;
     }
     let extra;
-    if(action==='confirm-cancel' || action==='confirm-close') {
-      const closing=action==='confirm-close';
+    const kind={'confirm-cancel':'cancel','confirm-close':'close','confirm-stop':'stop'}[action];
+    if(kind) {
+      const closing=kind==='close';
       const area=button.closest('.active-cancel')?.querySelector('textarea');
       const reason=(area?.value||'').trim();
-      const min=reasonForms[closing?'close':'cancel'].min;
-      if(reason.length<min) {
-        const message=closing?activationMessage('Enter a closure note of at least 10 characters.','أدخل ملاحظة إغلاق لا تقل عن 10 أحرف.'):activationMessage('Enter the reason for cancelling this permit.','أدخل سبب إلغاء التصريح.');
+      if(reason.length<reasonForms[kind].min) {
+        const message=activationMessage(...reasonForms[kind].missing);
         operationFeedback(message,true);
         // Say it where the admin is looking: the page-level message can be off screen.
         const hint=button.closest('.active-cancel')?.querySelector('p');
@@ -461,17 +491,19 @@
     listEl.setAttribute('aria-busy','true');
     operationFeedback(activationMessage('Checking and saving permit update…','جارٍ التحقق وحفظ تحديث التصريح…'),false);
     try {
-      const refreshed = await saveStatus(button.dataset.id,{activate:'Active','confirm-close':'Closed','confirm-cancel':'Cancelled'}[action],extra);
+      const refreshed = action==='confirm-stop' ? await stopWork(button.dataset.id,extra.reason) : await saveStatus(button.dataset.id,{activate:'Active','confirm-close':'Closed','confirm-cancel':'Cancelled'}[action],extra);
       if(refreshed === false){operationFeedback(activationMessage('Update recorded, but the current list could not be refreshed. Reload before another action.','سُجل التحديث، لكن تعذر تحديث القائمة الحالية. أعد التحميل قبل إجراء آخر.'),true);return;}
       // Only activation needs the "check before work" reminder; closing and cancelling end the permit.
-      operationFeedback(action==='confirm-close' ? activationMessage(window.SafePermitData.mode==='server'?'Permit closed. The change is recorded on the server.':'Permit closed. The change is saved locally.',window.SafePermitData.mode==='server'?'تم إغلاق التصريح. سُجل التغيير على الخادم.':'تم إغلاق التصريح. التغيير محفوظ محليًا.')
+      operationFeedback(action==='confirm-stop' ? activationMessage('Work stopped. The permit is frozen and a stop-work case is open for the Safety Officer. Authorized review is required before resumption.','تم إيقاف العمل. تجمّد التصريح وفُتحت حالة إيقاف لدى مسؤول السلامة. يلزم استكمال المراجعة قبل الاستئناف.')
+        : action==='confirm-close' ? activationMessage(window.SafePermitData.mode==='server'?'Permit closed. The change is recorded on the server.':'Permit closed. The change is saved locally.',window.SafePermitData.mode==='server'?'تم إغلاق التصريح. سُجل التغيير على الخادم.':'تم إغلاق التصريح. التغيير محفوظ محليًا.')
         : action==='confirm-cancel' ? activationMessage(window.SafePermitData.mode==='server'?'Permit cancelled. The change is recorded on the server.':'Permit cancelled. The change is saved locally.',window.SafePermitData.mode==='server'?'تم إلغاء التصريح. سُجل التغيير على الخادم.':'تم إلغاء التصريح. التغيير محفوظ محليًا.')
         : activationMessage(window.SafePermitData.mode==='server'?'Permit update recorded on the server. Verify current validity and safety controls before work.':'Permit update saved locally. Verify current validity and safety controls before work.',window.SafePermitData.mode==='server'?'سُجل تحديث التصريح على الخادم. تحقق من الصلاحية الحالية وضوابط السلامة قبل العمل.':'تم حفظ تحديث التصريح محليًا. تحقق من الصلاحية الحالية وضوابط السلامة قبل العمل.'),false);
       document.getElementById('activationFeedback')?.focus({preventScroll:true});
     } catch(error) {
-      operationFeedback(activationMessage('Unable to update permit: ','تعذر تحديث التصريح: ')+(window.SafePermitJourney?.requestError(error) || error.message),true);
+      operationFeedback(action==='confirm-stop' ? stopFailure(error) : activationMessage('Unable to update permit: ','تعذر تحديث التصريح: ')+(window.SafePermitJourney?.requestError(error) || error.message),true);
       button.disabled=false;
-      if(!Number.isInteger(error.status)||[403,404,409,503].includes(error.status)){needsReadRefresh=true;listEl.querySelectorAll('[data-action]').forEach(control=>{control.disabled=true;});}
+      // An urgent stop can be repeated at once: the server refuses a second open case.
+      if(action!=='confirm-stop'&&(!Number.isInteger(error.status)||[403,404,409,503].includes(error.status))){needsReadRefresh=true;listEl.querySelectorAll('[data-action]').forEach(control=>{control.disabled=true;});}
       // A refusal must be seen: bring the message into view instead of leaving it above the fold.
       document.getElementById('activationFeedback')?.focus();
     } finally { operationPending=false; listEl.setAttribute('aria-busy','false'); }

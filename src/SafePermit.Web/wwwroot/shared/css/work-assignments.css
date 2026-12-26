@@ -277,3 +277,72 @@ html[dir=rtl] .sp-task-group[data-group=review] .sp-task-group__title{box-shadow
  .sp-report-table td:last-child>a{flex:1;justify-content:center;text-align:center}
 }
 .sp-report-table td:last-child a.sp-btn--secondary{background:transparent;border:1px solid var(--sp-border);color:var(--sp-text)}
+
+/* Supervisor assignments: one card shape for every task, two to a row on a wide screen and one on a phone.
+   Slots, always in this order: title and status, where and when, the safety officer's answer (before release only),
+   the work scope behind one button, the workers, and the quiet actions at the foot. Only a card that needs the supervisor
+   gets the orange edge. */
+.sp-task-records .sp-task-group{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,25rem),1fr));gap:16px;align-items:stretch}
+.sp-task-records .sp-task-group>.sp-task-group__title{grid-column:1/-1;margin:24px 0 0;padding:0;background:none;border:0;box-shadow:none;font-size:.9375rem;font-weight:700;letter-spacing:0;color:var(--sp-text)}
+.sp-task-records .sp-task-group>.sp-supervisor-task.sp-task-record{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin:0;padding:18px 20px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface);box-shadow:none}
+/* The card that needs the supervisor carries the orange edge, so the group heading needs none (in either direction). */
+html[dir] .sp-task-records .sp-task-group[data-group]>.sp-task-group__title{box-shadow:none}
+.sp-task-records .sp-task-group>.sp-supervisor-task.sp-task-record[data-attention]{border-inline-start:4px solid var(--color-accent)}
+.sp-task-records .sp-supervisor-task .sp-worker-task__header{display:grid;gap:8px;margin:0 0 12px}
+.sp-task-records .sp-supervisor-task .sp-worker-task__header h3{font-size:1.125rem;line-height:1.45}
+.sp-task-records .sp-supervisor-task__badges{justify-content:flex-start}
+.sp-task-records .sp-supervisor-task .sp-worker-task__details{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+.sp-task-records .sp-supervisor-task .sp-worker-task__details>div{display:grid;grid-template-columns:minmax(6.5rem,32%) minmax(0,1fr);align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--sp-border)}
+.sp-task-records .sp-supervisor-task .sp-worker-task__details dt{margin:0;font-size:.8125rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--sp-text-soft)}
+.sp-task-records .sp-supervisor-task .sp-worker-task__details dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;font-size:.9375rem;font-weight:600;line-height:1.6}
+.sp-task-records .sp-supervisor-task .sp-worker-task__details dd>span{display:inline;max-width:none}
+.sp-task-records .sp-supervisor-task .sp-worker-task__details dd>.sp-worker-task__duration{margin:0;padding:0;border:0;color:var(--sp-text-soft);font-size:.8125rem;font-weight:500}
+.sp-task-records .sp-supervisor-task__stamp{white-space:nowrap}
+.sp-task-records .sp-supervisor-task :is(.sp-task-baseline,.sp-supervisor-task__more,.sp-assignees){margin:0;padding:12px 0 0;border-top:1px solid var(--sp-border)}
+.sp-task-records .sp-supervisor-task>:is(.sp-task-baseline,.sp-supervisor-task__more,.sp-assignees){margin-top:0}
+.sp-task-records .sp-supervisor-task>.sp-task-baseline{padding-bottom:12px}
+.sp-task-records .sp-supervisor-task__more{padding:0}
+.sp-task-records .sp-supervisor-task__more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:6px 0;font-size:.875rem;font-weight:700;color:var(--sp-text);cursor:pointer;list-style:none}
+.sp-task-records .sp-supervisor-task__more>summary::-webkit-details-marker{display:none}
+.sp-task-records .sp-supervisor-task__more>summary::after{content:"";flex:0 0 auto;width:8px;height:8px;margin:0 4px 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+.sp-task-records .sp-supervisor-task__more[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.sp-task-records .sp-supervisor-task__more>summary:hover{text-decoration:underline}
+.sp-task-records .sp-supervisor-task__more>summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:var(--radius-control)}
+.sp-task-records .sp-supervisor-task__more>.sp-worker-task__description{display:block;margin:0 0 12px;-webkit-line-clamp:unset;overflow:visible;font-size:.9375rem}
+.sp-task-records .sp-supervisor-task__more>.sp-task-baseline{margin-bottom:12px}
+.sp-task-records .sp-supervisor-task .sp-assignees{padding-bottom:4px}
+.sp-task-records .sp-supervisor-task .sp-assignees__list{grid-template-columns:minmax(0,1fr);gap:8px}
+.sp-task-records .sp-supervisor-task .sp-assignee{display:grid;gap:10px;padding:12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg)}
+.sp-task-records .sp-supervisor-task .sp-assignee[hidden]{display:none}
+.sp-task-records .sp-supervisor-task .sp-assignee__who{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:2px 10px;min-width:0}
+.sp-task-records .sp-supervisor-task .sp-assignee__who>*{grid-column:1/-1}
+.sp-task-records .sp-supervisor-task .sp-assignee__who>strong{grid-column:1;grid-row:1}
+.sp-task-records .sp-supervisor-task .sp-assignee__who>.sp-assignee__status{grid-column:2;grid-row:1;justify-self:end;max-width:none;white-space:nowrap}
+.sp-task-records .sp-supervisor-task .sp-assignee__who .sp-journey-summary{margin-top:6px;font-size:.8125rem;line-height:1.55}
+.sp-task-records .sp-supervisor-task .sp-assignee__who .sp-journey-summary>strong{font-size:.875rem}
+.sp-task-records .sp-supervisor-task .sp-assignee__side{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;margin:0}
+.sp-task-records .sp-supervisor-task .sp-assignee__side:empty{display:none}
+.sp-task-records .sp-supervisor-task .sp-assignee :is(.sp-btn,.sp-qr-entry){flex:0 1 auto;min-height:40px;margin:0;padding-inline:14px;white-space:normal;text-align:center}
+.sp-task-records .sp-supervisor-task .sp-assignees__more{margin-top:8px}
+.sp-task-records .sp-supervisor-task__foot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--sp-border)}
+.sp-task-records .sp-supervisor-task__foot:has(>.sp-task-meeting:empty:only-child){display:none}
+.sp-task-records .sp-supervisor-task__foot>.sp-btn{width:auto;min-height:40px;margin:0}
+.sp-task-records .sp-supervisor-task__foot>.sp-task-meeting{flex:1 1 auto;margin:0;padding:0;border:0}
+.sp-task-records .sp-supervisor-task__foot>.sp-task-meeting:has(>h4){flex-basis:100%}
+.sp-task-records .sp-supervisor-task__foot .sp-task-meeting:has(>h4){display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.sp-task-records .sp-supervisor-task__foot .sp-task-meeting>:is(h4,p,form,[role=status]){flex:1 1 100%}
+.sp-task-records .sp-supervisor-task__foot .sp-task-meeting .sp-btn{grid-column:auto;grid-row:auto;width:auto;min-height:40px;margin:0}
+.sp-task-records .sp-supervisor-task .sp-task-baseline details>summary{display:flex;align-items:center;min-height:44px;padding-block:0}
+.sp-task-records .sp-supervisor-task__foot .sp-task-meeting__form{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}
+.sp-task-records .sp-supervisor-task__foot .sp-task-meeting__form label{grid-row:auto}
+.sp-task-records .sp-supervisor-task__foot .sp-task-meeting__form .sp-btn{grid-row:auto}
+@media (max-width:600px),(pointer:coarse){
+ .sp-task-records .sp-supervisor-task .sp-assignee :is(.sp-btn,.sp-qr-entry),.sp-task-records .sp-supervisor-task__foot :is(.sp-btn,.sp-task-meeting .sp-btn){min-height:44px}
+}
+@media (max-width:600px){
+ .sp-task-records .sp-task-group>.sp-supervisor-task.sp-task-record{padding:16px 14px}
+ .sp-task-records .sp-supervisor-task .sp-worker-task__details>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .sp-task-records .sp-supervisor-task .sp-assignee :is(.sp-btn,.sp-qr-entry){flex:1 1 9rem;width:auto}
+ .sp-task-records .sp-supervisor-task__foot>.sp-btn,.sp-task-records .sp-supervisor-task__foot .sp-task-meeting .sp-btn{flex:1 1 100%;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.sp-task-records .sp-supervisor-task__more>summary::after{transition:none}}

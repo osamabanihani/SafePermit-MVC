@@ -719,8 +719,8 @@
       search: "#permitSearch",
       controls: "#riskFilter, #sortFilter, [data-status-filter]",
       buttons: "[data-status-filter]",
-      items: "#permitTableBody .permit-item, #permitCards .permit-item",
-      containers: "#permitTableBody, #permitCards",
+      items: "#permitTableBody .permit-item",
+      containers: "#permitTableBody",
       empty: "#permitsEmpty",
       count: "#resultsCount"
     },

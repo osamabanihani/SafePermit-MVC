@@ -39,10 +39,13 @@ test('Phase 2: contextual QR, role navigation, filters and safety-preserving dee
 
     await t.test('record rows supply exact QR IDs with no default/prompt and no state changes',async()=>{
       await goto('/worker/permits/?q=1876');
-      const association=await b.eval(()=>[...document.querySelectorAll('#permitTableBody tr')].filter(r=>!r.classList.contains('is-hidden')).map(r=>({id:new URL(r.querySelector('.permit-open').href).searchParams.get('id'),qr:r.querySelector('.sp-qr-entry')?.dataset.permitId})));
-      assert.deepEqual(association,[{id:permit.id,qr:permit.id}]);
+      const association=await b.eval(()=>[...document.querySelectorAll('#permitTableBody tr')].filter(r=>!r.classList.contains('is-hidden')).map(r=>({id:new URL(r.querySelector('.permit-open').href).searchParams.get('id'),href:r.querySelector('.permit-open').href})));
+      assert.deepEqual(association.map(row=>row.id),[permit.id]);
+      // The row opens the record; its QR code is on the record's own page.
+      const page=new URL(association[0].href);await goto(page.pathname+page.search);
+      assert.equal(await b.eval(()=>document.querySelector('.sp-qr-detail-action').dataset.permitId),permit.id);
       const before=await b.eval(()=>localStorage.getItem('safePermitSubmittedPermits'));
-      await b.eval(()=>{window.prompt=()=>{throw Error('Unexpected prompt')};const button=document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-qr-entry');button.focus();button.click();});
+      await b.eval(()=>{window.prompt=()=>{throw Error('Unexpected prompt')};const button=document.querySelector('.sp-qr-detail-action');button.focus();button.click();});
       assert.equal(await b.eval(()=>document.querySelector('.sp-qr-panel bdi').textContent),permit.id);
       assert.match(await b.eval(()=>document.querySelector('.sp-qr-warning').textContent),/UNVERIFIED.*does not authorize work/);
       assert.equal(await b.eval(()=>document.querySelector('.sp-qr-panel img')),null,'no invented QR image outside bundled range');
@@ -62,9 +65,9 @@ test('Phase 2: contextual QR, role navigation, filters and safety-preserving dee
       let url=await b.eval(()=>location.href);assert.equal(new URL(url).searchParams.get('q'),'1876');assert.equal(new URL(url).searchParams.get('risk'),'low');
       const detail=await b.eval(()=>document.querySelector('#permitTableBody tr:not(.is-hidden) .permit-open').href);
       const returned=new URL(detail).searchParams.get('returnTo');assert.match(returned,/q=1876/);assert.match(returned,/risk=low/);
-      const track=await b.eval(()=>document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-context-track').href);
-      assert.equal(new URL(track).searchParams.get('id'),permit.id);
       await goto(new URL(detail).pathname+new URL(detail).search);
+      const track=await b.eval(()=>document.querySelector('.details-track-link').href);
+      assert.equal(new URL(track).searchParams.get('id'),permit.id);
       assert.equal(await b.eval(()=>document.querySelector('.sp-qr-detail-action').dataset.permitId),permit.id);
       const back=await b.eval(()=>document.querySelector('[data-sp-context-back]').href);
       assert.match(new URL(back).searchParams.get('q'),/1876/);
@@ -80,8 +83,8 @@ test('Phase 2: contextual QR, role navigation, filters and safety-preserving dee
 
     await t.test('QR retains identity through a language change and restores focus after a record refresh',async()=>{
       try {
-      await goto('/worker/permits/?q=1876');
-      await b.eval(()=>{const button=document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-qr-entry');button.focus();button.click();window.dispatchEvent(new CustomEvent('safepermit:permits-updated'));});await b.delay(120);
+      await goto('/worker/permit-details/?id='+encodeURIComponent(permit.id));
+      await b.eval(()=>{const button=document.querySelector('.sp-qr-detail-action');button.focus();button.click();window.dispatchEvent(new CustomEvent('safepermit:permits-updated'));});await b.delay(120);
       await b.eval(()=>SafePermitI18n.setLanguage('ar'));await b.delay(120);
       assert.equal(await b.eval(()=>document.querySelector('.sp-qr-panel bdi').textContent),permit.id);
       assert.match(await b.eval(()=>document.querySelector('.sp-qr-warning').textContent),/غير موثّق/);

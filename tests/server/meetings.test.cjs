@@ -60,6 +60,16 @@ test('server-mode task meetings through the browser', { timeout: 600000 }, async
       const link = await b.eval(() => { const a = document.querySelector('.sp-task-meeting a[href*="zoom.test"]'); return { href: a.href, target: a.target, rel: a.rel }; });
       assert.match(link.href, /^https:\/\/zoom\.test\/j\//); assert.equal(link.target, '_blank'); assert.match(link.rel, /noopener/);
       assert.equal(await b.eval(() => [...document.querySelectorAll('.sp-task-meeting button')].length), 0, 'no manage buttons for a worker');
+      // On a phone the link stays inside the row and is tall enough for a finger.
+      await b.command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
+      const phone = await b.eval(() => { const a = document.querySelector('.sp-worker-table .sp-wt__meeting a'), link = a.getBoundingClientRect(), cell = a.closest('td').getBoundingClientRect(); return { tall: link.height >= 43.5, inside: link.left >= cell.left - 1 && link.right <= cell.right + 1, wide: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      assert.deepEqual(phone, { tall: true, inside: true, wide: false });
+      await b.command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+      // The task's own page names the topic and offers the same link, still without manage buttons.
+      await b.goto('/worker/tasks/?task=' + encodeURIComponent(task.id));
+      await b.until(() => !!document.querySelector('article .sp-task-meeting a[href*="zoom.test"]'), 'join link on the task page');
+      assert.match(await b.eval(() => document.querySelector('.sp-task-meeting').innerText), /Toolbox talk/);
+      assert.equal(await b.eval(() => document.querySelectorAll('.sp-task-meeting button').length), 0);
       await b.goto('/worker/dashboard/'); await b.signOut();
       const other = await world.sessions.other.raw('GET', `/api/tasks/${task.id}/meeting`);
       assert.equal(other.status, 404, 'a worker who is not named sees nothing');

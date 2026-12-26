@@ -134,7 +134,8 @@
       if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
           !/\/(permit-details|review-permit|approval-tracking)\//.test(url.pathname) || !valid(id)) return;
       const row = link.closest("tr,article");
-      if (!row || row.querySelector('.sp-qr-entry')) return;
+      // A table may keep one button per row; its QR code is then on the record's own page.
+      if (!row || row.closest("[data-sp-row-qr=off]") || row.querySelector('.sp-qr-entry')) return;
       // In a table the row's main link and the QR button sit in one tidy block, side by side, sharing one size and shape.
       const cell = link.closest("td") || link.parentElement;
       let box = cell.querySelector(":scope > .sp-row-actions");

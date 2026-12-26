@@ -35,6 +35,135 @@
 
   let currentPermit = null;
 
+  // One reading order for the worker: the header; the stop-work form (its own script mounts it right under the header);
+  // one "what to do now" card; the final report and the detailed safety evidence, each folded behind its own button; then
+  // the work details, hazards, checklist and the four status layers. The nodes are placed once, here, before the other
+  // scripts run: they reuse the hosts they find by id, so a later render never closes a section or clears a typed report.
+  const pickText = function (en, ar) { return document.documentElement.lang === "ar" ? ar : en; };
+  const reviewStatuses = ["Pending Supervisor Review", "Pending Safety Review", "Pending Admin Approval"];
+  const layout = (function arrange() {
+    const hero = document.querySelector(".details-hero");
+    const content = hero && hero.parentElement;
+    if (!content) return {};
+    const make = function (tag, id, className) {
+      const node = document.createElement(tag);
+      if (id) node.id = id;
+      if (className) node.className = className;
+      return node;
+    };
+    const host = function (id, className) {
+      const node = document.getElementById(id) || make("section", id, className);
+      node.hidden = true;
+      return node;
+    };
+    const fold = function (id, body) {
+      const details = make("details", id, "details-fold");
+      const summary = make("summary", "", "details-fold__summary");
+      const inner = make("div", "", "details-fold__body");
+      summary.append(make("span", "", "details-fold__title"), make("span", "", "details-fold__hint"));
+      inner.append(body);
+      details.append(summary, inner);
+      return details;
+    };
+    // The shared next step leads; this page's own panel adds what only it knows (the reviewer's words, the correction form).
+    const now = make("section", "workerNow", "details-now");
+    const title = make("h2", "workerNowTitle", "details-now__title");
+    now.setAttribute("aria-labelledby", title.id);
+    const journey = host("permitJourney", "sp-journey");
+    const next = host("workerNextStep", "sp-worker-next-step");
+    const notice = document.querySelector(".details-side-card--notice");
+    now.append(title, journey, next);
+    if (notice) { notice.hidden = true; notice.classList.add("details-now__note"); now.append(notice); }
+    hero.after(now);
+    const reportFold = fold("workerReportFold", host("workerCompletionReport", "sp-worker-next-step sp-cr"));
+    now.after(reportFold);
+    let last = reportFold;
+    const grid = content.querySelector(".details-grid");
+    if (grid) {
+      last.after(grid); last = grid;
+      // The approval steps repeat the third status layer and the record card repeats the header: both stay in the page,
+      // hidden, because this script still writes to them.
+      grid.querySelectorAll(".details-side-card:not(.details-side-card--notice)").forEach(function (card) { card.hidden = true; });
+      grid.classList.add("details-grid--single");
+    }
+    const layers = document.getElementById("permitStatusLayers");
+    if (layers) { last.after(layers); last = layers; }
+    const evidence = document.querySelector("[data-sp-safety-evidence]");
+    const evidenceFold = evidence ? fold("workerEvidenceFold", evidence) : null;
+    if (evidenceFold) last.after(evidenceFold);
+    content.classList.add("details-content--arranged");
+    return { now: now, title: title, notice: notice, reportFold: reportFold, evidenceFold: evidenceFold, evidence: evidence };
+  })();
+
+  function foldText() {
+    if (layout.title) layout.title.textContent = pickText("Next step", "الخطوة التالية");
+    const report = layout.reportFold;
+    if (report) {
+      report.querySelector(".details-fold__title").textContent = pickText("Final work report", "التقرير النهائي للعمل");
+      report.querySelector(".details-fold__hint").textContent = currentPermit && currentPermit.completionReport
+        ? pickText("Open it to read the report you sent.", "افتحه لقراءة التقرير الذي أرسلته.")
+        : pickText("Fill it in when the work ends.", "املأه عند انتهاء العمل.");
+    }
+    const evidence = layout.evidenceFold;
+    if (evidence) {
+      evidence.querySelector(".details-fold__title").textContent = pickText("Safety evidence & next steps", "أدلة السلامة والخطوة التالية");
+      evidence.querySelector(".details-fold__hint").textContent = pickText(
+        "Read-only records: hazards, checklist, safety gates, isolation, stop-work cases and more.",
+        "سجلات للقراءة فقط: الأخطار وقائمة التحقق وبوابات السلامة والعزل وحالات الإيقاف وغيرها.");
+    }
+  }
+  document.addEventListener("safepermit:languagechange", foldText);
+  foldText();
+
+  // Blockers or a failed read are shown without a click; a person who closes the section again keeps it closed.
+  if (layout.evidenceFold && window.MutationObserver) {
+    let opened = false;
+    new MutationObserver(function () {
+      if (opened) return;
+      const alert = layout.evidence.querySelector('.sp-evidence__feedback[role="alert"]');
+      if (layout.evidence.querySelector(".sp-evidence__blockers li") || (alert && alert.textContent.trim())) {
+        opened = true;
+        layout.evidenceFold.open = true;
+      }
+    }).observe(layout.evidence, { childList: true, subtree: true, attributes: true, attributeFilter: ["role"] });
+  }
+  // Sending the report opens its section, so the server's answer (the confirmation or what needs attention) is never folded away.
+  if (layout.reportFold) layout.reportFold.addEventListener("submit", function () { layout.reportFold.open = true; }, true);
+
+  // A link to a part of this permit opens its section and moves there without reloading the page, so the way back to the
+  // list (returnTo) is kept. It works on every click, and for an address that arrives with the part's name.
+  function reveal(id, move) {
+    const target = id && document.getElementById(id);
+    if (!target) return false;
+    const section = target.closest("details.details-fold");
+    if (section) section.open = true;
+    if (move) {
+      const place = section || target;
+      place.scrollIntoView({ block: "start" });
+      (section ? section.querySelector("summary") : target).focus({ preventScroll: true });
+    }
+    return true;
+  }
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest && event.target.closest("a[href*='#']");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href, window.location.href);
+    const here = new URLSearchParams(window.location.search).get("id");
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+    if (new URLSearchParams(url.search).get("id") !== here) return;
+    const id = decodeURIComponent(url.hash.slice(1));
+    if (!document.getElementById(id)?.closest("details.details-fold")) return;
+    event.preventDefault();
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + url.hash);
+    reveal(id, true);
+  });
+  function revealFromAddress() {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id && document.getElementById(id)?.closest("details.details-fold")) reveal(id, true);
+  }
+  window.addEventListener("hashchange", revealFromAddress);
+  window.addEventListener("load", revealFromAddress);
+
   function startCorrection(permit) {
     if (!permit || permit.status !== "Returned for Correction") {
       return;
@@ -171,15 +300,23 @@
       return time;
     }
 
+    // Day, month, year in both languages (the language switch translates the month name).
     const value = new Date(date + "T00:00:00");
 
-    const dateText = value.toLocaleDateString("en-US", {
-      month: "short",
+    const dateText = value.toLocaleDateString("en-GB", {
       day: "numeric",
+      month: "short",
       year: "numeric"
     });
 
     return time ? dateText + " · " + time : dateText;
+  }
+
+  // One day is written once: "26 Dec 2026 · 15:13 – 21:13".
+  function formatRange(basic) {
+    const start = formatDateTime(basic.startDate, basic.startTime);
+    if (basic.startDate && basic.startDate === basic.endDate && basic.startTime && basic.endTime) return start + " – " + basic.endTime;
+    return start + " – " + formatDateTime(basic.endDate, basic.endTime);
   }
 
   function formatTimestamp(value) {
@@ -193,13 +330,8 @@
       return "—";
     }
 
-    return date.toLocaleString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    });
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
+      " · " + date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
   function riskLevel(score) {
@@ -453,9 +585,7 @@
         : site;
 
     document.getElementById("scheduleText").textContent =
-      formatDateTime(basic.startDate, basic.startTime) +
-      " → " +
-      formatDateTime(basic.endDate, basic.endTime);
+      formatRange(basic);
 
     document.getElementById("permitStatus").textContent =
       status;
@@ -511,6 +641,8 @@
       if(status==='Returned for Correction'&&correctionAction){correctionAction.removeAttribute('data-i18n-text');correctionAction.textContent=pick('Open correction form','فتح نموذج التصحيح');correctionAction.classList.add('sp-btn','sp-btn--primary');nextPanel.append(correctionAction);}
     }
     if(stored)renderCompletion(submitted);
+    // "Under review" is true only while a reviewer holds the permit.
+    if (layout.notice) layout.notice.hidden = !reviewStatuses.includes(status);
     const submittedText = formatTimestamp(submitted.resubmittedAt || submitted.submittedAt);
 
     document.getElementById("infoSubmitted").textContent =
@@ -528,6 +660,7 @@
     renderApprovalFlow(submitted);
     renderRisk(risk);
     renderChecklist(checklist);
+    foldText();
     window.SafePermitI18n?.apply(document);
   }
 

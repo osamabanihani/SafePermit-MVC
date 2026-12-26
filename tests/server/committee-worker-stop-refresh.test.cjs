@@ -32,6 +32,7 @@ test('Worker details reflect confirmed stop and preserve input on refusal', { ti
     await t.test('unrelated refresh leaves the report text, focus and selection intact', async () => {
       await open('en');
       const value = await b.eval(() => {
+        document.querySelector('#workerNow a[href$="#workerCompletionReport"]').click();   // the report is folded; the worker opens it first
         const field = document.querySelector('#workerCompletionReport textarea[name=notes]');
         field.value = 'Unsent handback notes'; field.focus(); field.setSelectionRange(2, 8);
         window.dispatchEvent(new CustomEvent('safepermit:permits-updated'));

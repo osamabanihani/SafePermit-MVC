@@ -2,6 +2,8 @@
   'use strict';
   const api=window.SafePermitAssignments;
   let user=null,sessionError=null,editing=null,beginEdit=()=>{},view=new URLSearchParams(location.search).get('view')||'all',reportsPage=location.pathname.includes('/supervisor/')&&view==='reports',query='',supervisorReady=false,refreshing=false;
+  // The worker's list is a table; "?task=" opens the page of one task, where everything the table leaves out is shown.
+  const detailId=location.pathname.includes('/worker/')?new URLSearchParams(location.search).get('task'):null;
   try{user=SafePermitAccounts.sessionAccount();}catch(error){sessionError=error;}
   const worker=location.pathname.includes('/worker/'),feedback=document.getElementById('taskFeedback'),list=document.getElementById('taskList');
   const pick=(en,ar)=>document.documentElement.lang==='ar'?ar:en;
@@ -33,7 +35,8 @@
   }
 
   // Schedule values read as people say them ("Tue, 3 Nov 2026 · 09:50"), and a duration saves the reader a subtraction.
-  const locale=()=>document.documentElement.lang==='ar'?'ar-JO-u-nu-latn':'en-GB';
+  // The worker's pages name months the way the permit itself does ("ديسمبر").
+  const locale=()=>document.documentElement.lang==='ar'?(worker?'ar-EG-u-nu-latn':'ar-JO-u-nu-latn'):'en-GB';
   function friendlyStamp(date,time){
     const at=new Date(date+'T'+time);if(!Number.isFinite(at.getTime()))return date+' · '+time;
     return at.toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+time;
@@ -42,8 +45,21 @@
     const hours=(Date.parse(task.endDate+'T'+task.endTime)-Date.parse(task.startDate+'T'+task.startTime))/3600000;
     if(!Number.isFinite(hours)||hours<=0)return '';
     const whole=Math.round(hours),days=Math.floor(whole/24),rest=whole%24;
-    if(whole<48)return pick(whole+(whole===1?' hour':' hours'),whole+' ساعة');
-    return pick(days+' days'+(rest?' '+rest+' h':''),days+' أيام'+(rest?' و'+rest+' ساعة':''));
+    const hoursAr=n=>n===1?'ساعة واحدة':n===2?'ساعتان':n<=10?n+' ساعات':n+' ساعة',daysAr=n=>n===2?'يومان':n<=10?n+' أيام':n+' يومًا';
+    if(whole<48)return pick(whole+(whole===1?' hour':' hours'),hoursAr(whole));
+    return pick(days+' days'+(rest?' '+rest+' h':''),daysAr(days)+(rest?' و'+hoursAr(rest):''));
+  }
+  // The supervisor's card: the day once, then the two clock times, then the length ("26 Dec 2026 · 17:45 – 23:45", "6 hours").
+  function cardSchedule(value,task){
+    const day=date=>{const at=new Date(date+'T00:00');return Number.isFinite(at.getTime())?at.toLocaleDateString(document.documentElement.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'}):date;};
+    const clock=(date,time)=>{const el=node('time',time);el.dateTime=date+'T'+time;el.dir='ltr';return el;};
+    const whole=(...parts)=>{const s=node('span');s.className='sp-supervisor-task__stamp';s.append(...parts);return s;};
+    const line=node('span');line.className='sp-supervisor-task__when';
+    if(task.startDate===task.endDate)line.append(whole(day(task.startDate)+' · ',clock(task.startDate,task.startTime),' – ',clock(task.endDate,task.endTime)));
+    else line.append(whole(day(task.startDate)+' · ',clock(task.startDate,task.startTime)),pick(' to ',' إلى '),whole(day(task.endDate)+' · ',clock(task.endDate,task.endTime)));
+    value.append(line);
+    const length=durationText(task);
+    if(length){const total=node('span',length);total.className='sp-worker-task__duration';value.append(total);}
   }
   function scheduleLines(value,task){
     [['Start','البداية',task.startDate,task.startTime],['End','النهاية',task.endDate,task.endTime]].forEach(([en,ar,date,time])=>{
@@ -57,6 +73,7 @@
     document.getElementById('taskPageTitle').textContent=pick(worker?'My work assignments':'Work assignments',worker?'مهام العمل المكلّف بها':'تكليفات العمل');
     const reportTitle=reportsPage?pick('Final report review','مراجعة تقارير الإنجاز'):'';if(reportsPage)document.getElementById('taskPageTitle').textContent=reportTitle;
     document.getElementById('taskPageDescription').textContent=pick(worker?'Prepare a separate permit for each assigned task. A task or submitted permit does not authorize starting work.':'Assign named workers to a task. Each worker prepares a separate permit before work can begin.',worker?'جهّز تصريحك المستقل لكل مهمة. التكليف أو إرسال الطلب لا يسمحان ببدء العمل.':'حدد عمال المهمة بالاسم. كل عامل يجهّز تصريحًا مستقلًا قبل بدء العمل.');
+    if(detailId){document.getElementById('taskPageTitle').textContent=pick('Task details','تفاصيل المهمة');document.getElementById('taskPageDescription').textContent=pick('Being assigned a task or sending a permit does not authorize starting work.','التكليف أو إرسال الطلب لا يسمحان ببدء العمل.');}
     if(reportsPage)document.getElementById('taskPageDescription').textContent=pick('Read each worker’s final report, then acknowledge it or return it for clarification.','اقرأ التقرير النهائي لكل عامل، ثم أكّد استلامه أو أعده للتوضيح.');
     document.getElementById('taskEditorTitle').textContent=editing?pick('Edit work scope','تعديل نطاق العمل'):pick('Assign work','تكليف بعمل');document.getElementById('taskListTitle').textContent=pick('Assignments','التكليفات');
     // Headings that split the long planning form into steps, in the order the supervisor fills it.
@@ -106,13 +123,71 @@
     }
     list.append(heading,description,link);return false;
   }
-  function workerTask(task){
+  // One reading of a worker's task, shared by its table row and its own page, so the two can never disagree.
+  function taskState(task){
     const permit=fullPermit(api.workerPermit(task,user)),released=!!permit&&window.SafePermitStatusDisplay?.isLegacy(permit.status)&&!api.activePermit(task,user);
     const draft=(!permit||released)&&api.drafts().find(d=>d.assignmentId===task.id);
+    const permitLabel=permit?window.SafePermitI18n?.translateValue(permit.status)||permit.status:'',ownStatus=!!permit&&!(released&&draft);
+    const wizard='../create-permit/basic-info/?task='+encodeURIComponent(task.id);
+    const main=!permit?{text:draft?pick('Continue my draft','متابعة مسودتي'):pick('Prepare my permit','تجهيز تصريحي'),href:wizard}
+      :permit.status==='Draft'?{text:pick('Continue my draft','متابعة مسودتي'),href:wizard}
+      :{text:permit.status==='Returned for Correction'?pick('Read & correct','قراءة وتصحيح'):permit.status==='Rejected'?pick('Read rejection reason','قراءة سبب الرفض'):pick('Open my permit','فتح تصريحي'),href:'../permit-details/?id='+encodeURIComponent(permit.id)};
+    // A rejected or cancelled permit is closed history; the task is still assigned, so offer a fresh permit.
+    const fresh=released?{text:draft?pick('Continue my draft','متابعة مسودتي'):pick('Prepare a new permit','تجهيز تصريح جديد'),href:wizard}:null;
+    return {permit,released,draft,permitLabel,main,fresh,
+      label:ownStatus?permitLabel:draft?pick('Draft saved','مسودة محفوظة'):pick('Not started','لم يبدأ الطلب'),
+      tone:ownStatus?window.SafePermitStatusDisplay?.tone(permit.status)||'quiet':'quiet',
+      // What this worker can do now. Empty while the next step belongs to a reviewer.
+      action:fresh||(!permit||['Draft','Returned for Correction'].includes(permit.status)?main:null)};
+  }
+  function actionLink(target,primary){const link=node('a',target.text);link.className='sp-btn sp-btn--'+(primary?'primary':'secondary');link.href=target.href;return link;}
+  // The address of a task's page keeps the list's filter and page, so "back" returns to the same rows.
+  function taskAddress(id){const url=new URL(location.href);if(id)url.searchParams.set('task',id);else url.searchParams.delete('task');url.hash='';return url.pathname+url.search;}
+  function whenCell(task){
+    const cell=node('td');cell.className='sp-wt__when';cell.setAttribute('data-i18n-ignore','');
+    const day=date=>{const at=new Date(date+'T00:00');return Number.isFinite(at.getTime())?at.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'}):date;};
+    const time=(date,clock,text)=>{const el=node('time',text);el.dateTime=date+'T'+clock;return el;};
+    const first=node('strong'),second=node('small');first.append(time(task.startDate,task.startTime,day(task.startDate)));
+    if(task.startDate===task.endDate){second.dir='ltr';second.append(time(task.startDate,task.startTime,task.startTime),' – ',time(task.endDate,task.endTime,task.endTime));}
+    else{first.append(' · '+task.startTime);second.append(pick('to ','إلى '),time(task.endDate,task.endTime,day(task.endDate)+' · '+task.endTime));}
+    cell.append(first,second);return cell;
+  }
+  function workerRow(task){
+    const state=taskState(task),{permit}=state,row=node('tr');row.className='sp-task-record sp-worker-task';
+    const name=node('td'),title=node('strong',task.title);name.className='sp-wt__name';title.dir='auto';title.setAttribute('data-i18n-ignore','');name.append(title);
+    if(permit){const number=node('a',permit.id);number.href='../permit-details/?id='+encodeURIComponent(permit.id);number.className='sp-wt__number';number.dir='ltr';number.setAttribute('aria-label',pick('Open permit ','فتح التصريح ')+permit.id);name.append(number);}
+    const start=node('small',new Date(task.startDate+'T00:00').toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'}));start.className='sp-wt__narrow';start.setAttribute('data-i18n-ignore','');name.append(start);
+    if(api.serverMode)name.append(meetingLine(task));
+    const place=node('td'),site=node('strong',task.site),area=node('small',task.area);place.className='sp-wt__more';place.setAttribute('data-i18n-ignore','');site.dir=area.dir='auto';place.append(site,area);
+    const when=whenCell(task);when.classList.add('sp-wt__more');
+    const statusCell=node('td'),status=node('span',state.label);statusCell.className='sp-wt__state';status.className='sp-worker-task__status sp-wt__status';status.dataset.tone=state.tone;statusCell.append(status);
+    // One short line where the status alone could be misread: approved is not active, stopped stays stopped.
+    const waiting=state.tone==='wait',unknown=permit&&!window.SafePermitStatusDisplay.describe(permit.status).legacy;
+    const note=!permit?pick('Work is not authorized','لم يُسمح ببدء العمل'):unknown?pick('No next action is available. Do not start work.','لا يتوفر إجراء تالٍ. لا تبدأ العمل.'):waiting?'':window.SafePermitJourney?.describe(permit,'worker').title;
+    if(note)statusCell.append(node('small',note));
+    const actions=node('td'),box=node('div');actions.className='sp-wt__actions';box.className='sp-worker-task__actions';
+    if(state.action)box.append(actionLink(state.action,true));
+    const more=actionLink({text:pick('Details','التفاصيل'),href:taskAddress(task.id)},false);more.setAttribute('aria-label',pick('Details: ','التفاصيل: ')+task.title);more.dataset.taskDetails=task.id;
+    box.append(more);actions.append(box);row.append(name,place,when,statusCell,actions);return row;
+  }
+  function workerTable(tasks){
+    const table=node('table'),head=node('thead'),heads=node('tr'),body=node('tbody');table.className='sp-worker-table';table.dataset.spRowQr='off';table.setAttribute('aria-labelledby','taskListTitle');
+    [[pick('Task','المهمة'),''],[pick('Location','الموقع'),'sp-wt__more'],[pick('Schedule','الموعد'),'sp-wt__more'],[pick('Status','الحالة'),''],[pick('Action','الإجراء'),'']].forEach(([text,cls])=>{const th=node('th',text);th.scope='col';if(cls)th.className=cls;heads.append(th);});
+    head.append(heads);body.append(...tasks.map(workerRow));table.append(head,body);return table;
+  }
+  function workerDetails(tasks){
+    const task=tasks.find(item=>item.id===detailId),back=node('a',pick('← Back to my tasks','→ العودة إلى مهامي'));back.className='sp-wt-back';back.href=taskAddress(null);
+    if(document.getElementById('taskToolbar'))document.getElementById('taskToolbar').hidden=true;
+    document.getElementById('taskListTitle').hidden=true;list.append(back);
+    if(task){list.append(workerTask(task));return;}
+    list.append(node('h3',pick('This task is not available','هذه المهمة غير متاحة')),node('p',pick('It is not among the tasks assigned to your account. Go back to your list, or ask your supervisor.','ليست ضمن المهام المسندة إلى حسابك. ارجع إلى قائمتك أو اسأل مشرفك.')));
+  }
+  function workerTask(task){
+    const {permit,released,draft,label,permitLabel,main,fresh,tone}=taskState(task);
     const item=node('article');item.className='sp-task-record sp-worker-task';
     const header=node('div');header.className='sp-worker-task__header';
-    const title=node('h3',task.title),status=node('span',permit&&!(released&&draft)?(window.SafePermitI18n?.translateValue(permit.status)||permit.status):draft?pick('Draft saved','مسودة محفوظة'):pick('Not started','لم يبدأ الطلب'));
-    status.className='sp-worker-task__status';status.dataset.stage=permit?.status||'Draft';header.append(title,status);
+    const title=node('h3',task.title),status=node('span',label);title.dir='auto';
+    status.className='sp-worker-task__status sp-wt__status';status.dataset.tone=tone;status.dataset.stage=permit?.status||'Draft';header.append(title,status);
     const description=node('p',task.description);description.className='sp-worker-task__description';description.dir='auto';
     const details=node('dl');details.className='sp-worker-task__details';
     const field=(label,value)=>{const group=node('div');group.append(node('dt',label),node('dd',value));details.append(group);return group;};
@@ -122,23 +197,11 @@
     const value=schedule.querySelector('dd');
     scheduleLines(value,task);
     const footer=node('div');footer.className='sp-worker-task__footer';
-    const reference=node('span',permit?(released&&draft?permit.id+' · '+(window.SafePermitI18n?.translateValue(permit.status)||permit.status):permit.id):pick('Individual permit · Work is not authorized','تصريح فردي · لم يُسمح ببدء العمل'));reference.className='sp-worker-task__reference';
+    const reference=node('span',permit?(released&&draft?permit.id+' · '+permitLabel:permit.id):pick('Individual permit · Work is not authorized','تصريح فردي · لم يُسمح ببدء العمل'));reference.className='sp-worker-task__reference';
     const actions=node('div');actions.className='sp-worker-task__actions';
-    const link=node('a',permit?pick('Open my permit','فتح تصريحي'):draft?pick('Continue my draft','متابعة مسودتي'):pick('Prepare my permit','تجهيز تصريحي'));
-    if(permit?.status==='Returned for Correction')link.textContent=pick('Review comments & correct','مراجعة الملاحظات والتصحيح');
-    if(permit?.status==='Rejected')link.textContent=pick('Read rejection reason','قراءة سبب الرفض');
-    link.className='sp-btn sp-btn--primary';link.href=permit?'../permit-details/?id='+encodeURIComponent(permit.id):'../create-permit/basic-info/?task='+encodeURIComponent(task.id);
-    if(permit?.status==='Draft'){
-      link.textContent=pick('Continue my draft','متابعة مسودتي');link.href='../create-permit/basic-info/?task='+encodeURIComponent(task.id);
-    }
-    actions.append(link);
-    // A rejected or cancelled permit is closed history; the task is still assigned, so offer a fresh permit.
-    if(released){
-      const fresh=node('a',draft?pick('Continue my draft','متابعة مسودتي'):pick('Prepare a new permit','تجهيز تصريح جديد'));
-      // The forward step leads; reading the closed permit is the secondary action.
-      fresh.className='sp-btn sp-btn--primary';fresh.href='../create-permit/basic-info/?task='+encodeURIComponent(task.id);
-      link.className='sp-btn sp-btn--secondary';actions.prepend(fresh);
-    }
+    // The forward step leads; reading a closed permit is the secondary action.
+    if(fresh)actions.append(actionLink(fresh,true));
+    actions.append(actionLink(main,!fresh));
     footer.append(reference,actions);item.append(header,description,details);if(permit&&window.SafePermitJourney)item.append(SafePermitJourney.summary(fullPermit(permit),'worker'));item.append(footer);
     if(window.SafePermitAssignments&&window.SafePermitAssignments.serverMode)item.append(meetingBlock(task,false));
     return item;
@@ -150,6 +213,17 @@
     if(!meetings){meetings=server.call('GET','tasks/meetings');setTimeout(()=>{meetings=null;},0);}
     return meetings.then(all=>all.find(m=>m.taskId===id)||null);
   }
+  // A meeting has a start time the worker must not miss, so the table names it and links to it; the task's page holds the rest.
+  function meetingLine(task){
+    const box=node('div'),server=window.SafePermitServerApi;box.className='sp-task-meeting sp-wt__meeting';if(!server)return box;
+    meetingOf(server,task.id).then(m=>{
+      if(!m)return;const at=new Date(m.startAt),link=node('a',pick('Join video meeting','انضم إلى اجتماع الفيديو'));
+      link.href=m.joinUrl;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',link.textContent+': '+task.title);
+      const time=node('small',at.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'})+' '+at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));time.setAttribute('data-i18n-ignore','');
+      box.append(link,time);
+    }).catch(()=>{/* unknown is not "none": nothing is claimed */});
+    return box;
+  }
   function meetingBlock(task,manage){
     const box=node('div');box.className='sp-task-meeting';
     const server=window.SafePermitServerApi;if(!server||!task||!task.id)return box;
@@ -158,7 +232,7 @@
     const note=(en,ar,error)=>{let p=box.querySelector('[role=status]');if(!p){p=node('p');p.setAttribute('role','status');box.append(p);}p.textContent=say(en,ar);p.dataset.error=String(!!error);};
     const messages={MEETINGS_NOT_CONFIGURED:['Video meetings are not set up on this server yet.','لم تُفعَّل اجتماعات الفيديو على هذا الخادم بعد.'],MEETING_PROVIDER_ERROR:['The meeting service did not answer. Nothing was saved. Try again later.','لم تستجب خدمة الاجتماعات. لم يُحفظ شيء. حاول لاحقًا.'],INVALID_MEETING:['Choose a start time before the task ends, and 15 to 240 minutes.','اختر وقت بدء قبل نهاية المهمة ومدة من 15 إلى 240 دقيقة.'],MEETING_EXISTS:['This task already has a meeting.','لهذه المهمة اجتماع بالفعل.']};
     const fail=e=>{const m=messages[e&&e.code]||['Could not complete this. Try again.','تعذّر إكمال ذلك. حاول مجددًا.'];note(m[0],m[1],true);};
-    const when=iso=>new Date(iso).toLocaleString(document.documentElement.lang==='ar'?'ar-JO':'en',{dateStyle:'medium',timeStyle:'short'});
+    const when=iso=>new Date(iso).toLocaleString(document.documentElement.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'});
     function showMeeting(m){
       box.replaceChildren(node('h4',say('Video meeting','اجتماع فيديو')));
       box.append(node('p',m.topic+' · '+when(m.startAt)+' · '+m.durationMinutes+say(' min',' دقيقة')));
@@ -262,14 +336,15 @@
     badges.append(progress);
     if(awaiting){const waiting=node('span',pick(awaiting+' awaiting your review','بانتظار مراجعتك: '+awaiting));waiting.className='sp-worker-task__status';waiting.dataset.stage='Pending';badges.append(waiting);}
     // A supervisor can fix the scope of a task until a worker's permit for it is under review.
-    if(['awaiting-safety','recommended','returned','released'].includes(stage)&&!rows.some(r=>r.permit&&!window.SafePermitStatusDisplay?.isLegacy(r.permit.status))&&!api.scopeLock(task)){const edit=node('button',pick('Edit scope','تعديل النطاق'));edit.type='button';edit.className='sp-btn sp-btn--secondary';edit.addEventListener('click',()=>beginEdit(task));badges.append(edit);}
+    let edit=null;
+    if(['awaiting-safety','recommended','returned','released'].includes(stage)&&!rows.some(r=>r.permit&&!window.SafePermitStatusDisplay?.isLegacy(r.permit.status))&&!api.scopeLock(task)){edit=node('button',pick('Edit scope','تعديل النطاق'));edit.type='button';edit.className='sp-btn sp-btn--secondary';edit.addEventListener('click',()=>beginEdit(task));}
     header.append(node('h3',task.title),badges);
     const description=node('p',task.description);description.className='sp-worker-task__description';description.dir='auto';
     const details=node('dl');details.className='sp-worker-task__details';
     const field=(label,value)=>{const group=node('div');group.append(node('dt',label),node('dd',value));details.append(group);return group;};
     field(pick('Location','الموقع'),task.site+' · '+task.area);
     const value=field(pick('Work schedule','جدول العمل'),'').querySelector('dd');
-    scheduleLines(value,task);
+    cardSchedule(value,task);
     const team=node('section');team.className='sp-assignees';
     const heading=node('h4',pick('Workers','العمال')+' · '+rows.length);heading.className='sp-assignees__title';
     const list=node('ul');list.className='sp-assignees__list';
@@ -279,12 +354,13 @@
       if(permit){who.append(node('small',permit.id));if(window.SafePermitJourney)who.append(SafePermitJourney.summary(fullPermit(permit),'supervisor'));}
       const status=node('span',permit?translate(permit.status):unreleased?pick('Not released yet','لم تُطلق بعد'):pick('Waiting for worker permit','بانتظار تصريح العامل'));
       status.className='sp-worker-task__status sp-assignee__status';status.dataset.stage=permit?.status||'None';
-      // Status and actions travel together (other scripts add a QR button beside the link), so they wrap as one group.
-      const side=node('div');side.className='sp-assignee__side';side.append(status);
+      // The status reads beside the name; the actions wrap as one group (another script adds a QR button beside the link).
+      who.insertBefore(status,who.children[1]||null);
+      const side=node('div');side.className='sp-assignee__side';
       if(permit){
         const pending=permit.status==='Pending Supervisor Review',open=node('a',pending?pick('Review permit','مراجعة التصريح'):pick('Open permit','فتح التصريح'));
         open.className='sp-btn '+(pending?'sp-btn--primary':'sp-btn--secondary');
-        open.href='../'+(pending?'review-permit':'permit-details')+'/?id='+encodeURIComponent(permit.id);side.append(open);if(reportState(permit)==='submitted'){const report=node('a',pick('Review final report','مراجعة التقرير النهائي'));report.className='sp-btn sp-btn--primary';report.href='../permit-details/?id='+encodeURIComponent(permit.id)+'#supervisorCompletionReport';side.append(report);}
+        open.href='../'+(pending?'review-permit':'permit-details')+'/?id='+encodeURIComponent(permit.id);side.append(open);if(reportState(permit)==='submitted'){const report=node('a',pick('Review final report','مراجعة التقرير النهائي'));report.className='sp-btn sp-btn--primary';report.href='../permit-details/?id='+encodeURIComponent(permit.id)+'#supervisorCompletionReport';side.prepend(report);}
       }
       entry.append(who,side);
       list.append(entry);
@@ -300,10 +376,18 @@
       more.addEventListener('click',()=>{const open=more.getAttribute('aria-expanded')!=='true';extra.forEach(li=>{li.hidden=!open;});more.setAttribute('aria-expanded',String(open));more.textContent=label(open);});
       team.append(more);
     }
-    item.append(header,description,details);
-    if(task.baseline)item.append(baselineSection(task,unreleased));
-    item.append(team);
-    if(!unreleased&&window.SafePermitAssignments&&window.SafePermitAssignments.serverMode)item.append(meetingBlock(task,true));
+    // Every card has the same slots in the same order: title and status, where and when, the scope behind one button,
+    // the workers, then the quiet actions at the foot. Before release the safety officer's answer and its action stay in view.
+    if(awaiting||rows.some(r=>reportState(r.permit)==='submitted')||stage==='recommended'||stage==='returned')item.dataset.attention='';
+    const scope=node('details');scope.className='sp-supervisor-task__more';
+    scope.append(node('summary',task.baseline&&!unreleased?pick('Work scope and planned hazards','نطاق العمل والمخاطر المخططة'):pick('Work scope','نطاق العمل')),description);
+    item.append(header,details);
+    if(task.baseline){const baseline=baselineSection(task,unreleased);if(unreleased)item.append(baseline);else scope.append(baseline);}
+    item.append(scope,team);
+    const foot=node('div');foot.className='sp-supervisor-task__foot';
+    if(edit)foot.append(edit);
+    if(!unreleased&&window.SafePermitAssignments&&window.SafePermitAssignments.serverMode)foot.append(meetingBlock(task,true));
+    if(foot.children.length)item.append(foot);
     return item;
   }
   // What the supervisor should look at first: permits waiting for review, then open work, then finished tasks.
@@ -376,6 +460,7 @@
     list.replaceChildren();const tasks=api.list();
     feedback.dataset.state=refreshing?'loading':tasks.length?'ready':'empty';
     if(!tasks.length){if(document.getElementById('taskToolbar'))document.getElementById('taskToolbar').hidden=true;list.append(node('h3',pick(worker?'No tasks assigned to your account yet':'No assignments created yet',worker?'لم تُسند مهام إلى حسابك بعد':'لم تُنشأ تكليفات بعد')),node('p',pick(worker?'Signed in as '+user.name+'. Ask your supervisor to select this account when assigning work. No permit request is needed until a task is assigned.':'Create a task above and select its workers. Each worker will see their own request under My tasks.',worker?'أنت داخل بحساب '+user.name+'. اطلب من المشرف اختيار هذا الحساب عند إسناد المهمة. لا تحتاج طلب تصريح قبل أن تُكلّف بمهمة.':'أنشئ المهمة أعلاه وحدد عمالها. يظهر لكل عامل طلبه الخاص ضمن مهامي.')));return;}
+    if(detailId){workerDetails(tasks);return;}
     const grouped=tasks.map(task=>({task,group:taskGroup(task)}));
     const counts=Object.fromEntries([['all',grouped.length],...GROUPS.map(([key])=>[key,0])]);grouped.forEach(g=>{counts[g.group]++;});
     toolbar(counts);
@@ -388,7 +473,7 @@
     if(!pager&&window.SafePermitPager)pager=SafePermitPager.mount({host:list.parentElement,after:list,size:50,nounEn:'assignments',scrollTo:document.getElementById('taskListTitle')||list,onPage:()=>render()});
     if(worker){
       const slice=pager?pager.update(shown.length):{start:0,end:shown.length};
-      shown.slice(slice.start,slice.end).forEach(({task})=>list.append(workerTask(task)));return;
+      list.append(workerTable(shown.slice(slice.start,slice.end).map(({task})=>task)));return;
     }
     // The supervisor's list keeps its groups: the whole ordered sequence is paged, each page is grouped again, and a heading states the group's full count.
     const ordered=[],groupTotals={};

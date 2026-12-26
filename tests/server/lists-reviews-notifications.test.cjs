@@ -197,8 +197,10 @@ test('server-mode lists, review dialogs, notifications and references', { timeou
     await t.test('a permit QR is a real signed code and its scan shows the live standing from the server', async () => {
       await b.signIn(people.worker);
       await b.goto('/worker/permits/?q=' + number(active).toLowerCase());
-      await b.until(() => !!document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-qr-entry'), 'QR entry on the worker list');
-      await b.eval(() => document.querySelector('#permitTableBody tr:not(.is-hidden) .sp-qr-entry').click());
+      await b.until(() => document.querySelectorAll('#permitTableBody tr:not(.is-hidden) .permit-open').length === 1, 'the permit on the worker list');
+      await b.eval(() => document.querySelector('#permitTableBody tr:not(.is-hidden) .permit-open').click());
+      await b.until(() => !!document.querySelector('.sp-qr-detail-action'), 'QR entry on the permit page');
+      await b.eval(() => document.querySelector('.sp-qr-detail-action').click());
       await b.until(() => !!document.querySelector('.sp-qr-panel'), 'QR dialog');
       assert.equal(await b.eval(() => document.querySelector('.sp-qr-panel bdi').textContent), number(active));
       await b.until(() => !!document.querySelector('.sp-qr-panel img'), 'the signed QR image');

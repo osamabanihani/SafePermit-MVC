@@ -738,3 +738,114 @@
     justify-content: flex-start;
   }
 }
+
+/* On the dark header every status needs its own background, not only Active. */
+.permit-hero__status .permit-status:not(.permit-status--active) { background: var(--sp-surface); color: var(--sp-text); }
+
+/* Stop work: its own block under the permit header (the form is built by shared/js/worker-stop-work.js). */
+.permit-content .sp-worker-stop { margin-top: 18px; padding: clamp(16px,3vw,24px); border: 1px solid var(--sp-border); border-radius: var(--sp-radius-lg); background: var(--sp-surface); }
+.sp-worker-stop h2 { margin: 0 0 6px; font-size: 1.125rem; }
+.sp-worker-stop > p { margin: 0 0 14px; color: var(--sp-muted); line-height: 1.7; }
+.sp-worker-stop form { display: grid; gap: 12px; }
+.sp-worker-stop label { display: grid; gap: 8px; font-size: .9375rem; font-weight: 600; }
+.sp-worker-stop textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--sp-border-strong); background: var(--sp-bg); color: var(--sp-text); font: inherit; font-weight: 400; line-height: 1.6; }
+.sp-worker-stop form > .sp-btn { justify-self: end; }
+.sp-worker-stop form > .sp-btn:disabled { opacity: .55; cursor: default; }
+.sp-worker-stop [role=status]:empty { display: none; }
+.sp-worker-stop [role=status], .sp-worker-stop [role=alert] { margin: 0; line-height: 1.7; }
+.sp-worker-stop [role=alert] { padding: 12px 14px; border: 1px solid var(--sp-danger); border-radius: var(--radius-card); background: var(--sp-danger-bg); color: var(--sp-danger); }
+.sp-worker-stop [role=alert] a { color: inherit; font-weight: 700; text-decoration: underline; }
+@media (max-width: 600px) { .sp-worker-stop form > .sp-btn { width: 100%; } }
+
+/* Permit details in one reading order (permit-details.js places the parts once): header, stop work, the next step,
+   the final work report, the permit's details, the four status layers, the safety evidence folded. One spacing,
+   one card shape, readable sizes. */
+html .permit-app .permit-content--arranged>:not([hidden]):not(.permit-mobile-top){margin-block:16px 0}
+html .permit-app .permit-content--arranged>.permit-topbar{margin-block:12px 0}
+/* Header: readable sizes; status and risk as two compact boxes, each pill only as wide as its word. */
+html .permit-app .permit-content--arranged .permit-hero{padding:24px 28px;gap:20px}
+html .permit-app .permit-content--arranged .permit-hero__eyebrow{font-size:.8125rem;letter-spacing:0}
+html .permit-app .permit-content--arranged .permit-hero h1{font-size:clamp(1.625rem,2.6vw,2.25rem);line-height:1.25;letter-spacing:0}
+html .permit-app .permit-content--arranged .permit-hero p{max-width:72ch;font-size:.9375rem;line-height:1.7}
+html .permit-app .permit-content--arranged .permit-hero__meta span{padding:6px 12px;font-size:.8125rem;font-weight:600}
+/* A long schedule wraps as two even halves (start, end) instead of leaving the end time alone on a line. */
+html .permit-app .permit-content--arranged .permit-hero__meta #scheduleMeta{text-wrap:balance}
+html .permit-app .permit-content--arranged .permit-hero__main{flex:1 1 auto;min-width:0}
+html .permit-app .permit-content--arranged .permit-hero__status{flex:0 0 auto;min-width:11rem;grid-template-columns:minmax(0,1fr);align-content:start}
+html .permit-app .permit-content--arranged .permit-hero__status>div{display:grid;gap:8px;justify-items:start;padding:12px 14px}
+html .permit-app .permit-content--arranged .permit-hero__status>div>span{font-size:.75rem;font-weight:700;letter-spacing:0;text-transform:none}
+html .permit-app .permit-content--arranged .permit-hero__status>div>strong{display:inline-flex;margin:0;padding:4px 12px;font-size:.9375rem;font-weight:750;line-height:1.5}
+html .permit-app .permit-content--arranged .permit-hero__status .permit-status.permit-status--danger{background:var(--sp-danger-bg);color:var(--color-danger-text,var(--sp-danger))}
+html .permit-app .permit-content--arranged .permit-hero__status .permit-status.permit-status--warning{background:var(--sp-warning-bg);color:var(--color-warning-text,var(--sp-warning))}
+/* The next step: one card. The shared next step leads; the note under it says what this page is for. */
+html .permit-app .permit-now{display:grid;gap:12px;padding:20px 24px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface)}
+html .permit-app .permit-now__title{margin:0;color:var(--color-text-muted,var(--sp-text-soft));font-size:.8125rem;font-weight:700;line-height:1.5}
+html .permit-app .permit-now>.sp-journey{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html .permit-app .permit-now>.sp-journey[hidden]{display:none}
+html .permit-app .permit-now .sp-journey-summary>strong{font-size:1.25rem;line-height:1.45}
+html .permit-app .permit-now .sp-journey__actions{margin-block-start:12px}
+html .permit-app .permit-now>.permit-now__note{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 0 0;border:0;border-top:1px solid var(--sp-border);border-radius:0;background:none;box-shadow:none}
+html .permit-app .permit-now>.permit-now__note strong{color:var(--sp-text);font-size:.875rem}
+html .permit-app .permit-now>.permit-now__note p{margin:4px 0 0;color:var(--color-text-muted,var(--sp-text-soft));font-size:.875rem;line-height:1.6}
+html .permit-app .permit-now>.permit-now__note .permit-notice-icon{flex:0 0 auto}
+/* The final work report: an open card, because reading and acknowledging it is this page's job. */
+html .permit-app .permit-content--arranged>.permit-report{margin-inline:0;padding:20px 24px;border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface);box-shadow:none}
+html .permit-app .permit-content--arranged>.permit-report[tabindex="-1"]:focus{outline:none}
+html .permit-app .permit-content--arranged>.permit-report>h2:first-child{margin:0 0 12px;font-size:1.25rem;line-height:1.45}
+/* The details: work details and hazards side by side, the checklist under them; no side column repeating the status. */
+html .permit-app .permit-content--arranged .permit-grid--single{margin-top:16px;grid-template-columns:minmax(0,1fr);gap:16px;container-type:inline-size}
+html .permit-app .permit-content--arranged .permit-grid--single>.permit-side:not(:has(>:not([hidden]))){display:none}
+html .permit-app .permit-content--arranged .permit-grid--single [hidden]{display:none}
+html .permit-app .permit-content--arranged .permit-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+html .permit-app .permit-content--arranged .permit-main>.permit-card:has(#checklistList){grid-column:1/-1}
+html .permit-app .permit-content--arranged .permit-card{margin:0;padding:20px 24px;border-radius:var(--radius-card);box-shadow:none}
+html .permit-app .permit-content--arranged .permit-card__header{align-items:center;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--sp-border)}
+html .permit-app .permit-content--arranged .permit-card__eyebrow{font-size:.75rem;letter-spacing:0;text-transform:none}
+html .permit-app .permit-content--arranged .permit-card__header h2{margin-top:2px;font-size:1.125rem;line-height:1.45}
+html .permit-app .permit-content--arranged .permit-count{padding:4px 10px;font-size:.8125rem;font-weight:700}
+html .permit-app .permit-content--arranged .permit-info-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+html .permit-app .permit-content--arranged .permit-info-grid>div{display:grid;grid-template-columns:minmax(110px,40%) minmax(0,1fr);align-items:baseline;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--sp-border);border-radius:0;background:none}
+html .permit-app .permit-content--arranged .permit-info-grid>div:last-child{border-bottom:0}
+html .permit-app .permit-content--arranged :is(.permit-info-grid,.permit-risk-summary) span{margin:0;color:var(--color-text-muted,var(--sp-text-soft));font-size:.875rem;font-weight:600;letter-spacing:0;text-transform:none}
+html .permit-app .permit-content--arranged :is(.permit-info-grid,.permit-risk-summary) strong{margin:0;color:var(--sp-text);font-size:.9375rem;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+html .permit-app .permit-content--arranged .permit-risk-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 4px}
+html .permit-app .permit-content--arranged .permit-risk-summary>div{padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--radius-control);background:var(--sp-bg)}
+html .permit-app .permit-content--arranged .permit-hazards{display:grid;gap:0}
+html .permit-app .permit-content--arranged .permit-hazard{padding:12px 0;border:0;border-bottom:1px solid var(--sp-border);border-radius:0;background:none;box-shadow:none}
+html .permit-app .permit-content--arranged .permit-hazard:last-child{border-bottom:0}
+html .permit-app .permit-content--arranged .permit-hazard__top{gap:8px}
+html .permit-app .permit-content--arranged .permit-hazard__top strong{color:var(--sp-text);font-size:.9375rem;line-height:1.6}
+html .permit-app .permit-content--arranged :is(.permit-hazard__chips .permit-risk,.permit-answer){padding:3px 10px;font-size:.8125rem;font-weight:700}
+html .permit-app .permit-content--arranged .permit-hazard__control{margin-top:8px;padding:0;border:0;background:none}
+html .permit-app .permit-content--arranged .permit-hazard__control span{font-size:.8125rem;font-weight:600;letter-spacing:0;text-transform:none}
+html .permit-app .permit-content--arranged .permit-hazard__control p{color:var(--sp-text);font-size:.9375rem;line-height:1.65}
+html .permit-app .permit-content--arranged .permit-checklist{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:4px}
+html .permit-app .permit-content--arranged .permit-checklist-item{min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--sp-border);border-radius:0;background:none}
+html .permit-app .permit-content--arranged .permit-checklist-item strong{color:var(--sp-text);font-size:.9375rem;font-weight:600;line-height:1.6}
+@container (max-width:820px){
+ html .permit-app .permit-content--arranged .permit-main,html .permit-app .permit-content--arranged .permit-checklist{grid-template-columns:minmax(0,1fr)}
+}
+/* The safety evidence, folded: the whole bar is the button, its name says what is inside. */
+html .permit-app .details-fold{border:1px solid var(--sp-border);border-radius:var(--radius-card);background:var(--sp-surface)}
+html .permit-app .details-fold:not(:has(>.details-fold__body>:not([hidden]))){display:none}
+html .permit-app .details-fold__summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;min-height:44px;padding:16px 24px;color:var(--sp-text);cursor:pointer;list-style:none}
+html .permit-app .details-fold__summary::-webkit-details-marker{display:none}
+html .permit-app .details-fold__summary::after{content:"";grid-column:2;grid-row:1/span 2;width:9px;height:9px;margin:0 6px 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+html .permit-app .details-fold[open]>.details-fold__summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+html .permit-app .details-fold__summary:hover .details-fold__title{text-decoration:underline}
+html .permit-app .details-fold__summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:-4px;border-radius:var(--radius-card)}
+html .permit-app .details-fold[open]>.details-fold__summary{border-bottom:1px solid var(--sp-border)}
+html .permit-app .details-fold__title{font-size:1.125rem;font-weight:750;line-height:1.45}
+html .permit-app .details-fold__hint{grid-column:1;color:var(--color-text-muted,var(--sp-text-soft));font-size:.875rem;line-height:1.6}
+html .permit-app .details-fold__body{position:relative}
+html .permit-app .details-fold__body>.sp-evidence{margin:0;padding:20px 24px;border:0;border-radius:0;background:none;box-shadow:none}
+/* The bar names the section; the heading inside stays for screen readers and in-page links. */
+html .permit-app .details-fold__body>.sp-evidence>.sp-evidence__header>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:900px){
+ html .permit-app .permit-content--arranged .permit-hero{padding:20px 18px}
+ html .permit-app :is(.permit-now,.details-fold__summary,.details-fold__body>.sp-evidence),html .permit-app .permit-content--arranged .permit-card,html .permit-app .permit-content--arranged>.permit-report{padding:16px 14px}
+}
+@media (max-width:820px){html .permit-app .permit-content--arranged .permit-hero__status{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Where the card heading stacks (680 px and below), its title and badge start at the reading edge like every other card. */
+@media (max-width:680px){html .permit-app .permit-content--arranged .permit-card__header{align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){html .permit-app .details-fold__summary::after{transition:none}}

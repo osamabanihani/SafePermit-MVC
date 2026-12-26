@@ -374,8 +374,6 @@
 .permits-table {
   width: 100%;
   border-collapse: collapse;
-  /* The actions column must stay reachable on laptop-width screens; narrower than this the cards layout takes over. */
-  min-width: 720px;
 }
 
 .permits-table th {
@@ -410,28 +408,18 @@
   display: none;
 }
 
-.permit-cell-main {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.permit-cell-main strong,
-.permit-cell-main small,
 .permit-location,
 .permits-table td > small,
 .permit-date {
   display: block;
 }
 
-.permit-cell-main strong,
 .permit-location,
 .permit-date {
   color: var(--sp-primary-900);
   font-size: .775rem;
 }
 
-.permit-cell-main small,
 .permits-table td > small {
   margin-top: 3px;
   color: var(--sp-muted);
@@ -532,35 +520,6 @@
 .status-badge--returned {
   background: var(--sp-danger-bg);
   color: var(--sp-danger);
-}
-
-.permit-open {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--sp-border);
-  border-radius: var(--radius-card);
-  color: var(--sp-primary-700);
-  font-weight: 850;
-  transition:
-    background var(--sp-transition),
-    color var(--sp-transition),
-    border-color var(--sp-transition);
-}
-
-.permit-open:hover {
-  border-color: var(--sp-primary-700);
-  background: var(--sp-primary-700);
-  color: white;
-}
-
-.permits-cards {
-  display: none;
-}
-
-.permit-mobile-card.is-hidden {
-  display: none;
 }
 
 .permits-empty {
@@ -698,46 +657,6 @@
   .permits-overlay.is-open {
     display: block;
   }
-
-  .permits-table-wrap {
-    display: none;
-  }
-
-  .permits-cards {
-    padding: 14px;
-    display: grid;
-    gap: 12px;
-  }
-
-  .permit-mobile-card {
-    padding: 16px;
-    border: 1px solid var(--sp-border);
-    border-radius: var(--radius-card);
-    background: #FCF9F3;
-  }
-
-  .permit-mobile-card__top,
-  .permit-mobile-card__bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .permit-mobile-card__details {
-    margin: 14px 0;
-    padding: 12px 0;
-    display: grid;
-    gap: 6px;
-    border-top: 1px solid #E9E1D4;
-    border-bottom: 1px solid #E9E1D4;
-    color: var(--sp-muted);
-    font-size: .72rem;
-  }
-
-  .permit-mobile-card__details b {
-    color: var(--sp-text-soft);
-  }
 }
 
 @media (max-width: 640px) {
@@ -776,7 +695,6 @@
 .sp-worker-status-links a{padding:10px 14px;border:1px solid var(--sp-border);color:var(--sp-text);text-decoration:none;font-size:.875rem}
 .sp-worker-status-links a[aria-current=page]{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
 .sp-worker-status-links a:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
-.sp-refined .permits-panel .permit-open{width:auto;min-width:36px;white-space:normal;padding:8px 10px;height:auto;font-size:.8125rem}
 
 .status-badge--other { white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; color: var(--sp-muted); background: var(--sp-theme-surface-soft, var(--sp-surface-raised)); }
 

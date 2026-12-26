@@ -166,6 +166,18 @@
 
   // ---- Views -------------------------------------------------------------------------------------------------
   function labelled(label, value) { const row = node('div', undefined, 'sp-cr__row'); row.append(node('dt', label), node('dd', value)); return row; }
+  // One date shape across the permit pages ("26 Dec 2026 · 19:45" / "26 ديسمبر 2026 · 19:45").
+  function stamp(at) {
+    if (!Number.isFinite(Date.parse(at))) return '';
+    const d = new Date(at);
+    return d.toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+  // A Latin name next to an Arabic date would otherwise borrow its digits; each piece reads on its own.
+  function isolated(parts) {
+    const out = document.createDocumentFragment();
+    parts.filter(Boolean).forEach((part, i) => { if (i) out.append(' · '); out.append(node('bdi', part)); });
+    return out;
+  }
 
   function summaryNode(report) {
     const box = node('div', undefined, 'sp-cr__summary');
@@ -179,12 +191,13 @@
     list.append(incidentRow);
     list.append(labelled(pick('Site left safe', 'الموقع تُرك آمنًا'), pick('Confirmed by the worker', 'أكّد العامل')));
     if (report.notes) list.append(labelled(pick('Notes', 'ملاحظات'), report.notes));
-    const when = Number.isFinite(Date.parse(report.submittedAt)) ? new Date(report.submittedAt).toLocaleString(document.documentElement.lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB') : '';
-    list.append(labelled(pick('Submitted', 'أُرسل'), [report.submittedBy, when].filter(Boolean).join(' · ')));
+    const sent = labelled(pick('Submitted', 'أُرسل'));
+    sent.lastChild.append(isolated([report.submittedBy, stamp(report.submittedAt)]));
+    list.append(sent);
     box.append(list);
     if (report.review) {
-      const verdict = node('p', (report.review.decision === 'acknowledge' ? pick('Acknowledged', 'تم تأكيد الاستلام') : pick('Returned for clarification', 'أُعيد للتوضيح')) +
-        ' — ' + [report.review.reviewer, Number.isFinite(Date.parse(report.review.at)) ? new Date(report.review.at).toLocaleString(document.documentElement.lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB') : ''].filter(Boolean).join(' · '), 'sp-cr__verdict');
+      const verdict = node('p', (report.review.decision === 'acknowledge' ? pick('Acknowledged', 'تم تأكيد الاستلام') : pick('Returned for clarification', 'أُعيد للتوضيح')) + ' — ', 'sp-cr__verdict');
+      verdict.append(isolated([report.review.reviewer, stamp(report.review.at)]));
       box.append(verdict);
       if (report.review.comment) box.append(node('blockquote', report.review.comment));
     }
@@ -196,8 +209,7 @@
       const items = node('ul');
       earlier.slice().reverse().forEach(old => {
         const li = node('li');
-        const stamp = Number.isFinite(Date.parse(old.submittedAt)) ? new Date(old.submittedAt).toLocaleString(document.documentElement.lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB') : '';
-        li.append(node('strong', pick('Version ', 'النسخة ') + (old.revision || '')), document.createTextNode(' — ' + [stamp, old.submittedBy].filter(Boolean).join(' · ')));
+        li.append(node('strong', pick('Version ', 'النسخة ') + (old.revision || '')), document.createTextNode(' — '), isolated([stamp(old.submittedAt), old.submittedBy]));
         if (old.notes) li.append(node('p', old.notes));
         if (old.review) li.append(node('p', (old.review.decision === 'acknowledge' ? pick('Acknowledged', 'تم تأكيد الاستلام') : pick('Returned for clarification', 'أُعيد للتوضيح')) + (old.review.comment ? ' — ' + old.review.comment : ''), 'sp-cr__hint'));
         items.append(li);

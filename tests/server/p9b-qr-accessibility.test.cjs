@@ -19,7 +19,7 @@ test('P9-B signed QR responsive and failure acceptance', {timeout:900000},async 
     for(const lang of ['en','ar'])for(const theme of ['light','dark'])for(const width of [320,390,768])for(const motion of ['reduce','no-preference'])await t.test(`Q06: signed QR ${lang}/${theme}/${width}/${motion}: focus, containment and current link`,async()=>{
       await b.command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
       await b.command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]});
-      await b.goto('/worker/permits/?q='+p.permitNumber);
+      await b.goto('/worker/permit-details/?id='+p.permitNumber);
       await ui.language(lang);await ui.theme(theme);
       await b.until(()=>!!document.querySelector('.sp-qr-entry'),'QR opener');
       await b.eval(()=>{const button=document.querySelector('.sp-qr-entry');button.focus();button.click();});
@@ -57,7 +57,7 @@ test('P9-B signed QR responsive and failure acceptance', {timeout:900000},async 
       assert.equal((await sessions.other.raw('GET','/api/permits/'+p.id+'/qr')).status,404);
     });
     await t.test('Q04/Q05: unavailable issuance and verification have no signed success or keyboard escape trap',async()=>{
-      await b.goto('/worker/permits/?q='+p.permitNumber);
+      await b.goto('/worker/permit-details/?id='+p.permitNumber);
       interception=await fault('*/api/permits/*/qr',503,{code:'TEST_UNAVAILABLE'});
       await b.eval(()=>{document.querySelector('.sp-qr-entry').focus();document.querySelector('.sp-qr-entry').click();});
       await b.until(()=>document.querySelector('.sp-qr-panel [role=status]').textContent.includes('could not be loaded'),'issuance unavailable');
@@ -85,7 +85,7 @@ test('P9-B signed QR responsive and failure acceptance', {timeout:900000},async 
       await ui.language('en');
     });
     await t.test('Q05: image decoding failure reports presentation failure while keeping the genuine signed link',async()=>{
-      await b.goto('/worker/permits/?q='+p.permitNumber);await b.eval(()=>document.querySelector('.sp-qr-entry').click());
+      await b.goto('/worker/permit-details/?id='+p.permitNumber);await b.eval(()=>document.querySelector('.sp-qr-entry').click());
       await b.until(()=>!!document.querySelector('.sp-qr-panel img'),'signed QR');
       const link=await b.eval(()=>document.querySelector('.sp-qr-panel a').href);
       await b.eval(()=>{document.querySelector('.sp-qr-panel img').src='data:image/svg+xml,%3Cinvalid';});

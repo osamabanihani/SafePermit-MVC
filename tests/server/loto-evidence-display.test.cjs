@@ -8,7 +8,7 @@ test('M3-a LOTO evidence panel: honest facts for pending, verified and released 
   const ui = await serverUi({ port: 5391 });
   const { b, sessions, people } = ui;
   const loaded = () => b.until(() => document.getElementById('safetyEvidenceBody') && !document.getElementById('safetyEvidenceBody').hidden, 'current evidence');
-  const lotoText = () => b.eval(() => { const d = document.querySelector('[data-evidence-kind="isolations"]'); d.open = true; return d.innerText.replace(/\s+/g, ' '); });
+  const lotoText = () => b.eval(() => { const d = document.querySelector('[data-evidence-kind="isolations"]'); const section = d.closest('details.details-fold'); if (section) section.open = true; d.open = true; return d.innerText.replace(/\s+/g, ' '); });
   const show = async (role, number) => { await b.signIn(people[role]); await b.goto('/' + { worker: 'worker', supervisor: 'supervisor', safety: 'safety', admin: 'admin' }[role] + (role === 'admin' ? '/review-permit/' : '/permit-details/') + '?id=' + number); await loaded(); };
   try {
     const made = await ui.permit('APPROVED'); const id = made.permit.id, number = made.permit.permitNumber;

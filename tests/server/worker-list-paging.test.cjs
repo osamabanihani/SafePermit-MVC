@@ -17,7 +17,7 @@ test('S3-R: All my permits renders one page, counts and search cover the whole l
     const first = await rows();
     assert.equal(first.length, PAGE, 'only one page of rows is in the page');
     assert.equal(await b.eval(() => document.querySelectorAll('#permitTableBody .permit-item').length), PAGE, 'no hidden rows are kept in the document');
-    assert.equal(await b.eval(() => document.querySelectorAll('#permitCards .permit-item').length), PAGE, 'the phone cards are bounded the same way');
+    assert.equal(await b.eval(() => document.querySelectorAll('.permit-item').length), PAGE, 'one bounded list serves every screen width');
     const counts = await b.eval(() => Object.fromEntries([...document.querySelectorAll('[data-status-filter]')].map(c => [c.dataset.statusFilter, c.querySelector('strong').textContent.trim()])));
     assert.equal(counts.all, '130', 'the "all" count is the whole list'); assert.equal(counts.draft, '130', 'the draft count is the whole list');
     assert.match(await b.eval(() => document.querySelector('.sp-pager__status').textContent), /Page 1 of 3.*Showing 1–50 of 130/);
@@ -63,7 +63,7 @@ test('S3-R: All my permits renders one page, counts and search cover the whole l
     // Arabic, phone width, dark theme: the pager is readable and does not overflow.
     await b.goto('/worker/permits/'); await ui.language('ar'); await ui.theme('dark');
     await b.command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
-    await b.until(() => document.querySelectorAll('#permitCards .permit-item').length > 0, 'cards'); await wait(300);
+    await b.until(() => document.querySelectorAll('#permitTableBody .permit-item').length > 0, 'rows'); await wait(300);
     assert.match(await b.eval(() => document.querySelector('.sp-pager__status').textContent), /الصفحة 1 من 3.*عرض 1–50 من 130/);
     assert.equal(await b.eval(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no horizontal overflow at phone width');
     await b.eval(() => document.querySelector('.sp-pager').scrollIntoView({ block: 'center' }));
