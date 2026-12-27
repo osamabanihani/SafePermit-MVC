@@ -110,8 +110,9 @@
       return dateValue + (timeValue ? " · " + timeValue : "");
     }
 
+    // One date shape on the permit pages: "27 Dec 2026 · 15:30" (the language switch translates the month name).
     return (
-      date.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+      date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
       (timeValue ? " · " + timeValue : "")
     );
   }
@@ -122,12 +123,8 @@
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return fallback;
 
-    return date.toLocaleString("en-US", {
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit"
-    });
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
+      " · " + date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
   function getPermitFromStorageById(id) {

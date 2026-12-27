@@ -67,7 +67,7 @@
     if (!date && !time) return "—";
     if (!date) return time;
     const value = new Date(date + "T00:00:00");
-    const dateText = Number.isNaN(value.getTime()) ? date : value.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const dateText = Number.isNaN(value.getTime()) ? date : value.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); // "27 Dec 2026", as on the panels beside it
     return time ? dateText + " · " + time : dateText;
   }
 
@@ -382,6 +382,16 @@
     window.SafePermitCompletion.open(modal, submitDecisionButton);
   }
 
+  // No answer, an ended session or a permit that moved on: the shared wording in the page language. A rule the server
+  // names (schedule passed, risk, checklist, safety blockers, assignment) keeps its own reason, which the language file translates.
+  const MOVED_ON = ["CONCURRENT_UPDATE", "NOT_UNDER_REVIEW", "STEP_NOT_OPEN"];
+  function decisionError(error) {
+    const status = error && error.status;
+    const noAnswer = !Number.isInteger(status) && (navigator.onLine === false || (error && error.name === "TypeError" && /fetch|network|load failed/i.test(error.message || "")));
+    const shared = noAnswer || status === 401 || status === 404 || status === 503 || (status === 409 && MOVED_ON.includes(error.code));
+    return (shared && window.SafePermitJourney?.requestError(error)) || "Decision not saved: " + (error.message || String(error));
+  }
+
   submitDecisionButton.addEventListener("click", async function () {
     reviewMessage.className = "review-message";
     reviewMessage.textContent = "";
@@ -410,7 +420,7 @@
       showSuccess(decision, newStatus);
     } catch (error) {
       reviewMessage.className = "review-message is-error";
-      reviewMessage.textContent = "Decision not saved: " + (error.message || String(error));
+      reviewMessage.textContent = decisionError(error);
     } finally {
       submitDecisionButton.disabled = recorded;
     }

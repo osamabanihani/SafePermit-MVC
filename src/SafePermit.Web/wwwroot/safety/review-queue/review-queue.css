@@ -723,3 +723,18 @@
     padding-block: 12px;
   }
 }
+
+/* On a phone the figures sit two to a row and take less room, so the first permit comes sooner; each filter keeps its
+   own row so its label is not cut off. In the card the review link and the QR button share one row at one full
+   touch-target height. */
+@media (max-width: 700px) {
+  .safety-queue-summary { margin-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .safety-priority-banner { grid-column: 1 / -1; }
+  .safety-queue-stat { padding: 10px 12px; }
+  .safety-queue-stat strong { margin-top: 2px; font-size: 1.25rem; }
+  .safety-queue-stat small { margin-top: 2px; }
+  .safety-queue-panel .sp-list-feedback p { flex: 1 1 0; min-width: 0; } /* the count and "Clear filters" share one row */
+  .safety-queue-mobile-card__bottom { flex-wrap: wrap; align-items: stretch; }
+  .safety-queue-mobile-card__bottom > span { flex: 1 0 100%; align-self: center; }
+  .safety-queue-mobile-card__bottom > :is(a, button) { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+}

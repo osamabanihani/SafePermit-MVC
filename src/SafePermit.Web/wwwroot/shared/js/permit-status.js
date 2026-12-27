@@ -155,10 +155,12 @@
     return out;
   }
 
+  // One date shape on the permit pages: "27 Dec 2026 · 15:30" (the language switch translates the month name).
   function formatDate(value) {
     const t = typeof value === "number" ? value : Date.parse(value);
     if (!Number.isFinite(t)) return "";
-    return new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+    const d = new Date(t);
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
   async function load(permitId, options) {

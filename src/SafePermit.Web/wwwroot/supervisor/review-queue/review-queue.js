@@ -218,8 +218,8 @@
       card.innerHTML =
         '<div class="queue-mobile-card__top"><div><strong>' + escapeHTML(permitId) + '</strong><p>' + escapeHTML(permitType) + ' · ' + escapeHTML(worker) + '</p></div>' +
         '<span class="queue-risk ' + riskClass + '">' + escapeHTML(riskText) + '</span></div>' +
-        '<div class="queue-mobile-card__details"><span>Location: ' + escapeHTML(locationStrong) + ' · ' + escapeHTML(locationSpan) + '</span><span>Starts: ' + escapeHTML(startStrong) + ' · ' + escapeHTML(startSpan) + '</span></div>' +
-        '<div class="queue-mobile-card__bottom"><span class="queue-wait">Waiting ' + escapeHTML(waitText) + '</span>' +
+        '<div class="queue-mobile-card__details"><span><span>Location:</span> ' + escapeHTML(locationStrong) + ' · ' + escapeHTML(locationSpan) + '</span><span><span>Starts:</span> ' + escapeHTML(startStrong) + ' · ' + escapeHTML(startSpan) + '</span></div>' +
+        '<div class="queue-mobile-card__bottom"><span class="queue-wait"><span>Waiting:</span> ' + escapeHTML(waitText) + '</span>' +
         '<a class="queue-review-button" href="../review-permit/?id=' + encodeURIComponent(permitId) + '">Review</a></div>';
       mobileList.appendChild(card);
     });
@@ -310,15 +310,20 @@
   sortFilter.addEventListener("change", applyQueue);
 
   const queueState = window.SafePermitAsyncView.create(tableBody.closest("table") || tableBody);
+  let loaded = null;
+  function drawQueue(permits) {
+    if(window.SafePermitAccounts?.sessionAccount()) tableBody.replaceChildren();
+    tableBody.querySelectorAll('tr[data-dynamic="true"]').forEach(row => row.remove());
+    injectSubmittedPermits(permits);
+    updateSummary();
+    applyQueue();
+  }
   async function loadQueue() {
     queueState.set("loading", "Loading supervisor permits…");
     try {
       const permits = await window.SafePermitData.repository.listForReview("supervisor");
-      if(window.SafePermitAccounts?.sessionAccount()) tableBody.replaceChildren();
-      tableBody.querySelectorAll('tr[data-dynamic="true"]').forEach(row => row.remove());
-      injectSubmittedPermits(permits);
-      updateSummary();
-      applyQueue();
+      loaded = permits;
+      drawQueue(permits);
       queueState.set("ready");
     } catch (error) {
       console.error("Supervisor queue:", error);
@@ -328,5 +333,8 @@
     }
   }
   window.addEventListener("safepermit:permits-updated", loadQueue);
+  // Waiting times are written in the page language, so the rows are drawn again from the permits already loaded
+  // (no new request) when it changes.
+  document.addEventListener?.("safepermit:languagechange", function () { if (loaded) drawQueue(loaded); });
   loadQueue();
 })();

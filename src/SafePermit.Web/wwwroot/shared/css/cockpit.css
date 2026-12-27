@@ -199,6 +199,8 @@ html[dir="rtl"] .spc-item { padding: 12px 12px 12px 0; }
 .spc-item__action:hover { background: transparent; color: var(--spc-accent-ink); }
 .spc-item__action--quiet { border-color: var(--spc-line-strong); background: transparent; color: var(--spc-text); }
 .spc-item__action--quiet:hover { border-color: var(--spc-ink); color: var(--spc-ink); }
+/* `.spc a { color: inherit }` outranks the one-class rules above, so in dark mode the orange fill took the light page text. */
+.spc a.spc-item__action:not(.spc-item__action--quiet):not(:hover), .spc a.spc-emptystate__action { color: var(--color-on-accent, #101d26); }
 .spc-dots { display: inline-flex; gap: 3px; }
 .spc-dots__dot { width: 6px; height: 6px; border: 1px solid var(--spc-line-strong); }
 .spc-dots__dot.is-done { background: var(--spc-soft); border-color: var(--spc-soft); }

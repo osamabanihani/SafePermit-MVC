@@ -744,3 +744,8 @@
     justify-content: flex-start;
   }
 }
+
+/* On the dark header every status needs its own background, not only Active (same as the Supervisor's permit details). */
+.permit-hero__status .permit-status:not(.permit-status--active) { background: var(--sp-surface); color: var(--sp-text); }
+.permit-hero__status .permit-status.permit-status--danger { background: var(--sp-danger-bg); color: var(--color-danger-text, var(--sp-danger)); }
+.permit-hero__status .permit-status.permit-status--warning { background: var(--sp-warning-bg); color: var(--color-warning-text, var(--sp-warning)); }

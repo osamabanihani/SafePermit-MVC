@@ -17,7 +17,7 @@
   window.addEventListener("resize",function(){ if(window.innerWidth>820) closeSidebar(); });
 
   function titleCase(value){ if(!value) return "—"; return String(value).replaceAll("-"," ").replace(/\b\w/g,function(l){return l.toUpperCase();}); }
-  function formatDateTime(date,time){ if(!date&&!time)return"—"; if(!date)return time; const d=new Date(date+"T00:00:00"); const dt=Number.isNaN(d.getTime())?date:d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); return time?dt+" · "+time:dt; }
+  function formatDateTime(date,time){ if(!date&&!time)return"—"; if(!date)return time; const d=new Date(date+"T00:00:00"); const dt=Number.isNaN(d.getTime())?date:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); return time?dt+" · "+time:dt; } // "27 Dec 2026 · 15:30", as on the worker's page
   function escapeHTML(value){ return String(value==null?"":value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;"); }
   function riskLevel(score){ if(score<=4)return{label:"Low",className:"low"}; if(score<=9)return{label:"Medium",className:"medium"}; if(score<=16)return{label:"High",className:"high"}; return{label:"Critical",className:"critical"}; }
 
@@ -91,7 +91,7 @@
     const workerMeta=document.getElementById("workerMeta"); workerMeta.removeAttribute("data-i18n-ignore"); workerMeta.textContent="Worker: "+data.worker; document.getElementById("locationMeta").textContent=data.site+" · "+data.area; document.getElementById("scheduleMeta").textContent=data.schedule;
     document.getElementById("infoPermitType").textContent=data.type; document.getElementById("infoWorker").textContent=data.worker; document.getElementById("infoSite").textContent=data.site; document.getElementById("infoArea").textContent=data.area; document.getElementById("infoStart").textContent=data.start; document.getElementById("infoEnd").textContent=data.end; document.getElementById("infoWorkers").textContent=data.workers;
     document.getElementById("recordId").textContent=finalId; document.getElementById("recordWorker").textContent=data.worker; document.getElementById("recordStatus").textContent=data.status;
-    const status=document.getElementById("permitStatus"); status.textContent=data.status; status.className="permit-status "+(data.status==="Active"?"permit-status--active":"");
+    const status=document.getElementById("permitStatus"); status.textContent=data.status; status.className="permit-status "+(data.status==="Active"?"permit-status--active":["Stopped","Rejected","Cancelled","Expired"].includes(data.status)?"permit-status--danger":data.status==="Returned for Correction"?"permit-status--warning":"");
     const risk=document.getElementById("permitRisk"); risk.textContent=data.risk; risk.className="permit-risk permit-risk--"+data.riskClass;
     document.getElementById("monitorStatus").textContent=data.status; document.getElementById("monitorLocation").textContent=data.site+" · "+data.area; document.getElementById("monitorTime").textContent=data.timeText||"See permit schedule";
     renderHazards(data); renderChecklist(data); if(permitState)permitState.renderApprovalFlow(data.status,submitted); document.title=finalId+" | SafePermit";

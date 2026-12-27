@@ -85,6 +85,8 @@
   const identity = () => document.cookie.split(';').map(x => x.trim()).filter(x => /^(safepermit_identity|safepermit_mode)=/.test(x)).sort().join(';');
   let session = identity();
   const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  // One date shape on the permit pages: "27 Dec 2026 · 15:30" / "27 ديسمبر 2026 · 15:30".
+  const stamp = value => { const d = new Date(value); return d.toLocaleDateString(lang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
   function field(list, label, value) { const row = element('div'); row.append(element('dt', label), element('dd', value)); list.append(row); }
   function href(path) { return new URL(path, root).href; }
   function linkFor(section, p) {
@@ -112,7 +114,7 @@
   function render() {
     const c = copy[lang()]; heading.textContent = c.title; refresh.textContent = c.refresh; notice.textContent = c.notice;
     refresh.setAttribute('aria-disabled', String(state === 'loading')); body.hidden = state !== 'loaded'; body.setAttribute('aria-busy', String(state === 'loading'));
-    feedback.textContent = state === 'loaded' ? c.checked + ': ' + new Intl.DateTimeFormat(lang(), { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(data.checkedAt)) : c[state];
+    feedback.textContent = state === 'loaded' ? c.checked + ': ' + stamp(data.checkedAt) : c[state];
     feedback.setAttribute('role', ['failed', 'denied', 'missing'].includes(state) ? 'alert' : 'status');
     body.replaceChildren(); if (state !== 'loaded') return;
     const facts = element('dl', undefined, 'sp-evidence__facts');
@@ -163,7 +165,7 @@
           field(facts, l.execution, l.notRecorded);
           field(facts, l.verification, pending ? l.verPending : verified ? l.verDone : closed ? l.notRecorded : l.verOther + ': ' + item.status);
           if (item.evidence) field(facts, l.evidenceStored, item.evidence);
-          if (item.at) field(facts, closed ? l.closedAt : l.verifiedAt, new Intl.DateTimeFormat(lang(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.at.endsWith('Z') ? item.at : item.at + 'Z')));
+          if (item.at) field(facts, closed ? l.closedAt : l.verifiedAt, stamp(item.at.endsWith('Z') ? item.at : item.at + 'Z'));
           field(facts, l.verifier, l.notShown);
           field(facts, l.release, closed ? l.relDone : l.relNone);
           li.append(facts);
@@ -180,7 +182,7 @@
         if (item.details && section.key !== 'checklist') field(fields, c.detail, item.details);
         if (item.evidence) field(fields, c.evidence, item.evidence);
         if (item.initialScore !== null) field(fields, c.score, item.initialScore + ' → ' + item.residualScore);
-        if (item.at) field(fields, c.at, new Intl.DateTimeFormat(lang(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.at.endsWith('Z') ? item.at : item.at + 'Z')));
+        if (item.at) field(fields, c.at, stamp(item.at.endsWith('Z') ? item.at : item.at + 'Z'));
         if (item.validUntil) { field(fields, c.expiry, item.validUntil); if (item.validUntil < data.checkedAt.slice(0, 10)) li.append(element('p', c.expired)); }
         if (section.key === 'isolations' && item.status === 'CLOSED') li.append(element('p', c.released));
         li.append(fields); list.append(li);

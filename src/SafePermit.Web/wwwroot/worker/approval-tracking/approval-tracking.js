@@ -98,13 +98,9 @@
       return "—";
     }
 
-    return date.toLocaleString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    });
+    // One date shape on the permit pages: "27 Dec 2026 · 15:30" (the language switch translates the month name).
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
+      " · " + date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
   function riskLevel(score) {
@@ -421,6 +417,14 @@
     document.getElementById("workerTimestamp").textContent =
       submittedAt;
 
+    // The submission step names the worker; the markup keeps its placeholder "By: —" out of translation until then.
+    const workerChip = document.querySelector('.tracking-step[data-stage="worker"] .tracking-step__meta > span');
+    const workerName = submitted.workerName || basic.workerName || "";
+    if (workerChip && workerName) {
+      workerChip.removeAttribute("data-i18n-ignore");
+      workerChip.textContent = "Worker: " + workerName;
+    }
+
     document.getElementById("historySubmitTime").textContent =
       submittedAt;
 
@@ -460,6 +464,7 @@
 
     steps.forEach(function (step) {
       step.classList.remove("is-complete", "is-current");
+      delete step.dataset.evidence;
 
       const state = step.querySelector(".tracking-state");
 
@@ -508,6 +513,7 @@
 
     if (state === "unverified") {
       step.classList.remove("is-complete", "is-current");
+      step.dataset.evidence = "missing";
 
       if (stateBadge) {
         stateBadge.className = "tracking-state";
@@ -694,6 +700,8 @@
       nextStage = "—";
     }
 
+    syncStepChips(status, { supervisor: supervisorDecision, safety: safetyDecision, admin: adminDecision });
+
     if (missingEvidence) {
       currentNote = "Approval evidence missing — this status is not verified authorization";
     }
@@ -711,6 +719,33 @@
 
     updateHistoryForStatus(status, submittedAt, submitted);
     animateTrackingLifecycle(completed);
+  }
+
+  // The last chip of each review step follows that step, so a finished review never still reads "Awaiting action".
+  // A step not reached yet keeps the hint from the markup (the English text of its translation key).
+  const STEP_HINT = { supervisor: "Awaiting action", safety: "Starts after Supervisor approval", admin: "Final stage" };
+
+  function syncStepChips(status, decisions) {
+    Object.keys(STEP_HINT).forEach(function (stage) {
+      const step = document.querySelector('.tracking-step[data-stage="' + stage + '"]');
+      const chips = step ? step.querySelectorAll(".tracking-step__meta > span") : [];
+      const chip = chips[chips.length - 1];
+      if (!chip) return;
+      const decision = decisions[stage];
+      const at = decision && decision.reviewedAt ? formatTimestamp(decision.reviewedAt) : "—";
+      const when = at !== "—" ? " · " + at : "";
+      let text = STEP_HINT[stage];
+      if (step.classList.contains("is-complete")) {
+        text = "Approved" + when;
+      } else if (decision && decision.newStatus === status && (status === "Returned for Correction" || status === "Rejected")) {
+        text = status + when;
+      } else if (step.dataset.evidence === "missing") {
+        text = "Evidence missing";
+      } else if (step.classList.contains("is-current")) {
+        text = "Awaiting action";
+      }
+      chip.textContent = text;
+    });
   }
 
   function updateHistoryForStatus(status, submittedAt, submitted) {

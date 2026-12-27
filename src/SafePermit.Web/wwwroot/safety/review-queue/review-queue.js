@@ -295,8 +295,8 @@
           '<span class="safety-risk safety-risk--' + row.dataset.risk + '">' + escapeHTML(riskLabel) + '</span>' +
         '</div>' +
         '<div class="safety-queue-mobile-card__details">' +
-          '<span>Location: ' + escapeHTML(site) + ' · ' + escapeHTML(area) + '</span>' +
-          '<span>Starts: ' + escapeHTML(startLabel) + ' · ' + escapeHTML(startTime) + '</span>' +
+          '<span><span>Location:</span> ' + escapeHTML(site) + ' · ' + escapeHTML(area) + '</span>' +
+          '<span><span>Starts:</span> ' + escapeHTML(startLabel) + ' · ' + escapeHTML(startTime) + '</span>' +
         '</div>' +
         '<div class="safety-queue-mobile-card__badges">' +
           '<span class="safety-checklist safety-checklist--' + row.dataset.checklist + '">' + escapeHTML(checklistLabel) + '</span>' +

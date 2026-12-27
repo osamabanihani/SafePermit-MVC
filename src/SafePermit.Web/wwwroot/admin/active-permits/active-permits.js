@@ -52,7 +52,7 @@
     if (typeof value !== 'string' || !value.trim()) return {valid:true};
     const startsAt = Date.parse(value.trim());
     if (!Number.isFinite(startsAt) || startsAt <= now) return {valid:true};
-    return {valid:false,reason:activationMessage('Work is scheduled to start on '+new Date(startsAt).toLocaleString()+'. Activation is blocked until then.','العمل مجدول أن يبدأ في '+new Date(startsAt).toLocaleString()+'. التفعيل ممنوع قبل ذلك الوقت.')};
+    return {valid:false,reason:activationMessage('Work is scheduled to start on '+stamp(startsAt)+'. Activation is blocked until then.','العمل مجدول أن يبدأ في '+stamp(startsAt,'ar')+'. التفعيل ممنوع قبل ذلك الوقت.')};
   }
   function escapeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -96,7 +96,7 @@
     }
     const expiresAt = new Date(text).getTime();
     if (!Number.isFinite(expiresAt)) return {valid:false,reason:'Permit expiration is invalid.'};
-    if (expiresAt <= now) return {valid:false,reason:'Permit expired on '+new Date(expiresAt).toLocaleString()+'. Activation is blocked.'};
+    if (expiresAt <= now) return {valid:false,reason:'Permit expired on '+stamp(expiresAt)+'. Activation is blocked.'};
     return {valid:true,expiresAt};
   }
   // Frontend demo defense-in-depth: never activate without documented safety evidence.
@@ -165,6 +165,13 @@
       !['closed','resolved'].includes(String(x.status ?? '').trim().toLowerCase()));
     if (applied.length) throw new Error(activationMessage('Isolation is still applied: '+applied.map(x=>x.title||x.id).join(', ')+'. The safety officer must release it (status Closed) before the permit can be closed.','العزل ما زال مطبقًا: '+applied.map(x=>x.title||x.id).join('، ')+'. يجب أن يفكّه مسؤول السلامة (الحالة Closed) قبل إغلاق التصريح.'));
   }
+  // One date shape on the permit pages: "27 Dec 2026 · 15:30" ("27 ديسمبر 2026 · 15:30" in a message written in Arabic).
+  // It sits just before isExpiring so the checks above it keep it when they are read on their own.
+  function stamp(value, language) {
+    const d = new Date(value);
+    if (!Number.isFinite(d.getTime())) return '—';
+    return d.toLocaleDateString(language === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  }
   function isExpiring(p) {
     if(p.status!=='Active'||!p.end)return false;
     const duration=new Date(p.end)-new Date();
@@ -195,14 +202,14 @@
         acknowledged:activationMessage('Final report acknowledged — review the remaining closure checks','تم تأكيد التقرير النهائي — راجع فحوص الإغلاق المتبقية'),
         returned:activationMessage('Final report sent back to the worker for clarification','أُعيد التقرير النهائي للعامل للتوضيح')}[reportState];
       const request=!(p.status==='Active'||p.status==='Expired')?'':p.report?'<section class="active-closure-request active-report" data-report-for="'+escapeText(p.id)+'" data-state="'+escapeText(reportState)+'" data-i18n-ignore><strong>'+escapeText(reportText||'')+'</strong></section>'
-        :p.status==='Active'&&p.closureRequest?'<section class="active-closure-request" data-i18n-ignore><strong>'+activationMessage('The worker asked to close this permit','طلب العامل إغلاق هذا التصريح')+'</strong>'+(p.closureRequest.requestedAt&&Number.isFinite(Date.parse(p.closureRequest.requestedAt))?' <small>'+escapeText(new Date(p.closureRequest.requestedAt).toLocaleString())+'</small>':'')+'<p>'+escapeText(p.closureRequest.note||'')+'</p></section>'
+        :p.status==='Active'&&p.closureRequest?'<section class="active-closure-request" data-i18n-ignore><strong>'+activationMessage('The worker asked to close this permit','طلب العامل إغلاق هذا التصريح')+'</strong>'+(p.closureRequest.requestedAt&&Number.isFinite(Date.parse(p.closureRequest.requestedAt))?' <small>'+escapeText(stamp(p.closureRequest.requestedAt,document.documentElement.lang))+'</small>':'')+'<p>'+escapeText(p.closureRequest.note||'')+'</p></section>'
         :p.status==='Active'&&p.needsReport?'<section class="active-closure-request" data-i18n-ignore><strong>'+activationMessage('No final report yet. The normal path requires supervisor acknowledgment; any supported exception must be explicitly recorded at closure','لا يوجد تقرير نهائي بعد. يتطلب المسار المعتاد تأكيد المشرف؛ وأي استثناء مدعوم يجب تسجيله صراحةً عند الإغلاق')+'</strong></section>':'';
       const expiredActive=p.status==='Active' && !validity.valid;
-      const note=p.status==='Stopped' ? '<p class="active-stop-note">On hold — previous status: '+escapeText(p.previousStatusBeforeStop||'Unknown')+'. Resumption requires authorized review.</p>' : p.status==='Expired' ? '<p class="active-stop-note">'+activationMessage('Ended automatically when its scheduled end time passed'+(p.expiredAt?' ('+new Date(p.expiredAt).toLocaleString()+')':'')+'. It cannot be activated or used for work.','انتهى تلقائيًا عند مرور وقت الانتهاء المحدد'+(p.expiredAt?' ('+new Date(p.expiredAt).toLocaleString()+')':'')+'. لا يمكن تفعيله أو استعماله للعمل.')+'</p>' : '';
+      const note=p.status==='Stopped' ? '<p class="active-stop-note">On hold — previous status: '+escapeText(p.previousStatusBeforeStop||'Unknown')+'. Resumption requires authorized review.</p>' : p.status==='Expired' ? '<p class="active-stop-note">'+activationMessage('Ended automatically when its scheduled end time passed'+(p.expiredAt?' ('+stamp(p.expiredAt)+')':'')+'. It cannot be activated or used for work.','انتهى تلقائيًا عند مرور وقت الانتهاء المحدد'+(p.expiredAt?' ('+stamp(p.expiredAt,'ar')+')':'')+'. لا يمكن تفعيله أو استعماله للعمل.')+'</p>' : '';
       return '<article class="active-card"><div><h3>'+escapeText(p.id)+'</h3><p>'+escapeText(p.type)+' · '+escapeText(p.worker)+'</p>'+note+'</div>'+
       '<div class="active-meta"><span>Site / Area</span><strong>'+escapeText(p.site)+'</strong></div>'+
       '<div class="active-meta"><span>Status</span><strong><span class="active-status" data-status-other="'+String(!window.SafePermitStatusDisplay.isLegacy(p.status))+'" data-status="'+escapeText(p.status)+'">'+escapeText(p.status)+'</span></strong></div>'+
-      '<div class="active-meta"><span>End / validity</span><strong>'+escapeText(p.end&&Number.isFinite(new Date(p.end).getTime())?new Date(p.end).toLocaleString():'—')+'</strong>'+(expiredActive?'<small>Expired or unverified validity — do not rely on this Active status for work.</small>':'')+'</div>'+ 
+      '<div class="active-meta"><span>End / validity</span><strong>'+escapeText(p.end&&Number.isFinite(new Date(p.end).getTime())?stamp(p.end):'—')+'</strong>'+(expiredActive?'<small>Expired or unverified validity — do not rely on this Active status for work.</small>':'')+'</div>'+ 
       '<div class="active-actions"><a class="sp-btn sp-btn--secondary" href="../review-permit/?id='+encodeURIComponent(p.id)+'">'+activationMessage('View permit & evidence','عرض التصريح والأدلة')+'</a>'+
       (p.status==='Approved'?'<button class="sp-btn sp-btn--primary" data-action="activate" data-id="'+escapeText(p.id)+'"'+' disabled title="'+escapeText(activateBlock?activateBlock.reason:activationMessage('Wait for current activation checks.','انتظر فحوص التفعيل الحالية.'))+'"'+'>Activate</button>':'')+
       (p.status==='Active'?'<button class="sp-btn sp-btn--primary" data-action="close" data-id="'+escapeText(p.id)+'">Close Permit</button>':'')+

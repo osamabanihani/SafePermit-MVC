@@ -55,8 +55,12 @@
       403: ['Your account cannot perform this action. Your inputs are kept; refresh or contact your administrator.', 'لا يملك حسابك صلاحية هذا الإجراء. احتُفظ بمدخلاتك؛ حدّث الحالة أو راجع الأدمن.'],
       404: ['This record is unavailable to your account. Refresh the current list.', 'هذا السجل غير متاح لحسابك. حدّث القائمة الحالية.'],
       409: ['The record changed or this action is no longer available. Refresh and review the current state before trying again.', 'تغير السجل أو لم يعد الإجراء متاحًا. حدّث الحالة وراجعها قبل إعادة المحاولة.'],
+      401: ['Your session has ended. Sign in again, then check the current state before repeating the action.', 'انتهت جلستك. أعد تسجيل الدخول، ثم راجع الحالة الحالية قبل تكرار الإجراء.'],
       503: ['The service is unavailable. The outcome is not confirmed; refresh before repeating an action.', 'الخدمة غير متاحة. لم تُؤكد النتيجة؛ حدّث الحالة قبل تكرار الإجراء.']
     };
+    // No response at all (offline, or the connection dropped): the browser's own text ("Failed to fetch") is not shown.
+    const unreachable = !Number.isInteger(error?.status) && (root.navigator?.onLine === false || (error?.name === 'TypeError' && /fetch|network|load failed/i.test(error?.message || '')));
+    if (unreachable) return pick('Could not reach the server. The outcome is not confirmed; check the connection and refresh before trying again.', 'تعذّر الاتصال بالخادم. لم تُؤكد النتيجة؛ تحقق من الاتصال وحدّث الحالة قبل إعادة المحاولة.');
     return messages[error?.status] ? pick(...messages[error.status]) : (error?.message && (root.SafePermitI18n?.translateValue?.(error.message) || error.message)) || pick('Could not confirm the operation. Refresh before trying again.', 'تعذر تأكيد العملية. حدّث الحالة قبل إعادة المحاولة.');
   }
   const element = (tag, text, cls) => { const el = root.document.createElement(tag); if (text) el.textContent = text; if (cls) el.className = cls; return el; };

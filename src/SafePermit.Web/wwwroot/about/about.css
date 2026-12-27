@@ -58,6 +58,8 @@ html[dir="rtl"] .sp-about .sp-about-checklist li::before { transform: rotate(-45
 .sp-about .sp-about-cta :is(h2,p) { grid-column: 1; }
 .sp-about .sp-about-cta .sp-btn { grid-column: 2; grid-row: 1/3; }
 .sp-about .sp-about-cta p { color: var(--color-on-accent); }
+/* The dark theme gives every h2 the light heading colour; on the orange band the heading keeps the dark foreground. */
+.sp-about .sp-about-cta h2 { color: var(--color-on-accent); }
 .sp-about .sp-about-cta .sp-btn { background: var(--color-ink); border-color: var(--color-ink); color: #edf1ef; }
 .sp-about .sp-about-cta .sp-btn:hover { background: #243e4e; }
 .sp-about .sp-scroll-animation { position: relative; background: #09141c; color: #edf1ef; }

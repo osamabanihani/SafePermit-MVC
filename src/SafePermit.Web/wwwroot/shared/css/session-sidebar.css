@@ -374,7 +374,7 @@ html[lang="ar"] .sp-session-sidebar .sp-nav-group { letter-spacing: 0; font-size
 }
 .sp-breadcrumb { margin: 0 0 14px; font-size: 13px; color: var(--sp-muted); }
 .sp-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
-.sp-breadcrumb li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.sp-breadcrumb li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; } /* a long permit title wraps on a phone */
 .sp-breadcrumb li + li::before { content: "›"; color: var(--sp-border-strong); }
 html[dir="rtl"] .sp-breadcrumb li + li::before { content: "‹"; }
 .sp-breadcrumb a { color: var(--sp-text-soft); text-decoration: none; font-weight: 600; }

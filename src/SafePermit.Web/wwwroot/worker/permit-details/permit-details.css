@@ -851,3 +851,5 @@
 
 /* Nested Stop Work uses its own surface tokens, not the hero's pale copy color. */
 .details-hero .sp-worker-stop p { color: var(--sp-text); }
+/* A long word without spaces (an equipment tag, a link) in the title wraps inside the screen instead of widening the page. */
+.details-hero :is(h1, p) { overflow-wrap: anywhere; }

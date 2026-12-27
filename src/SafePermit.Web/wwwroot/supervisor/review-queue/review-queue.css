@@ -713,3 +713,17 @@
  .queue-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--sp-text) 3%,transparent)}
  .queue-table tbody tr:hover{background:color-mix(in srgb,var(--color-accent) 7%,transparent)}
 }
+
+/* On a phone the figures sit two to a row and take less room, so the first permit comes sooner; each filter keeps its
+   own row so its label is not cut off. In the card the review link and the QR button share one row at one full
+   touch-target height. */
+@media (max-width: 680px) {
+  .queue-summary { margin-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .queue-stat { padding: 10px 12px; }
+  .queue-stat strong { margin-top: 2px; font-size: 1.25rem; }
+  .queue-stat small { margin-top: 2px; }
+  .queue-panel .sp-list-feedback p { flex: 1 1 0; min-width: 0; } /* the count and "Clear filters" share one row */
+  .queue-mobile-card__bottom { flex-wrap: wrap; align-items: stretch; }
+  .queue-mobile-card__bottom > span { flex: 1 0 100%; align-self: center; }
+  .queue-mobile-card__bottom > :is(a, button) { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+}

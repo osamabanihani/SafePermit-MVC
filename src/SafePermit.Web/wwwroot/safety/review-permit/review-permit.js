@@ -139,11 +139,9 @@
       return dateValue + (timeValue ? " · " + timeValue : "");
     }
 
+    // One date shape on the permit pages: "27 Dec 2026 · 15:30" (the language switch translates the month name).
     return (
-      date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric"
-      }) +
+      date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
       (timeValue ? " · " + timeValue : "")
     );
   }

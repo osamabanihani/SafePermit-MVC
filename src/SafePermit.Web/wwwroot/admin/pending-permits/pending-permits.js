@@ -222,14 +222,16 @@
   }
 
   function formatWaiting(minutes) {
+    // Units in the page language, as on the Supervisor's review list.
+    const ar = document.documentElement.lang === "ar", h = ar ? "س" : "h", m = ar ? "د" : "m";
     if (minutes < 60) {
-      return minutes + "m";
+      return minutes + m;
     }
 
     const hours = Math.floor(minutes / 60);
     const remaining = minutes % 60;
 
-    return hours + "h" + (remaining ? " " + remaining + "m" : "");
+    return hours + h + (remaining ? " " + remaining + m : "");
   }
 
   function buildDynamicRow(permit) {
@@ -457,9 +459,9 @@
           '</span>' +
         '</div>' +
         '<div class="admin-pending-mobile-card__details">' +
-          '<span>Location: ' + escapeHTML(location) + '</span>' +
-          '<span>Starts: ' + escapeHTML(startLabel) + ' · ' + escapeHTML(startTime) + '</span>' +
-          '<span>Waiting: ' + escapeHTML(waiting) + '</span>' +
+          '<span><span>Location:</span> ' + escapeHTML(location) + '</span>' +
+          '<span><span>Starts:</span> ' + escapeHTML(startLabel) + ' · ' + escapeHTML(startTime) + '</span>' +
+          '<span><span>Waiting:</span> ' + escapeHTML(waiting) + '</span>' +
         '</div>' +
         '<div class="admin-pending-mobile-card__trail">' +
           cells[4].querySelector('.admin-approval-trail').innerHTML +
@@ -590,5 +592,7 @@
   }
   refreshList();
   window.addEventListener("safepermit:permits-updated",refreshList);
+  // Rows and cards write the waiting time, work type and start day in the page language, so they are rebuilt when it changes.
+  document.addEventListener?.("safepermit:languagechange",refreshList);
   window.addEventListener("storage",refreshList);
 })();
